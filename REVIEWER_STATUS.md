@@ -18,6 +18,8 @@ Updated 2026-11-26 (handover to a fresh reviewer chat). Describes engine `f5a33f
 3. Engine: slice E (ruled). Multi-face split by layout: Adventure (CR 716; Bofur, Glóin) walkthrough in E; then preparation (CR 723, Lorehold Archivist), transform (CR 712, Path of Mettle); Auras (R-3).
 4. Compiler: re-pin 0.3.11 + recognisers (ruled); next, R-5 (a): the engine checker is in `relay/engine-checkcard-0.3.11/`.
 
+**R-7 (user, 2026-11-26): mana abilities during casting (601.2g–h).** The engine is pool-first (D29): mana floats within a step and empties on each step change (checked `ApplyStep`), but no mana ability can be activated between announcing a spell and paying. Same result for ordinary mana. Differs for X/target-dependent costs, convoke/improvise/delve, and mana-ability triggers mid-cast. A decision-type change, so walkthrough first; schedule when a deck card needs it.
+
 **Parked until after the re-pin:** R-6 engine CONTRIBUTING: cut to steps 2, 6, 8 and point the rest to Start (steps 3, 4, 7 duplicate it); add the schema-conformance CI step to lines 16–18; the step-7 ruling-filename pattern isn't followed (2 of the last 6). Engine `src/README.md` ("schema current v0.5", points to `src/DESIGN.md` as the DSL contract): point to ARCHITECTURE + COMPILER_README, mark DESIGN.md historical. Compiler `README.md`: drop version facts ("v0.1–v0.6, v0.8", "live pin: 0.3.3"), "Invariants: CLAUDE.md", `pytest -q`; point to HANDOFF. Compiler `docs/PERCHANCE_JOB.md` title "stamped 0.8". Second Opinion, 2026-11-26.
 
 **Process freeze (Second Opinion, 2026-11-26):** since 11-21 almost every commit has been process. No new process items until C1 lands and the compiler re-pins; only fixes to what's broken.
