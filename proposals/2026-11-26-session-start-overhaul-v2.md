@@ -21,7 +21,7 @@ At session start, and again after any resume:
 3. **Push check:** a dry-run push to the branch you'll actually push to (`git push --dry-run origin HEAD:main`).
 4. **CI:** check-runs on the **full** hash of the latest commit that touched code (docs-only heads are skipped by CI). The **`test` workflow** (engine: `ci`) completed with success, **and no run on that commit failed** (the docs-lint run alone never counts). Valid results: success, "skipped (docs only)" for a docs-only head, "not run yet", or the failure. Never a bare "ok".
 5. **Fallback, only if 1 or 3 fail:** the GitHub plugin tools. Plugin present but erroring = "failed"; absent = "unavailable". Writing through the plugin is a declared fallback only, with `push_files` as **one commit for the whole slice**, never per-file commits. Afterwards, fetch and confirm the remote head equals the commit the plugin returned, **and** `git diff <local commit> origin/main` is empty (so the tested tree is the pushed tree).
-6. **First line of the first reply:** the evidence, not "ok", e.g. `access: State commit 3521737 is an ancestor of head 9f2c1a0 (1 docs commit since), push dry-run ok to main, CI success on 3521737 (2 runs), plugin not needed`.
+6. **First line of the first reply:** the evidence, not "ok", e.g. `access: anchor <sha> (last HANDOFF.md commit), N docs-only commits since, head <sha>, push dry-run ok to main, CI success on <sha> (M runs), plugin not needed` (amended 2026-11-26: step 2 now anchors on the last HANDOFF.md commit, fetched to depth 50, and no longer names a State hash).
 
 **Reviewer's version of step 1:** `mtg-reviewer` (push) plus both builder repos (read). Builders keep read access to `mtg-reviewer`, because their rulings and the contract relay come from there.
 

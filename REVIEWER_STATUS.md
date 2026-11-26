@@ -18,6 +18,8 @@ Updated 2026-11-26 (handover to a fresh reviewer chat). Describes engine `917e36
 3. Engine after C: Commander basics (color identity mana), Treasure, multi-face.
 4. Compiler: the owed-tests slice now; then idle until C ships, then re-pin and the enters-tapped recognisers.
 
+**Process freeze (Second Opinion, 2026-11-26):** since 11-21 almost every commit has been process. No new process items until C1 lands and the compiler re-pins; only fixes to what's broken.
+
 ## Open items (reviewer IDs R-n; builders use their own O-n)
 - R-5 (**top priority after the overhaul**): the machine cross-check that the compiler's "the engine supports this card" verdict agrees with the engine on the compiler's **real output**. Today the engine checks a random corpus (2000 generated files) and the 30 `examples-v06`, not the compiler's compiled cards or accepted translations. Plan, both sides (compiler side first if only one fits): **(a) compiler CI** runs the engine's own `check-card` (a framework-dependent build the engine publishes in its own repo and names in its report; the reviewer copies it to `relay/engine-checkcard-<version>/` with SHA256SUMS; compiler CI installs .NET 8) on every output card and translation, against the pinned release, and fails on any disagreement. A bad compiler change then fails at the compiler's push. **(b) engine CI** runs `check-card` on the compiler's published output (via `relay/`), which catches the engine breaking cards that used to work.
 - R-1: engine games/sec benchmark in CI (not ruled).
