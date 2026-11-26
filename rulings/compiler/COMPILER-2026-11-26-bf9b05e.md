@@ -2,6 +2,12 @@
 
 Reviewer model: Claude Opus 5.5 · Date: 2026-11-26 · **Builder model: Sonnet.**
 
+## 0. Access test first, before any other work
+1. Run the access checklist (overhaul v2.3, steps 1–4): attach this repo (push) and `Natheddai/mtg-reviewer` (read), fetch, and dry-run the push to `main`.
+2. **Real test push:** commit this ruling verbatim to `rulings/` as its own commit and **push it immediately**, before anything else.
+3. Post the evidence line: the pushed commit hash, `git ls-remote origin main` equal to it, whether the GitHub plugin was needed. Then **stop and wait** for the user to say "go".
+4. If any step fails: stop, and tell the user the repo name, the step and the exact error. Do not work around it.
+
 ## Verdict
 **Approved.** CI green on `bf9b05e`. Removing `Sloth` from the irregular table instead of guessing was the right call.
 
