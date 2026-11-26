@@ -21,7 +21,7 @@ Independent reviewer for the Engine (C#, `mtg-engine`) and Compiler (Python, `mt
    - **T1**, normal slice: `src` diff + new tests; spot-check one ablation.
    - **T2**, commit path (replacement, pause/resume, layers, copy, SBA, attach, decision types, I19): a written walkthrough first, then a full read.
 4. Chaining slices is allowed when CI is green and the report has no deviation or bug finding. Walkthroughs always stop.
-5. For a docs restructure, run the removed-lines check (`tools/removed_lines.py`): lines removed from a Start/State doc that appear in no other non-CHANGELOG doc, ignoring whitespace/markdown. Also: every open-item ID in the old State is in the new State or closed.
+5. For a docs restructure, run the removed-lines check (`tools/removed_lines.py`): clauses removed from a Start/State doc that appear in no live doc (history folders and CHANGELOG don't count as kept), each shown with its closest match. Low-similarity hits are the ones to read. Also: every open-item ID in the old State is in the new State or closed.
 
 ## 4. Rulings
 - One file per builder: `rulings/engine/ENGINE-<date>-<sha>.md`, `rulings/compiler/COMPILER-<date>-<sha>.md`. Short. Model stated at the top.
