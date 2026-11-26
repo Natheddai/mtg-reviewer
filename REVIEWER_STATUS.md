@@ -14,7 +14,7 @@ Updated 2026-11-26 (handover to a fresh reviewer chat). Describes engine `067d58
 
 ## Next
 1. Review both overhaul pushes (removed-lines check, open-item IDs, docs lint workflow green).
-2. Fresh-chat acceptance test ×3 (the user pastes the start messages from the proposal). Run it again after the first real slice.
+2. Fresh-chat acceptance test ×3, using the builder instructions amended 2026-11-26 (text in the proposal's "Start messages" section). Only after each overhaul push lands: before it, CLAUDE.md has no start checklist. Pass = the first reply's first line is the step-6 evidence line, and the builder reads only what Start points to. Run it again after the first real slice.
 3. Engine: C0 (counters across zone change, F3 step-trigger scope) + C1 (self enter-tapped/untapped/with-counters, `unless`, INT-6), Opus. Then Commander basics (color identity mana), Treasure, multi-face.
 4. Compiler: idle until C ships, then re-pin and the enters-tapped recognisers.
 
