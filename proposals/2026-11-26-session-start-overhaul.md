@@ -1,6 +1,6 @@
 # Proposal: session-start overhaul for all three roles
 
-Reviewer (Claude Opus 5.5), 2026-11-26. Status: **draft, for the user and a second opinion**. Nothing here is ruled yet.
+Reviewer (Claude Opus 5.5), 2026-11-26. Status: **superseded by `2026-11-26-session-start-overhaul-v2.md`** (v2.3, approved and applied). History only.
 
 ## 1. Goal and constraints
 - **Goal:** any fresh chat in any role (Engine builder, Compiler builder, Reviewer) can, in its first few minutes and without help: connect to GitHub and prove it can read and push where it should; know the current state; know the rules that apply to it, without reading history.

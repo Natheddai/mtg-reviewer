@@ -1,12 +1,12 @@
 # Reviewer status (State; replaced, not appended)
 
-Updated 2026-11-26 (handover to a fresh reviewer chat). Describes engine `8dc9690` (Start fixes approved 2026-11-26), compiler `a4af883`, mtg-reviewer as pushed with this file.
+Updated 2026-11-26 (handover to a fresh reviewer chat). Describes engine `8dc9690` (Start fixes approved 2026-11-26), compiler `b15944c`, mtg-reviewer as pushed with this file.
 
 ## Heads and open rulings
 | Repo | Head reviewed | Open ruling (sent, not yet done) | Model |
 |---|---|---|---|
 | Engine | `8dc9690` (0.3.9, schema v0.10; overhaul + Start fixes approved) | `ENGINE-2026-11-26-5a5c02b.md`: Start fixes (incl. Second Opinion's: step 2 anchor, step 4, gate wording, INVARIANTS on demand, reverse lint) + C0 + C1 code (self entries, schema v0.11 without `affected`, INT-6 sourced) | **Opus** |
-| Compiler | `a4af883` (pinned 0.3.8; overhaul approved) | `COMPILER-2026-11-26-a4af883.md`: owed C2/C8 tests, recogniser rules to DESIGN_NOTE, Start fixes (step 2 anchor, step 4 lint line, relay route, reverse lint) | Sonnet |
+| Compiler | `b15944c` (pinned 0.3.8; owed tests + Start fixes approved) | `COMPILER-2026-11-26-b15944c.md`: C8 negative cases as data (audit was bookkeeping only; 26/28 patterns had none) + V06_INTAKE stale lines | Sonnet |
 
 **Access test done 2026-11-26:** fresh builder chats test-pushed their rulings (engine `473846d`, compiler `4812e24`) with plain git, no plugin. The user then sent both "go"; the next pushes are the docs-overhaul slices.
 
@@ -16,9 +16,9 @@ Updated 2026-11-26 (handover to a fresh reviewer chat). Describes engine `8dc969
 1. Both overhauls approved 2026-11-26; engine Start fixes `8dc9690` approved (CI green, ruling verbatim, reverse lint ablated). Engine C0+C1 push (go message carries the CONTRIBUTING step-7 one-liner): T2 full read (walkthrough approved in 4c2faf9), INT-6 tests, v0.11 has no `affected`, ablations shown.
 2. Fresh-chat acceptance test ×3, **after** each builder's Start fixes land (before them, step 2 reports a false "stale"), using the builder instructions amended 2026-11-26 (text in the proposal's "Start messages" section). The real test needs the overhaul push (before it, the fallback path runs). Pass = the first reply's first line is the step-6 evidence line, and the builder reads only what Start points to. Run it again after the first real slice.
 3. Engine after C: Commander basics (color identity mana), Treasure, multi-face.
-4. Compiler: the owed-tests slice now; then idle until C ships, then re-pin and the enters-tapped recognisers.
+4. Compiler: C8 negative-cases slice now; then idle until C ships, then re-pin and the enters-tapped recognisers.
 
-**Parked until after the re-pin:** R-6 engine CONTRIBUTING: cut to steps 2, 6, 8 and point the rest to Start (steps 3, 4, 7 duplicate it); add the schema-conformance CI step to lines 16–18; the step-7 ruling-filename pattern isn't followed (2 of the last 6). Second Opinion, 2026-11-26.
+**Parked until after the re-pin:** R-6 engine CONTRIBUTING: cut to steps 2, 6, 8 and point the rest to Start (steps 3, 4, 7 duplicate it); add the schema-conformance CI step to lines 16–18; the step-7 ruling-filename pattern isn't followed (2 of the last 6). Engine `src/README.md` ("schema current v0.5", points to `src/DESIGN.md` as the DSL contract): point to ARCHITECTURE + COMPILER_README, mark DESIGN.md historical. Compiler `README.md`: drop version facts ("v0.1–v0.6, v0.8", "live pin: 0.3.3"), "Invariants: CLAUDE.md", `pytest -q`; point to HANDOFF. Compiler `docs/PERCHANCE_JOB.md` title "stamped 0.8". Second Opinion, 2026-11-26.
 
 **Process freeze (Second Opinion, 2026-11-26):** since 11-21 almost every commit has been process. No new process items until C1 lands and the compiler re-pins; only fixes to what's broken.
 
