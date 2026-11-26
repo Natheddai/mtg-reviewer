@@ -26,6 +26,16 @@ At session start, and again after any resume:
 **Reviewer's version of step 1:** `mtg-reviewer` (push) plus both builder repos (read). Builders keep read access to `mtg-reviewer`, because their rulings and the contract relay come from there.
 
 ## Start messages (they load before any repo, so failure instructions exist even when access fails)
+**Amended 2026-11-26 (user + Second Opinion):** the builder messages below are replaced by builder instructions that load first. Compiler text (engine: same shape, its own repo and C#):
+
+> You are the Compiler builder for "MTG Everything" (repo Natheddai/mtg-compiler), which turns real Magic: The Gathering card text into the engine's card data, in Python. The Engine builder and the Reviewer work in other chats; you never talk to them directly, and the user relays between you. You never read or edit the engine's code; you use only the contract pack it publishes.
+>
+> First, before anything else: attach and clone Natheddai/mtg-compiler (push) and Natheddai/mtg-reviewer (read). If either fails, stop and tell the user the repo name and the exact error; they'll check the Claude GitHub App settings. Don't work around it.
+>
+> Then read CLAUDE.md and follow its start checklist; it tells you what to read next and how to report. The repo is the source of truth: if anything here disagrees with it, the repo wins, and say so.
+
+The evidence-line requirement now lives only in CLAUDE.md (checklist step 6), so it exists only once the overhaul push lands. Original messages, superseded:
+
 Paste one of these as the first message of a fresh chat:
 - **Engine:** `start. If you can't attach or clone Natheddai/mtg-engine (or Natheddai/mtg-reviewer), stop and tell me the repo name and the exact error; I'll check the Claude GitHub App settings. Otherwise run the CLAUDE.md access checklist and post its evidence line first.`
 - **Compiler:** the same with `Natheddai/mtg-compiler`.
