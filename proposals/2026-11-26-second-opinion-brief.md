@@ -7,5 +7,5 @@
 **Please answer only these, briefly:**
 1. Is the three-layer split (**Start** with no state / **State** replaced each slice / **Reference** indexed and read on demand) the right shape against lost-in-the-middle? Does any layer still invite drift?
 2. Is "every moved line must have a recorded new location, checked by script" a sound guard against losing valuable lines without a line limit? Is there a simpler guard?
-3. The GitHub connect-and-verify checklist (§4): anything missing that would make a fresh chat fail silently?
+3. The GitHub connect-and-verify checklist (§4, two routes: the GitHub plugin tools, and git through the session proxy): anything missing that would make a fresh chat fail silently? Is "use whichever route works" safe, or should one route be mandatory?
 4. Anything in §3–§5 you'd **remove** to keep complexity down?
