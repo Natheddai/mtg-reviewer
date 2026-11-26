@@ -32,11 +32,12 @@ Current always-read load (words): Engine ≈ 3,600 (CLAUDE 1,021, HANDOFF 997, I
 
 ## 4. GitHub connect-and-verify checklist (top of every start doc)
 Run it at session start, before reading anything else. Each step has an expected result and what to tell the user if it fails.
+0. **Two routes, test both.** Route A: the **GitHub plugin tools** (`mcp__github__*`: `get_file_contents`, `list_commits`, `create_or_update_file` / `push_files`, check runs), which use the user's GitHub connection. Route B: `add_repo` + `git clone`/`git push` through the session proxy. Load the plugin tools first (via tool search if they are deferred). Use whichever route works and report both. If git push is refused but the plugin can write, the builder pushes through the plugin (`push_files` with the same commit content) and says so.
 1. **Attach:** `add_repo` your repo (builders: push; reviewer: read on the builder repos, push on `mtg-reviewer`), plus `Natheddai/mtg-reviewer` read-only (builders). Refused → tell the user: "Repo X isn't reachable from this chat. In claude.ai → GitHub settings, check that the Claude GitHub App has access to X (the 'Check repository status' row should be green), then start a new chat." Don't work around it.
 2. **Clone/fetch:** `git clone --depth 30`. Print `git log -3 --oneline`, then compare it with the head named in State. If it differs, State is stale: say so.
 3. **Push check (builders and reviewer, own repo only):** `git push --dry-run origin HEAD:refs/heads/access-check`. Refused → same message as step 1, naming push.
 4. **CI read:** `gh api repos/<owner>/<repo>/commits/<head>/check-runs`. If `gh` auth fails, use the session proxy's REST access, and only then tell the user.
-5. Report steps 1–4 in one line ("access: read ok, push ok, CI ok, head abc1234 = State") as the first line of the first reply.
+5. Report steps 0–4 in one line ("access: plugin read/write ok, git read ok, git push ok, CI ok, head abc1234 = State") as the first line of the first reply.
 
 ## 5. Per role
 - **Engine:** CLAUDE.md becomes the Start doc (drop the version line; add §4; keep the hard rules as one-liners with IDs). HANDOFF becomes pure State. Add an ID index at the top of DECISIONS (310 lines, 4.5k words: the biggest reference file). INTERPRETATIONS is already indexed by INT-n.
