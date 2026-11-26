@@ -1,9 +1,9 @@
-# Session-start overhaul: v2.1 (after two second-opinion rounds)
+# Session-start overhaul: v2.2 (after three second-opinion rounds)
 
 Reviewer (Claude Opus 5.5), 2026-11-26. Supersedes v1 (`2026-11-26-session-start-overhaul.md`) where they differ. **For user approval.**
 
 ## What changed from v1, and why
-| v1 | v2 | Second opinion's reason |
+| v1 | v2.2 | Second opinion's reason |
 |---|---|---|
 | Reviewer: Project instructions + REVIEWER_START + STATUS in the Project | **Project instructions = a few lines:** "attach and clone `mtg-reviewer`; read `REVIEWER_START.md`, then `REVIEWER_STATUS.md` from there." Both docs live **in git**. The stale Project `HANDOFF.md` and `V06-CONCEPT-RANKING.md` are removed from the Project. | Docs outside git are what went stale. |
 | `docs/archive/` with pointers | **No archive folder.** Finished items go to CHANGELOG; anything else removed stays in git history. **Rules never leave Reference.** | Archiving is how a rule gets lost ("never read"). |
@@ -17,18 +17,19 @@ Reviewer (Claude Opus 5.5), 2026-11-26. Supersedes v1 (`2026-11-26-session-start
 ## The connect-and-verify checklist (final)
 At session start, and again after any resume:
 1. **Attach and fetch:** `add_repo` your repo (push) + `mtg-reviewer` (read). `git fetch`. Refused → tell the user which repo, and to check the Claude GitHub App row in claude.ai's GitHub settings. Never work around it.
-2. **State freshness:** State names the **last code commit it describes** (it can't name its own head). Check that commit is in `origin/main`'s history and that `git log <state-commit>..origin/main` lists only docs, report or ruling commits. Anything else → say State is stale. (The reviewer's STATUS names other repos' heads, so for the reviewer this is a plain comparison.)
+2. **State freshness:** State names the **last code commit it describes** (it can't name its own head). Check that commit is in `origin/main`'s history and that `git log <state-commit>..origin/main` lists only docs commits. **A docs commit** = every file in `git diff --name-only <state-commit>..origin/main` is a `*.md` file or under `reports/` or `rulings/`. Anything else → say State is stale. (The reviewer's STATUS names other repos' heads, so for the reviewer this is a plain comparison.)
 3. **Push check:** a dry-run push to the branch you'll actually push to (`git push --dry-run origin HEAD:main`).
 4. **CI:** check-runs on the **full** hash of the latest commit that touched code (docs-only heads are skipped by CI). At least one run, completed, success. Valid results: success, "skipped (docs only)" for a docs-only head, "not run yet", or the failure. Never a bare "ok".
 5. **Fallback, only if 1 or 3 fail:** the GitHub plugin tools. Plugin present but erroring = "failed"; absent = "unavailable". Writing through the plugin is a declared fallback only, with `push_files` as **one commit for the whole slice**, never per-file commits. Afterwards, fetch and confirm the remote head equals the commit the plugin returned, **and** `git diff <local commit> origin/main` is empty (so the tested tree is the pushed tree).
-6. **First line of the first reply:** the evidence, not "ok", e.g. `access: head 3521737…(= State), push dry-run ok to main, CI success on 3521737 (2 runs), plugin not needed`.
+6. **First line of the first reply:** the evidence, not "ok", e.g. `access: State commit 3521737 is an ancestor of head 9f2c1a0 (1 docs commit since), push dry-run ok to main, CI success on 3521737 (2 runs), plugin not needed`.
 
 **Reviewer's version of step 1:** `mtg-reviewer` (push) plus both builder repos (read). Builders keep read access to `mtg-reviewer`, because their rulings and the contract relay come from there.
 
-## Cheap enforcement (one small docs lint per builder repo, in CI)
+## Cheap enforcement (one small docs lint per builder repo, its own CI workflow)
 - The Start doc (CLAUDE.md) contains **no version number and no commit hash**.
-- Every rule one-liner in Start **exactly matches** a heading in its Reference doc.
-That's the whole lint: two checks, so no one has to remember either rule. Keep the patterns narrow so rule IDs and dates don't trip them: version = `\b\d+\.\d+\.\d+\b` or `\bv\d+\.\d+\b`; hash = 7–40 hex characters containing at least one digit and at least one letter. An explicit marker `<!-- lint-ok -->` on the line allows the rare legitimate case.
+- Every rule one-liner in Start **exactly matches** a heading in its Reference doc, and **not** one marked `Superseded` or `Retired`.
+- The lint runs in **its own workflow on every push** (not paths-ignored), because docs-only commits are exactly what it checks.
+That's the whole lint: two rules, so no one has to remember either rule. Keep the patterns narrow so rule IDs and dates don't trip them: version = `\b\d+\.\d+\.\d+\b` or `\bv\d+\.\d+\b`; hash = 7–40 hex characters containing at least one digit and at least one letter. An explicit marker `<!-- lint-ok -->` on the line allows the rare legitimate case.
 
 **Retiring a rule:** rules never leave Reference. A retired rule keeps its heading, with one line under it: `Superseded by I23 (2026-12-01)` (or `Retired: <reason> (date)`). Start drops its one-liner. Reference never contradicts itself silently.
 
@@ -38,6 +39,6 @@ That's the whole lint: two checks, so no one has to remember either rule. Keep t
 - **Reviewer:** `REVIEWER_START.md` (role, checklist with push to mtg-reviewer, review tiers, interpretation policy, relay flow, the model-table rule) and `REVIEWER_STATUS.md` (State, in the same shape as the builders') go into mtg-reviewer. The Project keeps only the short instructions.
 
 ## Rollout
-1. User approves v2.
+1. User approves v2.2.
 2. Once the current pushes are reviewed: one docs-only slice per builder (no content dropped; the reviewer's removed-lines script is the check). The reviewer moves its own docs into git and trims the Project.
 3. **Acceptance:** a fresh chat per role, told only "start", must post the evidence line (step 6) and name the current ruling without help. **Run it twice:** after the docs slice, and again after the first real slice. The second run tests State after a rewrite, which is where drift starts.
