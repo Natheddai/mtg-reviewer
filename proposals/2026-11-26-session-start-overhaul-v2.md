@@ -1,0 +1,39 @@
+# Session-start overhaul: v2 (after the second opinion)
+
+Reviewer (Claude Opus 5.5), 2026-11-26. Supersedes v1 (`2026-11-26-session-start-overhaul.md`) where they differ. **For user approval.**
+
+## What changed from v1, and why
+| v1 | v2 | Second opinion's reason |
+|---|---|---|
+| Reviewer: Project instructions + REVIEWER_START + STATUS in the Project | **Project instructions = a few lines:** "attach and clone `mtg-reviewer`; read `REVIEWER_START.md`, then `REVIEWER_STATUS.md` from there." Both docs live **in git**. The stale Project `HANDOFF.md` and `V06-CONCEPT-RANKING.md` are removed from the Project. | Docs outside git are what went stale. |
+| `docs/archive/` with pointers | **No archive folder.** Finished items go to CHANGELOG; anything else removed stays in git history. **Rules never leave Reference.** | Archiving is how a rule gets lost ("never read"). |
+| Every moved line's new location listed in the report | **Reviewer runs one script** at review: lines removed from Start/State docs (from the diff) that appear in no other non-CHANGELOG doc, ignoring whitespace and markdown. The output is a short list the reviewer reads, not pass/fail. **No extra work for builders.** | Exact match is too strict; archive moves were invisible. |
+| State "replaced, not appended" | Same, but **open items get IDs** (`O-12`). The same reviewer script checks that every ID in the old State is in the new State, closed in CHANGELOG, or marked closed. | A rewrite from memory can silently drop an item. |
+| State lists the version and open items | Also **"this slice touches: I6, I19, INT-4"**. The session reads those Reference entries deliberately. | Attention goes where it's pointed. |
+| Rule one-liners in Start | **Each one-liner is the exact heading of its Reference entry** (e.g. `I19 — Token creation is a replacement sink`). One wording exists. | Two wordings drift. |
+| `CONTRACT.md` in mtg-reviewer | **Dropped.** The engine's `contract/COMPILER_README.md` already describes the contract and reaches the compiler through the relay. | A third repo means one more access step. |
+| Checklist: test both routes every session | **git is the required route** for reads and pushes. Test the GitHub plugin only if git fails, and report "unavailable" vs "failed". | Less ceremony; plugin writes are unsafe as a default. |
+
+## The connect-and-verify checklist (final)
+At session start, and again after any resume:
+1. **Attach and fetch:** `add_repo` your repo (push) + `mtg-reviewer` (read). `git fetch`. Refused → tell the user which repo, and to check the Claude GitHub App row in claude.ai's GitHub settings. Never work around it.
+2. **Head:** `git log -1 --format=%H origin/main` vs the head named in State. Different → say State is stale.
+3. **Push check:** a dry-run push to the branch you'll actually push to (`git push --dry-run origin HEAD:main`).
+4. **CI:** check-runs on the **full** head hash. At least one run, completed, success. Otherwise report "CI not run yet" or the failure, never "ok".
+5. **Fallback, only if 1 or 3 fail:** the GitHub plugin tools. Plugin present but erroring = "failed"; absent = "unavailable". Writing through the plugin is a declared fallback only, with `push_files` as **one commit for the whole slice**, never per-file commits. Afterwards, fetch and confirm the remote head equals the commit the plugin returned.
+6. **First line of the first reply:** the evidence, not "ok", e.g. `access: head 3521737…(= State), push dry-run ok to main, CI success on 3521737 (2 runs), plugin not needed`.
+
+## Cheap enforcement (one small docs lint per builder repo, in CI)
+- The Start doc (CLAUDE.md) contains **no version number and no commit hash**.
+- Every rule one-liner in Start **exactly matches** a heading in its Reference doc.
+That's the whole lint: two checks, so no one has to remember either rule.
+
+## Per role
+- **Engine:** CLAUDE.md becomes Start (checklist first, then hard rules as exact headings, then commands and pointers; no version). HANDOFF becomes State (version, head, current ruling, "this slice touches", open items with IDs). Add an ID index at the top of DECISIONS. Add the docs lint.
+- **Compiler:** the same. Move C1–C8 to `docs/INVARIANTS.md` with test names; untested ones are listed as owed. Add the docs lint.
+- **Reviewer:** `REVIEWER_START.md` (role, checklist with push to mtg-reviewer, review tiers, interpretation policy, relay flow, the model-table rule) and `REVIEWER_STATUS.md` (State, in the same shape as the builders') go into mtg-reviewer. The Project keeps only the short instructions.
+
+## Rollout
+1. User approves v2.
+2. Once the current pushes are reviewed: one docs-only slice per builder (no content dropped; the reviewer's removed-lines script is the check). The reviewer moves its own docs into git and trims the Project.
+3. **Acceptance:** a fresh chat per role, told only "start", must post the evidence line (step 6) and name the current ruling without help.
