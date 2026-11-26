@@ -1,4 +1,4 @@
-# Session-start overhaul: v2.2 (after three second-opinion rounds)
+# Session-start overhaul: v2.3 — APPROVED by the user 2026-11-26 (after four second-opinion rounds)
 
 Reviewer (Claude Opus 5.5), 2026-11-26. Supersedes v1 (`2026-11-26-session-start-overhaul.md`) where they differ. **For user approval.**
 
@@ -19,11 +19,17 @@ At session start, and again after any resume:
 1. **Attach and fetch:** `add_repo` your repo (push) + `mtg-reviewer` (read). `git fetch`. Refused → tell the user which repo, and to check the Claude GitHub App row in claude.ai's GitHub settings. Never work around it.
 2. **State freshness:** State names the **last code commit it describes** (it can't name its own head). Check that commit is in `origin/main`'s history and that `git log <state-commit>..origin/main` lists only docs commits. **A docs commit** = every file in `git diff --name-only <state-commit>..origin/main` is a `*.md` file or under `reports/` or `rulings/`. Anything else → say State is stale. (The reviewer's STATUS names other repos' heads, so for the reviewer this is a plain comparison.)
 3. **Push check:** a dry-run push to the branch you'll actually push to (`git push --dry-run origin HEAD:main`).
-4. **CI:** check-runs on the **full** hash of the latest commit that touched code (docs-only heads are skipped by CI). At least one run, completed, success. Valid results: success, "skipped (docs only)" for a docs-only head, "not run yet", or the failure. Never a bare "ok".
+4. **CI:** check-runs on the **full** hash of the latest commit that touched code (docs-only heads are skipped by CI). The **`test` workflow** (engine: `ci`) completed with success, **and no run on that commit failed** (the docs-lint run alone never counts). Valid results: success, "skipped (docs only)" for a docs-only head, "not run yet", or the failure. Never a bare "ok".
 5. **Fallback, only if 1 or 3 fail:** the GitHub plugin tools. Plugin present but erroring = "failed"; absent = "unavailable". Writing through the plugin is a declared fallback only, with `push_files` as **one commit for the whole slice**, never per-file commits. Afterwards, fetch and confirm the remote head equals the commit the plugin returned, **and** `git diff <local commit> origin/main` is empty (so the tested tree is the pushed tree).
 6. **First line of the first reply:** the evidence, not "ok", e.g. `access: State commit 3521737 is an ancestor of head 9f2c1a0 (1 docs commit since), push dry-run ok to main, CI success on 3521737 (2 runs), plugin not needed`.
 
 **Reviewer's version of step 1:** `mtg-reviewer` (push) plus both builder repos (read). Builders keep read access to `mtg-reviewer`, because their rulings and the contract relay come from there.
+
+## Start messages (they load before any repo, so failure instructions exist even when access fails)
+Paste one of these as the first message of a fresh chat:
+- **Engine:** `start. If you can't attach or clone Natheddai/mtg-engine (or Natheddai/mtg-reviewer), stop and tell me the repo name and the exact error; I'll check the Claude GitHub App settings. Otherwise run the CLAUDE.md access checklist and post its evidence line first.`
+- **Compiler:** the same with `Natheddai/mtg-compiler`.
+- **Reviewer:** open the chat inside the reviewer Project (its instructions load first) and type `start`.
 
 ## Cheap enforcement (one small docs lint per builder repo, its own CI workflow)
 - The Start doc (CLAUDE.md) contains **no version number and no commit hash**.
@@ -39,6 +45,6 @@ That's the whole lint: two rules, so no one has to remember either rule. Keep th
 - **Reviewer:** `REVIEWER_START.md` (role, checklist with push to mtg-reviewer, review tiers, interpretation policy, relay flow, the model-table rule) and `REVIEWER_STATUS.md` (State, in the same shape as the builders') go into mtg-reviewer. The Project keeps only the short instructions.
 
 ## Rollout
-1. User approves v2.2.
+1. User approved v2.3 (2026-11-26).
 2. Once the current pushes are reviewed: one docs-only slice per builder (no content dropped; the reviewer's removed-lines script is the check). The reviewer moves its own docs into git and trims the Project.
 3. **Acceptance:** a fresh chat per role, told only "start", must post the evidence line (step 6) and name the current ruling without help. **Run it twice:** after the docs slice, and again after the first real slice. The second run tests State after a rewrite, which is where drift starts.
