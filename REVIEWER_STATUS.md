@@ -1,12 +1,12 @@
 # Reviewer status (State; replaced, not appended)
 
-Updated 2026-11-26 (handover to a fresh reviewer chat). Describes engine `19f32e5` (C0+C1 approved 2026-11-26, release `89afa3e` = 0.3.10, DSL v0.11), compiler `ed6c0e2`, mtg-reviewer as pushed with this file.
+Updated 2026-11-26 (handover to a fresh reviewer chat). Describes engine `f5a33fc` (slice D approved 2026-11-26, release `fa224d1` = 0.3.11, DSL v0.12), release `89afa3e` = 0.3.10, DSL v0.11), compiler `ed6c0e2`, mtg-reviewer as pushed with this file.
 
 ## Heads and open rulings
 | Repo | Head reviewed | Open ruling (sent, not yet done) | Model |
 |---|---|---|---|
-| Engine | `89afa3e` (0.3.10, DSL v0.11; C0+C1 approved after T2 read) | `ENGINE-2026-11-26-19f32e5.md`: D0 check-card on lands + published checker (R-5), D1 commander-identity mana (INT-7), D2 Treasure (R-2) | **Opus** |
-| Compiler | `ed6c0e2` (pinned 0.3.8; C8 negative cases approved) | `COMPILER-2026-11-26-ed6c0e2.md`: re-pin to 0.3.10 (`relay/engine-contract-0.3.10/`) + enters-tapped / with-counters recognisers | Sonnet |
+| Engine | `fa224d1` (0.3.11, DSL v0.12; slice D approved) | `ENGINE-2026-11-26-f5a33fc.md`: E1 tokens cease to exist (O-19, 704.5d/111.7/111.8) + E2 Adventure walkthrough (CR 716; Bofur, Glóin) | **Opus** |
+| Compiler | `ed6c0e2` (pinned 0.3.8; C8 negative cases approved) | `COMPILER-2026-11-26-ed6c0e2.md` (amended: re-pin straight to 0.3.11 from `relay/engine-contract-0.3.11/`) + enters-tapped, commander-mana and Treasure recognisers | Sonnet |
 
 **Access test done 2026-11-26:** fresh builder chats test-pushed their rulings (engine `473846d`, compiler `4812e24`) with plain git, no plugin. The user then sent both "go"; the next pushes are the docs-overhaul slices.
 
@@ -15,8 +15,8 @@ Updated 2026-11-26 (handover to a fresh reviewer chat). Describes engine `19f32e
 ## Next
 1. Both overhauls approved 2026-11-26; engine Start fixes `8dc9690` approved (CI green, ruling verbatim, reverse lint ablated). Engine C0+C1 push (go message carries the CONTRIBUTING step-7 one-liner): T2 full read (walkthrough approved in 4c2faf9), INT-6 tests, v0.11 has no `affected`, ablations shown.
 2. Fresh-chat acceptance test ×3, **after** each builder's Start fixes land (before them, step 2 reports a false "stale"), using the builder instructions amended 2026-11-26 (text in the proposal's "Start messages" section). The real test needs the overhaul push (before it, the fallback path runs). Pass = the first reply's first line is the step-6 evidence line, and the builder reads only what Start points to. Run it again after the first real slice.
-3. Engine: slice D (ruled). After D: multi-face (4 one-blocker cards), Auras (R-3).
-4. Compiler: re-pin 0.3.10 + recognisers (ruled); next, R-5 (a) once the engine's checker is in `relay/`.
+3. Engine: slice E (ruled). Multi-face split by layout: Adventure (CR 716; Bofur, Glóin) walkthrough in E; then preparation (CR 723, Lorehold Archivist), transform (CR 712, Path of Mettle); Auras (R-3).
+4. Compiler: re-pin 0.3.11 + recognisers (ruled); next, R-5 (a): the engine checker is in `relay/engine-checkcard-0.3.11/`.
 
 **Parked until after the re-pin:** R-6 engine CONTRIBUTING: cut to steps 2, 6, 8 and point the rest to Start (steps 3, 4, 7 duplicate it); add the schema-conformance CI step to lines 16–18; the step-7 ruling-filename pattern isn't followed (2 of the last 6). Engine `src/README.md` ("schema current v0.5", points to `src/DESIGN.md` as the DSL contract): point to ARCHITECTURE + COMPILER_README, mark DESIGN.md historical. Compiler `README.md`: drop version facts ("v0.1–v0.6, v0.8", "live pin: 0.3.3"), "Invariants: CLAUDE.md", `pytest -q`; point to HANDOFF. Compiler `docs/PERCHANCE_JOB.md` title "stamped 0.8". Second Opinion, 2026-11-26.
 
