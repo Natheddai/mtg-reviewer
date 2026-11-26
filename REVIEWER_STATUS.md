@@ -27,7 +27,7 @@ Updated 2026-11-26 (handover to a fresh reviewer chat). Describes engine `19f32e
 - R-1: engine games/sec benchmark in CI (not ruled).
 - R-2: `createToken` colors slot (with the Treasure/tokens slice).
 - R-3: Auras parked (walkthrough `2026-11-20-auras-enchantment.md` reviewed and sound; resume after the Commander basics).
-- R-4: declared approximation to come with C1: token copies ignore self enter-modifications.
+- R-4: D41 (engine O-16), shipped in C1: token copies ignore copied "enters with" replacement abilities. CR 707.5 makes the right answer level-1 clear (the token gets them), so it's a known wrong result; fix when a deck card needs it. Reference: `notes/copy-clone-replacement.md` (copy/clone/counters/replacement distinctions, CR 2026-11-06, with engine status).
 
 ## Interpretations issued (index; full text in the engine's `docs/cr/INTERPRETATIONS.md`)
 INT-1 replaced SBA still performed → loop → draw · INT-2 a static's "you" = the running controller (layers 2/4) · INT-3 a replacement existing before an event applies even if its source leaves in it · INT-4 one event = an SBA batch / destroyAll / CreateTokens / combat damage step / declare attackers · INT-5 an unqualified deals-damage trigger fires once per event; a recipient-qualified one once per recipient · INT-6 (to record in C1; source in ruling 5a5c02b) `unless` is read before the move; simultaneous entrants don't count; "basic" = supertype.
