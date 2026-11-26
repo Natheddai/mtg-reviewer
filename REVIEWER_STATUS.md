@@ -1,0 +1,29 @@
+# Reviewer status (State; replaced, not appended)
+
+Updated 2026-11-26. Describes engine `067d585`, compiler `bf9b05e`, mtg-reviewer as pushed with this file.
+
+## Heads and open rulings
+| Repo | Head reviewed | Open ruling (sent, not yet done) | Model |
+|---|---|---|---|
+| Engine | `067d585` (0.3.9, schema v0.10) | `ENGINE-2026-11-26-4c2faf9.md`: session-start overhaul (docs). C0+C1 approved, coded in the next ruling | Sonnet now; Opus for C |
+| Compiler | `bf9b05e` (pinned 0.3.8) | `COMPILER-2026-11-26-bf9b05e.md`: session-start overhaul (docs) | Sonnet |
+
+**This slice touches:** session-start overhaul v2.3 (`proposals/2026-11-26-session-start-overhaul-v2.md`).
+
+## Next
+1. Review both overhaul pushes (removed-lines check, open-item IDs, docs lint workflow green).
+2. Fresh-chat acceptance test ×3 (the user pastes the start messages from the proposal). Run it again after the first real slice.
+3. Engine: C0 (counters across zone change, F3 step-trigger scope) + C1 (self enter-tapped/untapped/with-counters, `unless`, INT-6), Opus. Then Commander basics (color identity mana), Treasure, multi-face.
+4. Compiler: idle until C ships, then re-pin and the enters-tapped recognisers.
+
+## Open items
+- O-1: engine games/sec benchmark in CI (not ruled).
+- O-2: `createToken` colors slot (with the Treasure/tokens slice).
+- O-3: Auras parked (walkthrough `2026-11-20-auras-enchantment.md` reviewed and sound; resume after the Commander basics).
+- O-4: declared approximation to come with C1: token copies ignore self enter-modifications.
+
+## Interpretations issued (index; full text in the engine's `docs/cr/INTERPRETATIONS.md`)
+INT-1 replaced SBA still performed → loop → draw · INT-2 a static's "you" = the running controller (layers 2/4) · INT-3 a replacement existing before an event applies even if its source leaves in it · INT-4 one event = an SBA batch / destroyAll / CreateTokens / combat damage step / declare attackers · INT-5 an unqualified deals-damage trigger fires once per event; a recipient-qualified one once per recipient · INT-6 (to record in C1) `unless` is read before the move; simultaneous entrants don't count.
+
+## Deck coverage (compiler ranking, manifest 0.3.8)
+12/217 distinct cards fully covered (dain 4/79, frodo 7/76, vrondiss 3/77). 89 cards are one blocker away; the biggest groups are the enters-tapped family 6, multi-face 4, color-identity mana 3, Treasure 2.

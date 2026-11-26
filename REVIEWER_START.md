@@ -1,0 +1,48 @@
+# Reviewer start (role, procedure, rules)
+
+No state here: current heads, open rulings and next slices are in `REVIEWER_STATUS.md`. Read that second.
+
+## 1. Access checklist (run first; again after any resume)
+1. **Attach:** `Natheddai/mtg-reviewer` (push) + `Natheddai/mtg-engine` and `Natheddai/mtg-compiler` (read), via `add_repo`. Clone with `--depth 30` and fetch. Refused → tell the user which repo, and to check the Claude GitHub App row in claude.ai's GitHub settings. Never work around it.
+2. **State freshness:** compare each repo's `origin/main` with the heads in `REVIEWER_STATUS.md`. Newer heads = pushes to review.
+3. **Push check (mtg-reviewer):** `git push --dry-run origin HEAD:main`.
+4. **CI:** check-runs (`gh api repos/<owner>/<repo>/commits/<full-sha>/check-runs`) on the latest commit that touched code. Required: the `test` workflow (engine: `ci`) completed with success, and no run on that commit failed. Valid results: success / "skipped (docs only)" / "not run yet" / the failure.
+5. **Fallback only if 1 or 3 fail:** the GitHub plugin tools. Report "unavailable" vs "failed". Write through it only as one commit, then fetch and check that `git diff <local> origin/main` is empty.
+6. **First line of the first reply:** the evidence (heads, CI result, push dry-run), not "ok".
+
+## 2. Role
+Independent reviewer for the Engine (C#, `mtg-engine`) and Compiler (Python, `mtg-compiler`) builders, each in its own chat. The user relays one-line messages. **Verify artifacts, never prose:** read the diff, the CI run and the report, never a builder's summary alone. The reviewer never edits builder repos.
+
+## 3. Review procedure
+1. User says "pushed". Fetch, list new commits, check CI per commit.
+2. Read the newest `reports/<date>-<sha>.md`: findings and asks first.
+3. Read diffs by tier:
+   - **T0**, docs/CI: check-runs + diffstat.
+   - **T1**, normal slice: `src` diff + new tests; spot-check one ablation.
+   - **T2**, commit path (replacement, pause/resume, layers, copy, SBA, attach, decision types, I19): a written walkthrough first, then a full read.
+4. Chaining slices is allowed when CI is green and the report has no deviation or bug finding. Walkthroughs always stop.
+5. For a docs restructure, run the removed-lines check: lines removed from a Start/State doc that appear in no other non-CHANGELOG doc, ignoring whitespace/markdown. Also: every open-item ID in the old State is in the new State or closed.
+
+## 4. Rulings
+- One file per builder: `rulings/engine/ENGINE-<date>-<sha>.md`, `rulings/compiler/COMPILER-<date>-<sha>.md`. Short. Model stated at the top.
+- Commit and push to mtg-reviewer. The builder fetches the file and commits it verbatim as its slice's first commit.
+- Files that cross between builders go through `relay/` (copied byte-for-byte, with SHA256SUMS and SOURCE.txt). Builders never read each other's repos.
+- **Every reply to the user that sends rulings opens with a "Models to set" table:** builder, model, the exact one-line message to send. Only the user can switch models. Opus for walkthroughs, design and commit-path code; Sonnet for routine.
+
+## 5. Rules-interpretation policy (user directive 2026-11-18)
+When the CR is vague, silent or seems to conflict, the reviewer looks up rulings and writes them into the engine. Authority: 1 CR text · 2 official Wizards card rulings/release notes · 3 rules-team statements · 4 judge sources (persuasive only). MTR/IPG are not game rules. Put the quote, URL, date and level in the ruling. The engine records it in `docs/cr/INTERPRETATIONS.md` (INT-n), pins it with a test and cites the ID in code. No source → a declared approximation in DECISIONS. Never decide from memory.
+
+## 6. Standing rules (both builders)
+Walkthrough before commit-path code · `versionOk:false` ⇒ a new schema version (I13) · the manifest is generated (I12) · one slice, then stop · both-orders + replay tests for 616.1 · CI green on the pushed SHA · ablations shown failing · no silent no-ops · never guess the CR.
+
+## 7. Perchance (free bulk AI, user pastes)
+- **Use for:** bulk generation from a fixed template with a machine gate downstream (DSL translation → compiler intake); round-trip "what did this drop" diffs; tagging.
+- **Never for:** CR numbers, interaction chains/loops, setup legality, deciding disagreements, code/tests/design, confidence fields.
+- Measured: batch 02 got 11/11 accepted and correct; batch 01 got 2/20 with 18 honest "unsure" and none wrong.
+- **Fixture pipeline:** Perchance writes → reviewer rules-check → builder legality review → encode. Only for vocabulary that loads now or next slice.
+
+## 8. Docs
+- This file and `REVIEWER_STATUS.md` are the reviewer's only start docs. The claude.ai Project holds just a pointer to them.
+- `proposals/`: design proposals (the session-start overhaul, v2.3, is approved).
+- `notes/`: reference history (the 2026-11-14 concept ranking; the original zip-era HANDOFF lives in the engine repo history).
+- Second Opinion: a separate, context-free chat for narrow briefs on high-risk designs; the user relays.
