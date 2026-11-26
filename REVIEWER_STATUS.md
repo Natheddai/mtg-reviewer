@@ -1,11 +1,11 @@
 # Reviewer status (State; replaced, not appended)
 
-Updated 2026-11-26 (handover to a fresh reviewer chat). Describes engine `067d585` (+ ruling commit `473846d`), compiler `bf9b05e` (+ ruling commit `4812e24`), mtg-reviewer as pushed with this file.
+Updated 2026-11-26 (handover to a fresh reviewer chat). Describes engine `917e36c` (+ report `5a5c02b`), compiler `a4af883`, mtg-reviewer as pushed with this file.
 
 ## Heads and open rulings
 | Repo | Head reviewed | Open ruling (sent, not yet done) | Model |
 |---|---|---|---|
-| Engine | `067d585` (0.3.9, schema v0.10) | `ENGINE-2026-11-26-4c2faf9.md`: session-start overhaul (docs). C0+C1 approved, coded in the next ruling | Sonnet now; Opus for C |
+| Engine | `917e36c` (0.3.9, schema v0.10; overhaul approved) | `ENGINE-2026-11-26-5a5c02b.md`: Start fixes + C0 + C1 code (self entries, schema v0.11 without `affected`, INT-6 sourced) | **Opus** |
 | Compiler | `a4af883` (pinned 0.3.8; overhaul approved) | `COMPILER-2026-11-26-a4af883.md`: owed C2/C8 tests, recogniser rules to DESIGN_NOTE, step-4 lint line | Sonnet |
 
 **Access test done 2026-11-26:** fresh builder chats test-pushed their rulings (engine `473846d`, compiler `4812e24`) with plain git, no plugin. The user then sent both "go"; the next pushes are the docs-overhaul slices.
@@ -13,9 +13,9 @@ Updated 2026-11-26 (handover to a fresh reviewer chat). Describes engine `067d58
 **This slice touches:** session-start overhaul v2.3 (`proposals/2026-11-26-session-start-overhaul-v2.md`).
 
 ## Next
-1. Review the engine overhaul push (removed-lines check, open-item IDs, docs lint green and ablated). Compiler overhaul done 2026-11-26.
+1. Both overhauls approved 2026-11-26. Engine C0+C1 push: T2 full read (walkthrough approved in 4c2faf9), INT-6 tests, v0.11 has no `affected`, ablations shown.
 2. Fresh-chat acceptance test ×3, using the builder instructions amended 2026-11-26 (text in the proposal's "Start messages" section). The real test needs the overhaul push (before it, the fallback path runs). Pass = the first reply's first line is the step-6 evidence line, and the builder reads only what Start points to. Run it again after the first real slice.
-3. Engine: C0 (counters across zone change, F3 step-trigger scope) + C1 (self enter-tapped/untapped/with-counters, `unless`, INT-6), Opus. Then Commander basics (color identity mana), Treasure, multi-face.
+3. Engine after C: Commander basics (color identity mana), Treasure, multi-face.
 4. Compiler: the owed-tests slice now; then idle until C ships, then re-pin and the enters-tapped recognisers.
 
 ## Open items (reviewer IDs R-n; builders use their own O-n)
@@ -26,7 +26,7 @@ Updated 2026-11-26 (handover to a fresh reviewer chat). Describes engine `067d58
 - R-4: declared approximation to come with C1: token copies ignore self enter-modifications.
 
 ## Interpretations issued (index; full text in the engine's `docs/cr/INTERPRETATIONS.md`)
-INT-1 replaced SBA still performed → loop → draw · INT-2 a static's "you" = the running controller (layers 2/4) · INT-3 a replacement existing before an event applies even if its source leaves in it · INT-4 one event = an SBA batch / destroyAll / CreateTokens / combat damage step / declare attackers · INT-5 an unqualified deals-damage trigger fires once per event; a recipient-qualified one once per recipient · INT-6 (to record in C1) `unless` is read before the move; simultaneous entrants don't count.
+INT-1 replaced SBA still performed → loop → draw · INT-2 a static's "you" = the running controller (layers 2/4) · INT-3 a replacement existing before an event applies even if its source leaves in it · INT-4 one event = an SBA batch / destroyAll / CreateTokens / combat damage step / declare attackers · INT-5 an unqualified deals-damage trigger fires once per event; a recipient-qualified one once per recipient · INT-6 (to record in C1; source in ruling 5a5c02b) `unless` is read before the move; simultaneous entrants don't count; "basic" = supertype.
 
 ## Deck coverage (compiler ranking, manifest 0.3.8)
 12/217 distinct cards fully covered (dain 4/79, frodo 7/76, vrondiss 3/77). 89 cards are one blocker away; the biggest groups are the enters-tapped family 6, multi-face 4, color-identity mana 3, Treasure 2.
