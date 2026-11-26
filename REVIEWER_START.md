@@ -46,3 +46,11 @@ Walkthrough before commit-path code · `versionOk:false` ⇒ a new schema versio
 - `proposals/`: design proposals (the session-start overhaul, v2.3, is approved).
 - `notes/`: reference history (the 2026-11-14 concept ranking; the original zip-era HANDOFF lives in the engine repo history).
 - Second Opinion: a separate, context-free chat for narrow briefs on high-risk designs; the user relays.
+
+## 9. What every ruling, proposal and report contains (Second Opinion, 2026-11-26)
+- **Rulings and proposals open with a plain-language paragraph,** no jargon: what this lets the user do, what it costs, what could go wrong, and the one thing needed from the user.
+- **Every builder report ends with:**
+  - **CI link** to the run for the reported commit, plus one line explaining any changed number (tests passing, cards supported);
+  - **Deck progress line**, from the compiler's ranking: `Dain: X/79, Frodo: Y/76, Vrondiss: Z/77 supported (was …)`. The engine quotes the compiler's latest;
+  - **"Magic scenarios to check":** 2–3 game situations in plain Magic terms, chosen from what the slice changed, with the engine's result, e.g. "You equip Bonesplitter to a 1/1 Dwarf and attack. Engine: the Dwarf deals 3 damage." The user, who knows the rules and the decks, answers "that's wrong because…".
+- **Proportion:** once a month, count feature slices against process/docs slices. If process outnumbers features two months running, cut something. Ask the Second Opinion only about designs that are hard to undo (engine architecture, the DSL schema, the contract). Process docs go ahead on the reviewer's judgement plus the fresh-chat acceptance test.

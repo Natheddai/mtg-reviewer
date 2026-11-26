@@ -17,6 +17,7 @@ Updated 2026-11-26. Describes engine `067d585`, compiler `bf9b05e`, mtg-reviewer
 4. Compiler: idle until C ships, then re-pin and the enters-tapped recognisers.
 
 ## Open items
+- O-5 (**top priority after the overhaul**): the machine cross-check that the compiler's "the engine supports this card" verdict agrees with the engine on the compiler's **real output**. Today the engine checks a random corpus (2000 generated files) and the 30 `examples-v06`, not the compiler's compiled cards or accepted translations. Plan: the compiler publishes its output cards to `relay/`; engine CI runs `check-card` on each and fails on any disagreement with the compiler's stamped verdict. Re-vendored every compiler release.
 - O-1: engine games/sec benchmark in CI (not ruled).
 - O-2: `createToken` colors slot (with the Treasure/tokens slice).
 - O-3: Auras parked (walkthrough `2026-11-20-auras-enchantment.md` reviewed and sound; resume after the Commander basics).
