@@ -6,7 +6,7 @@ No state here: current heads, open rulings and next slices are in `REVIEWER_STAT
 1. **Attach:** `Natheddai/mtg-reviewer` (push) + `Natheddai/mtg-engine` and `Natheddai/mtg-compiler` (read), via `add_repo`. Clone with `--depth 30` and fetch. Refused → tell the user which repo, and to check the Claude GitHub App row in claude.ai's GitHub settings. Never work around it.
 2. **State freshness:** compare each repo's `origin/main` with the heads in `REVIEWER_STATUS.md`. Newer heads = pushes to review.
 3. **Push check (mtg-reviewer):** `git push --dry-run origin HEAD:main`.
-4. **CI:** check-runs (`gh api repos/<owner>/<repo>/commits/<full-sha>/check-runs`) on the latest commit that touched code. Required: the `test` workflow (engine: `ci`) completed with success, and no run on that commit failed. Valid results: success / "skipped (docs only)" / "not run yet" / the failure.
+4. **CI:** check-runs (`gh api repos/<owner>/<repo>/commits/<full-sha>/check-runs`) on the latest commit that touched code. Required: the `test` workflow (engine: `ci`) completed with success, and no run on that commit failed. Valid results: success / "skipped (docs only)" / "not run yet" / the failure. Check-runs exist only on each push's **last** commit, so earlier commits in a batched push show none; judge them by the last commit, after checking its code tree matches. Engine `ci` skips `reports/`/`rulings/`; compiler `ci` has no path filter. A green docs `lint` alone is not evidence; a red one is a failure.
 5. **Fallback only if 1 or 3 fail:** the GitHub plugin tools. Report "unavailable" vs "failed". Write through it only as one commit, then fetch and check that `git diff <local> origin/main` is empty.
 6. **First line of the first reply:** the evidence (heads, CI result, push dry-run), not "ok".
 
@@ -21,7 +21,7 @@ Independent reviewer for the Engine (C#, `mtg-engine`) and Compiler (Python, `mt
    - **T1**, normal slice: `src` diff + new tests; spot-check one ablation.
    - **T2**, commit path (replacement, pause/resume, layers, copy, SBA, attach, decision types, I19): a written walkthrough first, then a full read.
 4. Chaining slices is allowed when CI is green and the report has no deviation or bug finding. Walkthroughs always stop.
-5. For a docs restructure, run the removed-lines check: lines removed from a Start/State doc that appear in no other non-CHANGELOG doc, ignoring whitespace/markdown. Also: every open-item ID in the old State is in the new State or closed.
+5. For a docs restructure, run the removed-lines check (`tools/removed_lines.py`): lines removed from a Start/State doc that appear in no other non-CHANGELOG doc, ignoring whitespace/markdown. Also: every open-item ID in the old State is in the new State or closed.
 
 ## 4. Rulings
 - One file per builder: `rulings/engine/ENGINE-<date>-<sha>.md`, `rulings/compiler/COMPILER-<date>-<sha>.md`. Short. Model stated at the top.
