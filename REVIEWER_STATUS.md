@@ -1,12 +1,14 @@
 # Reviewer status (State; replaced, not appended)
 
-Updated 2026-11-26. Describes engine `067d585`, compiler `bf9b05e`, mtg-reviewer as pushed with this file.
+Updated 2026-11-26 (handover to a fresh reviewer chat). Describes engine `067d585` (+ ruling commit `473846d`), compiler `bf9b05e` (+ ruling commit `4812e24`), mtg-reviewer as pushed with this file.
 
 ## Heads and open rulings
 | Repo | Head reviewed | Open ruling (sent, not yet done) | Model |
 |---|---|---|---|
 | Engine | `067d585` (0.3.9, schema v0.10) | `ENGINE-2026-11-26-4c2faf9.md`: session-start overhaul (docs). C0+C1 approved, coded in the next ruling | Sonnet now; Opus for C |
 | Compiler | `bf9b05e` (pinned 0.3.8) | `COMPILER-2026-11-26-bf9b05e.md`: session-start overhaul (docs) | Sonnet |
+
+**Access test done 2026-11-26:** fresh builder chats test-pushed their rulings (engine `473846d`, compiler `4812e24`) with plain git, no plugin. The user then sent both "go"; the next pushes are the docs-overhaul slices.
 
 **This slice touches:** session-start overhaul v2.3 (`proposals/2026-11-26-session-start-overhaul-v2.md`).
 
