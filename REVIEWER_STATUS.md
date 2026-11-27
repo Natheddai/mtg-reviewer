@@ -1,5 +1,7 @@
 # Reviewer status (State; replaced, not appended)
 
+**Goal (user, 2026-11-27): a universal Commander rules engine that can play any card, because nothing is hard-coded.** The three decks are the yardstick and the priority order, never the scope: every mechanic is built as the general rule, and the decks only decide what comes first. Deprecated mechanics (banding, phasing, morph, flip cards…) are in scope too, since Commander allows old cards; ante is banned in Commander. Each review asks: is this the general mechanic, or a special case shaped by one card? Special cases so far, to generalise when next touched: `eachCreatureOpponentsControl` (→ "each [selector]"), `targetArtifactOrCreatureYouControl` (→ a general target selector), `firstMainPhase` (→ any phase/step trigger).
+
 Updated 2026-11-27. Describes engine `8217061` (slice H approved; release `ef50cc4` = 0.3.15; relay 0.3.15 incremental contract + checker staged) and compiler `a81c4fc` (pinned 0.3.11). Rulings out: engine `ENGINE-2026-11-27-8217061.md`, compiler `COMPILER-2026-11-27-2b10b4d.md`.
 
 ## Heads and open rulings
