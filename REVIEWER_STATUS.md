@@ -1,12 +1,12 @@
 # Reviewer status (State; replaced, not appended)
 
-Updated 2026-11-27. Describes engine `2b38e8b` (slice G approved after T2 read; release `0ec3d66` = 0.3.14, DSL v0.14; relay 0.3.14 contract + checker staged) and compiler `a81c4fc` (pinned 0.3.11). Rulings out: engine `ENGINE-2026-11-27-2b38e8b.md`, compiler `COMPILER-2026-11-27-1ae8518.md`.
+Updated 2026-11-27. Describes engine `2b38e8b` (slice G approved after T2 read; release `0ec3d66` = 0.3.14, DSL v0.14; relay 0.3.14 contract + checker staged) and compiler `a81c4fc` (pinned 0.3.11). Rulings out: engine `ENGINE-2026-11-27-2b38e8b.md`, compiler none (waiting for engine H).
 
 ## Heads and open rulings
 | Repo | Head reviewed | Open ruling (sent, not yet done) | Model |
 |---|---|---|---|
 | Engine | `0ec3d66` (0.3.14, DSL v0.14; slice G approved: Bofur, Glóin, Kor Halberd fix) | `ENGINE-2026-11-27-2b38e8b.md`: H1 intrinsic land mana code (G3 Q1 two abilities, Q2 fold on load, Q3 gate, Q4 no schema version), H2 library-search walkthrough | **Opus** |
-| Compiler | `1ae8518` (pinned 0.3.11; O-11/O-12 approved; **Dain 7/79, Frodo 9/76, Vrondiss 9/77**) | `COMPILER-2026-11-27-1ae8518.md`: re-pin 0.3.14, Kor Halberd allowlist out, Adventure cards + G1 shapes, permanent-with-spell guard | Sonnet (fresh chat) |
+| Compiler | `2b10b4d` (pinned 0.3.14, DSL v0.14; re-pin + Adventure + guard approved; **Dain 9/79, Frodo 10/76, Vrondiss 9/77**) | none: waits for engine H's release (intrinsic land mana) | Sonnet (fresh chat) |
 
 **Session-start overhaul:** done and approved on both sides (2026-11-26). The evidence-line format works: fresh builder chats open with `access: anchor …, N docs-only commits since, head …, push dry-run ok, CI success …`.
 
@@ -14,7 +14,7 @@ Updated 2026-11-27. Describes engine `2b38e8b` (slice G approved after T2 read; 
 
 ## Next
 1. Engine H push: H1 intrinsic mana (T2 read: characteristics view, both orders), H2 search walkthrough for approval.
-2. Compiler re-pin 0.3.14 push (Bofur, Glóin, Kor Halberd expected). The compiler-only pile has run out for whole cards (2026-11-27).
+2. Compiler approved at `2b10b4d` (Bofur, Glóin in Dain; Kor Halberd in Frodo). Next compiler ruling = re-pin to H's release; include: the pre-push sequence must stop on the first failure (`set -e` or equivalent). `803dd35` was pushed red because a failed regeneration didn't stop the later commands (second missed-local-check red push). O-3 (vendored 2,000-card verdicts differ at 1574/2000 indexes) stays open, low priority.
 **Engine queue after G + H (from the compiler's triage `9665132`, by cards whose only engine gap it is):** 1 search library (7: Arid Mesa, Cultivate, Dwarven Recruiter, Open the Armory, Rampant Growth, Steelshaper's Gift, Sylvan Tutor); 2 cost modifiers (6); 3 other entry effects, incl. other-scope "enter tapped" = O-15 (6); 4 new keywords: shroud, can't be blocked, protection, landwalk… (4); 5 conditional statics (4); 6 multi-face, in progress (4); 7 new trigger events (3, blocks 26); 8 createToken in triggers (3, blocks 16: Gold Pan, Goldvein Pick, Thorin); 9 rules changes (3); 10 mass spell pumps and grants (3).
 3. Compiler re-pin after engine H: Plateau, Radiant Summit, Cinder Glade back (intrinsic land mana declared).
 
@@ -37,4 +37,4 @@ Updated 2026-11-27. Describes engine `2b38e8b` (slice G approved after T2 read; 
 INT-1 replaced SBA still performed → loop → draw · INT-2 a static's "you" = the running controller (layers 2/4) · INT-3 a replacement existing before an event applies even if its source leaves in it · INT-4 one event = an SBA batch / destroyAll / CreateTokens / combat damage step / declare attackers · INT-5 an unqualified deals-damage trigger fires once per event; a recipient-qualified one once per recipient · INT-6 (to record in C1; source in ruling 5a5c02b) `unless` is read before the move; simultaneous entrants don't count; "basic" = supertype.
 
 ## Deck coverage (compiler + engine checker, engine 0.3.11)
-**Real (2026-11-27, compiler `9665132` + engine checker 0.3.11, checker run locally): Dain 7/79, Frodo 9/76, Vrondiss 9/77.** Plateau, Radiant Summit, Cinder Glade are out until intrinsic land mana (engine G3/H). New this slice: Dwarven Provisioner, Clifftop Retreat (Dain); Arcane Encyclopedia, Hedron Archive (Frodo); Commander's Sphere, The Autonomous Furnace, The Hunter Maze, Skyship Stalker, Mossfire Valley (Vrondiss).
+**Real (2026-11-27, compiler `2b10b4d` + engine checker 0.3.14, run locally): Dain 9/79, Frodo 10/76, Vrondiss 9/77.** New: Bofur, Reliable Guardian; Glóin the Mighty (Dain); Kor Halberd (Frodo). Plateau, Radiant Summit and Cinder Glade come back with engine H (intrinsic land mana).
