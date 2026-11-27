@@ -6,7 +6,7 @@ Updated 2026-11-26 (handover to a fresh reviewer chat). Describes engine `f5a33f
 | Repo | Head reviewed | Open ruling (sent, not yet done) | Model |
 |---|---|---|---|
 | Engine | `fa224d1` (0.3.11, DSL v0.12; slice D approved) | `ENGINE-2026-11-26-f5a33fc.md`: E1 tokens cease to exist (O-19, 704.5d/111.7/111.8) + E2 Adventure walkthrough (CR 716; Bofur, Glóin) | **Opus** |
-| Compiler | `ed6c0e2` (pinned 0.3.8; C8 negative cases approved) | `COMPILER-2026-11-26-ed6c0e2.md` (amended: re-pin straight to 0.3.11 from `relay/engine-contract-0.3.11/`) + enters-tapped, commander-mana and Treasure recognisers | Sonnet |
+| Compiler | `574f06c` (pinned 0.3.11, DSL v0.12; re-pin + 7 recognisers approved) | `COMPILER-2026-11-27-574f06c.md`: R-5 (a): vendor engine checker, CI .NET runtime, deck report from compiler + engine checker, cross-check test | Sonnet |
 
 **Access test done 2026-11-26:** fresh builder chats test-pushed their rulings (engine `473846d`, compiler `4812e24`) with plain git, no plugin. The user then sent both "go"; the next pushes are the docs-overhaul slices.
 
@@ -16,7 +16,7 @@ Updated 2026-11-26 (handover to a fresh reviewer chat). Describes engine `f5a33f
 1. Both overhauls approved 2026-11-26; engine Start fixes `8dc9690` approved (CI green, ruling verbatim, reverse lint ablated). Engine C0+C1 push (go message carries the CONTRIBUTING step-7 one-liner): T2 full read (walkthrough approved in 4c2faf9), INT-6 tests, v0.11 has no `affected`, ablations shown.
 2. Fresh-chat acceptance test ×3, **after** each builder's Start fixes land (before them, step 2 reports a false "stale"), using the builder instructions amended 2026-11-26 (text in the proposal's "Start messages" section). The real test needs the overhaul push (before it, the fallback path runs). Pass = the first reply's first line is the step-6 evidence line, and the builder reads only what Start points to. Run it again after the first real slice.
 3. Engine: slice E (ruled). Multi-face split by layout: Adventure (CR 716; Bofur, Glóin) walkthrough in E; then preparation (CR 723, Lorehold Archivist), transform (CR 712, Path of Mettle); Auras (R-3).
-4. Compiler: re-pin 0.3.11 + recognisers (ruled); next, R-5 (a): the engine checker is in `relay/engine-checkcard-0.3.11/`.
+4. Compiler: R-5 (a) + real deck numbers (ruled). **The old deck line (4/79, 7/76, 3/77) came from `unlock_ranking.py`, a wording heuristic that never runs the compiler; it's retired as the metric.**
 
 **R-7 (user, 2026-11-26): mana abilities during casting (601.2g–h).** The engine is pool-first (D29): mana floats within a step and empties on each step change (checked `ApplyStep`), but no mana ability can be activated between announcing a spell and paying. Real order (CR 601.2a, f, g, h; user confirmed): the card goes to the stack, modes and targets are chosen, the total cost is determined, then mana abilities, then payment. Natural to pair with the Adventure slice, which touches casting. Same result for ordinary mana. Differs for X/target-dependent costs, convoke/improvise/delve, and mana-ability triggers mid-cast. A decision-type change, so walkthrough first; schedule when a deck card needs it.
 
