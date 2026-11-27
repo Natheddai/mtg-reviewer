@@ -2,13 +2,13 @@
 
 **Goal (user, 2026-11-27): a universal Commander rules engine that can play any card, because nothing is hard-coded.** The three decks are the yardstick and the priority order, never the scope: every mechanic is built as the general rule, and the decks only decide what comes first. Deprecated mechanics (banding, phasing, morph, flip cards…) are in scope too, since Commander allows old cards; ante is banned in Commander. **Work order (2026-11-27):** `notes/universal-build-order.md`, built from the frequency of Forge's building blocks across all 31,597 Commander-legal cards: about 60 blocks cover roughly half of all cards (an upper bound). Engine slices follow it, with the decks as yardstick and tie-breaker. Next engine ruling after I: map each block name in that note to the engine's vocabulary (supported / partial / missing), from the names only, never from Forge's files. Forge files (GPL-3.0) never enter our repos. Each review asks: is this the general mechanic, or a special case shaped by one card? Special cases so far, to generalise when next touched: `eachCreatureOpponentsControl` (→ "each [selector]"), `targetArtifactOrCreatureYouControl` (→ a general target selector), `firstMainPhase` (→ any phase/step trigger).
 
-Updated 2026-11-27. Describes engine `8217061` (slice H approved; release `ef50cc4` = 0.3.15; relay 0.3.15 incremental contract + checker staged) and compiler `a81c4fc` (pinned 0.3.11). Rulings out: engine `ENGINE-2026-11-27-8217061.md`, compiler `COMPILER-2026-11-27-2b10b4d.md`.
+Updated 2026-11-27. Describes engine `8217061` (slice H approved; release `ef50cc4` = 0.3.15; relay 0.3.15 incremental contract + checker staged) and compiler `a81c4fc` (pinned 0.3.11). Rulings out: engine `ENGINE-2026-11-27-8217061.md`, compiler `COMPILER-2026-11-27-4537aa8.md`.
 
 ## Heads and open rulings
 | Repo | Head reviewed | Open ruling (sent, not yet done) | Model |
 |---|---|---|---|
 | Engine | `ef50cc4` (0.3.15; intrinsic land mana approved) | `ENGINE-2026-11-27-8217061.md`: slice I, library search code (INT-10 Cultivate one card → battlefield tapped; seven cards' text; Arid Mesa pay-life cost) | **Opus** |
-| Compiler | `2b10b4d` (pinned 0.3.14; **Dain 9/79, Frodo 10/76, Vrondiss 9/77**) | `COMPILER-2026-11-27-2b10b4d.md`: re-pin 0.3.15, lift O-10 (intrinsic mana), pre-push `set -euo pipefail` | Sonnet (fresh chat) |
+| Compiler | `4537aa8` (pinned 0.3.15; intrinsic mana + pre-push script approved; **Dain 11/79, Frodo 10/76, Vrondiss 10/77**) | `COMPILER-2026-11-27-4537aa8.md`: all-cards corpus line (31,597) + retire the v0.5 live path (cleanup; R-6 compiler README) | Sonnet (fresh chat) |
 
 **Session-start overhaul:** done and approved on both sides (2026-11-26). The evidence-line format works: fresh builder chats open with `access: anchor …, N docs-only commits since, head …, push dry-run ok, CI success …`.
 
@@ -18,7 +18,7 @@ Updated 2026-11-27. Describes engine `8217061` (slice H approved; release `ef50c
 1. Engine I push: T2 read (three decision types, staged remainder, shuffle with arrangement), seven real cards, INT-10.
 2. Compiler approved at `2b10b4d` (Bofur, Glóin in Dain; Kor Halberd in Frodo). Next compiler ruling = re-pin to H's release; include: the pre-push sequence must stop on the first failure (`set -e` or equivalent). `803dd35` was pushed red because a failed regeneration didn't stop the later commands (second missed-local-check red push). O-3 (vendored 2,000-card verdicts differ at 1574/2000 indexes) stays open, low priority.
 **Engine queue after G + H (from the compiler's triage `9665132`, by cards whose only engine gap it is):** 1 search library (7: Arid Mesa, Cultivate, Dwarven Recruiter, Open the Armory, Rampant Growth, Steelshaper's Gift, Sylvan Tutor); 2 cost modifiers (6); 3 other entry effects, incl. other-scope "enter tapped" = O-15 (6); 4 new keywords: shroud, can't be blocked, protection, landwalk… (4); 5 conditional statics (4); 6 multi-face, in progress (4); 7 new trigger events (3, blocks 26); 8 createToken in triggers (3, blocks 16: Gold Pan, Goldvein Pick, Thorin); 9 rules changes (3); 10 mass spell pumps and grants (3).
-3. Compiler re-pin 0.3.15 (ruled): expect Dain 11/79, Vrondiss 10/77. After engine I: compiler search recognisers (up to +7).
+3. Compiler: corpus line + v0.5 retirement (ruled). After engine I: compiler search recognisers (up to +7 deck cards; the corpus line shows the universal gain).
 
 **Reviewer tooling:** `apt-get update && apt-get install -y dotnet-runtime-8.0` works in this sandbox (Ubuntu 24.04); then `dotnet relay/engine-checkcard-<ver>/MtgEngine.Tests.dll check-card <file.json>` spot-checks any card JSON (exit 0 pass / 2 unsupported / 1 fail).
 
@@ -39,4 +39,4 @@ Updated 2026-11-27. Describes engine `8217061` (slice H approved; release `ef50c
 INT-1 replaced SBA still performed → loop → draw · INT-2 a static's "you" = the running controller (layers 2/4) · INT-3 a replacement existing before an event applies even if its source leaves in it · INT-4 one event = an SBA batch / destroyAll / CreateTokens / combat damage step / declare attackers · INT-5 an unqualified deals-damage trigger fires once per event; a recipient-qualified one once per recipient · INT-6 (to record in C1; source in ruling 5a5c02b) `unless` is read before the move; simultaneous entrants don't count; "basic" = supertype.
 
 ## Deck coverage (compiler + engine checker, engine 0.3.11)
-**Real (2026-11-27, compiler `2b10b4d` + engine checker 0.3.14, run locally): Dain 9/79, Frodo 10/76, Vrondiss 9/77.** New: Bofur, Reliable Guardian; Glóin the Mighty (Dain); Kor Halberd (Frodo). Plateau, Radiant Summit and Cinder Glade come back with engine H (intrinsic land mana).
+**Real (2026-11-27, compiler `4537aa8` + engine checker 0.3.15, run locally): Dain 11/79, Frodo 10/76, Vrondiss 10/77.** Plateau, Radiant Summit (Dain) and Cinder Glade (Vrondiss) back with intrinsic land mana.
