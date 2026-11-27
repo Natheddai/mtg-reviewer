@@ -6,7 +6,7 @@ Updated 2026-11-27. Describes engine `eb03fc5` (slice F approved after T2 read; 
 | Repo | Head reviewed | Open ruling (sent, not yet done) | Model |
 |---|---|---|---|
 | Engine | `8f8bd59` (0.3.13, DSL v0.13; Adventure approved, one bug found) | `ENGINE-2026-11-27-eb03fc5.md`: G0 counterspell-remainder Adventure fix, G1 Bofur/Glóin effects, G2 checker harness (compiler O-9), G3 intrinsic land mana walkthrough (CR 305.6/305.7), republish checker | **Opus** |
-| Compiler | `a81c4fc` (pinned 0.3.11; Equipment + Sol Ring approved; true deck line **Dain 5/79, Frodo 7/76, Vrondiss 4/77** after the intrinsic-mana correction) | `COMPILER-2026-11-27-a81c4fc.md`: lands needing intrinsic mana → unsupported (CR 305.6), residue de-dup, reminder-strip flag, blocker triage + ≥5 cards of compiler-only recognisers | Sonnet |
+| Compiler | `9665132` (pinned 0.3.11; triage + 9 cards approved: **Dain 7/79, Frodo 9/76, Vrondiss 9/77**) | `COMPILER-2026-11-27-9665132.md`: O-11 (`ManifestOracle` checks replacement bodies), O-12 (activated-ability sentence guard); then wait for the re-pin | Sonnet |
 
 **Session-start overhaul:** done and approved on both sides (2026-11-26). The evidence-line format works: fresh builder chats open with `access: anchor …, N docs-only commits since, head …, push dry-run ok, CI success …`.
 
@@ -14,7 +14,8 @@ Updated 2026-11-27. Describes engine `eb03fc5` (slice F approved after T2 read; 
 
 ## Next
 1. Engine G push: T2 read of G0 (paused counterspell remainder → exile + permission, both orders); G1 real cards (Concerted Care, Easy Pickings, Glóin's first-main trigger); G2 Kor Halberd passes; G3 walkthrough (intrinsic land mana) for approval.
-2. Compiler triage push: lands needing intrinsic mana unsupported (deck line 5/7/4), the triage's engine-gap top 10 → next engine slices.
+2. Compiler O-11/O-12 push (short). The compiler-only pile has run out for whole cards (2026-11-27).
+**Engine queue after G + H (from the compiler's triage `9665132`, by cards whose only engine gap it is):** 1 search library (7: Arid Mesa, Cultivate, Dwarven Recruiter, Open the Armory, Rampant Growth, Steelshaper's Gift, Sylvan Tutor); 2 cost modifiers (6); 3 other entry effects, incl. other-scope "enter tapped" = O-15 (6); 4 new keywords: shroud, can't be blocked, protection, landwalk… (4); 5 conditional statics (4); 6 multi-face, in progress (4); 7 new trigger events (3, blocks 26); 8 createToken in triggers (3, blocks 16: Gold Pan, Goldvein Pick, Thorin); 9 rules changes (3); 10 mass spell pumps and grants (3).
 3. After engine G code + H (intrinsic mana): compiler re-pins to that release (Adventure, Bofur, Glóin, fixed checker; delete the Kor Halberd allowlist entry; basic-typed lands back once the manifest declares intrinsic mana).
 
 **Reviewer tooling:** `apt-get update && apt-get install -y dotnet-runtime-8.0` works in this sandbox (Ubuntu 24.04); then `dotnet relay/engine-checkcard-<ver>/MtgEngine.Tests.dll check-card <file.json>` spot-checks any card JSON (exit 0 pass / 2 unsupported / 1 fail).
@@ -36,4 +37,4 @@ Updated 2026-11-27. Describes engine `eb03fc5` (slice F approved after T2 read; 
 INT-1 replaced SBA still performed → loop → draw · INT-2 a static's "you" = the running controller (layers 2/4) · INT-3 a replacement existing before an event applies even if its source leaves in it · INT-4 one event = an SBA batch / destroyAll / CreateTokens / combat damage step / declare attackers · INT-5 an unqualified deals-damage trigger fires once per event; a recipient-qualified one once per recipient · INT-6 (to record in C1; source in ruling 5a5c02b) `unless` is read before the move; simultaneous entrants don't count; "basic" = supertype.
 
 ## Deck coverage (compiler + engine checker, engine 0.3.11)
-**Real (2026-11-27, compiler `a81c4fc` + engine checker 0.3.11, corrected): Dain 5/79, Frodo 7/76, Vrondiss 4/77.** Reported as 7/7/5, but Plateau, Radiant Summit and Cinder Glade have no mana ability (reminder text stripped; the engine has no CR 305.6 intrinsic mana yet): engine G3/H and compiler item 0. Dain: Aerial Responder, Basilisk Collar, Command Tower, Sword of Vengeance, Twinscroll Shaman. Frodo: Basilisk Collar, Darksteel Plate, Fireshrieker, Loxodon Warhammer, Swiftfoot Boots, Sword of Vengeance, Vulshok Morningstar. Vrondiss: Arcane Signet, Command Tower, Sol Ring, Swiftfoot Boots. Top blockers after Equipment: from the compiler's triage (next report).
+**Real (2026-11-27, compiler `9665132` + engine checker 0.3.11, checker run locally): Dain 7/79, Frodo 9/76, Vrondiss 9/77.** Plateau, Radiant Summit, Cinder Glade are out until intrinsic land mana (engine G3/H). New this slice: Dwarven Provisioner, Clifftop Retreat (Dain); Arcane Encyclopedia, Hedron Archive (Frodo); Commander's Sphere, The Autonomous Furnace, The Hunter Maze, Skyship Stalker, Mossfire Valley (Vrondiss).
