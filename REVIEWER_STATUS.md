@@ -1,12 +1,12 @@
 # Reviewer status (State; replaced, not appended)
 
-Updated 2026-11-27. Describes engine `2b38e8b` (slice G approved after T2 read; release `0ec3d66` = 0.3.14, DSL v0.14; relay 0.3.14 contract + checker staged) and compiler `a81c4fc` (pinned 0.3.11). Rulings out: engine `ENGINE-2026-11-27-2b38e8b.md`, compiler `COMPILER-2026-11-27-9665132.md`.
+Updated 2026-11-27. Describes engine `2b38e8b` (slice G approved after T2 read; release `0ec3d66` = 0.3.14, DSL v0.14; relay 0.3.14 contract + checker staged) and compiler `a81c4fc` (pinned 0.3.11). Rulings out: engine `ENGINE-2026-11-27-2b38e8b.md`, compiler `COMPILER-2026-11-27-1ae8518.md`.
 
 ## Heads and open rulings
 | Repo | Head reviewed | Open ruling (sent, not yet done) | Model |
 |---|---|---|---|
 | Engine | `0ec3d66` (0.3.14, DSL v0.14; slice G approved: Bofur, Glóin, Kor Halberd fix) | `ENGINE-2026-11-27-2b38e8b.md`: H1 intrinsic land mana code (G3 Q1 two abilities, Q2 fold on load, Q3 gate, Q4 no schema version), H2 library-search walkthrough | **Opus** |
-| Compiler | `9665132` (pinned 0.3.11; triage + 9 cards approved: **Dain 7/79, Frodo 9/76, Vrondiss 9/77**) | `COMPILER-2026-11-27-9665132.md`: O-11 (`ManifestOracle` checks replacement bodies), O-12 (activated-ability sentence guard); then wait for the re-pin | Sonnet |
+| Compiler | `1ae8518` (pinned 0.3.11; O-11/O-12 approved; **Dain 7/79, Frodo 9/76, Vrondiss 9/77**) | `COMPILER-2026-11-27-1ae8518.md`: re-pin 0.3.14, Kor Halberd allowlist out, Adventure cards + G1 shapes, permanent-with-spell guard | Sonnet (fresh chat) |
 
 **Session-start overhaul:** done and approved on both sides (2026-11-26). The evidence-line format works: fresh builder chats open with `access: anchor …, N docs-only commits since, head …, push dry-run ok, CI success …`.
 
@@ -14,9 +14,9 @@ Updated 2026-11-27. Describes engine `2b38e8b` (slice G approved after T2 read; 
 
 ## Next
 1. Engine H push: H1 intrinsic mana (T2 read: characteristics view, both orders), H2 search walkthrough for approval.
-2. Compiler O-11/O-12 push (short). The compiler-only pile has run out for whole cards (2026-11-27).
+2. Compiler re-pin 0.3.14 push (Bofur, Glóin, Kor Halberd expected). The compiler-only pile has run out for whole cards (2026-11-27).
 **Engine queue after G + H (from the compiler's triage `9665132`, by cards whose only engine gap it is):** 1 search library (7: Arid Mesa, Cultivate, Dwarven Recruiter, Open the Armory, Rampant Growth, Steelshaper's Gift, Sylvan Tutor); 2 cost modifiers (6); 3 other entry effects, incl. other-scope "enter tapped" = O-15 (6); 4 new keywords: shroud, can't be blocked, protection, landwalk… (4); 5 conditional statics (4); 6 multi-face, in progress (4); 7 new trigger events (3, blocks 26); 8 createToken in triggers (3, blocks 16: Gold Pan, Goldvein Pick, Thorin); 9 rules changes (3); 10 mass spell pumps and grants (3).
-3. Compiler re-pin: after O-11/O-12, to the latest relay release (0.3.14 is staged now: Bofur, Glóin, Kor Halberd fix; or H's release if it has landed, which also brings back Plateau, Radiant Summit and Cinder Glade) (Adventure, Bofur, Glóin, fixed checker; delete the Kor Halberd allowlist entry; basic-typed lands back once the manifest declares intrinsic mana).
+3. Compiler re-pin after engine H: Plateau, Radiant Summit, Cinder Glade back (intrinsic land mana declared).
 
 **Reviewer tooling:** `apt-get update && apt-get install -y dotnet-runtime-8.0` works in this sandbox (Ubuntu 24.04); then `dotnet relay/engine-checkcard-<ver>/MtgEngine.Tests.dll check-card <file.json>` spot-checks any card JSON (exit 0 pass / 2 unsupported / 1 fail).
 
