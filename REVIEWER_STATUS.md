@@ -14,6 +14,8 @@ Updated 2026-11-27. Describes engine `43bd30f` (slice I approved, 0.3.16; report
 
 **Open bugs (engine, both reproduced 2026-11-27 in a scratch copy):** A: a multi-card search to the battlefield lets the later card's `unless` count the earlier one (INT-6); no deck card has the shape. B: `LeavePlayer` clears staged resolution whoever leaves, so a search restarts after its reveal (104.3a, 800.4a).
 
+**For the next ruling to each builder (user, 2026-11-27: new chats waste time failing on .NET):** have it add the setup step to its `CLAUDE.md` commands, to run before the first `dotnet` call: `apt-get update -qq && apt-get install -y -qq dotnet-sdk-8.0 >/dev/null` (worked in the reviewer sandbox); if package restore is blocked, `dotnet restore --source <empty dir>`. Keep `CLAUDE.md` free of version numbers where docs-lint forbids them (mark the line as lint allows).
+
 ## Next
 1. Engine J0 walkthroughs: full read before any commit-path code (walkthroughs always stop).
 2. Compiler push: rerun the corpus line; sample ~25 newly supported cards against Oracle text (the checker doesn't test meaning).
