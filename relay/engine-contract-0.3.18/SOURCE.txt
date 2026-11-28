@@ -1,0 +1,1 @@
+engine contract/ at ad00058 (engine 0.3.18, DSL v0.15): files changed since 0.3.17; schema unchanged; with relay/engine-contract-0.3.16/, 0.3.15/ and 0.3.14/ this is the full pack (0.3.17 is superseded); capabilities-0.3.18.json = contract/capabilities.json
