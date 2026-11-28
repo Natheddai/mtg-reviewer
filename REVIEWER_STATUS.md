@@ -7,17 +7,17 @@ Updated 2026-11-28. Describes engine `f952cf9` (code `2d60a72`, slice J part 3, 
 ## Heads and open rulings
 | Repo | Head reviewed | Open ruling (sent, not yet done) | Model |
 |---|---|---|---|
-| Engine | `f952cf9` | `ENGINE-2026-11-28-2d60a72.md`: F1 copy-target stall, F2 leave-test gap, F3 time limit; then cost-modifiers walkthrough (docs only) | **Opus** (fresh chat) |
+| Engine | `f952cf9` | `ENGINE-2026-11-28-2d60a72.md`: F1 copy-target stall, F2 leave-test gap, F3 time limit, F4 keep an illegal copy target (added after Second Opinion); then cost-modifiers walkthrough (docs only) | **Opus** (fresh chat) |
 | Compiler | `a2ce5e3` | `COMPILER-2026-11-28-726f174.md`: re-pin 0.3.19, O-19 other-permanent "enters" triggers | **Sonnet** (fresh chat) |
 
 **Session-start overhaul:** done and approved on both sides (2026-11-26). The evidence-line format works.
 
-**Open bugs (engine):** A fixed (0.3.18). B and C fixed (0.3.19; reviewer's B repro passes). D (F1, reviewer repro at `2d60a72`): a copy-target choice re-asked after a leave can have 0 options, and the game freezes. O-22 (engine's item, predates): `PlaceOneTrigger` rechecks the intervening "if" at placement (603.4 has two checks only). To record (in F ruling): the copy-target choice has no "keep the old target" answer (707.10c).
+**Open bugs (engine):** A fixed (0.3.18). B and C fixed (0.3.19; reviewer's B repro passes). D (F1, reviewer repro at `2d60a72`): a copy-target choice re-asked after a leave can have 0 options, and the game freezes. O-22 (engine's item, predates): `PlaceOneTrigger` rechecks the intervening "if" at placement (603.4 has two checks only). E (F4, reviewer repro, predates): the copy-target choice has no "keep" answer, so an illegal old target forces a switch (115.7d, 707.10c).
 
 **.NET setup note (user, 2026-11-27):** done in both builders' `CLAUDE.md`.
 
 ## Next
-1. Engine push: check the F1 diff (one branch), rerun my case (P1 Murders P2's only Bears, P0 twincasts, P2 concedes: no question, no freeze), check F2 fails with F1 undone and F3 enforces 180 s. T2 read of the cost-modifiers walkthrough; consider a Second Opinion (one mechanism that later cards depend on).
+1. Engine push: check the F1 and F4 diffs (rerun my three-player-creature case: keep must work), rerun my case (P1 Murders P2's only Bears, P0 twincasts, P2 concedes: no question, no freeze), check F2 fails with F1 undone and F3 enforces 180 s. T2 read of the cost-modifiers walkthrough; consider a Second Opinion (one mechanism that later cards depend on).
 2. Compiler push: rerun the corpus line (re-pin alone should give 1385); meaning-check the new "enters" trigger cards, every shape; check in the engine that "another" and "you control" fire correctly.
 
 **Engine queue after J's fixes (from the compiler's triage `9665132`, by cards whose only engine gap it is):** 1 search library (done in I); 2 cost modifiers (6); 3 other entry effects, incl. other-scope "enter tapped" = O-15 (6); 4 new keywords: shroud, can't be blocked, protection, landwalk… (4); 5 conditional statics (4); 6 multi-face, in progress (4); 7 new trigger events (3, blocks 26); 8 createToken in triggers (3, blocks 16: Gold Pan, Goldvein Pick, Thorin); 9 rules changes (3); 10 mass spell pumps and grants (3).
