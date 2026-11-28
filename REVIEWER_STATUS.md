@@ -17,7 +17,7 @@ Updated 2026-11-28. Describes engine `ef9f325` (code `13eecb4`, slice J part 4, 
 **.NET setup note (user, 2026-11-27):** done in both builders' `CLAUDE.md`.
 
 ## Next
-1. Engine push (part 1 code): T2 read of `Costs.cs` and every call site in the walkthrough's §3 table; check W2–W6 landed; my own probes: Pearl Medallion on {W} stays {W}; Defense Grid + Pearl on an opponent's turn = {2}{W}; a modifier leaving while a payment is pending doesn't change the locked total. Copy the new checker to `relay/`. Consider a Second Opinion on the schema shape (later parts and the compiler build on it).
+1. Engine push (part 1 code): T2 read of `Costs.cs` and every call site in the walkthrough's §3 table; check W2–W6 landed; my own probes: Pearl Medallion on {W} stays {W}; Defense Grid + Pearl on an opponent's turn = {2}{W}; a modifier leaving while a payment is pending doesn't change the locked total. Copy the new checker to `relay/`. INT-14 is level 2 (Pearl Medallion rulings 2023-07-28: increases first; generic only; X chosen first). Consider a Second Opinion on the schema shape (later parts and the compiler build on it).
 2. Then write the compiler ruling: re-pin, plus cost-modifier sentences ("X spells you cast cost {N} less") from the new manifest.
 3. Reviewer test note: the engine's own test deck has cards with real names (e.g. `soul_warden`) whose definitions differ. When merging compiled cards into a probe database, the compiled ones must win.
 
