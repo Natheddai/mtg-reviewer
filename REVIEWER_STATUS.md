@@ -17,9 +17,10 @@ Updated 2026-11-29. Describes engine `db10bd7` (code `11dcff7`, 0.3.21, DSL v0.1
 **.NET setup note (user, 2026-11-27):** done in both builders' `CLAUDE.md`.
 
 ## Next
-1. Engine push (part 2 + P1): T2 read of the `Costs.cs` changes and the colour function; probes: Forest not green; Embercleave with 0/2/7 attackers; count changes after lock-in; Mauler's discount on another creature's equip. Copy the checker to `relay/`.
-2. Compiler push: rerun the corpus line (expect 1404 at the re-pin, then gains); meaning-check every modifier shape; play Pearl Medallion and Defense Grid compiled in engine 0.3.21 (merge compiled cards first: the engine's test deck has same-id cards).
-3. Command zone: if the user agrees, the next engine slice after part 2 is its walkthrough.
+1. Engine push (part 2 + P1): T2 read of the `Costs.cs` changes and the colour function; probes: Forest not green; Dryad Arbor shape (`colors`) green; protection both ways; Equip {1} on Mauler = {0}; equip offered only-with-discount; Embercleave with 0/2/7 attackers; count changes after lock-in; Mauler's discount on another creature's equip. Copy the checker to `relay/`.
+2. At the compiler's re-pin to 0.3.22: it must emit `colors` from Scryfall's colour indicator (364 cards; Crimson/Crookshank Kobolds and Kobolds of Kher Keep are supported now and would go colourless otherwise).
+3. Compiler push: rerun the corpus line (expect 1404 at the re-pin, then gains); meaning-check every modifier shape; play Pearl Medallion and Defense Grid compiled in engine 0.3.21 (merge compiled cards first: the engine's test deck has same-id cards).
+4. Command zone: if the user agrees, the next engine slice after part 2 is its walkthrough.
 
 **Engine queue after J's fixes (from the compiler's triage `9665132`, by cards whose only engine gap it is):** 1 search library (done in I); 2 cost modifiers (6); 3 other entry effects, incl. other-scope "enter tapped" = O-15 (6); 4 new keywords: shroud, can't be blocked, protection, landwalk… (4); 5 conditional statics (4); 6 multi-face, in progress (4); 7 new trigger events (3, blocks 26); 8 createToken in triggers (3, blocks 16: Gold Pan, Goldvein Pick, Thorin); 9 rules changes (3); 10 mass spell pumps and grants (3).
 
