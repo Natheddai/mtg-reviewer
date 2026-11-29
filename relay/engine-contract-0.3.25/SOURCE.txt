@@ -1,0 +1,1 @@
+engine contract/ at 684f7ce (engine 0.3.25, DSL v0.18; contract last changed in 8c02061): the complete contract/ tree, every file at the same path, copied byte-for-byte with git archive; capabilities-0.3.25.json = contract/capabilities.json. A compiler re-pins from this folder alone; no earlier relay folder is needed.
