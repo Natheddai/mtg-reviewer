@@ -1,1 +1,0 @@
-engine dist/engine-checkcard-0.3.19/ at 2d60a72 (engine 0.3.19, DSL v0.15), copied byte-for-byte; reviewer checked SHA256SUMS
