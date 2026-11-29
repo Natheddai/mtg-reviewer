@@ -1,0 +1,1 @@
+engine contract/ at 9919ea8 (engine 0.3.22, DSL v0.17): every file changed since 0.3.21 (11dcff7), same paths; capabilities-0.3.22.json = contract/capabilities.json. With relay/engine-contract-0.3.21/ and the earlier folders this is the full pack.
