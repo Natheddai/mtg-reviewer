@@ -11,7 +11,7 @@ Source: Second Opinion proposal `Natheddai/mtg-management` `proposals/2026-11-28
 |---:|---|---|---|
 | 1 | **Commander basics** (CR 903): command zone, casting a commander with tax, return to the command zone, 21 commander damage, 40 life | A 4-player game starts from the three real decklists (commanders in the command zone, 40 life) and runs; the 903 tests pass in CI | In design: `ENGINE-2026-11-29-9919ea8.md` (walkthrough) |
 | 2 | **Bot v1 + headless game runner.** The bot answers the engine's existing decision requests with legal, sensible choices; the runner plays N seeded 4-player games and writes one record per game from the log | 1,000 seeded 4-player games finish with no stall or crash, and every replay matches · bot v1 beats the random agent (the fuzz agent) by a measured margin · games/sec is reported in CI (closes R-1) | Not started. May run beside 3 if it has its own builder |
-| 3 | **Your decks play** | Deck lines **Dain 79/79, Frodo 76/76, Vrondiss 77/77** (13/12/13 at compiler `fb9e670`) · seeded 4-player games with those decks run to the end with nothing unsupported, in CI | 38 of 232 cards supported |
+| 3 | **Your decks play** | Deck lines **Dain 79/79, Frodo 76/76, Vrondiss 77/77** (13/14/16 at compiler `d958460`) · seeded 4-player games with those decks run to the end with nothing unsupported, in CI | 43 of 232 cards supported |
 | 4 | **Play against bots (target).** A human seat and an interface; the form (desktop app or browser) is decided at the start of this milestone | You play a full 4-player game to the end against three bots piloting your other decks | Not started |
 
 ## Provisional (re-planned at the milestone-4 review)
@@ -31,7 +31,7 @@ Placed from the compiler's blocker list (which cards each gap blocks). Today's k
 | Engine CI checks the compiler's output | R-5(b) | 2 (the runner leans on it) |
 | Scenario files | R-8 | 4 (playing by hand makes them cheap) |
 
-The rest of milestone 3 is the compiler's engine-gap queue, by cards whose only gap it is (triage `9665132`): other entry effects incl. O-15 (6); new keywords: shroud, can't be blocked, protection, landwalk (4); conditional statics (4); multi-face beyond Adventure (4); new trigger events (3, blocks 26); `createToken` in triggers (3, blocks 16: Gold Pan, Goldvein Pick, Thorin); rules changes (3); mass spell pumps and grants (3).
+The rest of milestone 3 is the compiler's engine-gap queue, by cards whose only gap it is (triage `9665132`): other entry effects incl. O-15 (6); new keywords: shroud, can't be blocked, protection, landwalk (4); conditional statics (4); multi-face beyond Adventure (4); new trigger events (3, blocks 26); `createToken` in triggers (3, blocks 16: Gold Pan, Goldvein Pick, Thorin); rules changes (3); mass spell pumps and grants (3). Also from the compiler (`f2076dc`, finding 3): cards with two card types (Artifact Creature, Enchantment Creature) are Unimplemented, and 9 cards now compile and wait only on that; hybrid mana costs (O-14, Iron Lad). Engine `describe` doesn't render cost-modifier abilities (shows the name line only).
 
 ## Ordering rule (also in START §4)
 Do the current milestone's finish line first. Within it: structural pieces before card-by-card work, then block frequency, with deck cards breaking ties. Milestone 2 may run beside 3 only if it has its own builder. Every ruling names the roadmap item it advances; one that advances none states why (a bug, or the user's override, recorded in one line).

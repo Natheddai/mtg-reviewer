@@ -4,18 +4,18 @@
 
 **Goal (user, 2026-11-27): a universal Commander rules engine that can play any card, because nothing is hard-coded.** The three decks are the yardstick and the priority order, never the scope: every mechanic is built as the general rule, and the decks only decide what comes first. Deprecated mechanics (banding, phasing, morph, flip cards…) are in scope too, since Commander allows old cards; ante is banned in Commander. **Work order (2026-11-27):** `notes/universal-build-order.md`, built from the frequency of Forge's building blocks across all 32,643 Commander-legal cards (the note's own counts use 31,597, from a paper filter the compiler later found drops 1,046 legal cards): about 60 blocks cover roughly half of all cards (an upper bound). Engine slices follow it, with the decks as yardstick and tie-breaker. The engine's map of each block to its vocabulary (supported / partial / missing, from the names only) is its `docs/BLOCK_MAP.md` (J7, `ff5def8`). Forge files (GPL-3.0) never enter our repos. Each review asks: is this the general mechanic, or a special case shaped by one card? Special cases so far, to generalise when next touched: `eachCreatureOpponentsControl` (→ "each [selector]"), `targetArtifactOrCreatureYouControl` (→ a general target selector), `firstMainPhase` (→ any phase/step trigger).
 
-Updated 2026-11-29. Describes engine `b6a7358` (code `9919ea8`, 0.3.22, DSL v0.17: cost modifiers part 2 + printed colours approved; relay 0.3.22 contract (complete pack) + checker staged) and compiler `72fc212` (mid-slice on `COMPILER-2026-11-29-fb9e670.md`). Ruling out: `ENGINE-2026-11-29-9919ea8.md` (command zone walkthrough; user chose this 2026-11-29).
+Updated 2026-11-29. Describes engine `b6a7358` (code `9919ea8`, 0.3.22, DSL v0.17: cost modifiers part 2 + printed colours approved; relay 0.3.22 contract (complete pack) + checker staged) and compiler `f2076dc` (0.3.21: cost-modifier sentences approved). Rulings out: `ENGINE-2026-11-29-9919ea8.md` (command zone walkthrough; user chose this 2026-11-29), `COMPILER-2026-11-29-f2076dc.md` (re-pin 0.3.22, colour indicator, counted and activated cost modifiers).
 
 ## Heads and open rulings
 | Repo | Head reviewed | Open ruling (sent, not yet done) | Model |
 |---|---|---|---|
 | Engine | `b6a7358` | `ENGINE-2026-11-29-9919ea8.md`: command zone walkthrough (docs only, stop) | **Opus** (fresh chat) |
-| Compiler | `72fc212` | `COMPILER-2026-11-29-fb9e670.md` in progress (re-pin 0.3.21 pushed; cost sentences next) | **Sonnet** (running) |
+| Compiler | `f2076dc` | `COMPILER-2026-11-29-f2076dc.md`: re-pin 0.3.22, `colors`, counted + activated cost modifiers | **Sonnet** (fresh chat) |
 
 **Open bugs (engine):** A–F fixed (F = printed colours, 0.3.22). O-22: `PlaceOneTrigger` rechecks the intervening "if" at placement. O-23: one unexplained `A2OrderGateTests` failure (not reproduced in 5 reviewer runs). Gaps: no command zone (now in design), no protection keyword (702.16, queued).
 
 ## Next
-1. Compiler push (cost sentences, on 0.3.21): rerun the corpus line; meaning-check every modifier shape; play compiled Pearl Medallion and Defense Grid in engine 0.3.22 (compiled cards must win the id merge). Its next ruling: re-pin 0.3.22 and emit `colors` from Scryfall's colour indicator (364 cards; 3 Kobolds are supported now); fix `HANDOFF.md` line 12, which says the vendored checker is 0.3.19 (`tools/engine-checkcard/SOURCE.txt` and `tests/test_engine_checkcard.py` say 0.3.21; Second Opinion, 2026-11-29).
+1. Compiler push (re-pin 0.3.22 + cost modifiers part 2): T1; check every newly supported card against Oracle text; play compiled Dwarven Mauler in engine 0.3.22 (equip discount on itself only); confirm Embercleave, The Lonely Mountain and Earthquake Dragon stay unsupported for their other parts.
 2. Engine push (command zone walkthrough, roadmap milestone 1): T2 read; check every 903/704.6c-d rule quoted from the file; next ruling also asks the builder to update `docs/BLOCK_MAP.md` (it still marks `static:ReduceCost` missing after the 0.3.21–0.3.22 cost modifiers; Second Opinion); consider a Second Opinion (replacement + SBA choice + new decisions, hard to undo).
 3. When milestone 1 lands: set up the bot builder (`ROADMAP.md`, user chose a new builder + repo). The user creates the repo (working name `mtg-play`); the engine's next ruling after milestone 1 adds publishing the game API with each release; the reviewer writes the new builder's Start doc and first ruling.
 
@@ -37,5 +37,5 @@ Updated 2026-11-29. Describes engine `b6a7358` (code `9919ea8`, 0.3.22, DSL v0.1
 ## Interpretations
 The list is the engine's `docs/cr/INTERPRETATIONS.md` (INT-1 to INT-15 at `b6a7358`). Read it there; no copy is kept here.
 
-## Coverage (compiler `fb9e670`; checker 0.3.19 and 0.3.21 agree)
-**Dain 13/79, Frodo 12/76, Vrondiss 13/77.** Corpus: all Commander-legal **1404/32643**, precon 50/652, own 37/220.
+## Coverage (compiler `d958460`; the 40 gained cards pass checkers 0.3.21 and 0.3.22)
+**Dain 13/79, Frodo 14/76, Vrondiss 16/77.** Corpus: all Commander-legal **1444/32643**, precon 56/652, own 42/220.
