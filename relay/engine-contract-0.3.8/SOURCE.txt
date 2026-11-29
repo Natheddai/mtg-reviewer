@@ -1,1 +1,0 @@
-engine contract/ at bbb17b2, files changed since 0.3.7 (665a829); capabilities-0.3.8.json = contract/capabilities.json

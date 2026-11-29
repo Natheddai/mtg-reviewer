@@ -21,12 +21,14 @@ Independent reviewer for the Engine (C#, `mtg-engine`) and Compiler (Python, `mt
    - **T1**, normal slice: `src` diff + new tests; spot-check one ablation.
    - **T2**, commit path (replacement, pause/resume, layers, copy, SBA, attach, decision types, I19): a written walkthrough first, then a full read.
 4. Chaining slices is allowed when CI is green and the report has no deviation or bug finding. Walkthroughs always stop.
-5. For a docs restructure, run the removed-lines check (`tools/removed_lines.py`): clauses removed from a Start/State doc that appear in no live doc (history folders and CHANGELOG don't count as kept), each shown with its closest match. Low-similarity hits are the ones to read. Also: every open-item ID in the old State is in the new State or closed.
+5. When supported cards rise, read a random sample of the new ones (≥20) against Oracle text.
+6. For a docs restructure, run the removed-lines check (`tools/removed_lines.py`): clauses removed from a Start/State doc that appear in no live doc (history folders and CHANGELOG don't count as kept), each shown with its closest match. Low-similarity hits are the ones to read. Also: every open-item ID in the old State is in the new State or closed.
 
 ## 4. Rulings
 - One file per builder: `rulings/engine/ENGINE-<date>-<sha>.md`, `rulings/compiler/COMPILER-<date>-<sha>.md`. Short. Model stated at the top.
 - Commit and push to mtg-reviewer. The builder fetches the file and commits it verbatim as its slice's first commit.
 - Files that cross between builders go through `relay/` (copied byte-for-byte, with SHA256SUMS and SOURCE.txt). Builders never read each other's repos.
+- A contract relay is always a complete pack: the engine's whole `contract/` tree at that commit (`git archive <sha> contract`), with `capabilities.json` renamed `capabilities-<version>.json`. Keep only the pinned and next contract and checker folders; delete older ones in the same commit that adds a new one.
 - **Every reply to the user that sends rulings opens with a "Models to set" table:** builder, model, the exact one-line message to send. Only the user can switch models. Opus for walkthroughs, design and commit-path code; Sonnet for routine.
 
 ## 5. Rules-interpretation policy (user directive 2026-11-18)

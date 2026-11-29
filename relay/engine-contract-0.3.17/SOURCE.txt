@@ -1,1 +1,0 @@
-engine contract/ at 4096fe9 (engine 0.3.17, DSL v0.15): files changed since 0.3.16 (d311b70); schema unchanged; with relay/engine-contract-0.3.16/, 0.3.15/ and 0.3.14/ this is the full pack; capabilities-0.3.17.json = contract/capabilities.json. No 0.3.17 checker was published; do not re-pin yet.

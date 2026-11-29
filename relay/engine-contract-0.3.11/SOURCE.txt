@@ -1,1 +1,0 @@
-engine contract/ at fa224d1 (engine 0.3.11, DSL v0.12): every file changed since 0.3.8 (bbb17b2), so a compiler on 0.3.8 re-pins from this folder alone; capabilities-0.3.11.json = contract/capabilities.json

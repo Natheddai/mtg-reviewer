@@ -1,1 +1,2 @@
 engine contract/ at 11dcff7 (engine 0.3.21, DSL v0.16): every file changed since 0.3.19 (2d60a72), same paths; capabilities-0.3.21.json = contract/capabilities.json. With the earlier relay/engine-contract-* folders this is the full pack.
+2026-11-29: the earlier contract folders were deleted (git history keeps them). The compiler already has 0.3.21 vendored; the next re-pin uses relay/engine-contract-0.3.22/, which is complete on its own.
