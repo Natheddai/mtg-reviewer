@@ -12,10 +12,8 @@ Updated 2026-11-29. Describes engine `b6a7358` (code `9919ea8`, 0.3.22, DSL v0.1
 
 **Open bugs (engine):** A–F fixed (F = printed colours, 0.3.22). O-22: `PlaceOneTrigger` rechecks the intervening "if" at placement. O-23: one unexplained `A2OrderGateTests` failure (not reproduced in 5 reviewer runs). Gaps: no command zone (now in design), no protection keyword (702.16, queued).
 
-**Slice J items 5–7 (rulings d311b70, a47c668): done in engine `ad00058`**, checked against its report. J5: the I22 pin for a two-card search move (`d2a8a70`, with ablation `PerMemberDetection`). J6: seed 288 hits the log cap through a rules-correct exponential replacement chain (Pain Scholar's draw-instead feeds Hoarder's token-instead), not a bug. J7: `docs/BLOCK_MAP.md` (`ff5def8`).
-
 ## Next
-1. Compiler push (cost sentences, on 0.3.21): rerun the corpus line; meaning-check every modifier shape; play compiled Pearl Medallion and Defense Grid in engine 0.3.22 (compiled cards must win the id merge). Its next ruling: re-pin 0.3.22 and emit `colors` from Scryfall's colour indicator (364 cards; 3 Kobolds are supported now).
+1. Compiler push (cost sentences, on 0.3.21): rerun the corpus line; meaning-check every modifier shape; play compiled Pearl Medallion and Defense Grid in engine 0.3.22 (compiled cards must win the id merge). Its next ruling: re-pin 0.3.22 and emit `colors` from Scryfall's colour indicator (364 cards; 3 Kobolds are supported now); fix `HANDOFF.md` line 12, which says the vendored checker is 0.3.19 (`tools/engine-checkcard/SOURCE.txt` and `tests/test_engine_checkcard.py` say 0.3.21; Second Opinion, 2026-11-29).
 2. Engine push (command zone walkthrough): T2 read; check every 903/704.6c-d rule quoted from the file; consider a Second Opinion (replacement + SBA choice + new decisions, hard to undo).
 
 **Engine queue (from the compiler's triage `9665132`, by cards whose only engine gap it is; search library and cost modifiers are done):** 1 other entry effects, incl. other-scope "enter tapped" = O-15 (6); 2 new keywords: shroud, can't be blocked, protection, landwalk… (4); 3 conditional statics (4); 4 multi-face (4 at triage; Adventure is done, the rest open); 5 new trigger events (3, blocks 26); 6 createToken in triggers (3, blocks 16: Gold Pan, Goldvein Pick, Thorin); 7 rules changes (3); 8 mass spell pumps and grants (3).

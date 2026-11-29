@@ -1,4 +1,4 @@
-"""Removed-lines check (REVIEWER_START 3.5). Run inside a builder clone:
+"""Removed-lines check (REVIEWER_START 3.6). Run inside a builder clone:
     python3 <path>/removed_lines.py <old-sha> <new-sha> [files...]   (default: CLAUDE.md HANDOFF.md)
 Prints each clause (>=25 chars, punctuation-insensitive) of the old Start/State docs that appears in no
 live .md at <new-sha>. History folders (reports/, rulings/, docs/archive/) and CHANGELOGs don't count as
