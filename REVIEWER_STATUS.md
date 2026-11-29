@@ -2,24 +2,24 @@
 
 **Goal (user, 2026-11-27): a universal Commander rules engine that can play any card, because nothing is hard-coded.** The three decks are the yardstick and the priority order, never the scope: every mechanic is built as the general rule, and the decks only decide what comes first. Deprecated mechanics (banding, phasing, morph, flip cards…) are in scope too, since Commander allows old cards; ante is banned in Commander. **Work order (2026-11-27):** `notes/universal-build-order.md`, built from the frequency of Forge's building blocks across all 31,597 Commander-legal cards: about 60 blocks cover roughly half of all cards (an upper bound). Engine slices follow it, with the decks as yardstick and tie-breaker. In slice J (item 7): map each block name in that note to the engine's vocabulary (supported / partial / missing), from the names only, never from Forge's files. Forge files (GPL-3.0) never enter our repos. Each review asks: is this the general mechanic, or a special case shaped by one card? Special cases so far, to generalise when next touched: `eachCreatureOpponentsControl` (→ "each [selector]"), `targetArtifactOrCreatureYouControl` (→ a general target selector), `firstMainPhase` (→ any phase/step trigger).
 
-Updated 2026-11-28. Describes engine `ef9f325` (code `13eecb4`, slice J part 4, 0.3.20: F1–F4 approved; cost-modifiers walkthrough approved with W1–W6) and compiler `fb9e670` (code `d0d590d`, approved). Ruling out: `ENGINE-2026-11-28-d4391ad.md`. Compiler: no ruling yet; its next slice follows engine part 1 (re-pin plus cost-modifier sentences).
+Updated 2026-11-29. Describes engine `db10bd7` (code `11dcff7`, 0.3.21, DSL v0.16: cost modifiers part 1 approved; relay 0.3.21 contract + checker staged) and compiler `fb9e670` (approved). Rulings out: `ENGINE-2026-11-29-11dcff7.md`, `COMPILER-2026-11-29-fb9e670.md`.
 
 ## Heads and open rulings
 | Repo | Head reviewed | Open ruling (sent, not yet done) | Model |
 |---|---|---|---|
-| Engine | `ef9f325` | `ENGINE-2026-11-28-d4391ad.md`: walkthrough W1–W6, then cost modifiers part 1 code (schema v0.16) | **Opus** (fresh chat) |
-| Compiler | `fb9e670` | none (approved; waits for engine part 1) | — |
+| Engine | `db10bd7` | `ENGINE-2026-11-29-11dcff7.md`: P1 printed colours from mana cost (not identity), P2 static ablation check, cost modifiers part 2 (counted, activated) | **Opus** (fresh chat) |
+| Compiler | `fb9e670` | `COMPILER-2026-11-29-fb9e670.md`: re-pin 0.3.21 (v0.16), cost-modifier sentences | **Sonnet** (fresh chat) |
 
 **Session-start overhaul:** done and approved on both sides (2026-11-26). The evidence-line format works.
 
-**Open bugs (engine):** A–E fixed (E = F4, keep an illegal copy target, INT-13). O-22 (engine's item): `PlaceOneTrigger` rechecks the intervening "if" at placement (603.4 has two checks only).
+**Open bugs (engine):** A–E fixed. F (P1, pre-existing): printed colours come from colour identity, so a Forest is green. O-22 (engine's item): `PlaceOneTrigger` rechecks the intervening "if" at placement. Gap to raise with user: **no command zone** (no casting commanders, no tax 903.8, no commander damage) — proposed as the next walkthrough after part 2.
 
 **.NET setup note (user, 2026-11-27):** done in both builders' `CLAUDE.md`.
 
 ## Next
-1. Engine push (part 1 code): T2 read of `Costs.cs` and every call site in the walkthrough's §3 table; check W2–W6 landed; my own probes: Pearl Medallion on {W} stays {W}; Defense Grid + Pearl on an opponent's turn = {2}{W}; a modifier leaving while a payment is pending doesn't change the locked total. Copy the new checker to `relay/`. INT-14 is level 2 (Pearl Medallion rulings 2023-07-28: increases first; generic only; X chosen first). Consider a Second Opinion on the schema shape (later parts and the compiler build on it).
-2. Then write the compiler ruling: re-pin, plus cost-modifier sentences ("X spells you cast cost {N} less") from the new manifest.
-3. Reviewer test note: the engine's own test deck has cards with real names (e.g. `soul_warden`) whose definitions differ. When merging compiled cards into a probe database, the compiled ones must win.
+1. Engine push (part 2 + P1): T2 read of the `Costs.cs` changes and the colour function; probes: Forest not green; Embercleave with 0/2/7 attackers; count changes after lock-in; Mauler's discount on another creature's equip. Copy the checker to `relay/`.
+2. Compiler push: rerun the corpus line (expect 1404 at the re-pin, then gains); meaning-check every modifier shape; play Pearl Medallion and Defense Grid compiled in engine 0.3.21 (merge compiled cards first: the engine's test deck has same-id cards).
+3. Command zone: if the user agrees, the next engine slice after part 2 is its walkthrough.
 
 **Engine queue after J's fixes (from the compiler's triage `9665132`, by cards whose only engine gap it is):** 1 search library (done in I); 2 cost modifiers (6); 3 other entry effects, incl. other-scope "enter tapped" = O-15 (6); 4 new keywords: shroud, can't be blocked, protection, landwalk… (4); 5 conditional statics (4); 6 multi-face, in progress (4); 7 new trigger events (3, blocks 26); 8 createToken in triggers (3, blocks 16: Gold Pan, Goldvein Pick, Thorin); 9 rules changes (3); 10 mass spell pumps and grants (3).
 
@@ -43,5 +43,5 @@ Updated 2026-11-28. Describes engine `ef9f325` (code `13eecb4`, slice J part 4, 
 ## Interpretations issued (index; full text in the engine's `docs/cr/INTERPRETATIONS.md`)
 INT-1 replaced SBA still performed → loop → draw · INT-2 a static's "you" = the running controller (layers 2/4) · INT-3 a replacement existing before an event applies even if its source leaves in it · INT-4 one event = an SBA batch / destroyAll / CreateTokens / combat damage step / declare attackers · INT-5 an unqualified deals-damage trigger fires once per event; a recipient-qualified one once per recipient · INT-6 `unless` is read before the move; simultaneous entrants don't count; "basic" = supertype · INT-10 Cultivate's lone card enters the battlefield tapped · INT-11 (608.2m) a resolving instant, sorcery or ability whose controller leaves finishes; parts touching the leaver do nothing; the departed controller's later choices are unsettled (engine to declare an approximation). In the engine's file since `a3d2e85`. · INT-12 (608.2f, 614.4; a reading, not settled) Cultivate's two moves are one event. In the engine's file since `6e448f0`.
 
-## Coverage (compiler `fb9e670` + checker 0.3.19; reviewer reran the corpus line)
-**Dain 13/79, Frodo 12/76, Vrondiss 13/77.** Corpus: all Commander-legal **1404/32643**, precon 50/652, own 37/220. The 19 new "enters" cards were meaning-checked; Soul Warden, Corpse Knight and Ajani's Welcome were played in engine 0.3.20 and behave correctly.
+## Coverage (compiler `fb9e670`; checker 0.3.19 and 0.3.21 agree)
+**Dain 13/79, Frodo 12/76, Vrondiss 13/77.** Corpus: all Commander-legal **1404/32643**, precon 50/652, own 37/220.
