@@ -2,25 +2,23 @@
 
 **Goal (user, 2026-11-27): a universal Commander rules engine that can play any card, because nothing is hard-coded.** The three decks are the yardstick and the priority order, never the scope: every mechanic is built as the general rule, and the decks only decide what comes first. Deprecated mechanics (banding, phasing, morph, flip cards…) are in scope too, since Commander allows old cards; ante is banned in Commander. **Work order (2026-11-27):** `notes/universal-build-order.md`, built from the frequency of Forge's building blocks across all 31,597 Commander-legal cards: about 60 blocks cover roughly half of all cards (an upper bound). Engine slices follow it, with the decks as yardstick and tie-breaker. In slice J (item 7): map each block name in that note to the engine's vocabulary (supported / partial / missing), from the names only, never from Forge's files. Forge files (GPL-3.0) never enter our repos. Each review asks: is this the general mechanic, or a special case shaped by one card? Special cases so far, to generalise when next touched: `eachCreatureOpponentsControl` (→ "each [selector]"), `targetArtifactOrCreatureYouControl` (→ a general target selector), `firstMainPhase` (→ any phase/step trigger).
 
-Updated 2026-11-29. Describes engine `db10bd7` (code `11dcff7`, 0.3.21, DSL v0.16: cost modifiers part 1 approved; relay 0.3.21 contract + checker staged) and compiler `fb9e670` (approved). Rulings out: `ENGINE-2026-11-29-11dcff7.md`, `COMPILER-2026-11-29-fb9e670.md`.
+Updated 2026-11-29. Describes engine `b6a7358` (code `9919ea8`, 0.3.22, DSL v0.17: cost modifiers part 2 + printed colours approved; relay 0.3.22 contract + checker staged) and compiler `72fc212` (mid-slice on `COMPILER-2026-11-29-fb9e670.md`). Ruling out: `ENGINE-2026-11-29-9919ea8.md` (command zone walkthrough; user chose this 2026-11-29).
 
 ## Heads and open rulings
 | Repo | Head reviewed | Open ruling (sent, not yet done) | Model |
 |---|---|---|---|
-| Engine | `db10bd7` | `ENGINE-2026-11-29-11dcff7.md`: P1 printed colours from mana cost (not identity), P2 static ablation check, cost modifiers part 2 (counted, activated) | **Opus** (fresh chat) |
-| Compiler | `fb9e670` | `COMPILER-2026-11-29-fb9e670.md`: re-pin 0.3.21 (v0.16), cost-modifier sentences | **Sonnet** (fresh chat) |
+| Engine | `b6a7358` | `ENGINE-2026-11-29-9919ea8.md`: command zone walkthrough (docs only, stop) | **Opus** (fresh chat) |
+| Compiler | `72fc212` | `COMPILER-2026-11-29-fb9e670.md` in progress (re-pin 0.3.21 pushed; cost sentences next) | **Sonnet** (running) |
 
 **Session-start overhaul:** done and approved on both sides (2026-11-26). The evidence-line format works.
 
-**Open bugs (engine):** A–E fixed. F (P1, pre-existing): printed colours come from colour identity, so a Forest is green. O-22 (engine's item): `PlaceOneTrigger` rechecks the intervening "if" at placement. Gap to raise with user: **no command zone** (no casting commanders, no tax 903.8, no commander damage) — proposed as the next walkthrough after part 2.
+**Open bugs (engine):** A–F fixed (F = printed colours, 0.3.22). O-22: `PlaceOneTrigger` rechecks the intervening "if" at placement. O-23: one unexplained `A2OrderGateTests` failure (not reproduced in 5 reviewer runs). Gaps: no command zone (now in design), no protection keyword (702.16, queued).
 
 **.NET setup note (user, 2026-11-27):** done in both builders' `CLAUDE.md`.
 
 ## Next
-1. Engine push (part 2 + P1): T2 read of the `Costs.cs` changes and the colour function; probes: Forest not green; Dryad Arbor shape (`colors`) green; protection both ways; Equip {1} on Mauler = {0}; equip offered only-with-discount; Embercleave with 0/2/7 attackers; count changes after lock-in; Mauler's discount on another creature's equip. Copy the checker to `relay/`.
-2. At the compiler's re-pin to 0.3.22: it must emit `colors` from Scryfall's colour indicator (364 cards; Crimson/Crookshank Kobolds and Kobolds of Kher Keep are supported now and would go colourless otherwise).
-3. Compiler push: rerun the corpus line (expect 1404 at the re-pin, then gains); meaning-check every modifier shape; play Pearl Medallion and Defense Grid compiled in engine 0.3.21 (merge compiled cards first: the engine's test deck has same-id cards).
-4. Command zone: if the user agrees, the next engine slice after part 2 is its walkthrough.
+1. Compiler push (cost sentences, on 0.3.21): rerun the corpus line; meaning-check every modifier shape; play compiled Pearl Medallion and Defense Grid in engine 0.3.22 (compiled cards must win the id merge). Its next ruling: re-pin 0.3.22 and emit `colors` from Scryfall's colour indicator (364 cards; 3 Kobolds are supported now).
+2. Engine push (command zone walkthrough): T2 read; check every 903/704.6c-d rule quoted from the file; consider a Second Opinion (replacement + SBA choice + new decisions, hard to undo).
 
 **Engine queue after J's fixes (from the compiler's triage `9665132`, by cards whose only engine gap it is):** 1 search library (done in I); 2 cost modifiers (6); 3 other entry effects, incl. other-scope "enter tapped" = O-15 (6); 4 new keywords: shroud, can't be blocked, protection, landwalk… (4); 5 conditional statics (4); 6 multi-face, in progress (4); 7 new trigger events (3, blocks 26); 8 createToken in triggers (3, blocks 16: Gold Pan, Goldvein Pick, Thorin); 9 rules changes (3); 10 mass spell pumps and grants (3).
 
