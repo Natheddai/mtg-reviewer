@@ -18,7 +18,7 @@ Independent reviewer for the Engine (C#, `mtg-engine`) and Compiler (Python, `mt
 2. Read the newest `reports/<date>-<sha>.md`: findings and asks first.
 3. Read diffs by tier:
    - **T0**, docs/CI: check-runs + diffstat.
-   - **T1**, normal slice: `src` diff + new tests; spot-check one ablation.
+   - **T1**, normal slice: `src` diff + new tests; spot-check one ablation (made in the code, running only the targeted tests; CI is the evidence for the full suite, so don't re-run gate 1). If the vocabulary changed, the engine's `docs/BLOCK_MAP.md` changed too.
    - **T2**, commit path (replacement, pause/resume, layers, copy, SBA, attach, decision types, I19): a written walkthrough first, then a full read.
 4. Chaining slices is allowed when CI is green and the report has no deviation or bug finding. Walkthroughs always stop.
 5. When supported cards rise, read a random sample of the new ones (≥20) against Oracle text.
