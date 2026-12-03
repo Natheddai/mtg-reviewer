@@ -20,12 +20,11 @@ Each commander → what it still needs. Engine slices in this order, and the com
 2. **Konda** (vigilance, indestructible, bushido 5): engine **done** (0.3.26, `be8fbc9`); compiler **done** (`1f6416d`): **Konda is fully supported**. Was engine slice 2: "blocks / becomes blocked" triggers + the bushido keyword (702.45). Bushido is on 18 of the deck's 70 non-basic cards (Second Opinion's count at compiler `4e19593`). 
 3. **Vrondiss** ("Enrage — whenever Vrondiss is dealt damage, you may create a 5/4 red and green Dragon Spirit token with 'When this token deals damage, sacrifice it'"; "whenever you roll one or more dice, you may have Vrondiss deal 1 damage to itself"):
    - engine slice 2: the "is dealt damage" trigger;
-   - slice 3: "you may", `createToken` in a trigger with colours (R-2), and a token that has its own triggered ability ("deals damage");
-   - slice 5: dice, and "roll one or more dice" as a trigger.
+   - slice 3: "you may", `createToken` in a trigger with colours (R-2), and a token that has its own triggered ability ("deals damage"): **engine done** (0.3.27, 0.3.29);
+   - slice 5: dice, and "roll one or more dice" as a trigger: ruled (`ENGINE-2026-12-03-348cdd9.md`).
 4. **Frodo** ("Whenever Frodo enters or attacks, you may attach target Equipment you control with mana value 2 or 3 to Frodo"; "During your turn, prevent all damage that would be dealt to Frodo"):
-   - slice 2: one ability with two trigger events;
-   - slice 3: attach as a trigger effect, with a target Equipment selected by mana value;
-   - slice 4: a prevention effect that applies only during your turn (615).
+   - slices 2–3: one ability with two trigger events, and attach as a trigger effect with a target selected by mana value: **engine done** (0.3.26, 0.3.28; "you may" 0.3.29);
+   - slice 4: a prevention effect that applies only during your turn (615): walkthrough ruled with slice 5.
 5. **The four-deck game**, slice 6:
    - the compiler publishes the four decks' compiled cards, plus the list of cards still unsupported, through `relay/`;
    - the engine runs a seeded 4-player game from them in CI, with every unsupported card a basic land of its commander's colours (for a two-colour commander, the two basics alternate in decklist order);
