@@ -16,7 +16,7 @@ Source: Second Opinion proposal `Natheddai/mtg-management` `proposals/2026-11-28
 
 ## What's left of milestone 1 (the one ordered list; Status points here)
 Each commander → what it still needs. Engine slices in this order, and the compiler follows each one:
-1. **Dáin** (vigilance, haste; "Whenever Dáin attacks, he deals damage equal to the number of Dwarves you control to each opponent"): engine done (0.3.25). Compiler: the amount sentence and "he" as `~` (ruled, `COMPILER-2026-11-29-4e19593.md`).
+1. **Dáin** (vigilance, haste; "Whenever Dáin attacks, he deals damage equal to the number of Dwarves you control to each opponent"): engine done (0.3.25). Compiler: **done** (`cf0b6e3`, 0.3.25): Dáin is fully supported.
 2. **Konda** (vigilance, indestructible, bushido 5): engine slice 2: "blocks / becomes blocked" triggers + the bushido keyword (702.45). Bushido is on 18 of the deck's 70 non-basic cards (Second Opinion's count at compiler `4e19593`). Ruled, `ENGINE-2026-11-29-684f7ce.md`.
 3. **Vrondiss** ("Enrage — whenever Vrondiss is dealt damage, you may create a 5/4 red and green Dragon Spirit token with 'When this token deals damage, sacrifice it'"; "whenever you roll one or more dice, you may have Vrondiss deal 1 damage to itself"):
    - engine slice 2: the "is dealt damage" trigger;
