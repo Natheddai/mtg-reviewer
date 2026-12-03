@@ -25,7 +25,7 @@ Independent reviewer for the Engine (C#, `mtg-engine`) and Compiler (Python, `mt
 6. For a docs restructure, run the removed-lines check (`tools/removed_lines.py`): clauses removed from a Start/State doc that appear in no live doc (history folders and CHANGELOG don't count as kept), each shown with its closest match. Low-similarity hits are the ones to read. Also: every open-item ID in the old State is in the new State or closed.
 
 ## 4. Rulings
-- One file per builder: `rulings/engine/ENGINE-<date>-<sha>.md`, `rulings/compiler/COMPILER-<date>-<sha>.md`. Short. Model stated at the top.
+- One file per builder: `rulings/engine/ENGINE-<date>-<sha>.md`, `rulings/compiler/COMPILER-<date>-<sha>.md`. Short. Model stated at the top. A ruling may be amended in place only while no builder has committed it (check the builder repo's `rulings/` first). Once committed, changes go in a new ruling file.
 - Commit and push to mtg-reviewer. The builder fetches the file and commits it verbatim as its slice's first commit.
 - Files that cross between builders go through `relay/` (copied byte-for-byte, with SHA256SUMS and SOURCE.txt). Builders never read each other's repos.
 - **Ordering and milestone reviews:** follow `ROADMAP.md` "Ordering rule" and "Reviews" (user, 2026-11-29). Every ruling names the roadmap item it advances.
