@@ -1,1 +1,0 @@
-engine dist/engine-checkcard-0.3.26/ at 708cf4d (built from the code of be8fbc9; engine 0.3.26, DSL v0.19), copied byte-for-byte; reviewer checked SHA256SUMS and the code tree (708cf4d = be8fbc9 + dist/ + HANDOFF.md)
