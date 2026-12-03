@@ -17,7 +17,7 @@ Source: Second Opinion proposal `Natheddai/mtg-management` `proposals/2026-11-28
 ## What's left of milestone 1 (the one ordered list; Status points here)
 Each commander → what it still needs. Engine slices in this order, and the compiler follows each one:
 1. **Dáin** (vigilance, haste; "Whenever Dáin attacks, he deals damage equal to the number of Dwarves you control to each opponent"): engine done (0.3.25). Compiler: **done** (`cf0b6e3`, 0.3.25): Dáin is fully supported.
-2. **Konda** (vigilance, indestructible, bushido 5): engine slice 2: "blocks / becomes blocked" triggers + the bushido keyword (702.45). Bushido is on 18 of the deck's 70 non-basic cards (Second Opinion's count at compiler `4e19593`). Ruled, `ENGINE-2026-11-29-684f7ce.md`.
+2. **Konda** (vigilance, indestructible, bushido 5): engine **done** (0.3.26, `be8fbc9`); compiler ruled (`COMPILER-2026-12-03-095205a.md`). Was engine slice 2: "blocks / becomes blocked" triggers + the bushido keyword (702.45). Bushido is on 18 of the deck's 70 non-basic cards (Second Opinion's count at compiler `4e19593`). 
 3. **Vrondiss** ("Enrage — whenever Vrondiss is dealt damage, you may create a 5/4 red and green Dragon Spirit token with 'When this token deals damage, sacrifice it'"; "whenever you roll one or more dice, you may have Vrondiss deal 1 damage to itself"):
    - engine slice 2: the "is dealt damage" trigger;
    - slice 3: "you may", `createToken` in a trigger with colours (R-2), and a token that has its own triggered ability ("deals damage");
@@ -49,7 +49,7 @@ Placed from the compiler's blocker list (which cards each gap blocks). Today's k
 | Engine CI checks the compiler's output | R-5(b) | 2 (the runner leans on it) |
 | Scenario files | R-8 | 4 (playing by hand makes them cheap) |
 
-The rest of milestone 3 is the compiler's engine-gap queue, by cards whose only gap it is (triage `9665132`): other entry effects incl. O-15 (6); new keywords: shroud, can't be blocked, protection, landwalk (4); conditional statics (4); multi-face beyond Adventure (4); new trigger events beyond the commanders' (cast, becomes tapped, becomes the target, beginning of combat, put into a graveyard from the battlefield; 3, blocks 26); `createToken` in triggers (3, blocks 16: Gold Pan, Goldvein Pick, Thorin); rules changes (3); mass spell pumps and grants (3). Also: hybrid mana costs (O-14, Iron Lad). Engine `describe` doesn't render cost-modifier abilities (shows the name line only).
+The rest of milestone 3 is the compiler's engine-gap queue: read it fresh from the compiler's `output/v06/blocker-triage.md` (its counts change every compiler push, so none are copied here). The structural pieces in the table above come first.
 
 ## Ordering rule (START §4 points here)
 Do the current milestone's finish line first. Within it: structural pieces before card-by-card work, then block frequency, with deck cards breaking ties. Milestone 2 may run beside 3 only if it has its own builder. Every ruling names the roadmap item it advances; one that advances none states why (a bug, or the user's override, recorded in one line).
