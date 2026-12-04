@@ -16,10 +16,12 @@ Source: the user, in the supervisor chat, 2026-12-04. The bot v1 ruling (`ruling
 - **How it is judged:** the user watches a summary or replay of a few games and says whether it looks like Magic. Machines check legality and the numbers.
 
 ## 2. Turn-capped games
-A draw. Reported separately; counted in neither side's wins. The 60-turn cap stays. Check: if more than 5% of bot v1's games hit the cap, something is wrong with the bot.
+A draw. Reported separately; counted in neither side's wins. Check: if more than 5% of bot v1's games hit the cap, something is wrong with the bot.
+
+**The cap is 60 turns per player (user, 2026-12-04, correcting the reviewer's slice 1 cap).** The engine counts every player's turn, so Play slice 1's `--max-turns 60` stopped a four-player game after 15 turns per seat. Rule for Play's next slice: the CLI takes turns per seat (`--max-turns-per-seat 60`, default 60) and the runner stops once the engine's turn number passes 60 × seats (240 for four players). The step and log caps exist only to catch loops, so they scale by the same factor (a capped slice 1 game was about 2,770 decisions and 8,140 events over 60 engine turns), and the report says how often each cap fired. The record's `caps` states per-seat turns and the engine-turn limit. The golden files change, with that reason in the commit.
 
 ## 3. The margin (milestone 2's finish line number)
-One bot v1 against three random-1 players, seats rotated, over 1,000 games: bot v1 wins at least 70% (random ≈ 25%), capped games counted as non-wins.
+One bot v1 against three **random-2** players (§6), seats rotated, over 1,000 games: bot v1 wins at least 70% (random ≈ 25%), capped games counted as non-wins.
 
 ## 4. Bot styles (user, 2026-12-04)
 Bot v1 decides by **scoring its options**. Its weights are named dials (e.g. aggression, patience with removal, commander focus, board style, whom to attack) kept in a **profile file, not in code**. Every game record names the profile and the bot version. Bot v1 ships one profile, `default`, built from the play rules in §1. Later styles (aggro, control, voltron, go-wide, combo…) are new profiles; a deck is matched to a style by measuring win rates, not by hand.
@@ -32,3 +34,6 @@ It wins through damage loops, not combat. Its pieces go **first among Vrondiss's
 - **"Best spell"** = highest mana value it can pay; ties broken by a fixed, documented order, so a game is reproducible (Play P3).
 - **"Survives the likely blocks":** computed from `PlayerView`'s derived power, toughness and keywords over the blocks the defenders could make; first version may look only one combat ahead. If that needs the engine to answer "what would this combat do" (a dry run), the ruling asks the engine for it rather than re-implementing combat rules in the bot.
 - **The 70% bar is measured with seats rotated evenly** (250 games per seat) and reported with a 95% confidence range; the bar is met when the measured rate is ≥ 70%. The replay summary for the user is a short text per game (turn, who did what that mattered), produced by the runner from the log.
+
+## 6. A second random player, random-2 (user, 2026-12-04)
+random-1 never wins (Play slice 1: 0 of 1,100 games). It only casts what its floating mana already pays, so it casts about 1.4 spells per game. random-1 stays frozen as it is: it is the fuzz player and the golden/determinism baseline. **random-2** is the yardstick bot v1 is measured against: the same random table, except a cast is a candidate when the seat's pool **plus its untapped mana sources** can pay it. Once it picks such a cast, it activates mana abilities until the pool pays, then casts, with no pass in between. Its choices stay uniformly random. It needs `PlayerView` (untapped sources and what they make), so it is ruled in the bot v1 ruling, after engine 0.3.32.
