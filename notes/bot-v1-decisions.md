@@ -16,7 +16,9 @@ Source: the user, in the supervisor chat, 2026-12-04. The bot v1 ruling (`ruling
 - **How it is judged:** the user watches a summary or replay of a few games and says whether it looks like Magic. Machines check legality and the numbers.
 
 ## 2. Turn-capped games
-A draw. Reported separately; counted in neither side's wins. Check: if more than 5% of bot v1's games hit the cap, something is wrong with the bot.
+A draw. Reported separately; counted in neither side's wins.
+
+**Two tiers (user, 2026-12-04):** the **cap** (60 turns per player, below) only stops runaway games and loops. The **slow-game line is 25 turns per player:** if more than 5% of bot v1's games run past 25 turns per player, something is wrong with the bot. (This replaces the earlier "more than 5% hit the cap" check, which a 60-per-player cap would make too loose.) The summary reports, per game set, the typical game length and the slowest 5%, in turns per player, and the share of games past 25.
 
 **The cap is 60 turns per player (user, 2026-12-04, correcting the reviewer's slice 1 cap).** The engine counts every player's turn, so Play slice 1's `--max-turns 60` stopped a four-player game after 15 turns per seat. Rule for Play's next slice: the CLI takes turns per seat (`--max-turns-per-seat 60`, default 60) and the runner stops once the engine's turn number passes 60 × seats (240 for four players). The step and log caps exist only to catch loops, so they scale by the same factor (a capped slice 1 game was about 2,770 decisions and 8,140 events over 60 engine turns), and the report says how often each cap fired. The record's `caps` states per-seat turns and the engine-turn limit. The golden files change, with that reason in the commit.
 

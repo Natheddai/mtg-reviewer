@@ -22,6 +22,7 @@ Date: 2026-12-04 · **Builder model: no session now.** Commit this file verbatim
 - One log rebuild per game.
 - `HANDOFF.md`: the menace retry keys on the engine's message text.
 - **Turn cap per player (user, 2026-12-04):** `--max-turns-per-seat N` (default 60) replaces `--max-turns`. The game stops once the engine's turn number passes N × seats (240 for four players). Scale the step and log caps by the same factor and report how often each fired. `caps` in the record states the per-seat turns and the engine-turn limit. Regenerate the golden files, giving this reason in the commit message.
+- **Game length in the summary (user, 2026-12-04):** `summary.json` gains, in turns per player (the engine's turn number divided by the seats, rounded up), the median and the 95th percentile game length, and the count of games past **25 turns per player** (the slow-game line; bot v1's check is that fewer than 5% pass it). Records are unchanged (they already carry `turns`). The CI determinism runs may keep a short cap of their own (pass `--max-turns-per-seat`), since they only compare bytes.
 - random-1 stays as it is (version `1.0.0`). The user has decided on a second random player, random-2, as bot v1's yardstick; it gets its own ruling once engine 0.3.32 is pinned.
 
 ## Findings sent on
