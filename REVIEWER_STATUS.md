@@ -9,7 +9,7 @@ Updated 2026-12-04 (audit before the Second Opinion's check). Milestone 1 is don
 ## Heads and open rulings
 | Repo | Head reviewed | Open ruling (sent, not yet done) | Model |
 |---|---|---|---|
-| Engine | `f6653ff` (step 1 `docs/PLAYER_API.md`, approved) | `ENGINE-2026-12-04-f6653ff.md`: go for step 2 with additions (`Affordable` + `ManaPlan`, `CardFacts`, combat on the view, face-down obligation, `LogToJson` `\n`). **Hold until the Second Opinion has checked `PLAYER_API.md`** | Opus |
+| Engine | `f6653ff` (step 1 `docs/PLAYER_API.md`, approved) | `ENGINE-2026-12-04-f6653ff.md`: go for step 2 with additions, amended after the Second Opinion's check (`mtg-management` `8d72f20`, all six points verified and adopted): `PlayerSeat` handle, generic rejections for hidden ids, `Affordable` + `ManaPlan` over both mana-ability kinds ({T}-only plans) and affordable activations, `CardFacts` limited to known cards, combat on the view, face-down obligation, `LogToJson` `\n`. Ready to relay | Opus |
 | Compiler | `ee29b6c` (code `03b91df`, triage of all four decks: 226 unsupported) | `COMPILER-2026-12-04-03b91df.md`: build the two free wins (Sky-Blessed, Sunblade Samurai), bring the `multi-effect`/`tap-untap` labels in line | Sonnet |
 | Play | `0b0f036` (code `a0f7d63`, play 0.1.0): slice 1 approved | `PLAY-2026-12-04-slice1-review.md`: three small fixes, folded into the 0.3.32 re-pin slice (no session until then) | — |
 
