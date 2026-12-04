@@ -21,6 +21,12 @@ A draw. Reported separately; counted in neither side's wins. The 60-turn cap sta
 ## 3. The margin (milestone 2's finish line number)
 One bot v1 against three random-1 players, seats rotated, over 1,000 games: bot v1 wins at least 70% (random ≈ 25%), capped games counted as non-wins.
 
+## 4. Bot styles (user, 2026-12-04)
+Bot v1 decides by **scoring its options**. Its weights are named dials (e.g. aggression, patience with removal, commander focus, board style, whom to attack) kept in a **profile file, not in code**. Every game record names the profile and the bot version. Bot v1 ships one profile, `default`, built from the play rules in §1. Later styles (aggro, control, voltron, go-wide, combo…) are new profiles; a deck is matched to a style by measuring win rates, not by hand.
+
+## 5. Vrondiss is a combo deck (user, 2026-12-04)
+It wins through damage loops, not combat. Its pieces go **first among Vrondiss's cards in milestone 3**: Scourge of Valkas, Dragon Tempest, Wrathful Red Dragon, and indestructibility for Vrondiss (Mithril Coat, Heroic Intervention, Withstand Death). A combo profile follows once the pieces work. Note for the engine: a long optional loop of triggers must run efficiently and end the game cleanly when players die.
+
 ## Reviewer's defaults, applied unless the user says otherwise
 - **Mulligan below 7:** the rule above is for 7 cards. At 6, keep with 2-4 lands; at 5 or fewer, always keep (so a bot never mulligans to nothing).
 - **"Best spell"** = highest mana value it can pay; ties broken by a fixed, documented order, so a game is reproducible (Play P3).

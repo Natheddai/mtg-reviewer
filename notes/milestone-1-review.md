@@ -1,6 +1,6 @@
 # Milestone 1 review: Commander basics and the four commanders
 
-Reviewer: Claude Opus 5.5 · 2026-12-04 · **approved by the user 2026-12-04**; milestone 2 started beside milestone 3 the same day. Replaced by milestone 2's review when that closes; not a running log.
+2026-12-04 · **approved by the user 2026-12-04**; milestone 2 started beside milestone 3 the same day. Replaced by milestone 2's review when that closes; not a running log.
 
 **In plain terms:** the first finish line has passed on machine numbers. Your four commanders (Dáin, Frodo, Konda, Vrondiss) each play as written in the engine and in the compiler, and a four-player Commander game from your four decklists runs in CI. What the game does not yet show is *good play*: with random players the commanders are almost never cast. That is what milestone 2 (the bot) is for. What I need from you: approve this review, and choose what starts next (last section).
 
@@ -23,7 +23,7 @@ The three commanders' own abilities also have end-to-end scenario tests built fr
 - Of each 100-card deck, 60–64 cards are stand-in basics. The test is plumbing: do the compiler's cards and the engine's rules hold together for a whole game. It says nothing about the decks' strength.
 
 ## What comes next (the roadmap's order, with my proposal)
-Milestone 3 ("your decks play") has 174 distinct non-basic deck cards still unsupported (compiler triage on `cb453d1`; the four lists share some cards). By the ordering rule (structural pieces first, then block frequency, deck cards breaking ties) my proposed order for the engine:
+Milestone 3 ("your decks play") has 226 distinct non-basic deck cards still unsupported across all four decks (174 across Dáin, Frodo and Vrondiss, the three the compiler's triage covered at `cb453d1`; the lists share some cards). By the ordering rule (structural pieces first, then block frequency, deck cards breaking ties) my proposed order for the engine:
 1. **Multi-type cards** (Artifact Land, Artifact Creature): structural, about 1,600 Commander-legal cards, and Ancient Den is in two of your decks.
 2. **New trigger events** (cast, becomes tapped, becomes target, dealt damage…): blocks 25 deck cards, the biggest single gap. Then **computed amounts** still missing (X, "this way", "that much": 22 cards) and **keywords** (shroud, unblockable, protection, 19 cards).
 3. Cheap ones in between: entry effects beyond "unless you control" (6 cards, all unblocked by that one gap) and attach/token as a triggered effect.
