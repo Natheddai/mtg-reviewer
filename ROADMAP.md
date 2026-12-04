@@ -11,7 +11,7 @@ Source: Second Opinion proposal `Natheddai/mtg-management` `proposals/2026-11-28
 |---:|---|---|---|
 | 1 | **Commander basics** (CR 903) and **the four commanders** | Dáin, Frodo, Vrondiss and Konda are each fully supported · a 4-player game runs from the four decklists, with every still-unsupported card replaced by a basic land of its commander's colours · the 903 tests pass in CI | Command zone done (0.3.23 `04ed6c9`, 0.3.24 `5f7cf77`); computed amounts done (0.3.25 `8c02061`). What's left: the list below. Re-decided by the user 2026-11-29 (replaces the R-9 reading of the same day) |
 | 2 | **Bot v1 + headless game runner.** The bot answers the engine's existing decision requests with legal, sensible choices; the runner plays N seeded 4-player games and writes one record per game from the log | 1,000 seeded 4-player games finish with no stall or crash, and every replay matches · bot v1 beats the random agent (the fuzz agent) by a margin set as a number in milestone 2's first ruling · games/sec is reported in CI (closes R-1) | Not started. Its own builder; starts when the user chooses (see the last section) |
-| 3 | **Your decks play** | Deck lines **Dain 79/79, Frodo 76/76, Vrondiss 77/77, Slow Samurai (Konda) 70/70 non-basic** (current numbers: `REVIEWER_STATUS.md` Coverage) · seeded 4-player games with the four decks run to the end with nothing unsupported, in CI | See Status Coverage |
+| 3 | **Your decks play** | Deck lines **Dain 79/79, Frodo 76/76, Vrondiss 77/77, Slow Samurai (Konda) 73/73 non-basic** (27 Plains; corrected 2026-12-04 from 70, the deck file has 73 distinct non-basic names) (current numbers: `REVIEWER_STATUS.md` Coverage) · seeded 4-player games with the four decks run to the end with nothing unsupported, in CI | See Status Coverage |
 | 4 | **Play against bots (target).** A human seat and an interface. **The app must run on Windows** (user, 2026-11-29); desktop app or browser is decided at the start of this milestone | You play a full 4-player game to the end against three bots piloting your decks | Not started |
 
 ## What's left of milestone 1 (the one ordered list; Status points here)
@@ -21,10 +21,10 @@ Each commander → what it still needs. Engine slices in this order, and the com
 3. **Vrondiss** ("Enrage — whenever Vrondiss is dealt damage, you may create a 5/4 red and green Dragon Spirit token with 'When this token deals damage, sacrifice it'"; "whenever you roll one or more dice, you may have Vrondiss deal 1 damage to itself"):
    - engine slice 2: the "is dealt damage" trigger;
    - slice 3: "you may", `createToken` in a trigger with colours (R-2), and a token that has its own triggered ability ("deals damage"): **engine done** (0.3.27, 0.3.29);
-   - slice 5: dice, and "roll one or more dice" as a trigger: ruled (`ENGINE-2026-12-03-348cdd9.md`).
+   - slice 5: dice, and "roll one or more dice" as a trigger: **engine done** (0.3.30, `aeb63a9`; the full chain is tested). Compiler: ruled (`COMPILER-2026-12-04-ee377f7.md`).
 4. **Frodo** ("Whenever Frodo enters or attacks, you may attach target Equipment you control with mana value 2 or 3 to Frodo"; "During your turn, prevent all damage that would be dealt to Frodo"):
    - slices 2–3: one ability with two trigger events, and attach as a trigger effect with a target selected by mana value: **engine done** (0.3.26, 0.3.28; "you may" 0.3.29);
-   - slice 4: a prevention effect that applies only during your turn (615): walkthrough ruled with slice 5.
+   - slice 4: a prevention effect that applies only during your turn (615): walkthrough approved with changes; build ruled (`ENGINE-2026-12-04-767b7d2.md`, 0.3.31, with 615.10 for every static prevention).
 5. **The four-deck game**, slice 6:
    - the compiler publishes the four decks' compiled cards, plus the list of cards still unsupported, through `relay/`;
    - the engine runs a seeded 4-player game from them in CI, with every unsupported card a basic land of its commander's colours (for a two-colour commander, the two basics alternate in decklist order);

@@ -1,1 +1,0 @@
-engine dist/engine-checkcard-0.3.27/ at 56523e8 (built from the code of 03ec5f9; engine 0.3.27, DSL v0.20), copied byte-for-byte; reviewer checked SHA256SUMS and the code tree (56523e8 = 03ec5f9 + dist/ + HANDOFF.md)
