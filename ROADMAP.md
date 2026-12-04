@@ -24,9 +24,9 @@ Each commander → what it still needs. Engine slices in this order, and the com
    - slice 5: dice, and "roll one or more dice" as a trigger: **engine done** (0.3.30, `aeb63a9`; the full chain is tested). Compiler: **done** (`5cbb358`): **Vrondiss is fully supported**.
 4. **Frodo** ("Whenever Frodo enters or attacks, you may attach target Equipment you control with mana value 2 or 3 to Frodo"; "During your turn, prevent all damage that would be dealt to Frodo"):
    - slices 2–3: one ability with two trigger events, and attach as a trigger effect with a target selected by mana value: **engine done** (0.3.26, 0.3.28; "you may" 0.3.29);
-   - slice 4: a prevention effect that applies only during your turn (615): walkthrough approved with changes; build ruled (`ENGINE-2026-12-04-767b7d2.md`, 0.3.31, with 615.10 for every static prevention).
+   - slice 4: a prevention effect that applies only during your turn (615): **engine done** (0.3.31, `b5ef9a4`; 615.10 for every static prevention). Compiler: ruled (`COMPILER-2026-12-04-6d18ab9.md`: re-pin 0.3.31, the line, republish).
 5. **The four-deck game**, slice 6:
-   - the compiler publishes the four decks' compiled cards, plus the list of cards still unsupported, through `relay/` (ruled: `COMPILER-2026-12-04-d3a955c.md`);
+   - the compiler publishes the four decks' compiled cards, plus the list of cards still unsupported, through `relay/`: **done** (`6d18ab9`, 0.3.30 pin, relayed); republished after the 0.3.31 re-pin (`COMPILER-2026-12-04-6d18ab9.md`);
    - the engine runs a seeded 4-player game from them in CI, with every unsupported card a basic land of its commander's colours (for a two-colour commander, the two basics alternate in decklist order);
    - this is also the first piece of R-5(b).
 
