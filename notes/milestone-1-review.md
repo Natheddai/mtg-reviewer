@@ -1,6 +1,6 @@
 # Milestone 1 review: Commander basics and the four commanders
 
-Reviewer: Claude Opus 5.5 · 2026-12-04 · for the user's approval (the Second Opinion checks it, per `ROADMAP.md` "Reviews"). Replaced by milestone 2's review when that closes; not a running log.
+Reviewer: Claude Opus 5.5 · 2026-12-04 · **approved by the user 2026-12-04**; milestone 2 started beside milestone 3 the same day. Replaced by milestone 2's review when that closes; not a running log.
 
 **In plain terms:** the first finish line has passed on machine numbers. Your four commanders (Dáin, Frodo, Konda, Vrondiss) each play as written in the engine and in the compiler, and a four-player Commander game from your four decklists runs in CI. What the game does not yet show is *good play*: with random players the commanders are almost never cast. That is what milestone 2 (the bot) is for. What I need from you: approve this review, and choose what starts next (last section).
 
