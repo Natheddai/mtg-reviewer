@@ -1,0 +1,1 @@
+compiler output/decks/ at 6d18ab9 (compiler 0.3.30, engine pin 0.3.30, DSL v0.23; Frodo's commander line still unsupported, so a republish follows the 0.3.31 re-pin): the five files byte-for-byte; reviewer checked SHA256SUMS and re-ran tools/publish_decks.py (git diff empty). Adventure cards: match a list line to its card by the part of the name before ' // '.
