@@ -6,6 +6,8 @@
 
 Updated 2026-12-05 (human-seat interface decided and moved forward). Milestone 1 is done and approved by the user. Milestone 2 (bot v1 + headless runner, builder Play, repo `mtg-play`: runner, records, random-1 and random-2 done in slices 1–3) runs beside milestone 3. Builders work on branches and open pull requests; the user merges after the review verdict. Bot v1's build waits for the engine's combat preview (user, 2026-12-05), which is the next engine slice after multi-type step 2. **Interface (user, 2026-12-05):** no text console; a simple graphical interface on Windows by the end of milestone 3, built by Play in slices alongside milestone 3 whenever bot v1 isn't ready to build. Form ruled: a local browser page served by a .NET program on `127.0.0.1` (`PLAY-2026-12-05-human-seat-interface.md`; a WPF app can't be built in the builders' Linux containers under P7, checked).
 
+**Branch protection is emulated, not enforced by GitHub (2026-12-05).** The four repos are private on a free plan, so GitHub can't protect `main`. Each repo has `.claude/settings.json` deny rules (push to `main`, force-push, branch delete, `git reset --hard origin/main`; they bind only sessions that load that file, and a command spelled another way gets past them) and a CI check `main-guard` / `merged-via-pr` that goes red on any push to `main` that isn't a merged pull request's merge commit; each repo's normal test jobs run on the same push. The check is strict here too: the reviewer works through pull requests (direct reviewer writes not adopted). A red `merged-via-pr` on `main` is a finding to report to the user.
+
 ## Heads and open rulings
 | Repo | Head reviewed | Open ruling (sent, not yet done) | Model |
 |---|---|---|---|
