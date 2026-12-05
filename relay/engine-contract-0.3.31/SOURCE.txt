@@ -1,1 +1,0 @@
-engine contract/ at eb69afd (engine 0.3.31, DSL v0.24; contract last changed in b5ef9a4): the complete contract/ tree, every file at the same path, copied byte-for-byte with git archive; capabilities-0.3.31.json = contract/capabilities.json. A compiler re-pins from this folder alone.
