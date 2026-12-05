@@ -25,7 +25,7 @@ Updated 2026-12-05 (Second Opinion audit fixes). Milestone 1 is done and approve
 5. **Milestone-3 engine order** after the combat preview: R-7, protection, Auras, amounts (`ENGINE-2026-12-05-dc1d3cf.md`); Vrondiss combo pieces first among its cards. Re-set it from all four decks when the compiler's Slow Samurai triage is in.
 6. Play's `CLAUDE.md` moved to branch + PR in bot v1 step 1 (byte-identical to `rulings/play/CLAUDE.start.md`, checked); on `main` once PR 1 merges.
 
-**Reviewer tooling:** `notes/reviewer-tooling.md` (.NET install, offline restore, checker spot-checks, sweeps, ablations).
+**Reviewer tooling:** `notes/reviewer-tooling.md` (.NET install, offline restore, checker spot-checks, sweeps, ablations); official card rulings offline: `tools/card_rulings.py` over `relay/rulings/`, Scryfall bulk 2026-11-13, added 2026-12-05).
 
 **R-7 (user, 2026-11-26):** mana abilities during casting (601.2g–h): walkthrough first; schedule when a deck card needs it. Detail: `notes/parked-r6-r7-r8.md`.
 
