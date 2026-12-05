@@ -1,8 +1,8 @@
 # Play ruling — slice 1 review: approved, with three small fixes for the next slice
 
-Date: 2026-12-04 · **Builder model: no session now.** Commit this file verbatim as the first commit of your next slice (the 0.3.32 re-pin) and fold the fixes into it. Roadmap: **milestone 2**, closing its first slice and **R-1** (games/sec).
+Date: 2026-12-04 · **Builder model: Sonnet** (small runner and adapter changes; no new design). Fresh chat. **This is slice 2, to do now** (play 0.1.1): commit this file verbatim as its first commit, make the fixes below, push, report, stop. It does not wait for engine 0.3.32; the re-pin is the slice after. Roadmap: **milestone 2**, closing its first slice and **R-1** (games/sec).
 
-**In plain terms:** slice 1 does what was ruled. 1,000 games on Windows and Linux give byte-identical records, every game replays from its log, and no illegal move was made. The random player is far too weak to ever win, which is the table as ruled; how to fix that is the user's choice and goes in the bot v1 ruling, not here. Nothing is needed from the user for this file.
+**In plain terms:** slice 1 does what was ruled. 1,000 games on Windows and Linux give byte-identical records, every game replays from its log, and no illegal move was made. The random player is far too weak to ever win, which is the table as ruled; the user has decided to add a second random player later (random-2, with the bot v1 ruling). This slice makes the small fixes and the user's new game-length rules (a cap of 60 turns per player, and a report of how long games run). It costs one Sonnet session. Nothing is needed from the user except relaying this file.
 
 ## Evidence checked
 - Heads: code `a0f7d63`, docs `0b0f036`. CI `ci` run 47420081373 on `0b0f036`: `docs-lint`, `build-test-run` (ubuntu, windows), `cross-os` all success. `long-run` run 47417780294 on `a0f7d63`: both OSes and `cross-os` success. Run IDs, heads and numbers match the report.
@@ -17,13 +17,16 @@ Date: 2026-12-04 · **Builder model: no session now.** Commit this file verbatim
 6. **SearchLibrary and copy-target clamps: approved.** Finding fewer than asked is legal in a hidden-zone search. A copy can take no more targets than are offered.
 7. CRLF normalisation for `logDigest` and agent version `1.0.0`: approved. The engine has been asked to write `\n` always; when the pinned engine does, keep the normalisation (it costs nothing and guards older logs).
 
-## Fixes to fold into the next slice
-- `HasKeyword` without `GrantedKeywords`; then keywords and ward from `PlayerView` once 0.3.32 is pinned.
+## This slice (play 0.1.1)
+- `HasKeyword` without `GrantedKeywords` (keywords and ward from `PlayerView` come with the 0.3.32 re-pin). This changes random-1's behaviour only in cases the four decks never reach, but by the Start doc's rule bump it to **`1.0.1`**.
 - One log rebuild per game.
 - `HANDOFF.md`: the menace retry keys on the engine's message text.
-- **Turn cap per player (user, 2026-12-04):** `--max-turns-per-seat N` (default 60) replaces `--max-turns`. The game stops once the engine's turn number passes N × seats (240 for four players). Scale the step and log caps by the same factor and report how often each fired. `caps` in the record states the per-seat turns and the engine-turn limit. Regenerate the golden files, giving this reason in the commit message.
+- **Turn cap per player (user, 2026-12-04):** `--max-turns-per-seat N` (default 60) replaces `--max-turns`. The game stops once the engine's turn number passes N × seats (240 for four players). Scale the step and log caps by the same factor and report how often each fired. `caps` in the record states the per-seat turns and the engine-turn limit. That changes the record's shape, so it becomes **`play-record/2`** (update `docs/RECORD.md`). Regenerate the golden files, giving this reason in the commit message.
 - **Game length in the summary (user, 2026-12-04):** `summary.json` gains, in turns per player (the engine's turn number divided by the seats, rounded up), the median and the 95th percentile game length, and the count of games past **25 turns per player** (the slow-game line; bot v1's check is that fewer than 5% pass it). Records are unchanged (they already carry `turns`). The CI determinism runs may keep a short cap of their own (pass `--max-turns-per-seat`), since they only compare bytes.
-- random-1 stays as it is (version `1.0.0`). The user has decided on a second random player, random-2, as bot v1's yardstick; it gets its own ruling once engine 0.3.32 is pinned.
+- The user has decided on a second random player, random-2, as bot v1's yardstick; it gets its own ruling once engine 0.3.32 is pinned. Don't start it here.
+
+## Report
+The usual template with the CI link line (both systems and `cross-os`), the 100-game CI run's `endedBy` counts, the new game-length lines from the summary, and a 1,000-game `long-run` at the new cap with games per second and how often each cap fired.
 
 ## Findings sent on
 - Finding 1 (random-1 never wins) → the user, with options; it decides the bot v1 ruling.
