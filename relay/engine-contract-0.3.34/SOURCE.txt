@@ -1,1 +1,0 @@
-engine contract/ at deb93ed (git archive deb93ed contract; the merge of engine PR 9, tree equal to its reviewed head 9907b3c; engine 0.3.34, Card DSL 0.24, schema unchanged), capabilities.json renamed capabilities-0.3.34.json; SHA256SUMS written by the reviewer
