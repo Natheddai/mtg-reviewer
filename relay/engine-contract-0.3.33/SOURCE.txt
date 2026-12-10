@@ -1,1 +1,0 @@
-engine contract/ at 4cefca4 (git archive 4cefca4 contract; engine 0.3.33, Card DSL 0.24; contract/ unchanged on main through 983853a), capabilities.json renamed capabilities-0.3.33.json; SHA256SUMS written by the reviewer
