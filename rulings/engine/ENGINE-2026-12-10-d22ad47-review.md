@@ -1,0 +1,29 @@
+# Engine review — PR 10 (`d22ad47`): 0.3.35, card pool (triggered attach to a chosen creature; spell pump/keyword on target creature) — **approved**
+
+Date: 2026-12-10 · Reviewer model: Opus · Builder model ruled: Opus (built on Opus) · Ruling built: `ENGINE-2026-12-10-deb93ed-card-pool.md` · Roadmap: milestone 3, Vrondiss's indestructibility pieces first (user 2026-12-04), the user's 2026-12-10 card-pool ask.
+
+**In plain terms:** approved and merged. Equipment that says "when this enters, attach it to target creature you control" now works (Maul of the Skyclaves, Mithril Coat only onto a legendary creature, and the shape Forebear's Blade uses), as do "target creature gets +3/+3 until end of turn" and "target creature gains indestructible until end of turn" (Withstand Death). If the target is gone when the trigger resolves, the Equipment stays on the battlefield unattached, as Wizards' rulings say. The cards count for your decks only after the compiler moves to this engine version (its ruling is written). Nothing is needed from you.
+
+## What was checked (T1; no layer, replacement, pause or decision-type change)
+- **Commits:** `f243a08` rulings (card-pool as first drafted, and `9907b3c-review`) · `35bf339` code, tests, contract · `421e3e5` grid pins, docs, and the ruling **as merged** (reviewer PR 27 amended it after `f243a08`; both ruling files on the head equal reviewer `main` byte for byte) · `2c3e612` `dist/` (no code change against `421e3e5`) · `d22ad47` report + HANDOFF.
+- **Code read:** `Engine.cs` (the `AttachSourceTo` resolution through the one attach writer `ResolveAttach`, I20; supertypes in the trigger-target view, I21; the `Pump` spell case: one resolution-created layer-7c `modifyPT` effect, affected set locked at resolution, until end of turn), `Cards.cs`, the loader/manifest tables, `AttachToTargetTests.cs` (7 tests, each ending in `ValidateState` + replay).
+- **Rules (vendored CR 2026-11-06):** 301.5b ("Spells and other abilities may also attach an Equipment to a creature… the Equipment doesn't move"), 301.5c (an Equipment that is a creature doesn't move: tested), 603.3d (no legal target: removed; one: auto-chosen, as the existing path does and as the ruling asked the builder to state), 608.2b (target gone: the Maul stays unattached; a pump with no legal target fizzles: tested), 611.2c, 613.4c, 514.2 (gone at cleanup: tested), 701.3a–c, 702.11b (hexproof opponent's creature not a legal target: tested). Wizards card rulings (level 2, `relay/rulings/`): Mithril Coat and Maul of the Skyclaves 2023-06-16 / 2020-09-25, Forebear's Blade 2018-04-27, all matched by the behaviour above.
+- **Reviewer ablation:** the pump spell's 608.2b path. Removing only the case's own legality loop, or only the general "every target illegal" check, still passes: they back each other up. Removing both → `Test_AT_Growth_PumpUntilEndOfTurn_AndFizzle` fails "expected <Fizzle> actual <None> 608.2b: no legal target, no resolution"; restored → 7/7 `Test_AT_` pass. The builder's two ablations (`IgnoreSupertypes`, `NoResolutionRecheck`) are shown failing in the report.
+- **Generality:** both shapes are general (any triggered self-attach to a chosen creature of `triggerTarget`'s shape; any fixed-integer pump or keyword on a target creature). No card-shaped special case. Group pumps (Heroic Intervention) stay queued, as ruled.
+- **Contract:** `capabilities` changes only as the report says (engine stamp; `spellTriples` +2; `spell` effects + `pump`; `triggerTarget.fields` + `supertypes`; new `triggerTarget.implementsAlso`); DSL stays 0.24; `COMPILER_README.md` documents both. Pre-0.6 loader files reject the two new triples by name (the same as G1 did): accepted, v0.6 is the compiler's only path.
+- **`dist/`:** both `SHA256SUMS` check (README included); `MtgEngine.dll` identical in both folders. No second publish compared (stated in the report); accepted, since 0.3.34's publish reproduced byte for byte on the same SDK.
+
+## Findings (none blocks)
+- **G1** Forebear's Blade's shape ("whenever equipped creature dies, attach … to target creature you control") passes `check-card` but has no scenario test. Its two halves are each tested (the host-dies watcher with last-known information: `AeEquipmentTests` E8 and `WatcherTests`; the self-attach resolution: this slice), not the two together. Owed: one scenario test in the next engine slice (the combat preview build, with F1–F4 of `ENGINE-2026-12-10-9907b3c-review.md`).
+- **G2** Fuzz digest unchanged (the fuzz pool has none of the new shapes). Noted; the decks' games will exercise them once the compiler re-pins.
+
+## CI on `d22ad47`
+`ci` success on both runs (push 48633889476, pull_request 48633923401), `docs-lint` success on both (48633889489, 48633923488); check-runs `test` 149464983183 / 149464860864, `lint` 149464979594 / 149464861067; nothing failed.
+
+## Merge and next
+**Merged by this review thread** as `26360b0` (merge commit, guarded on head `d22ad47`; tree equal), after the review above and green CI, under the standing merge rule; this file reached `main` just after. Relayed `engine-player-0.3.35`, `engine-checkcard-0.3.35`, `engine-contract-0.3.35` from `26360b0`. Next: the compiler re-pin straight to 0.3.35 (`COMPILER-2026-12-10-26360b0-repin-0.3.35.md`), then the combat preview build.
+
+## Magic scenarios to check (from the report, confirmed by the tests)
+1. Maul of the Skyclaves enters while you control two creatures: you choose one, and it's attached at once (no equip cost, any time). One creature: it goes there without asking. None: it stays unattached.
+2. Its target is sacrificed while the trigger is on the stack: the Maul stays on the battlefield unattached.
+3. Withstand Death on your creature, then Murder on it: it survives; after the turn it is no longer indestructible. An opponent's hexproof creature can't be targeted.
