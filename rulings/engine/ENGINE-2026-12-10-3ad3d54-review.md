@@ -11,7 +11,7 @@ Commits: `a7b8ebf` code + tests, `159c725` `HANDOFF.md`, `3ad3d54` report. Tier 
 - **Tests:** `Test_103_8a_TwoPlayer_FirstPlayerSkipsFirstDraw` (hand and library unchanged on turn 1) and `Test_103_8c_FourPlayer_NoPlayerSkipsFirstDraw` (player 0 draws one); both call `FuzzTests.ValidateState` and assert replay-from-log equality. Ablation (report): the 4-player test fails with the fix undone (`expected <32> actual <33>`); read against the test's assertion, consistent. Not re-run here (CI is the suite evidence).
 - **Moved seeded tests:** `Test_CA_Dain_EachOpponentTakesTheDwarfCount` seed 9101 → 9111 (a 3-player setup that fetches Dain from the library; the extra draw put him in hand). Setup-only; the test still asserts the same outcome. `LeaveForced` gains a forced `AbilityManaPaymentRequest` setup (forest, mountain, `zorvax_harp`, which exists in `BCards`): random games had reached that kind only once before, so the forced setup is a firmer guarantee than before. Accepted.
 - **Contract:** no version cut, capabilities unchanged, no decision ID used (D67 stays for the combat preview). Right: behaviour changed but no schema or vocabulary change (I13).
-- **CI on `3ad3d54`:** see the line below.
+- **CI on `3ad3d54`:** `test` success twice (runs 148951431901, 148951370032), `lint` success twice; nothing failed. `a7b8ebf` and `159c725` have no check-runs (batched push).
 
 ### Findings
 None blocking. Note for Play: 3+ player game logs change from turn 1 (one more `draw`); Play's pinned digests and records of 4-player games change at its next engine re-pin, and the first-turn card count in its 2026-12-10 playtest (seed 0) was one short for player 0.
