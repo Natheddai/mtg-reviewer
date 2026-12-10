@@ -1,1 +1,0 @@
-engine contract/ at 22062bd (git archive 22062bd contract; engine 0.3.32), capabilities.json renamed capabilities-0.3.32.json; SHA256SUMS written by the reviewer
