@@ -1,8 +1,10 @@
-# Play verdict — PR 4 (`44e7eb0`, code `fe430f5`, play 0.1.4): move to .NET 10 LTS: **approved**
+# Play verdict — PR 4 (`21013f7`, code `e8f3e29`, play 0.1.4): move to .NET 10 LTS: **approved**
 
 Date: 2026-12-05 · No ruling was sent for this slice: it carries out the user's decision (2026-12-05) to leave .NET 8 (end of life) for .NET 10 LTS, not 11. Roadmap: housekeeping beside milestone 2/4 (the Windows page must keep running, ROADMAP milestone 4).
 
 **In plain terms:** every Play project now builds for .NET 10, CI tests it on Windows and Linux and it is green, and the games it plays are byte-for-byte the same as before. To run the Windows page you now install "ASP.NET Core Runtime 10.0" (x64) instead of the .NET 8 one; the copy in the project's "Click here" folder is still the old .NET 8 build until it is replaced from the new CI artifact after merge.
+
+**History rewrite (found 2026-12-10):** mtg-play's history was rewritten after this review began, so every SHA changed with identical trees: reviewed `44e7eb0` = now `21013f7` (head), `fe430f5` = `e8f3e29`, PR 3 head `2967392` = `d5b2163` (`git rev-parse <old>^{tree} <new>^{tree}` equal for each pair). CI re-ran on `21013f7`: `build-test-run` Windows and Linux, `cross-os`, `docs-lint` all success (12 of 12 check-runs). The evidence below names the original SHAs.
 
 ## Verdict on mtg-play PR 4 (base `claude/project-thread-fb1mrn` = PR 3 head `2967392`)
 Commits: `fe430f5` the move (parent `2967392`, so cleanly stacked on PR 3), `44e7eb0` report + `HANDOFF.md`.
