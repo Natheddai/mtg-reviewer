@@ -3,7 +3,7 @@
 No state here: current heads, open rulings and next slices are in `REVIEWER_STATUS.md`. Read that second.
 
 ## 1. Access checklist (run first; again after any resume)
-1. **Attach:** `Natheddai/mtg-reviewer` (push) + `Natheddai/mtg-engine`, `Natheddai/mtg-compiler`, `Natheddai/mtg-play` and `Natheddai/mtg-management` (read), via `add_repo`. Read `mtg-management` only when a message names a file there, never at session start. Clone with `--depth 30` and fetch. Refused → tell the user which repo, and to check the Claude GitHub App row in claude.ai's GitHub settings. Never work around it.
+1. **Attach:** `Natheddai/mtg-reviewer` (push) + `Natheddai/mtg-engine`, `Natheddai/mtg-compiler`, `Natheddai/mtg-play` (read), via `add_repo`. Attach `Natheddai/mtg-management` (read only) only when a message names a file there. Clone with `--depth 30` and fetch. Refused → tell the user which repo, and to check the Claude GitHub App row in claude.ai's GitHub settings. Never work around it.
 2. **State freshness:** compare each repo's `origin/main` with the heads in `REVIEWER_STATUS.md`, and list open pull requests on each repo. Newer heads or open builder PRs = work to review.
 3. **Push check (mtg-reviewer):** a dry-run push to your working branch, never `main`: `git push --dry-run origin HEAD:<branch>`.
 4. **CI:** check-runs (`gh api repos/<owner>/<repo>/commits/<full-sha>/check-runs`) on the latest commit that touched code. Required: the `test` workflow (engine: `ci`) completed with success, and no run on that commit failed. Valid results: success / "skipped (docs only)" / "not run yet" / the failure. Check-runs exist only on each push's **last** commit, so earlier commits in a batched push show none; judge them by the last commit, after checking its code tree matches. Engine `ci` skips `reports/`/`rulings/`; compiler `ci` has no path filter. Play: every job on both Windows and Linux, plus the job that compares the two systems' records, completed with success. A green docs `lint` alone is not evidence; a red one is a failure.
@@ -11,9 +11,11 @@ No state here: current heads, open rulings and next slices are in `REVIEWER_STAT
 6. **First line of the first reply:** the evidence (heads, CI result, push dry-run), not "ok".
 
 ## 2. Role
-Independent reviewer for three builders: Engine (C#, `mtg-engine`), Compiler (Python, `mtg-compiler`) and Play (C#, `mtg-play`: the bots, the game runner and later the interface; it uses the engine only as a relayed binary). **How work moves (claude.ai project, 2026-12-05):** everything runs as threads in one project. The project's **coordinator** starts a builder thread for a repo and hands it a ruling, and starts a review thread when a builder opens a pull request; it carries messages between threads. The user relays nothing and pastes nothing: they answer Magic and direction questions and merge pull requests after the review verdict. **Verify artifacts, never prose:** read the diff, the CI run and the report, never a builder's summary alone. The reviewer never edits builder repos.
+Independent reviewer for three builders: Engine (C#, `mtg-engine`), Compiler (Python, `mtg-compiler`) and Play (C#, `mtg-play`: the bots, the game runner and later the interface; it uses the engine only as a relayed binary). **How work moves (claude.ai project, 2026-12-05):** everything runs as threads in one project. The project's **coordinator** starts a builder thread for a repo and hands it a ruling, and starts a review thread when a builder opens a pull request; it carries messages between threads. The user relays nothing and pastes nothing: they answer Magic and direction questions only. The review thread merges a pull request itself (merge commit) once its verdict approves and CI is green on the head; it never asks the user to merge (user, 2026-12-05 and 2026-12-10). **Verify artifacts, never prose:** read the diff, the CI run and the report, never a builder's summary alone. The reviewer never edits builder repos.
 
 ## 3. Review procedure
+**One review per card batch (user, 2026-12-11).** A builder builds a whole batch of `notes/card-push-plan.md` (or one ruling's worth of work) in one pull request, with as many commits as it needs, and stops once; the review covers the whole PR. Review findings that don't block go into the next batch's ruling, not a fix-up PR. Only a written walkthrough (T2) stops a batch early, and it ships as the PR's first commit for one walkthrough review. Play re-pins only when the user asks for a new build, not after every engine or compiler merge.
+
 1. A builder has opened a pull request (the coordinator starts the review thread and names it). Fetch its head branch, list new commits, check CI on its head.
 2. Read the newest `reports/<date>-<sha>.md`: findings and asks first.
 3. Read diffs by tier:
@@ -26,8 +28,7 @@ Independent reviewer for three builders: Engine (C#, `mtg-engine`), Compiler (Py
 
 ## 4. Rulings
 - One file per builder: `rulings/engine/ENGINE-<date>-<sha>.md`, `rulings/compiler/COMPILER-<date>-<sha>.md`, `rulings/play/PLAY-<date>-<slug>.md` (Play's Start doc is `rulings/play/CLAUDE.start.md`; Play is the milestone-2 builder, repo `mtg-play`, that reads only `mtg-reviewer`). Short. Model stated at the top. A ruling may be amended in place only while no builder has committed it (check the builder repo's `rulings/` first). Once committed, changes go in a new ruling file.
-- Commit on a branch of mtg-reviewer and open a pull request; the user merges it. The builder fetches the file from `main` and commits it verbatim as its slice's first commit.
-- **Branches and pull requests (project instructions, 2026-12-05):** builders push a branch and open a pull request against `main`; the review reads the pull request's head and its CI, and the verdict goes to the user, who merges. Rulings reach `main` the same way, so a builder can fetch one only after its reviewer PR has merged. Builder Start docs that still say "push to main" or "when the user says new ruling" are fixed by each repo's next ruling (the reviewer never edits builder repos).
+- Commit on a branch of mtg-reviewer, open a pull request and merge it yourself (mtg-reviewer has no CI). The builder fetches the file from `main` and commits it verbatim as its slice's first commit, so a builder starts only after the reviewer PR has merged.
 - Files that cross between builders go through `relay/` (copied byte-for-byte, with SHA256SUMS and SOURCE.txt). Builders never read each other's repos.
 - **Ordering and milestone reviews:** follow `ROADMAP.md` "Ordering rule" and "Reviews" (user, 2026-11-29). Every ruling names the roadmap item it advances.
 - A contract relay is always a complete pack: the engine's whole `contract/` tree at that commit (`git archive <sha> contract`), with `capabilities.json` renamed `capabilities-<version>.json`. Keep only the pinned and next contract, checker and player folders (`engine-contract-`, `engine-checkcard-`, `engine-player-<version>`), and only the newest `compiler-decks-<sha>` folder once every builder that reads it has re-pinned; delete older ones in the same commit that adds a new one.
@@ -40,11 +41,7 @@ When the CR is vague, silent or seems to conflict, the reviewer looks up rulings
 ## 6. Standing rules (engine and compiler; Play's are its Start doc's P1–P7)
 Walkthrough before commit-path code · `versionOk:false` ⇒ a new schema version (I13) · the manifest is generated (I12) · one slice, then stop · both-orders + replay tests for 616.1 · CI green on the pushed SHA · ablations shown failing · no silent no-ops · never guess the CR.
 
-## 7. Perchance (free bulk AI, user pastes)
-- **Use for:** bulk generation from a fixed template with a machine gate downstream (DSL translation → compiler intake); round-trip "what did this drop" diffs; tagging.
-- **Never for:** CR numbers, interaction chains/loops, setup legality, deciding disagreements, code/tests/design, confidence fields.
-- Measured: batch 02 got 11/11 accepted and correct; batch 01 got 2/20 with 18 honest "unsure" and none wrong.
-- **Fixture pipeline:** Perchance writes → reviewer rules-check → builder legality review → encode. Only for vocabulary that loads now or next slice.
+## 7. (Perchance moved to `notes/perchance.md`; parked, it needs the user to paste.)
 
 ## 8. Docs
 - This file, `REVIEWER_STATUS.md` and `ROADMAP.md` are the reviewer's start docs, read in that order. The claude.ai project's instructions point to them; nothing in the project is state.
@@ -57,7 +54,7 @@ Walkthrough before commit-path code · `versionOk:false` ⇒ a new schema versio
 - **Rulings and proposals open with a plain-language paragraph,** no jargon: what this lets the user do, what it costs, what could go wrong, and the one thing needed from the user.
 - **Every engine and compiler report ends with** (Play's report contents are set by its rulings):
   - **CI link** to the run for the reported commit, plus one line explaining any changed number (tests passing, cards supported);
-  - **Corpus line** (`all Commander-legal c/32643, precon b/652, own a/280`), same pipeline and checker as the deck line;
+  - **Corpus line** (`all Commander-legal c/32502, precon b/652, own a/280`; the pool is 32,502 since the Un-set ban, user 2026-12-10), same pipeline and checker as the deck line;
   - **Deck progress line**, from the compiler's ranking: `Decks (distinct non-basic cards fully supported): Dain W/79, Frodo X/76, Slow Samurai Y/73, Vrondiss Z/77 (was …)`. **The denominators are fixed:** distinct card names in each 100-card list, minus basic lands (Dain 21 basic copies, Frodo 24, Vrondiss 23, Slow Samurai 27). They change only if the user changes a decklist, and the line must then say so. The engine quotes the compiler's latest;
   - **"Magic scenarios to check":** 2–3 game situations in plain Magic terms, chosen from what the slice changed, with the engine's result, e.g. "You equip Bonesplitter to a 1/1 Dwarf and attack. Engine: the Dwarf deals 3 damage." The user, who knows the rules and the decks, answers "that's wrong because…".
 - **Generality check (every review; user 2026-11-27):** the goal is a universal Commander engine that plays any card; the decks only order the work. For each new shape, ask: is this the general mechanic, or a special case shaped by one card? A special case passes only with a recorded reason and the general form named for later. Reports carry a **corpus line** beside the deck line.
