@@ -1,0 +1,1 @@
+engine contract/ at d4d8d32 (git archive d4d8d32 contract; the merge of engine PR 13, tree equal to its reviewed head 8b49347; engine 0.3.38, Card DSL 0.27, schema-diff-v026-v027.json versionOk), capabilities.json renamed capabilities-0.3.38.json; SHA256SUMS written by the reviewer
