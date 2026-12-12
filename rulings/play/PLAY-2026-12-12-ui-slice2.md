@@ -1,0 +1,48 @@
+# Play ruling — interface slice 2 (UI-2): following the game
+
+Date: 2026-12-12 · **Builder model: Opus** (the page's server boundary and what the human seat may see, P2 through HTTP). Fresh thread. Roadmap: **milestone 4** (play against bots), interface slices alongside milestone 3 (`PLAY-2026-12-05-human-seat-interface.md`, "Later slices" item 2).
+
+**In plain terms:** the next screen step. You get a running log beside the board that tells you what happened between your decisions (who cast what, what died, life changes, attacks and blocks), a clear combat panel during combat showing who attacks whom and who blocks what, and graveyards and exile you can open and read card by card. It also closes the one security gap found in step 1: another website open in your browser will no longer be able to send clicks to your game. It costs one Opus session and needs nothing new from the engine. What it doesn't do yet: it can't tell you in advance what a fight will do (that waits for the engine's combat preview), it can't replay a saved game (step UI-3), and your opponents are still the random players (bot v1 isn't built). **Needed from you:** after it's built, play a game and say what feels wrong.
+
+## Why this ruling now (the UI-1 review's condition)
+The UI-1 review (`PLAY-2026-12-05-ui-slice1-review.md`, "Next for Play") said UI-2 "is ruled after the user's Windows try, unless the engine's combat preview is relayed first". The try happened: the user's first human playtest on Windows (2026-12-10, play 0.1.4) led to the auto-pass, target hint, mana-tapping and build-version slices (`PLAY-2026-12-10-autopass-review.md`, `-repin-0.3.34.md`, `-build-version-review.md`; Play O-14, O-15). The combat preview has not been built (engine `PlayerApi` is 1.1.1, no preview). So UI-2 is ruled now and goes before bot v1 step 2.
+
+## 0. Before starting
+1. **Order:** the re-pin `PLAY-2026-12-12-repin-0.3.37.md` (play 0.1.9) merges first; branch this slice from `origin/main` after it. Two Play builders never work at once. If the engine's combat preview is relayed before this slice starts, bot v1 step 2 goes first (the interface plan's queue rule); once started, this slice finishes first.
+2. Commits, in order: `PLAY-2026-12-05-ui-slice1-review.md` verbatim to `rulings/` (still missing there; it carries finding 1), the re-pin's review verbatim if the reviewer wrote one, this ruling verbatim; then the code; then `HANDOFF.md` and the report.
+3. Play version **0.1.10** (the human agent's version is the play version; bots unchanged, so their versions stay).
+4. No walkthrough: the design is written here, no new engine surface is used and the saved record does not change. If the build needs either, stop and ask.
+
+## 1. Close the cross-site gap (UI-1 review finding 1)
+- Reject any request whose `Host` is not `127.0.0.1:<port>` or `localhost:<port>`.
+- Reject any `POST` whose `Origin`, when present, is not one of those two, or whose `Content-Type` is not `application/json`.
+- A rejected request changes nothing in the game and gets a short plain-text error (403 or 415). The page's own calls send `Content-Type: application/json` and keep working.
+- One test per check, each with its ablation shown failing (a foreign `Host` on `GET /api/state`; a foreign `Origin` on `POST /api/answer`; a `text/plain` body on `POST /api/answer`).
+
+## 2. The game log
+- **Built only from the human seat's own views (P2).** The server takes the human seat's `View()` after every engine step of the session (any seat's decision) and writes a line for what changed between two consecutive views: turn and step changes, a spell or ability put on the stack and leaving it, a permanent entering or leaving the battlefield (and to which public zone), a card added to a graveyard or exile, life, poison and commander damage changes, attackers declared and at whom, blockers and what they block, a player losing or leaving. Where a view doesn't say who caused a change, the line says what happened, not who did it. Never a hidden card: nothing that isn't in the view is named (another seat's draw is "Seat 2 drew a card" from its hand size, never what).
+- **It is an approximation, said once on the page** ("built from what you can see; some steps may be grouped"). The engine's seat-filtered event history (Play O-12a, `PLAYER_API.md` §3) stays an engine ask, and the report says what the log can't show without it.
+- **Deterministic:** no clock; the same game gives the same log lines. The log is shown, not saved (saving games is UI-3; `out/human-games.jsonl` is unchanged).
+- On the page: a panel beside the board, newest at the bottom, scrolled to the end as lines arrive, using the page's own card names (click a name to read the card, as on the board).
+
+## 3. Combat, easier to follow
+- Input stays as UI-1 built it (click attacker, then the player; click blocker, then the attacker), from the request's own options.
+- New: during combat steps, a combat panel lists each attacking creature with the player it attacks and the creatures blocking it, from `PermanentView.AttackingPlayer` and `BlockingAttackers` only; the attacked player's area and the attacking creatures are marked on the board. This holds for every seat's attacks, not only yours.
+- **Not in this slice:** any forecast of damage, deaths or life after the fight. The page computes no combat result (P2, "no rules logic in Play"). A forecast waits for the engine's combat preview (engine `PlayerApi` combat preview, reviewer queue) and gets its own slice.
+
+## 4. Graveyards, exile and commander damage
+UI-1 already lists each graveyard (a button per seat), the exile panel and commander damage taken. UI-2: every card listed in a graveyard or exile opens its card text (`CardFacts`) like a card on the board, and each list shows who owns it. If any of this is already there, say so and leave it.
+
+## 5. Not in this slice (and where each goes)
+- **Saving a game and stepping through it again (Play O-14):** UI-3, as the interface plan says. It changes what is saved, a record design item that UI-3 rules with its own walkthrough.
+- **Bot v1 as opponent:** when bot v1 is built (milestone 2); opponents stay random-2.
+- **A "Back" step before a cast (O-15), "start over" (O-13), letters on the mana circles (UI-1 finding 3):** not asked by the user; each waits for the user's ask.
+
+## 6. Tests
+- The non-interference test is extended to the log: swapping hidden library cards leaves every log line byte-for-byte the same, and no hidden id appears in it (with its ablation).
+- One test per log line kind listed in §2 that the pinned decks reach in a scripted game, with the expected line; a kind the decks can't reach is listed as not tested.
+- The page's scripted games (seeds 0–2) still play to the end with `replayOk`, 0 rejections; `human-scripted.jsonl` stays byte-identical across Windows and Linux (`cross-os`).
+- Every new scenario test validates replay from the log (P4).
+
+## 7. Report and the Windows screen
+Starts with `git log -3 --oneline` and `git status --short`. PR link, head SHA, CI line (both systems, every job). Ablations shown failing (one line each). Three screenshots (headless Chromium) under `reports/ui-2/`: the log after a few turns, the combat panel with an attack and a block, an open graveyard with a card's text. What the log can't show without the engine's event history. Then the Windows screen exactly as `PLAY-2026-12-12-repin-0.3.37.md` §4, showing "version 0.1.10 (engine 0.3.37)". Mistakes and failures; engine findings for the reviewer to carry. Then stop for review.
