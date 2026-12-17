@@ -2,7 +2,7 @@
 
 Layout and budgets: START §10.3; CI `state-budget` checks them. Older text: `notes/status-archive.md` (block "2026-12-17 trim" holds this file as it stood at `0fcf1ad`).
 
-**What it's for (user, 2026-11-28):** play a game of Commander against AI bots, and have a bot play the user's decks against other bots to build a dataset that informs upgrades, downgrades and sidegrades (full quote: archive). Milestones: `ROADMAP.md`; every ruling names the item it advances.
+**What it's for (user, 2026-11-28):** play a game of Commander against AI bots, and have a bot play the user's decks against other bots to build a dataset that informs upgrades, downgrades and sidegrades (full quote: archive). Milestones: `ROADMAP.md`; every ruling names the item it advances. Milestone 3 plan (draft, inactive until the user's go): `notes/milestone-3-plan.md`.
 
 **Goal (user, 2026-11-27): a universal Commander rules engine that plays any card, because nothing is hard-coded.** The four decks order the work, never the scope; every mechanic is built as the general rule. Work order: `notes/universal-build-order.md`; the engine's block map is its `docs/BLOCK_MAP.md`. Special cases to generalise when next touched: `eachCreatureOpponentsControl`, `targetArtifactOrCreatureYouControl`, `firstMainPhase` (detail: archive).
 
@@ -24,7 +24,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 | Compiler | PR 13 `cfe9a2f`, batch 3 (`COMPILER-2026-12-17-b447396-review.md`) | engine 0.3.38, DSL 0.27; decks relayed: `relay/compiler-decks-cfe9a2f/` | none; batch 4's compiler half waits for its engine half (milestone 3, after the user's go). Engine findings from PR 13: Mox Jasper activateIf fails the checker smoke run; Sun-Spider extra main phase (`GoToMainFor`) |
 | Play | PR 14 `7866631`, play 0.2.1, bot-v1 1.0.0 (`PLAY-2026-12-17-c4e0168-review.md`: bot step 2b, combat through the preview) | engine 0.3.41, decks `cfe9a2f` | none. Finish line 69.8% (698/1000, 95% 66.9–72.6%) against ≥ 70%: missed by two games; Vrondiss 46%. The user chose one bot slice on the Vrondiss seat before milestone 2 counts (2026-12-17) |
 
-## Next 3 slices <!-- budget 1900 -## Next 3 slices <!-- budget 1900 -->
+## Next 3 slices <!-- budget 1900 -->
 Standing rule: START §10.8 (user, 2026-12-17). Each has a ruling on `main` before a builder is free for it; the list stops at the next milestone's finish, and work stops there for the user.
 1. **Play: bot v1.1, the Vrondiss seat** (Sonnet; `PLAY-2026-12-17-bot-v1-vrondiss.md`; user, 2026-12-17: "Do the Vrondiss slice"). Goal: bot v1 wins ≥ 70% of 1,000 fresh games (judging seeds 5000–5999, run once after the bot is final; practice on 2000–2999) by general play rules. Last slice of milestone 2: **stop there for the user.** Then the user decides milestone 2 and the go for milestone 3 (card batches 4–6). No zip until the user asks.
 
