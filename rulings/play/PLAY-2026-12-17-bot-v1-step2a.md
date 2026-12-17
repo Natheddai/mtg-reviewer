@@ -18,7 +18,7 @@ Date: 2026-12-17 · **Builder model: Sonnet** (START §10.1: Play work is outsid
 - Play's state-budget ruling (`PLAY-2026-12-17-credit-rules.md`) rides along if part B has not done it.
 
 ## 2. Gates and stop
-Suite green on Windows and Linux, `docs-lint` and the state-budget check green, cross-OS records byte-identical with bot v1 in one seat (P3), `rejections == 0` for bot v1 over a 100-game run (P5). Push, keep the one PR open (title says part B + bot v1 step 2a), wait for CI on its head. **Then stop**: no review is asked yet; the reviewer reviews the whole PR after step 2b, unless the user asks to play it sooner.
+Suite green on Windows and Linux, `docs-lint` and the state-budget check green, cross-OS records byte-identical with bot v1 in one seat (P3), `rejections == 0` for bot v1 over a 100-game run (P5). Push, keep the one PR open (title says part B + bot v1 step 2a), wait for CI on its head. **Then stop**: the reviewer reviews this PR (part B + step 2a) as it stands (user, 2026-12-17: "Review after 2a"). Step 2b is a later PR on a fresh branch from `main`.
 
 ## 3. Report
 Starts with `git log -3 --oneline` and `git status --short`. The PR link, head SHA, CI line. Win rate of the 100-game run with a 95% Wilson range, labelled "combat still a stand-in, not the finish line". Games per second. Role-coverage counts. Mistakes and failures. Anything the engine is missing, in the last section.
