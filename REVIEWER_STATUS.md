@@ -10,7 +10,7 @@ Layout and budgets: START §10.3; CI `state-budget` checks them. Older text: `no
 Credit rules: START §10. Week from 2026-12-16 (reset, Wednesday evening, the user's time) to 2026-12-23. Target, in order (drop from the bottom if more than half the credit is gone with less than half done):
 1. Card batch 3, compiler half (Sonnet).
 2. Engine combat preview, PlayerApi 1.5.0 (Opus).
-3. Play part B with bot v1 step 2, one PR (Sonnet).
+3. Play part B with bot v1 step 2a now (user, 2026-12-17: start the next bot), then 2b after item 2; one PR (Sonnet).
 4. Card batch 4, engine half (Opus: damage replacement).
 Midweek usage: (user to report). Week lines:
 - to 2026-12-16: 31 builder PRs merged (engine 12, compiler 9, Play 10, some process only); credit: all of it in under three days (Second Opinion, about $22 per finished slice); deck lines about Dain 16→32, Frodo 14→32, Samurai 15→25, Vrondiss 17→26.
@@ -28,7 +28,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 Order set by the user 2026-12-17 (Second Opinion). Card push: `notes/card-push-plan.md`; batches 1–2 done, batch 3's engine half done.
 1. **Card batch 3, compiler half** (Sonnet; ruling next): re-pin to 0.3.38 or later plus the batch 3 patterns. Target 15 of 16 deck cards.
 2. **Engine combat preview**, PlayerApi 1.5.0 (Opus: the preview runs damage through the 616.1 replacement default on a copied state; `ENGINE-2026-12-05-c00d5f5.md`, D67). Carries the engine's state-budget ruling.
-3. **Play part B with bot v1 step 2, one PR** (Sonnet). Part B's builder finishes at its open PR; it is not reviewed or merged alone. Bot v1 step 2 (`PLAY-2026-12-05-bot-v1-step2.md`) continues on that branch after item 2, re-pinning to the preview's engine (one re-pin, START §10.4), with Play's state-budget ruling; one review. No zip until the user asks (user, 2026-12-17).
+3. **Play part B with bot v1 step 2, one PR** (Sonnet). Part B's builder finishes at its open PR; it is not reviewed or merged alone. The user asked on 2026-12-17 to start the next bot now, so the same builder goes on, on that branch: **step 2a** (`PLAY-2026-12-17-bot-v1-step2a.md`: bot v1 0.9.0, everything but combat, a declared combat stand-in, no re-pin, Play's state-budget ruling) now; **step 2b** (combat through the preview, the re-pin to the preview's engine, the 1,000-game finish line, from `PLAY-2026-12-05-bot-v1-step2.md`) after item 2; one review after 2b. No zip until the user asks (user, 2026-12-17).
 4. **Batches 4–6**, engine half then compiler half each; model per batch by START §10.1 (batch 4: Opus). The compiler carries its state-budget ruling in item 1.
 5. Relay housekeeping: keep only the pinned and next `engine-*` folders and the newest `compiler-decks-*`; `engine-player-0.3.39` goes when item 3 merges, the compiler's 0.3.37 folders with item 1.
 Earlier wording of the queue: archive.
