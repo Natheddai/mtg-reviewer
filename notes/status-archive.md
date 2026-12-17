@@ -100,3 +100,14 @@ Item 1 finishes milestone 2, so the list has one item: **stop there for the user
 ## Next 3 slices <!-- budget 1900 -->
 Standing rule: START §10.8 (user, 2026-12-17). Each has a ruling on `main` before a builder is free for it; the list stops at the next milestone's finish, and work stops there for the user.
 1. **Play: bot v1.1, the Vrondiss seat** (Sonnet; `PLAY-2026-12-17-bot-v1-vrondiss.md`; user, 2026-12-17: "Do the Vrondiss slice"). Goal: bot v1 wins ≥ 70% of 1,000 fresh games (judging seeds 5000–5999, run once after the bot is final; practice on 2000–2999) by general play rules. Last slice of milestone 2: **stop there for the user.** Then the user decides milestone 2 and the go for milestone 3 (card batches 4–6). No zip until the user asks.
+
+## 2026-12-17 19:35 UTC, replaced lines (milestone 2 audit)
+| Engine | PR 16 `6d17f19`, 0.3.41, DSL v0.27, PlayerApi 1.5.0 (`ENGINE-2026-12-17-7535d35-review.md`: combat preview, I24, D67, every "N or more" block minimum) | — | none. Carried into the next engine ruling (after milestone 2, on the user's go): F1 preview fast path; O-40 ten poison; Play O-8 rest, O-21, O-23 (equip loop); compiler: Mox Jasper activateIf in the checker, Sun-Spider extra main phase; L2 (Fíli and Kíli); card-text N1, N2; Treasure N4–N6; O-50 (full list: archive) |
+| Compiler | PR 13 `cfe9a2f`, batch 3 (`COMPILER-2026-12-17-b447396-review.md`) | engine 0.3.38, DSL 0.27; decks relayed: `relay/compiler-decks-cfe9a2f/` | none; batch 4's compiler half waits for its engine half (milestone 3, after the user's go). Engine findings from PR 13: Mox Jasper activateIf fails the checker smoke run; Sun-Spider extra main phase (`GoToMainFor`) |
+3. Play part B with bot v1 step 2a: merged (PR 13); step 2b merged (PR 14), 69.8%; Vrondiss slice merged (PR 15): **784/1000 = 78.4% on the judging seeds, finish line met.** Milestone 2 waits for the user's audit.
+Midweek usage: (user to report). Week lines:
+
+## 2026-12-17 19:40 UTC, replaced Next 3 slices
+## Next 3 slices <!-- budget 1900 -->
+Standing rule: START §10.8 (user, 2026-12-17). Each has a ruling on `main` before a builder is free for it; the list stops at the next milestone's finish, and work stops there for the user.
+None. Milestone 2's last slice is merged (PR 15). Work stops for the user: the user runs an audit, then decides milestone 2 and the go for milestone 3 (plan: `notes/milestone-3-plan.md`). No rulings past milestone 2 until then.
