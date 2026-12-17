@@ -93,3 +93,10 @@ Item 1 finishes milestone 2, so the list has one item: **stop there for the user
 
 ## 2026-12-17: Next 3 line before the Vrondiss slice
 - **Empty: milestone 2's last slice merged (bot step 2b, PR 14). Work stops for the user.** Waiting on the user: (1) count milestone 2 as passed at 69.8% with the miss on record, or one small bot slice on Vrondiss first; (2) go for milestone 3 (card batches 4–6; batch 4's engine half on Opus). No zip until the user asks. Earlier wording: archive.
+
+## 2026-12-17 19:20 UTC, replaced lines (PR 15 merged)
+3. Play part B with bot v1 step 2a: merged (PR 13); step 2b merged (PR 14): finish line 69.8%, missed by two games; user chose one Vrondiss bot slice (2026-12-17).
+| Play | PR 14 `7866631`, play 0.2.1, bot-v1 1.0.0 (`PLAY-2026-12-17-c4e0168-review.md`: bot step 2b, combat through the preview) | engine 0.3.41, decks `cfe9a2f` | none. Finish line 69.8% (698/1000, 95% 66.9–72.6%) against ≥ 70%: missed by two games; Vrondiss 46%. The user chose one bot slice on the Vrondiss seat before milestone 2 counts (2026-12-17) |
+## Next 3 slices <!-- budget 1900 -->
+Standing rule: START §10.8 (user, 2026-12-17). Each has a ruling on `main` before a builder is free for it; the list stops at the next milestone's finish, and work stops there for the user.
+1. **Play: bot v1.1, the Vrondiss seat** (Sonnet; `PLAY-2026-12-17-bot-v1-vrondiss.md`; user, 2026-12-17: "Do the Vrondiss slice"). Goal: bot v1 wins ≥ 70% of 1,000 fresh games (judging seeds 5000–5999, run once after the bot is final; practice on 2000–2999) by general play rules. Last slice of milestone 2: **stop there for the user.** Then the user decides milestone 2 and the go for milestone 3 (card batches 4–6). No zip until the user asks.
