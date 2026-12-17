@@ -73,3 +73,7 @@ Earlier wording of the queue: archive.
 ## 2026-12-17: replaced when compiler PR 13 merged
 - Next 3, item 2 (done): 2. **Compiler: card batch 3, compiler half** (Sonnet; `COMPILER-2026-12-17-batch3.md`, re-pin 0.3.38: the manifest is unchanged through 0.3.40). Goal: 15 of batch 3's 16 deck cards compile on the newest engine, with the compiler's state-budget and skills rulings. Milestone 3, its own lane.
 - Coverage before batch 3: Compiler `a01f63c`, engine pin 0.3.37: **Dain 32/79, Frodo 32/76, Slow Samurai 25/73, Vrondiss 26/77**; 97 of 277 distinct non-basic deck cards. Corpus: all Commander-legal **2675/32502**, precon 90/652, own 100/280. Detail: archive.
+
+## 2026-12-17: replaced when Play PR 13 merged
+- Heads, Play row: | Play | PR 12 `18001a7`, play 0.1.11 (`PLAY-2026-12-12-cc4c06b-review.md`) | engine 0.3.39, decks `87975a7` | `PLAY-2026-12-12-repin-0.3.39.md` part B (play 0.1.12 on 0.3.40), builder started 2026-12-12, paused on a usage wait until 2026-12-17, nothing pushed to mtg-play yet; stops at its open PR (Next 3); `PLAY-2026-12-05-bot-v1-step2.md` waits for the combat preview |
+- Next 3, item 1 (done): 1. **Play: part B + bot v1 step 2a** (Sonnet; `PLAY-2026-12-17-bot-v1-step2a.md`). Goal: bot v1 plays everything but combat, reviewed after 2a. Milestone 2.
