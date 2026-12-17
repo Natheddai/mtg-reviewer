@@ -7,8 +7,9 @@ Fails (exit 1) when:
   1. the file's first line has no `<!-- budget total=N preamble=M -->`, a `## ` heading has no
      `<!-- budget N -->`, or the budgets add up to more than the total;
   2. the file, its preamble (before the first `## `) or any `## ` section is over its budget in bytes;
-  3. with --base: an open-item ID (--ids regex) found in the file at <base> is found neither in the
-     file now nor in any --archive file (it vanished instead of being closed or moved);
+  3. with --base: an open-item ID (--ids regex) found in the file at <base> is no longer in the file
+     and appears in no archive line added since <base> (it vanished instead of being moved; an ID that
+     was already in the archive does not count, so deleting its line is caught);
   4. with --base: a line of an --archive file at <base> is missing from it now (archives only grow).
 Standard library only; no network. The same file is relayed to the builders (relay/state-budget/).
 """
@@ -75,10 +76,14 @@ def main():
         ids = re.compile(r'(?<![A-Za-z0-9-])(?:' + a.ids + r')(?![0-9A-Za-z])')
         old = at(a.base, a.file)
         if old is not None:
-            now = text + ''.join(read(p) for p in a.archive if _exists(p))
-            have = set(ids.findall(now))
+            added = []
+            for p in a.archive:
+                before = set((at(a.base, p) or '').splitlines())
+                if _exists(p):
+                    added += [ln for ln in read(p).splitlines() if ln not in before]
+            have = set(ids.findall(text)) | set(ids.findall('\n'.join(added)))
             for i in sorted(set(ids.findall(old)) - have):
-                errs.append(f'{a.file}: open item {i} vanished (not in the file or its archive)')
+                errs.append(f'{a.file}: open item {i} vanished (not in the file, nor in archive lines added since base)')
         for p in a.archive:
             olda = at(a.base, p)
             if olda is None:

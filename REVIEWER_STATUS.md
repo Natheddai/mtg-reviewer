@@ -7,7 +7,7 @@ Layout and budgets: START §10.3; CI `state-budget` checks them. Older text: `no
 **Goal (user, 2026-11-27): a universal Commander rules engine that plays any card, because nothing is hard-coded.** The four decks order the work, never the scope; every mechanic is built as the general rule. Work order: `notes/universal-build-order.md`; the engine's block map is its `docs/BLOCK_MAP.md`. Special cases to generalise when next touched: `eachCreatureOpponentsControl`, `targetArtifactOrCreatureYouControl`, `firstMainPhase` (detail: archive).
 
 ## This week <!-- budget 1000 -->
-Credit rules: START §10. Week from 2026-12-16 (reset, Wednesday evening Vancouver) to 2026-12-23. Target, in order (drop from the bottom if more than half the credit is gone with less than half done):
+Credit rules: START §10. Week from 2026-12-16 (reset, Wednesday evening, the user's time) to 2026-12-23. Target, in order (drop from the bottom if more than half the credit is gone with less than half done):
 1. Card batch 3, compiler half (Sonnet).
 2. Engine combat preview, PlayerApi 1.5.0 (Opus).
 3. Play part B with bot v1 step 2, one PR (Sonnet).
@@ -22,7 +22,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 |---|---|---|---|
 | Engine | PR 15 `4544929`, 0.3.40, DSL v0.27, PlayerApi 1.4.0 (`ENGINE-2026-12-12-a1ce72f-review.md`: Treasure pays while casting, refusals, cancel) | — | none. Carried into the next engine ruling that fits: Play O-8 (mana-ability flag), O-21 (search found nothing, with O-12a); batch 3 review L1 (O-48 menace), L2 (restricted mana, Fíli and Kíli); card-text N1, N2; Treasure N4–N6; engine O-50 (full list: archive) |
 | Compiler | PR 12 `25ce404` (`COMPILER-2026-12-12-72ea56d-review.md`) | engine 0.3.37; decks relayed: `relay/compiler-decks-87975a7/` | none; batch 3's compiler ruling is next |
-| Play | PR 12 `18001a7`, play 0.1.11 (`PLAY-2026-12-12-cc4c06b-review.md`) | engine 0.3.39, decks `87975a7` | `PLAY-2026-12-12-repin-0.3.39.md` part B (play 0.1.12 on 0.3.40), builder running since 2026-12-12, stops at its open PR (Next 3); `PLAY-2026-12-05-bot-v1-step2.md` waits for the combat preview |
+| Play | PR 12 `18001a7`, play 0.1.11 (`PLAY-2026-12-12-cc4c06b-review.md`) | engine 0.3.39, decks `87975a7` | `PLAY-2026-12-12-repin-0.3.39.md` part B (play 0.1.12 on 0.3.40), builder started 2026-12-12, paused on a usage wait until 2026-12-17, nothing pushed to mtg-play yet; stops at its open PR (Next 3); `PLAY-2026-12-05-bot-v1-step2.md` waits for the combat preview |
 
 ## Next <!-- budget 1900 -->
 Order set by the user 2026-12-17 (Second Opinion). Card push: `notes/card-push-plan.md`; batches 1–2 done, batch 3's engine half done.
