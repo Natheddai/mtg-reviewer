@@ -10,7 +10,7 @@ Layout and budgets: START §10.3; CI `state-budget` checks them. Older text: `no
 Credit rules: START §10. Week from 2026-12-16 (reset, Wednesday evening, the user's time) to 2026-12-23. Target, in order (drop from the bottom if more than half the credit is gone with less than half done):
 1. Card batch 3, compiler half (Sonnet): merged 2026-12-17 (PR 13).
 2. Engine combat preview, PlayerApi 1.5.0 (Opus): merged 2026-12-17 (PR 16).
-3. Play part B with bot v1 step 2a: merged 2026-12-17 (PR 13, bot v1 41/100 with the combat stand-in); 2b, a later PR, after item 2 (Sonnet).
+3. Play part B with bot v1 step 2a: merged (PR 13); step 2b merged 2026-12-17 (PR 14): finish line 69.8%, bar 70% missed by two games.
 4. Card batch 4, engine half (Opus: damage replacement).
 Midweek usage: (user to report). Week lines:
 - to 2026-12-16: 31 builder PRs merged (engine 12, compiler 9, Play 10, some process only); credit: all of it in under three days (Second Opinion, about $22 per finished slice); deck lines about Dain 16→32, Frodo 14→32, Samurai 15→25, Vrondiss 17→26.
@@ -22,14 +22,12 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 |---|---|---|---|
 | Engine | PR 16 `6d17f19`, 0.3.41, DSL v0.27, PlayerApi 1.5.0 (`ENGINE-2026-12-17-7535d35-review.md`: combat preview, I24, D67, every "N or more" block minimum) | — | none. Carried into the next engine ruling (after milestone 2, on the user's go): F1 preview fast path; O-40 ten poison; Play O-8 rest, O-21, O-23 (equip loop); compiler: Mox Jasper activateIf in the checker, Sun-Spider extra main phase; L2 (Fíli and Kíli); card-text N1, N2; Treasure N4–N6; O-50 (full list: archive) |
 | Compiler | PR 13 `cfe9a2f`, batch 3 (`COMPILER-2026-12-17-b447396-review.md`) | engine 0.3.38, DSL 0.27; decks relayed: `relay/compiler-decks-cfe9a2f/` | none; batch 4's compiler half waits for its engine half (milestone 3, after the user's go). Engine findings from PR 13: Mox Jasper activateIf fails the checker smoke run; Sun-Spider extra main phase (`GoToMainFor`) |
-| Play | PR 13 `5efc6ed`, play 0.2.0, bot-v1 0.9.0 (`PLAY-2026-12-17-c19d6d8-review.md`: part B + bot step 2a) | engine 0.3.40, decks `87975a7` | step 2b (Next 3); its first commits are the review's follow-ups. Engine finding O-23: an unpayable equip offered again and again, and the commander never a target (bot guard: one equip per Equipment per turn) |
+| Play | PR 14 `7866631`, play 0.2.1, bot-v1 1.0.0 (`PLAY-2026-12-17-c4e0168-review.md`: bot step 2b, combat through the preview) | engine 0.3.41, decks `cfe9a2f` | none. Finish line 69.8% (698/1000, 95% 66.9–72.6%) against ≥ 70%: missed by two games; Vrondiss 46%. The user decides whether milestone 2 counts as passed |
 
-## Next 3 slices <!-- budget 1900 -->
+## Next 3 slices <!-- budget 1900 -## Next 3 slices <!-- budget 1900 -->
 Standing rule: START §10.8 (user, 2026-12-17). Each has a ruling on `main` before a builder is free for it; the list stops at the next milestone's finish, and work stops there for the user.
-1. **Play: bot v1 step 2b** (Sonnet; `PLAY-2026-12-17-bot-v1-step2b.md`, with `PLAY-2026-12-05-bot-v1-step2.md` as background; re-pin engine 0.3.41 and decks `compiler-decks-cfe9a2f`). Goal: bot v1 attacks and blocks through the combat preview and wins ≥ 70% of 1,000 games (run split into shards if one CI job would pass 5 hours). Finishes milestone 2.
-Item 1 finishes milestone 2, so the list has one item: **stop there for the user.** The engine and compiler builders are free until then (batch 4 needs the user's go). After the user's go: batches 4–6 (milestone 3; batch 4 engine half on Opus). Relay housekeeping: `compiler-decks-87975a7` and `engine-player-0.3.40` go when item 1 merges. No zip until the user asks. Earlier wording: archive.
+**Empty: milestone 2's last slice merged (bot step 2b, PR 14). Work stops for the user.** Waiting on the user: (1) count milestone 2 as passed at 69.8% with the miss on record, or one small bot slice on Vrondiss first; (2) go for milestone 3 (card batches 4–6; batch 4's engine half on Opus). No zip until the user asks. Earlier wording: archive.
 
-## Open items <!-- budget 2000 -->
 Reviewer IDs R-n; builders keep their own O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
 - R-3: Auras parked (walkthrough reviewed and sound; milestone 3, engine O-21).
 - R-4: closed 2026-12-12 (D71, engine 0.3.38).
