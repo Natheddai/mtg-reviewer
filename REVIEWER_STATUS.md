@@ -28,9 +28,9 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 Standing rule: START §10.8 (each has a ruling before a builder is free; stops at a milestone).
 Milestone 3 go: user, 2026-12-17 20:28 UTC. A thread on another model than its slice's is named to the user.
 1. **Play: finish line on PR open only, state-budget re-vendor** (**Sonnet**; `PLAY-2026-12-17-finish-line-opened.md`). Goal: judging seeds run only on PR open; 784/1000 exactly.
-2. **E4, engine batch 4** (**Opus**; `ENGINE-2026-12-17-batch4.md`; walkthrough first). Goal: 19 cards (damage replacement, attack and cast limits); O-26 in, O-13 out.
+2. **E4, engine batch 4** (**Opus**; `ENGINE-2026-12-17-batch4.md`; walkthrough first). Goal: 19 cards: damage replacement, attack and cast limits.
 3. **C4, compiler batch 4** (**Sonnet**; ruling after E4 merges). Goal: re-pin; batch-4 cards compile as supported.
-Then E5 (**Opus**, computed amounts, O-27), per the plan.
+Then E5 (**Opus**, O-27).
 
 Reviewer IDs R-n; builders keep their own O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
 - R-3: Auras parked (walkthrough reviewed and sound; milestone 3, engine O-21).
