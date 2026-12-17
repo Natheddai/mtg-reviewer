@@ -25,9 +25,12 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 | Play | PR 15 `a395c79`, play 0.2.2, bot-v1 1.1.0, profile default@1.1.0 (`PLAY-2026-12-17-51eea98-review.md`: the Vrondiss seat, three general combat rules) | engine 0.3.41, decks `cfe9a2f` | none. Finish line met on fresh seeds 5000–5999, run once: 784/1000 (95% 75.7–80.8%); Vrondiss 61.2%. Milestone 2 done on the reviewer's side; the user runs an audit before milestone 3 |
 
 ## Next 3 slices <!-- budget 1900 -->
-Standing rule: START §10.8 (user, 2026-12-17). Each has a ruling on `main` before a builder is free for it; the list stops at the next milestone's finish, and work stops there for the user.
-1. **Play: finish line on PR open only, state-budget re-vendor** (Sonnet; `PLAY-2026-12-17-finish-line-opened.md`; milestone 2 audit follow-up, not milestone 3). Goal: a reopened PR never re-runs judging seeds; opening it re-runs 5000–5999 once and must give 784/1000 exactly.
-Then stop: milestone 3 (plan `notes/milestone-3-plan.md`, E4 first) waits for the user's go. No rulings past this until then.
+Standing rule: START §10.8 (each has a ruling before a builder is free; stops at a milestone).
+Milestone 3 go: user, 2026-12-17 20:28 UTC. A thread on another model than its slice's is named to the user.
+1. **Play: finish line on PR open only, state-budget re-vendor** (**Sonnet**; `PLAY-2026-12-17-finish-line-opened.md`). Goal: judging seeds run only on PR open; 784/1000 exactly.
+2. **E4, engine batch 4** (**Opus**; `ENGINE-2026-12-17-batch4.md`; walkthrough first). Goal: 19 cards (damage replacement, attack and cast limits); O-26 in, O-13 out.
+3. **C4, compiler batch 4** (**Sonnet**; ruling after E4 merges). Goal: re-pin; batch-4 cards compile as supported.
+Then E5 (**Opus**, computed amounts, O-27), per the plan.
 
 Reviewer IDs R-n; builders keep their own O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
 - R-3: Auras parked (walkthrough reviewed and sound; milestone 3, engine O-21).

@@ -111,3 +111,7 @@ Midweek usage: (user to report). Week lines:
 ## Next 3 slices <!-- budget 1900 -->
 Standing rule: START §10.8 (user, 2026-12-17). Each has a ruling on `main` before a builder is free for it; the list stops at the next milestone's finish, and work stops there for the user.
 None. Milestone 2's last slice is merged (PR 15). Work stops for the user: the user runs an audit, then decides milestone 2 and the go for milestone 3 (plan: `notes/milestone-3-plan.md`). No rulings past milestone 2 until then.
+
+- 2026-12-17 20:40 UTC, Next 3 slices replaced (milestone 3 go):
+  1. **Play: finish line on PR open only, state-budget re-vendor** (Sonnet; `PLAY-2026-12-17-finish-line-opened.md`; milestone 2 audit follow-up, not milestone 3). Goal: a reopened PR never re-runs judging seeds; opening it re-runs 5000–5999 once and must give 784/1000 exactly.
+  Then stop: milestone 3 (plan `notes/milestone-3-plan.md`, E4 first) waits for the user's go. No rulings past this until then.
