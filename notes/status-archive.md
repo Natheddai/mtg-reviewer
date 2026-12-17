@@ -115,3 +115,15 @@ None. Milestone 2's last slice is merged (PR 15). Work stops for the user: the u
 - 2026-12-17 20:40 UTC, Next 3 slices replaced (milestone 3 go):
   1. **Play: finish line on PR open only, state-budget re-vendor** (Sonnet; `PLAY-2026-12-17-finish-line-opened.md`; milestone 2 audit follow-up, not milestone 3). Goal: a reopened PR never re-runs judging seeds; opening it re-runs 5000–5999 once and must give 784/1000 exactly.
   Then stop: milestone 3 (plan `notes/milestone-3-plan.md`, E4 first) waits for the user's go. No rulings past this until then.
+
+- 2026-12-17 21:10 UTC, replaced (Play PR 16 merged; models dropped on Duet):
+  Usage this week: (user gives the %). All builder threads ran on Opus; the user tells Sonnet threads "use Sonnet" (2026-12-17). Week lines:
+  4. Card batch 4, engine half (Opus: damage replacement).
+  | Open ruling (models: START §10.1) |
+  | Engine | PR 16 `6d17f19`, 0.3.41, DSL v0.27, PlayerApi 1.5.0 (`ENGINE-2026-12-17-7535d35-review.md`: combat preview, I24, D67, every "N or more" block minimum) | — | none. Carried into the next engine ruling (E4, on the user's go; `notes/milestone-3-plan.md`): O-26 616.1f for non-entry events (in E4's walkthrough; E4's ruling says whether O-13 is in or out); re-vendor `relay/state-budget/` (line-start IDs); F1 preview fast path; O-40 ten poison; Play O-8 rest, O-21, O-23 (equip loop); compiler: Mox Jasper activateIf in the checker, Sun-Spider extra main phase; L2 (Fíli and Kíli); card-text N1, N2; Treasure N4–N6; O-50 (full list: archive) |
+  | Play | PR 15 `a395c79`, play 0.2.2, bot-v1 1.1.0, profile default@1.1.0 (`PLAY-2026-12-17-51eea98-review.md`: the Vrondiss seat, three general combat rules) | engine 0.3.41, decks `cfe9a2f` | none. Finish line met on fresh seeds 5000–5999, run once: 784/1000 (95% 75.7–80.8%); Vrondiss 61.2%. Milestone 2 done on the reviewer's side; the user runs an audit before milestone 3 |
+  Milestone 3 go: user, 2026-12-17 20:28 UTC. A thread on another model than its slice's is named to the user.
+  1. **Play: finish line on PR open only, state-budget re-vendor** (**Sonnet**; `PLAY-2026-12-17-finish-line-opened.md`). Goal: judging seeds run only on PR open; 784/1000 exactly.
+  2. **E4, engine batch 4** (**Opus**; `ENGINE-2026-12-17-batch4.md`; walkthrough first). Goal: 19 cards: damage replacement, attack and cast limits.
+  3. **C4, compiler batch 4** (**Sonnet**; ruling after E4 merges). Goal: re-pin; batch-4 cards compile as supported.
+  Then E5 (**Opus**, O-27).
