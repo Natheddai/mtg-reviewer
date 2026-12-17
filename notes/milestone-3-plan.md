@@ -31,6 +31,7 @@ Card counts from `tools/card_push_plan.py` logic on compiler `cfe9a2f`'s triage 
 Card totals check: D 39, F 43, S 46, V 47 = each deck's missing count.
 
 ## Dependencies
+- **Before E4 (user, 2026-12-17):** the user runs a separate audit once milestone 2 is done and before milestone 3 starts; this plan may change with its findings.
 - **Order (decision 2):** E4, C4, E5, C5, E6a, E6b, C6, P6, E7a, E7b, C7, E8, C8, F. Each compiler step comes right after its own engine batch and **before the next engine batch starts**. It cannot come before its own batch: the compiler reads engine support only from the engine's vendored manifest (compiler C3) and never guesses (C4), so a card compiles as supported only once the engine that plays it is released. What the next engine batch gets from it: the fresh triage its ruling is drafted from, and the newest relayed decks its deck game tests run.
 - Engine batches run in the order above: later ones reuse earlier pieces (dice results and {X} costs need E5's computed amounts).
 - **Re-plan E7a–E8 after E4 merges** from a fresh compiler triage (card-push-plan rule); labels are hand judgement, so some cards may move and a few may still need compiler patterns after their engine batch.
