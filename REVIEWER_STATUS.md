@@ -27,8 +27,8 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 ## Next 3 slices <!-- budget 1900 -->
 Standing rule: START §10.8 (user, 2026-12-17). Each has a ruling on `main` before a builder is free for it; the list stops at the next milestone's finish, and work stops there for the user.
 1. **Play: part B + bot v1 step 2a** (Sonnet; `PLAY-2026-12-17-bot-v1-step2a.md`). Goal: bot v1 plays everything but combat, reviewed after 2a. Milestone 2.
-2. **Compiler: card batch 3, compiler half** (Sonnet; ruling: to write). Goal: 15 of batch 3's 16 deck cards compile on the newest engine, with the compiler's state-budget and skills rulings. Milestone 3, its own lane.
-3. **Engine: combat preview, PlayerApi 1.5.0** (Opus; ruling: to write, from `ENGINE-2026-12-05-c00d5f5.md`, D67). Goal: the engine answers "what happens if these attack and those block" on a copied state, with the engine's state-budget and skills rulings. Milestone 2.
+2. **Compiler: card batch 3, compiler half** (Sonnet; `COMPILER-2026-12-17-batch3.md`, re-pin 0.3.38: the manifest is unchanged through 0.3.40). Goal: 15 of batch 3's 16 deck cards compile on the newest engine, with the compiler's state-budget and skills rulings. Milestone 3, its own lane.
+3. **Engine: combat preview, PlayerApi 1.5.0** (Opus; `ENGINE-2026-12-17-combat-preview.md`: walkthrough update first, then the build; with asks 1, 2, 4, menace O-48 and O-39; engine 0.3.41). Goal: the engine answers "what happens if these attack and those block" on a copied state, with the engine's state-budget and skills rulings. Milestone 2.
 Then **bot v1 step 2b** (combat, re-pin, the 1,000-game finish line) finishes milestone 2: **stop there for the user.** After the user's go: batches 4–6 (milestone 3; batch 4 engine half on Opus). Relay housekeeping as items merge (`engine-player-0.3.39` with item 1, the compiler's 0.3.37 folders with item 2). No zip until the user asks. Earlier wording: archive.
 
 ## Open items <!-- budget 2000 -->
