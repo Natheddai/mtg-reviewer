@@ -58,3 +58,15 @@ The list is the engine's `docs/cr/INTERPRETATIONS.md`. Read it there; no copy is
 Compiler side job (PR 11, 2026-12-12): corpus all **2675/32502** (was 2567), precon 90/652 (was 89), own 100/280; deck line unchanged; none lost support. The lines below are from `87975a7`.
 
 **Dain 32/79, Frodo 32/76, Slow Samurai 25/73, Vrondiss 26/77** (was 20, 24, 18, 20: card batch 2, 29 deck cards); across the four decks 97 of 277 distinct non-basic cards. Corpus: all Commander-legal **2567/32502** (was 1914), precon 89/652 (was 68), own 100/280 (was 71); none lost support. 29 corpus cards compile but fail the engine checker's smoke (K3, batch 3) and are not counted.
+
+## 2026-12-17: the Next section before the next-3 list (START §10.8)
+
+#### Next <!-- budget 1900 -->
+Order set by the user 2026-12-17 (Second Opinion). Card push: `notes/card-push-plan.md`; batches 1–2 done, batch 3's engine half done.
+1. **Card batch 3, compiler half** (Sonnet; ruling next): re-pin to 0.3.38 or later plus the batch 3 patterns. Target 15 of 16 deck cards.
+2. **Engine combat preview**, PlayerApi 1.5.0 (Opus: the preview runs damage through the 616.1 replacement default on a copied state; `ENGINE-2026-12-05-c00d5f5.md`, D67). Carries the engine's state-budget ruling.
+3. **Play part B with bot v1 step 2, one PR** (Sonnet). Part B's builder finishes at its open PR; it is not reviewed or merged alone. The user asked on 2026-12-17 to start the next bot now, so the same builder goes on, on that branch: **step 2a** (`PLAY-2026-12-17-bot-v1-step2a.md`: bot v1 0.9.0, everything but combat, a declared combat stand-in, no re-pin, Play's state-budget ruling) now; **step 2b** (combat through the preview, the re-pin to the preview's engine, the 1,000-game finish line, from `PLAY-2026-12-05-bot-v1-step2.md`) after item 2. **Review after 2a** (user, 2026-12-17: "Review after 2a"): the part B + 2a PR is reviewed and merged when its CI is green; 2b is its own later PR. No zip until the user asks (user, 2026-12-17).
+4. **Batches 4–6**, engine half then compiler half each; model per batch by START §10.1 (batch 4: Opus). The compiler carries its state-budget ruling in item 1.
+5. Relay housekeeping: keep only the pinned and next `engine-*` folders and the newest `compiler-decks-*`; `engine-player-0.3.39` goes when item 3 merges, the compiler's 0.3.37 folders with item 1.
+Earlier wording of the queue: archive.
+
