@@ -70,3 +70,6 @@ Order set by the user 2026-12-17 (Second Opinion). Card push: `notes/card-push-p
 5. Relay housekeeping: keep only the pinned and next `engine-*` folders and the newest `compiler-decks-*`; `engine-player-0.3.39` goes when item 3 merges, the compiler's 0.3.37 folders with item 1.
 Earlier wording of the queue: archive.
 
+## 2026-12-17: replaced when compiler PR 13 merged
+- Next 3, item 2 (done): 2. **Compiler: card batch 3, compiler half** (Sonnet; `COMPILER-2026-12-17-batch3.md`, re-pin 0.3.38: the manifest is unchanged through 0.3.40). Goal: 15 of batch 3's 16 deck cards compile on the newest engine, with the compiler's state-budget and skills rulings. Milestone 3, its own lane.
+- Coverage before batch 3: Compiler `a01f63c`, engine pin 0.3.37: **Dain 32/79, Frodo 32/76, Slow Samurai 25/73, Vrondiss 26/77**; 97 of 277 distinct non-basic deck cards. Corpus: all Commander-legal **2675/32502**, precon 90/652, own 100/280. Detail: archive.
