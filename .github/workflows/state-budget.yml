@@ -1,0 +1,24 @@
+name: state-budget
+# START §10.3: REVIEWER_STATUS.md within its budgets, no R-n vanished, the archive only grows.
+# Actions pinned by commit, as in the builder repos.
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  state-budget:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - name: REVIEWER_STATUS.md within budget, no open item vanished, archive only grows
+        env:
+          BEFORE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base="${PR_BASE:-$BEFORE}"
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then base="$(git rev-parse HEAD~1)"; fi
+          python3 tools/state_budget.py --file REVIEWER_STATUS.md --archive notes/status-archive.md --ids 'R-[0-9]+' --base "$base"
