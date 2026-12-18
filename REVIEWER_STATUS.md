@@ -20,17 +20,17 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 20 `c1516b5` E5b part 1, 0.3.45, DSL v0.29 (`ENGINE-2026-12-18-13a79f7-review.md`); PR 19 `654f832` E5a; PR 18 `238e278` W1 | relay `engine-contract-0.3.42/`, `engine-checkcard-0.3.42/` | E5 next, after C4 (carries: remove `TestRestore0341`, test or remove `TestTriggerConditionIgnored`). Still carried: F1, O-40, O-21, L2, O-50. |
+| Engine | PR 21 `895c237` E5b part 2, 0.3.46, DSL v0.30 (`ENGINE-2026-12-18-7047dfb-review.md`); PR 20 `c1516b5` part 1; PR 19 `654f832` E5a | relay `engine-contract-0.3.42/`, `engine-checkcard-0.3.42/` | E5 next, after C4 (carries: remove `TestRestore0341`, test or remove `TestTriggerConditionIgnored`). Still carried: F1, O-40, O-21, L2, O-50. |
 | Compiler | PR 14 `1f40293`, batch 4 (`COMPILER-2026-12-18-8fb1bb1-review.md`) | engine 0.3.42, DSL 0.28 | C5 after E5b. **Held back (C4):** Torbran (manifest lacks `colors` in `amountSource`), Dragonborn Champion (checker probe never fires its trigger), Opal-Eye (checker probe attacks with a defender); all three engine-side, fixed in E5, compiled in C5. |
 | Play | PR 16 `ec03bd5`, play 0.2.3 (`PLAY-2026-12-17-11542ae-review.md`: judging seeds only on PR open; 784/1000 repeated exactly), bot-v1 1.1.0 | engine 0.3.41, decks `cfe9a2f` | none. Next Play slice P6 (milestone 3 plan) |
 
 ## Next 3 slices <!-- budget 1900 -->
 Standing rule: START §10.8 (each has a ruling before a builder is free; stops at a milestone).
 Milestone 3 go: user, 2026-12-17 20:28 UTC.
-**Stop after E5b part 2** (user, 2026-12-18: "Run part 2 here, then stop for reassessment by me."). Briefs for Claude Code after that: `notes/claude-code-briefs.md`.
-1. **E5b part 2** (Duet; same ruling, go-ahead in `ENGINE-2026-12-18-13a79f7-review.md`). Goal: the rest of batch 5, listed in engine HANDOFF.
-2. **C5, compiler batch 5** (after reassessment; Sonnet). Goal: batch-5 cards and C4's three compile as supported.
-3. **E6a, engine batch 6a** (after reassessment). Goal: zone returns and blinks, additional costs, scry/draw/discard.
+**Stopped for the user's reassessment** after E5b part 2 (user, 2026-12-18: "Run part 2 here, then stop for reassessment by me."). Start nothing until the user says go. Briefs: `notes/claude-code-briefs.md`.
+1. **C5, compiler batch 5** (Sonnet). Goal: batch-5 cards and C4's three compile; ruling first.
+2. **E6a, engine batch 6a**. Goal: zone returns, blinks, extra costs, scry/draw/discard; ruling first.
+3. **E6b, engine batch 6b** (Opus: layers). Goal: spell effects that last until end of turn, dice tables.
 
 Reviewer IDs R-n; builders keep their own O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
 - R-3: Auras parked (walkthrough reviewed and sound; milestone 3, engine O-21).
