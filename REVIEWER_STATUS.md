@@ -13,7 +13,7 @@ Credit rules: START §10. Week from 2026-12-16 (reset, Wednesday evening, the us
 3. Play bot v1 (PRs 13–15): **784/1000, seeds 5000–5999. Milestone 2 passed** (user's audit, 2026-12-17).
 4. Batch 4: engine `af50d1e`, compiler `1f40293` (14 of 17), 2026-12-18.
 5. Batch 5: compiler PR 15 `20000a5` (10 of 10), 0.3.46; E6a-1 engine PR 22 `0a41cdf` (0.3.47, DSL v0.31), 2026-12-18.
-Usage: Duet credit $473.82/$500 (2026-12-18) is old credit, not a limit. Threads: see Next 3 slices. Week lines:
+Usage: Duet credit ($473.82/$500) is old, not a limit. Week lines:
 - to 2026-12-16: 31 builder PRs merged (engine 12, compiler 9, Play 10, some process only); credit: all of it in under three days (Second Opinion, about $22 per finished slice); deck lines about Dain 16→32, Frodo 14→32, Samurai 15→25, Vrondiss 17→26.
 
 ## Heads and open rulings <!-- budget 2600 -->
