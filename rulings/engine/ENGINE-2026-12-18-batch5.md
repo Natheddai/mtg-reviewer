@@ -25,6 +25,7 @@ The cards whose only engine gaps are `variable-amounts`, `may-and-if-you-do`, `m
 
 ## Ride along
 - **C4's three held-back cards** (`COMPILER-2026-12-18-8fb1bb1-review.md`), each with a test: add `colors` to `amountSource.fields` if the loader reads it (Torbran); the checker probe for a watcher `dealsDamage` with `amountAtLeast` must deal enough damage (Dragonborn Champion); the bushido probe must not attack with a defender creature (Opal-Eye). Also an `addDamage` smoke probe, and `ManifestOracle.cs` reads `manaPatternPhyrexian`.
+- From E5a's review (`ENGINE-2026-12-18-4d709c7-review.md`): the `ci` push run times out at the 45-minute `timeout-minutes` while the PR run passes in about 34 minutes; raise the test job's timeout to 75 minutes (no other CI change). Give D79's limits (entry-capable moves and 903.9b events keep one pass; nested step order not staged) an O-n in HANDOFF.
 - From E4's review: re-fetch Norn's Annex's ruling page for INT-40 if reachable (else say so); the checker has no Reliquary Tower check, so add one.
 
 ## Tests and pass bar
