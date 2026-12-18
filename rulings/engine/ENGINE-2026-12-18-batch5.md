@@ -1,14 +1,16 @@
-# Engine ruling — E5, card batch 5: amounts and "if you do" (milestone 3)
+# Engine ruling — E5b, card batch 5: amounts and "if you do" (milestone 3)
+
+**Split 2026-12-18 (user, Second Opinion):** this is now **E5b**, the card batch. O-26's rest and the test switch moved to **E5a** (`ENGINE-2026-12-18-batch5a.md`), which merges first; E5b branches from E5a's merge. The O-26 bullet and the W1 ride-along below are E5a's, not E5b's.
 
 Date: 2026-12-18 · No model named (Duet, START §10 rule 1). Walkthrough first: computed amounts change the DSL schema, and the 616.1 order below is replacement work (START §10.1). Plan: `notes/milestone-3-plan.md`, row E5. A fresh engine thread on a fresh branch from `origin/main` (0.3.43, `238e278`).
 
-**In plain terms:** teach the engine amounts that are worked out during the game ("X", "that much", "one for each"), "if you do" and "if you don't", triggers that do several things, and statics that count or name a subtype. It also finishes O-26: the order of several replacements now covers draws, life changes and zone moves, not only damage.
+**In plain terms:** teach the engine amounts that are worked out during the game ("X", "that much", "one for each"), "if you do" and "if you don't", triggers that do several things, and statics that count or name a subtype. It also brings in The Reaver Cleaver and the three cards C4 held back.
 
 ## Process
 1. **First commit**, verbatim from `mtg-reviewer` `main`: this ruling into `rulings/`.
 2. **Step 1, the written walkthrough** (docs only): `docs/walkthroughs/2026-12-18-batch5.md`. Push it, open the PR, **stop** for the reviewer's go-ahead. No engine code before it.
 3. **Step 2, the build**, on the same branch after the go-ahead; then `HANDOFF.md` (its own budgets), report, `CHANGELOG`, `DECISIONS` for anything architectural, contract pack and `dist/` from the merged code. Stop for one build review. Never merge your own PR.
-4. Skills by the Start doc only. Long runs (suite, 1,000 fuzz) run unattended: start them, check once when done, no polling. If CI fails on several pushes in a row, stop, write down what's left in `HANDOFF.md`, and say so: the work goes on in a fresh session.
+4. Skills by the Start doc only. Long runs (suite, 1,000 fuzz) run unattended: start them, check once when done, no polling. Run gate 1 and the gate-2 build locally before every push. If CI fails on several pushes in a row, stop, write down what's left in `HANDOFF.md`, and say so: the work goes on in a fresh session.
 
 ## The cards (about 32, plus The Reaver Cleaver)
 The cards whose only engine gaps are `variable-amounts`, `may-and-if-you-do`, `multi-effect`, `static-counted` or `static-subtype-or-filter` in the compiler's `output/v06/blocker-triage.json` (compiler `main`; after C4 merges, its merge). The walkthrough lists them by name with their gap, and names any it leaves for a later batch and why. Plus **The Reaver Cleaver** (moved from E4) and the Vrondiss loop pieces **Scourge of Valkas** and **Dragon Tempest** if they are not already in that list. Work from the Oracle text in `relay/oracle/` and the CR in `docs/cr/`; every rules question goes to `INTERPRETATIONS.md` with its source, never from memory.
@@ -17,12 +19,11 @@ The cards whose only engine gaps are `variable-amounts`, `may-and-if-you-do`, `m
 - **Computed amounts (O-27):** X from the cost (107.3), "that much"/"that many" from the event that caused it (603.7c style look-back), "for each" counts read on resolution (608.2h). One DSL shape for all three, its schema version bump (I13), and when each is locked in.
 - **"If you do" / "if you don't" (O-31, 608.2c–d):** the optional part is a decision; the dependent part reads whether it happened. Multi-effect triggers resolve in printed order (608.2c).
 - **Counted and subtype statics:** layer 7c counts recomputed on each read (I10), subtype filters read through the characteristics view (I21).
-- **O-26, the rest (616.1f for non-damage events), named here:** draws, life gain and loss, and zone moves (other than entering) get the same order choice E4 built for damage (D76): the affected player, or the affected object's controller, picks among the replacements that apply, and each applied one re-checks what still applies (616.1e–f). Both-orders tests for each event kind, using replacements the engine already has (the `instead` draw and life-gain kinds, and an existing "instead of going to the graveyard" move); ablation that drops the re-check fails. If a part truly cannot fit this batch, the walkthrough says which part and why; it then goes to **E6a** (zone moves, beside blinks) and E6a gets a walkthrough for that part. No other slice.
+- **O-26:** done in E5a, not here.
 - **The Vrondiss loop test** (ROADMAP milestone 3 note): Scourge of Valkas plus Dragon Tempest run a long optional trigger chain inside the fuzz time budget, and the game ends cleanly when players die.
 - Every touched invariant, by heading (I6, I10, I11, I13, I18, I21 at least), and the cost on the 1,000-game fuzz.
 
 ## Ride along
-- **W1's finding:** remove `TestRestore0341` and its three branches in `Engine.cs`; give `TestTriggerConditionIgnored` a test that turns it on, or remove it.
 - **C4's three held-back cards** (`COMPILER-2026-12-18-8fb1bb1-review.md`), each with a test: add `colors` to `amountSource.fields` if the loader reads it (Torbran); the checker probe for a watcher `dealsDamage` with `amountAtLeast` must deal enough damage (Dragonborn Champion); the bushido probe must not attack with a defender creature (Opal-Eye). Also an `addDamage` smoke probe, and `ManifestOracle.cs` reads `manaPatternPhyrexian`.
 - From E4's review: re-fetch Norn's Annex's ruling page for INT-40 if reachable (else say so); the checker has no Reliquary Tower check, so add one.
 
