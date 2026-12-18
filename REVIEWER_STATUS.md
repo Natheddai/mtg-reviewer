@@ -9,10 +9,11 @@ Layout and budgets: START §10.3; CI `state-budget` checks them. Older text: `no
 ## This week <!-- budget 1000 -->
 Credit rules: START §10. Week from 2026-12-16 (reset, Wednesday evening, the user's time) to 2026-12-23. Target, in order (drop from the bottom if more than half the credit is gone with less than half done):
 1. Card batch 3, compiler half: merged 2026-12-17 (PR 13).
-2. Engine combat preview, PlayerApi 1.5.0: merged 2026-12-17 (PR 16).
-3. Play bot v1 2a, 2b, Vrondiss slice (PRs 13–15): **784/1000 on seeds 5000–5999, run once. Milestone 2 passed** (user's audit, 2026-12-17).
+2. Engine combat preview, 1.5.0: merged 2026-12-17 (PR 16).
+3. Play bot v1 (PRs 13–15): **784/1000, seeds 5000–5999. Milestone 2 passed** (user's audit, 2026-12-17).
 4. Batch 4: engine `af50d1e`, compiler `1f40293` (14 of 17), 2026-12-18.
-Usage: Duet credit $473.82/$500 (2026-12-18) is old credit, not a limit. Threads: see Next 3 slices. Week lines:
+5. Batch 5: compiler PR 15 `20000a5` (10 of 10), 0.3.46; E6a-1 engine PR 22 `0a41cdf` (0.3.47, DSL v0.31), 2026-12-18.
+Usage: Duet credit ($473.82/$500) is old, not a limit. Week lines:
 - to 2026-12-16: 31 builder PRs merged (engine 12, compiler 9, Play 10, some process only); credit: all of it in under three days (Second Opinion, about $22 per finished slice); deck lines about Dain 16→32, Frodo 14→32, Samurai 15→25, Vrondiss 17→26.
 
 ## Heads and open rulings <!-- budget 2600 -->
@@ -20,16 +21,16 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 21 `895c237` E5b part 2, 0.3.46, DSL v0.30 (`ENGINE-2026-12-18-7047dfb-review.md`); PR 20 `c1516b5` part 1; PR 19 `654f832` E5a | relay `engine-contract-0.3.46/`, `engine-checkcard-0.3.46/` | `ENGINE-2026-12-18-batch6a.md` (E6a). Still carried: F1, O-40, O-21, L2, O-50. |
-| Compiler | PR 14 `1f40293`, batch 4 (`COMPILER-2026-12-18-8fb1bb1-review.md`) | engine 0.3.42, DSL 0.28 | `COMPILER-2026-12-18-batch5.md` (C5: re-pin 0.3.46 + batch 5 + C4's held-back Torbran, Dragonborn Champion, Opal-Eye, fixed engine-side in E5b). |
+| Engine | PR 22 `0a41cdf` E6a part 1, 0.3.47, DSL v0.31 (`ENGINE-2026-12-18-b46063b-review.md`); PR 21 `895c237` E5b | relay `engine-contract-0.3.46/`, `engine-checkcard-0.3.46/` (0.3.47 not yet relayed) | `ENGINE-2026-12-18-batch6a-part2.md` (E6a-2, Opus, building). Carried: F1, O-40, O-21, L2, O-50; asks `notes/engine-asks-batch5.md`. |
+| Compiler | PR 15 `20000a5`, batch 5 (`COMPILER-2026-12-18-78931d3-review.md`) | engine 0.3.46, DSL 0.30 | `COMPILER-2026-12-18-card-status-list.md` (C6: per-card pass/fail list). |
 | Play | PR 16 `ec03bd5`, play 0.2.3 (`PLAY-2026-12-17-11542ae-review.md`: judging seeds only on PR open; 784/1000 repeated exactly), bot-v1 1.1.0 | engine 0.3.41, decks `cfe9a2f` | none. Next Play slice P6 (milestone 3 plan) |
 
 ## Next 3 slices <!-- budget 1900 -->
 Standing rule: START §10.8 (ruling first; stops at a milestone).
 Milestone 3 go: 2026-12-17 20:28 UTC.
 The coordinator starts each thread on the model its ruling names; no default model; none named: ask the user (`notes/claude-code-briefs.md`). A reviewer with no PR open writes the next ruling.
-1. **C5, compiler batch 5** (Sonnet; review Sonnet). `COMPILER-2026-12-18-batch5.md`. Goal: batch-5 cards and C4's three compile.
-2. **E6a, engine batch 6a** (Sonnet; review Sonnet). `ENGINE-2026-12-18-batch6a.md`. Goal: zone returns, blinks, extra costs, scry/draw/discard.
+1. **C6, per-card pass/fail list** (Sonnet; review Sonnet). `COMPILER-2026-12-18-card-status-list.md`. Goal: `card-status.tsv`.
+2. **E6a-2, engine** (Opus; review Opus). `ENGINE-2026-12-18-batch6a-part2.md`, building. Then E6a-3 zone returns/blinks, E6a-4 scry (rulings to follow).
 3. **E6b, engine batch 6b** (Opus: layers; review Opus). Ruling to write. Goal: until-end-of-turn spell effects, dice tables.
 
 Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
@@ -44,4 +45,4 @@ Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth kn
 Interpretations: engine `docs/cr/INTERPRETATIONS.md`. Tooling: `notes/reviewer-tooling.md`.
 
 ## Coverage <!-- budget 700 -->
-Compiler `1f40293`, engine pin 0.3.42: **Dain 43/79, Frodo 40/76, Slow Samurai 31/73, Vrondiss 32/77**. Corpus: all Commander-legal **2962/32502**, precon 106/652, own 129/280. Detail: archive.
+Compiler `78931d3`, engine pin 0.3.46: **Dain 45/79, Frodo 42/76, Slow Samurai 34/73, Vrondiss 36/77**. Corpus: all Commander-legal **2998/32502**, precon 110/652, own 139/280. Detail: archive.
