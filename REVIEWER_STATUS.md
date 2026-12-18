@@ -29,7 +29,7 @@ Standing rule: START §10.8 (each has a ruling before a builder is free; stops a
 Milestone 3 go: user, 2026-12-17 20:28 UTC. W1 merged `238e278` (2026-12-18).
 1. **E5a, O-26 rest + test switch** (`ENGINE-2026-12-18-batch5a.md`; short walkthrough). Goal: 616.1f order for draws, life, zone moves.
 2. **E5b, engine batch 5** (`ENGINE-2026-12-18-batch5.md`; walkthrough first). Goal: computed amounts, "if you do", The Reaver Cleaver, C4's three held-back cards.
-3. **C5, compiler batch 5** (ruling after E5b merges). Goal: batch-5 cards and C4's three compile as supported.
+3. **C5, compiler batch 5** (ruling after E5b merges; Claude Code on Sonnet). Goal: batch-5 cards and C4's three compile as supported.
 
 Reviewer IDs R-n; builders keep their own O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
 - R-3: Auras parked (walkthrough reviewed and sound; milestone 3, engine O-21).
