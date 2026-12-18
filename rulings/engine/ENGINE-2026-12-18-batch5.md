@@ -23,6 +23,7 @@ The cards whose only engine gaps are `variable-amounts`, `may-and-if-you-do`, `m
 
 ## Ride along
 - **W1's finding:** remove `TestRestore0341` and its three branches in `Engine.cs`; give `TestTriggerConditionIgnored` a test that turns it on, or remove it.
+- **C4's three held-back cards** (`COMPILER-2026-12-18-8fb1bb1-review.md`), each with a test: add `colors` to `amountSource.fields` if the loader reads it (Torbran); the checker probe for a watcher `dealsDamage` with `amountAtLeast` must deal enough damage (Dragonborn Champion); the bushido probe must not attack with a defender creature (Opal-Eye). Also an `addDamage` smoke probe, and `ManifestOracle.cs` reads `manaPatternPhyrexian`.
 - From E4's review: re-fetch Norn's Annex's ruling page for INT-40 if reachable (else say so); the checker has no Reliquary Tower check, so add one.
 
 ## Tests and pass bar
