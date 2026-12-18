@@ -28,7 +28,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 Standing rule: START §10.8 (each has a ruling before a builder is free; stops at a milestone).
 Milestone 3 go: user, 2026-12-17 20:28 UTC. W1 merged `238e278` (2026-12-18).
 1. **C4, compiler batch 4** (`COMPILER-2026-12-18-batch4.md`). Goal: re-pin to 0.3.42; the 17 batch-4 cards compile as supported.
-2. **E5, engine batch 5** (ruling before C4 merges; walkthrough first). Goal: computed amounts, O-27; adds The Reaver Cleaver.
+2. **E5, engine batch 5** (`ENGINE-2026-12-18-batch5.md`; walkthrough first). Goal: computed amounts, "if you do"; adds The Reaver Cleaver; finishes O-26 (draws, life, zone moves).
 3. **C5, compiler batch 5** (ruling after E5 merges). Goal: batch-5 cards compile as supported.
 
 Reviewer IDs R-n; builders keep their own O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
