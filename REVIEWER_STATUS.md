@@ -29,7 +29,8 @@ Standing rule: START §10.8 (each has a ruling before a builder is free; stops a
 Milestone 3 go: user, 2026-12-17 20:28 UTC. Play PR 16 (finish line on open) merged `ec03bd5`.
 1. **E4, engine batch 4** (`ENGINE-2026-12-17-batch4.md`, PR 17; walkthrough approved, building). Goal: 17 cards: damage replacement, attack and cast limits.
 2. **C4, compiler batch 4** (ruling after E4 merges). Goal: re-pin; batch-4 cards compile as supported.
-3. **E5, engine batch 5** (ruling after E4 merges; walkthrough first). Goal: computed amounts (O-27), "if you do"; adds The Reaver Cleaver.
+3. **W1, engine warnings cleanup** (`ENGINE-2026-12-18-warnings-cleanup.md`; user, 2026-12-18; after E4 merges, beside C4). Goal: 0 build warnings, behaviour byte-identical.
+Then E5 (computed amounts, O-27; adds The Reaver Cleaver).
 
 Reviewer IDs R-n; builders keep their own O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
 - R-3: Auras parked (walkthrough reviewed and sound; milestone 3, engine O-21).

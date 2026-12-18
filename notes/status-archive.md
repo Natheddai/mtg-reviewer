@@ -127,3 +127,7 @@ None. Milestone 2's last slice is merged (PR 15). Work stops for the user: the u
   2. **E4, engine batch 4** (**Opus**; `ENGINE-2026-12-17-batch4.md`; walkthrough first). Goal: 19 cards: damage replacement, attack and cast limits.
   3. **C4, compiler batch 4** (**Sonnet**; ruling after E4 merges). Goal: re-pin; batch-4 cards compile as supported.
   Then E5 (**Opus**, O-27).
+
+- 2026-12-18 00:50 UTC, Next 3 items 2-3 replaced (W1 added):
+  2. **C4, compiler batch 4** (ruling after E4 merges). Goal: re-pin; batch-4 cards compile as supported.
+  3. **E5, engine batch 5** (ruling after E4 merges; walkthrough first). Goal: computed amounts (O-27), "if you do"; adds The Reaver Cleaver.
