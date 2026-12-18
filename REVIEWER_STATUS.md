@@ -11,7 +11,7 @@ Credit rules: START §10. Week from 2026-12-16 (reset, Wednesday evening, the us
 1. Card batch 3, compiler half: merged 2026-12-17 (PR 13).
 2. Engine combat preview, PlayerApi 1.5.0: merged 2026-12-17 (PR 16).
 3. Play bot v1 2a, 2b, Vrondiss slice (PRs 13–15): **784/1000 on seeds 5000–5999, run once. Milestone 2 passed** (user's audit, 2026-12-17).
-4. Card batch 4, engine half: merged 2026-12-18 (`af50d1e`); compiler half next.
+4. Batch 4, engine half: merged 2026-12-18 (`af50d1e`); compiler next.
 Usage this week: (user gives the %). Models: on Duet every thread runs on Opus; rulings name no model (START §10.1, user, 2026-12-17). Week lines:
 - to 2026-12-16: 31 builder PRs merged (engine 12, compiler 9, Play 10, some process only); credit: all of it in under three days (Second Opinion, about $22 per finished slice); deck lines about Dain 16→32, Frodo 14→32, Samurai 15→25, Vrondiss 17→26.
 
