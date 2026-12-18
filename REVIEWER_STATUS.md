@@ -22,15 +22,15 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
 | Engine | PR 22 `0a41cdf` E6a part 1, 0.3.47, DSL v0.31 (`ENGINE-2026-12-18-b46063b-review.md`); PR 21 `895c237` E5b | relay `engine-contract-0.3.46/`, `engine-checkcard-0.3.46/` (0.3.47 not yet relayed) | `ENGINE-2026-12-18-batch6a-part2.md` (E6a-2, Opus, building). Carried: F1, O-40, O-21, L2, O-50; asks `notes/engine-asks-batch5.md`. |
-| Compiler | PR 15 `20000a5`, batch 5 (`COMPILER-2026-12-18-78931d3-review.md`) | engine 0.3.46, DSL 0.30 | `COMPILER-2026-12-18-card-status-list.md` (C6: per-card pass/fail list). |
+| Compiler | PR 16 `725ad3a` (merged `32e978b`), C6 card-status.tsv (`COMPILER-2026-12-18-725ad3a-review.md`); PR 15 `20000a5` batch 5 | engine 0.3.46, DSL 0.30; relay `compiler-card-status-725ad3a/` | none; next compiler ruling orders long-tail batches by the status file. |
 | Play | PR 16 `ec03bd5`, play 0.2.3 (`PLAY-2026-12-17-11542ae-review.md`: judging seeds only on PR open; 784/1000 repeated exactly), bot-v1 1.1.0 | engine 0.3.41, decks `cfe9a2f` | none. Next Play slice P6 (milestone 3 plan) |
 
 ## Next 3 slices <!-- budget 1900 -->
 Standing rule: START §10.8 (ruling first; stops at a milestone).
 Milestone 3 go: 2026-12-17 20:28 UTC.
 The coordinator starts each thread on the model its ruling names; no default model; none named: ask the user (`notes/claude-code-briefs.md`). A reviewer with no PR open writes the next ruling.
-1. **C6, per-card pass/fail list** (Sonnet; review Sonnet). `COMPILER-2026-12-18-card-status-list.md`. Goal: `card-status.tsv`.
-2. **E6a-2, engine** (Opus; review Opus). `ENGINE-2026-12-18-batch6a-part2.md`, building. Then E6a-3 zone returns/blinks, E6a-4 scry (rulings to follow).
+1. **E6a-2, engine** (Opus; review Opus). `ENGINE-2026-12-18-batch6a-part2.md`, building. Then E6a-3 zone returns/blinks, E6a-4 scry (rulings to follow).
+2. **Compiler long-tail batch ordering** (Sonnet): after milestone 3, order batches by Second Opinion's mechanic buckets minus cards passing in `card-status.tsv` (C6 done, merged 2026-12-18). Ruling to write.
 3. **E6b, engine batch 6b** (Opus: layers; review Opus). Ruling to write. Goal: until-end-of-turn spell effects, dice tables.
 
 Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
