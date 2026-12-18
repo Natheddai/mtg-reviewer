@@ -20,16 +20,16 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 17 `af50d1e`, 0.3.42, DSL v0.28, PlayerApi 1.6.0 (`ENGINE-2026-12-18-0585d5a-review.md`: card batch 4, 17 cards) | relay `engine-contract-0.3.42/`, `engine-checkcard-0.3.42/` | W1 warnings cleanup next (beside C4); then E5. Still carried: F1, O-40, O-21, L2, O-50. |
+| Engine | PR 18 `238e278`, 0.3.43, DSL v0.28, PlayerApi 1.6.0 (`ENGINE-2026-12-18-8e59765-review.md`: W1, 0 warnings, behaviour unchanged); PR 17 `af50d1e` batch 4 | relay `engine-contract-0.3.42/`, `engine-checkcard-0.3.42/` | E5 next, after C4 (carries: remove `TestRestore0341`, test or remove `TestTriggerConditionIgnored`). Still carried: F1, O-40, O-21, L2, O-50. |
 | Compiler | PR 13 `cfe9a2f`, batch 3 (`COMPILER-2026-12-17-b447396-review.md`) | engine 0.3.38, DSL 0.27; decks relayed: `relay/compiler-decks-cfe9a2f/` | none; batch 4's compiler half waits for its engine half (milestone 3, after the user's go). Engine findings from PR 13: Mox Jasper activateIf fails the checker smoke run; Sun-Spider extra main phase (`GoToMainFor`) C4 re-vendors `relay/state-budget/` (line-start IDs). |
 | Play | PR 16 `ec03bd5`, play 0.2.3 (`PLAY-2026-12-17-11542ae-review.md`: judging seeds only on PR open; 784/1000 repeated exactly), bot-v1 1.1.0 | engine 0.3.41, decks `cfe9a2f` | none. Next Play slice P6 (milestone 3 plan) |
 
 ## Next 3 slices <!-- budget 1900 -->
 Standing rule: START §10.8 (each has a ruling before a builder is free; stops at a milestone).
-Milestone 3 go: user, 2026-12-17 20:28 UTC. Play PR 16 (finish line on open) merged `ec03bd5`.
+Milestone 3 go: user, 2026-12-17 20:28 UTC. W1 merged `238e278` (2026-12-18).
 1. **C4, compiler batch 4** (`COMPILER-2026-12-18-batch4.md`). Goal: re-pin to 0.3.42; the 17 batch-4 cards compile as supported.
-2. **W1, engine warnings cleanup** (`ENGINE-2026-12-18-warnings-cleanup.md`; user, 2026-12-18; beside C4). Goal: 0 build warnings, behaviour byte-identical.
-3. **E5, engine batch 5** (ruling after W1 merges; walkthrough first). Goal: computed amounts, O-27; adds The Reaver Cleaver.
+2. **E5, engine batch 5** (ruling before C4 merges; walkthrough first). Goal: computed amounts, O-27; adds The Reaver Cleaver.
+3. **C5, compiler batch 5** (ruling after E5 merges). Goal: batch-5 cards compile as supported.
 
 Reviewer IDs R-n; builders keep their own O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
 - R-3: Auras parked (walkthrough reviewed and sound; milestone 3, engine O-21).
