@@ -12,7 +12,7 @@ Credit rules: START §10. Week from 2026-12-16 (reset, Wednesday evening, the us
 2. Engine combat preview, 1.5.0: merged 2026-12-17 (PR 16).
 3. Play bot v1 (PRs 13–15): **784/1000, seeds 5000–5999. Milestone 2 passed** (user's audit, 2026-12-17).
 4. Batch 4: engine `af50d1e`, compiler `1f40293` (14 of 17), 2026-12-18.
-5. Batch 5: compiler PR 15 `20000a5` (10 of 10), 0.3.46; E6a-1 engine PR 22 `0a41cdf` (0.3.47, DSL v0.31); E6a-2 engine PR 23 `e541703` (0.3.48, DSL v0.32), 2026-12-18.
+5. Batch 5: compiler PR 15 `20000a5`; E6a-1 engine PR 22 `0a41cdf` (0.3.47); E6a-2 PR 23 `e541703` (0.3.48), 2026-12-18.
 Usage: Duet credit ($473.82/$500) is old, not a limit. Week lines:
 - to 2026-12-16: 31 builder PRs merged (engine 12, compiler 9, Play 10, some process only); credit: all of it in under three days (Second Opinion, about $22 per finished slice); deck lines about Dain 16→32, Frodo 14→32, Samurai 15→25, Vrondiss 17→26.
 
@@ -29,7 +29,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 Standing rule: START §10.8.
 Milestone 3 go: 2026-12-17 20:28 UTC.
 The coordinator starts each thread on the model its ruling names; no default model; none named: ask the user (`notes/claude-code-briefs.md`). A reviewer with no PR open writes the next ruling.
-1. **E6a-3, engine** (Opus; review Opus). `ENGINE-2026-12-18-batch6a-part3.md` (zone returns, blinks, linked exile; Cloudshift, Banishing Light, 8 cards). Then E6a-4 scry (ruling to write). Blacksmith's Skill, Tyvar's Stand go to E6b; Magmaquake to E7a.
+1. **E6a-3, engine** (Opus; review Opus). `ENGINE-2026-12-18-batch6a-part3.md` (zone returns, blinks, linked exile). Then E6a-4 scry. Blacksmith's Skill, Tyvar's Stand → E6b; Magmaquake → E7a.
 2. **Compiler long-tail ordering** (Sonnet): by mechanic buckets minus passing cards in `card-status.tsv`. Ruling to write.
 3. **E6b, engine batch 6b** (Opus: layers; review Opus). Ruling to write. Goal: until-end-of-turn spell effects, dice tables.
 
