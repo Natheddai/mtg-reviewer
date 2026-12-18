@@ -2,7 +2,7 @@
 
 **Verdict: approved.** `destroy` now takes any permanent, artifact or enchantment as its chosen target (CR 701.8a, 115.1); an indestructible target survives (702.12b); a target that is gone fizzles (608.2b). Part 2 is not built: it stops at a walkthrough, which I approve in part (go-ahead and answers in `ENGINE-2026-12-18-batch6a-part2.md`, builder Opus).
 
-CI on `c8a9034`: lint, dist-check and the `test` job of the push run success; the pull_request run's `test` job: see the merge note below.
+CI on `c8a9034`: lint, dist-check and the `test` job of the push run success; the pull_request run's `test` job also success (both runs, all jobs green).
 
 ## Checked
 - Code read: one chosen-target destroy path shared by spell, activated and triggered abilities; the word decides the selector (D82, I9: no per-card code). Words are v0.31 only, refused earlier by the checker, the pre-0.6 loader and the manifest oracle. Moves go through `MoveZone` (I6) and the tail runs after a pause.
