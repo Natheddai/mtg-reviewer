@@ -12,7 +12,7 @@ Credit rules: START §10. Week from 2026-12-16 (reset, Wednesday evening, the us
 2. Engine combat preview, 1.5.0: merged 2026-12-17 (PR 16).
 3. Play bot v1 (PRs 13–15): **784/1000, seeds 5000–5999. Milestone 2 passed** (user's audit, 2026-12-17).
 4. Batch 4: engine `af50d1e`, compiler `1f40293` (14 of 17), 2026-12-18.
-5. Batch 5: compiler PR 15 `20000a5` (10 of 10), 0.3.46; E6a-1 engine PR 22 `0a41cdf` (0.3.47, DSL v0.31), 2026-12-18.
+5. Batch 5: compiler PR 15 `20000a5`; E6a-1 engine PR 22 `0a41cdf` (0.3.47); E6a-2 PR 23 `e541703` (0.3.48), 2026-12-18.
 Usage: Duet credit ($473.82/$500) is old, not a limit. Week lines:
 - to 2026-12-16: 31 builder PRs merged (engine 12, compiler 9, Play 10, some process only); credit: all of it in under three days (Second Opinion, about $22 per finished slice); deck lines about Dain 16→32, Frodo 14→32, Samurai 15→25, Vrondiss 17→26.
 
@@ -21,7 +21,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 22 `0a41cdf` E6a part 1, 0.3.47, DSL v0.31 (`ENGINE-2026-12-18-b46063b-review.md`); PR 21 `895c237` E5b | relay `engine-contract-0.3.46/`, `engine-checkcard-0.3.46/` (0.3.47 not yet relayed) | `ENGINE-2026-12-18-batch6a-part2.md` (E6a-2, Opus, building). Carried: F1, O-40, O-21, L2, O-50; asks `notes/engine-asks-batch5.md`. |
+| Engine | PR 23 `e541703` E6a part 2, 0.3.48, DSL v0.32, PlayerApi 1.7.0 (`ENGINE-2026-12-18-7f80568-review.md`, reviewed on Sonnet); PR 22 `0a41cdf` E6a-1 | relay `engine-contract-0.3.46/`+`0.3.48/`, `engine-checkcard-0.3.46/`+`0.3.48/` | `ENGINE-2026-12-18-batch6a-part3.md` (E6a-3, Opus, not started). Carried: F1, O-40, O-21, L2; Mask of Memory "you" approximation (builder writes its O-n); O-50 closed; asks `notes/engine-asks-batch5.md`. |
 | Compiler | PR 16 `725ad3a` (merged `32e978b`), C6 card-status.tsv (`COMPILER-2026-12-18-725ad3a-review.md`); PR 15 `20000a5` batch 5 | engine 0.3.46, DSL 0.30; relay `compiler-card-status-725ad3a/` | none; next compiler ruling orders long-tail batches by the status file. |
 | Play | PR 16 `ec03bd5`, play 0.2.3 (`PLAY-2026-12-17-11542ae-review.md`: judging seeds only on PR open; 784/1000 repeated exactly), bot-v1 1.1.0 | engine 0.3.41, decks `cfe9a2f` | none. Next Play slice P6 (milestone 3 plan) |
 
@@ -29,7 +29,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 Standing rule: START §10.8.
 Milestone 3 go: 2026-12-17 20:28 UTC.
 The coordinator starts each thread on the model its ruling names; no default model; none named: ask the user (`notes/claude-code-briefs.md`). A reviewer with no PR open writes the next ruling.
-1. **E6a-2, engine** (Opus; review Opus). `ENGINE-2026-12-18-batch6a-part2.md`, building. Then E6a-3 zone returns/blinks, E6a-4 scry (rulings to follow).
+1. **E6a-3, engine** (Opus; review Opus). `ENGINE-2026-12-18-batch6a-part3.md` (zone returns, blinks, linked exile). Then E6a-4 scry. Blacksmith's, Tyvar's → E6b; Magmaquake → E7a.
 2. **Compiler long-tail ordering** (Sonnet): by mechanic buckets minus passing cards in `card-status.tsv`. Ruling to write.
 3. **E6b, engine batch 6b** (Opus: layers; review Opus). Ruling to write. Goal: until-end-of-turn spell effects, dice tables.
 
@@ -45,4 +45,4 @@ Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth kn
 Interpretations: engine `docs/cr/INTERPRETATIONS.md`. Tooling: `notes/reviewer-tooling.md`.
 
 ## Coverage <!-- budget 700 -->
-Compiler `78931d3`, engine pin 0.3.46: **Dain 45/79, Frodo 42/76, Slow Samurai 34/73, Vrondiss 36/77**. Corpus: all Commander-legal **2998/32502**, precon 110/652, own 139/280. Detail: archive.
+Compiler `78931d3`, engine pin 0.3.46 (engine now 0.3.48; compiler re-pin not yet ordered): **Dain 45/79, Frodo 42/76, Slow Samurai 34/73, Vrondiss 36/77**. Corpus: all Commander-legal **2998/32502**, precon 110/652, own 139/280. Detail: archive.
