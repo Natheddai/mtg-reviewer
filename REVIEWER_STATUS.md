@@ -26,11 +26,11 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 | Play | PR 16 `ec03bd5`, play 0.2.3 (`PLAY-2026-12-17-11542ae-review.md`: judging seeds only on PR open; 784/1000 repeated exactly), bot-v1 1.1.0 | engine 0.3.41, decks `cfe9a2f` | none. Next Play slice P6 (milestone 3 plan) |
 
 ## Next 3 slices <!-- budget 1900 -->
-Standing rule: START §10.8 (ruling first; stops at a milestone).
+Standing rule: START §10.8.
 Milestone 3 go: 2026-12-17 20:28 UTC.
 The coordinator starts each thread on the model its ruling names; no default model; none named: ask the user (`notes/claude-code-briefs.md`). A reviewer with no PR open writes the next ruling.
 1. **E6a-2, engine** (Opus; review Opus). `ENGINE-2026-12-18-batch6a-part2.md`, building. Then E6a-3 zone returns/blinks, E6a-4 scry (rulings to follow).
-2. **Compiler long-tail ordering** (Sonnet): batches by Second Opinion's mechanic buckets minus cards passing in `card-status.tsv` (C6 merged). Ruling to write.
+2. **Compiler long-tail ordering** (Sonnet): by mechanic buckets minus passing cards in `card-status.tsv`. Ruling to write.
 3. **E6b, engine batch 6b** (Opus: layers; review Opus). Ruling to write. Goal: until-end-of-turn spell effects, dice tables.
 
 Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
