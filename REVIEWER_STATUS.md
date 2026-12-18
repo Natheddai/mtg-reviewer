@@ -12,7 +12,7 @@ Credit rules: START §10. Week from 2026-12-16 (reset, Wednesday evening, the us
 2. Engine combat preview, PlayerApi 1.5.0: merged 2026-12-17 (PR 16).
 3. Play bot v1 2a, 2b, Vrondiss slice (PRs 13–15): **784/1000 on seeds 5000–5999, run once. Milestone 2 passed** (user's audit, 2026-12-17).
 4. Batch 4: engine `af50d1e`, compiler `1f40293` (14 of 17), 2026-12-18.
-Usage: Duet credit $473.82/$500 (user, 2026-12-18 9:33 AM PT). From 2026-12-18 the user starts each session by hand (START §2). Week lines:
+Usage: Duet credit $473.82/$500 (2026-12-18) is old credit, not a limit. Threads: see Next 3 slices. Week lines:
 - to 2026-12-16: 31 builder PRs merged (engine 12, compiler 9, Play 10, some process only); credit: all of it in under three days (Second Opinion, about $22 per finished slice); deck lines about Dain 16→32, Frodo 14→32, Samurai 15→25, Vrondiss 17→26.
 
 ## Heads and open rulings <!-- budget 2600 -->
@@ -25,14 +25,14 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 | Play | PR 16 `ec03bd5`, play 0.2.3 (`PLAY-2026-12-17-11542ae-review.md`: judging seeds only on PR open; 784/1000 repeated exactly), bot-v1 1.1.0 | engine 0.3.41, decks `cfe9a2f` | none. Next Play slice P6 (milestone 3 plan) |
 
 ## Next 3 slices <!-- budget 1900 -->
-Standing rule: START §10.8 (each has a ruling before a builder is free; stops at a milestone).
-Milestone 3 go: user, 2026-12-17 20:28 UTC.
-The user starts each session by hand (briefs: `notes/claude-code-briefs.md`). A reviewer session with no PR open writes the next ruling here.
+Standing rule: START §10.8 (ruling first; stops at a milestone).
+Milestone 3 go: 2026-12-17 20:28 UTC.
+The coordinator starts each thread on the model its ruling names; no default model; none named: ask the user (`notes/claude-code-briefs.md`). A reviewer with no PR open writes the next ruling.
 1. **C5, compiler batch 5** (Sonnet; review Sonnet). `COMPILER-2026-12-18-batch5.md`. Goal: batch-5 cards and C4's three compile.
 2. **E6a, engine batch 6a** (Sonnet; review Sonnet). `ENGINE-2026-12-18-batch6a.md`. Goal: zone returns, blinks, extra costs, scry/draw/discard.
-3. **E6b, engine batch 6b** (Opus: layers; review Opus). Ruling to write. Goal: spell effects until end of turn, dice tables.
+3. **E6b, engine batch 6b** (Opus: layers; review Opus). Ruling to write. Goal: until-end-of-turn spell effects, dice tables.
 
-Reviewer IDs R-n; builders keep their own O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
+Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
 - R-3: Auras parked (walkthrough reviewed and sound; milestone 3, engine O-21).
 - R-4: closed 2026-12-12 (D71, engine 0.3.38).
 - R-5: compiler verdicts checked against the engine: (a) done in compiler CI; (b) first piece done (engine CI checks the four decks); the rest waits for milestone 5.
@@ -41,7 +41,7 @@ Reviewer IDs R-n; builders keep their own O-n in their `HANDOFF.md` (engine item
 - R-8 (parked): scenario files in card names (`notes/parked-r6-r7-r8.md`).
 - R-9 (parked): prompts say what the choice does in plain words; rule after the card-text base (archive).
 - R-11 (parked): no upper limit on card-file numbers; reopen before any feature loads card files from outside the compiler (archive).
-Interpretations: the engine's `docs/cr/INTERPRETATIONS.md`. Tooling: `notes/reviewer-tooling.md`.
+Interpretations: engine `docs/cr/INTERPRETATIONS.md`. Tooling: `notes/reviewer-tooling.md`.
 
 ## Coverage <!-- budget 700 -->
 Compiler `1f40293`, engine pin 0.3.42: **Dain 43/79, Frodo 40/76, Slow Samurai 31/73, Vrondiss 32/77**. Corpus: all Commander-legal **2962/32502**, precon 106/652, own 129/280. Detail: archive.
