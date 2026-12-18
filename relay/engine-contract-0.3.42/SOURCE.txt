@@ -1,0 +1,1 @@
+engine contract/ at af50d1e (git archive af50d1e contract; the merge of engine PR 17, tree equal to its reviewed head 0585d5a; engine 0.3.42, Card DSL 0.28, schema-diff-v027-v028.json versionOk), capabilities.json renamed capabilities-0.3.42.json; SHA256SUMS written by the reviewer

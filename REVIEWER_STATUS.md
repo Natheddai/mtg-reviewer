@@ -11,7 +11,7 @@ Credit rules: START §10. Week from 2026-12-16 (reset, Wednesday evening, the us
 1. Card batch 3, compiler half: merged 2026-12-17 (PR 13).
 2. Engine combat preview, PlayerApi 1.5.0: merged 2026-12-17 (PR 16).
 3. Play bot v1 2a, 2b, Vrondiss slice (PRs 13–15): **784/1000 on seeds 5000–5999, run once. Milestone 2 passed** (user's audit, 2026-12-17).
-4. Card batch 4, engine half: walkthrough approved 2026-12-17, building.
+4. Card batch 4, engine half: merged 2026-12-18 (`af50d1e`); compiler half next.
 Usage this week: (user gives the %). Models: on Duet every thread runs on Opus; rulings name no model (START §10.1, user, 2026-12-17). Week lines:
 - to 2026-12-16: 31 builder PRs merged (engine 12, compiler 9, Play 10, some process only); credit: all of it in under three days (Second Opinion, about $22 per finished slice); deck lines about Dain 16→32, Frodo 14→32, Samurai 15→25, Vrondiss 17→26.
 
@@ -20,17 +20,16 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 16 `6d17f19`, 0.3.41, DSL v0.27, PlayerApi 1.5.0 (`ENGINE-2026-12-17-7535d35-review.md`: combat preview) | — | E4 `ENGINE-2026-12-17-batch4.md`, PR 17: walkthrough approved with seven changes (`ENGINE-2026-12-17-dc162a4-walkthrough-review.md`); building 0.3.42, schema v0.28, PlayerApi 1.6.0. Reaver Cleaver to E5, Lorehold Archivist to E8. Still carried: F1, O-40, O-21, L2, O-50 (full list: archive) |
+| Engine | PR 17 `af50d1e`, 0.3.42, DSL v0.28, PlayerApi 1.6.0 (`ENGINE-2026-12-18-0585d5a-review.md`: card batch 4, 17 cards) | relay `engine-contract-0.3.42/`, `engine-checkcard-0.3.42/` | W1 warnings cleanup next (beside C4); then E5. Still carried: F1, O-40, O-21, L2, O-50. |
 | Compiler | PR 13 `cfe9a2f`, batch 3 (`COMPILER-2026-12-17-b447396-review.md`) | engine 0.3.38, DSL 0.27; decks relayed: `relay/compiler-decks-cfe9a2f/` | none; batch 4's compiler half waits for its engine half (milestone 3, after the user's go). Engine findings from PR 13: Mox Jasper activateIf fails the checker smoke run; Sun-Spider extra main phase (`GoToMainFor`) C4 re-vendors `relay/state-budget/` (line-start IDs). |
 | Play | PR 16 `ec03bd5`, play 0.2.3 (`PLAY-2026-12-17-11542ae-review.md`: judging seeds only on PR open; 784/1000 repeated exactly), bot-v1 1.1.0 | engine 0.3.41, decks `cfe9a2f` | none. Next Play slice P6 (milestone 3 plan) |
 
 ## Next 3 slices <!-- budget 1900 -->
 Standing rule: START §10.8 (each has a ruling before a builder is free; stops at a milestone).
 Milestone 3 go: user, 2026-12-17 20:28 UTC. Play PR 16 (finish line on open) merged `ec03bd5`.
-1. **E4, engine batch 4** (`ENGINE-2026-12-17-batch4.md`, PR 17; walkthrough approved, building). Goal: 17 cards: damage replacement, attack and cast limits.
-2. **C4, compiler batch 4** (ruling after E4 merges). Goal: re-pin; batch-4 cards compile as supported.
-3. **W1, engine warnings cleanup** (`ENGINE-2026-12-18-warnings-cleanup.md`; user, 2026-12-18; after E4 merges, beside C4). Goal: 0 build warnings, behaviour byte-identical.
-Then E5 (computed amounts, O-27; adds The Reaver Cleaver).
+1. **C4, compiler batch 4** (`COMPILER-2026-12-18-batch4.md`). Goal: re-pin to 0.3.42; the 17 batch-4 cards compile as supported.
+2. **W1, engine warnings cleanup** (`ENGINE-2026-12-18-warnings-cleanup.md`; user, 2026-12-18; beside C4). Goal: 0 build warnings, behaviour byte-identical.
+3. **E5, engine batch 5** (ruling after W1 merges; walkthrough first). Goal: computed amounts, O-27; adds The Reaver Cleaver.
 
 Reviewer IDs R-n; builders keep their own O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
 - R-3: Auras parked (walkthrough reviewed and sound; milestone 3, engine O-21).
