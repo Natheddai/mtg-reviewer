@@ -29,7 +29,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 Standing rule: START §10.8.
 Milestone 3 go: 2026-12-17 20:28 UTC.
 The coordinator starts each thread on the model its ruling names; no default model; none named: ask the user (`notes/claude-code-briefs.md`). A reviewer with no PR open writes the next ruling.
-1. **E6a-3, engine** (Opus; review Opus). `ENGINE-2026-12-18-batch6a-part3.md` (zone returns, blinks, linked exile). Then E6a-4 scry. Blacksmith's Skill, Tyvar's Stand → E6b; Magmaquake → E7a.
+1. **E6a-3, engine** (Opus; review Opus). `ENGINE-2026-12-18-batch6a-part3.md` (zone returns, blinks, linked exile). Then E6a-4 scry. Blacksmith's, Tyvar's → E6b; Magmaquake → E7a.
 2. **Compiler long-tail ordering** (Sonnet): by mechanic buckets minus passing cards in `card-status.tsv`. Ruling to write.
 3. **E6b, engine batch 6b** (Opus: layers; review Opus). Ruling to write. Goal: until-end-of-turn spell effects, dice tables.
 
