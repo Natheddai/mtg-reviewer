@@ -30,7 +30,7 @@ Standing rule: START §10.8 (ruling first; stops at a milestone).
 Milestone 3 go: 2026-12-17 20:28 UTC.
 The coordinator starts each thread on the model its ruling names; no default model; none named: ask the user (`notes/claude-code-briefs.md`). A reviewer with no PR open writes the next ruling.
 1. **E6a-2, engine** (Opus; review Opus). `ENGINE-2026-12-18-batch6a-part2.md`, building. Then E6a-3 zone returns/blinks, E6a-4 scry (rulings to follow).
-2. **Compiler long-tail batch ordering** (Sonnet): after milestone 3, order batches by Second Opinion's mechanic buckets minus cards passing in `card-status.tsv` (C6 done, merged 2026-12-18). Ruling to write.
+2. **Compiler long-tail ordering** (Sonnet): batches by Second Opinion's mechanic buckets minus cards passing in `card-status.tsv` (C6 merged). Ruling to write.
 3. **E6b, engine batch 6b** (Opus: layers; review Opus). Ruling to write. Goal: until-end-of-turn spell effects, dice tables.
 
 Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
