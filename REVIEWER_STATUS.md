@@ -31,7 +31,7 @@ Standing rule: START §10.8.
 Milestone 3 go: 2026-12-17 20:28 UTC.
 The coordinator starts each thread on its ruling's model; none named: ask the user (`notes/claude-code-briefs.md`). No PR open: write the next ruling.
 1. **Next engine slice** (milestone 3 plan, after E6b): ruling to write; carries H1, H2 and the C6 engine findings (`COMPILER-2026-12-19-6932ea9-review.md`).
-2. **Compiler batch 7** (Sonnet; milestone 5, only when the compiler is idle): ruling `COMPILER-2026-12-19-long-tail-ordering.md` merged (standing order: precon cards first, then cards finished, minus `card-status.tsv` passes). Ready.
+2. **Compiler batch 7** (Sonnet; milestone 5, only when the compiler is idle): ruling `COMPILER-2026-12-19-long-tail-ordering.md` merged (precon cards first, then cards finished, minus `card-status.tsv` passes). Ready.
 3. **Play P6** (milestone 3 plan): re-pin to engine 0.3.51 (ScryRequest) and decks `6932ea9`; ruling to write.
 
 Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
