@@ -32,7 +32,7 @@ Independent reviewer for three builders: Engine (C#, `mtg-engine`), Compiler (Py
 - Files that cross between builders go through `relay/` (copied byte-for-byte, with SHA256SUMS and SOURCE.txt). Builders never read each other's repos.
 - **Ordering and milestone reviews:** follow `ROADMAP.md` "Ordering rule" and "Reviews". Every ruling names the roadmap item it advances.
 - A contract relay is always a complete pack: the engine's whole `contract/` tree at that commit (`git archive <sha> contract`), with `capabilities.json` renamed `capabilities-<version>.json`. Keep only the pinned and next contract, checker and player folders (`engine-contract-`, `engine-checkcard-`, `engine-player-<version>`), and only the newest `compiler-decks-<sha>` folder once every builder that reads it has re-pinned; delete older ones in the same commit that adds a new one.
-- **Every ruling names its builder model and its reviewer model** at the top (§7.4). A reply to the user says only what was merged or decided, never a message to paste.
+- **Every ruling names its builder model and its reviewer model** at the top (§7.2). A reply to the user says only what was merged or decided, never a message to paste.
 
 ## 5. Rules-interpretation policy (user directive 2026-11-18)
 When the CR is vague, silent or seems to conflict, the reviewer looks up rulings and writes them into the engine. Authority: 1 CR text · 2 official Wizards card rulings/release notes · 3 rules-team statements · 4 judge sources (persuasive only). MTR/IPG are not game rules. Put the quote, URL, date and level in the ruling. The engine records it in `docs/cr/INTERPRETATIONS.md` (INT-n), pins it with a test and cites the ID in code. No source → a declared approximation in DECISIONS. Never decide from memory.
@@ -41,12 +41,14 @@ When the CR is vague, silent or seems to conflict, the reviewer looks up rulings
 ## 6. Standing rules (engine and compiler; Play's are its Start doc's P1–P7)
 Walkthrough before commit-path code · `versionOk:false` ⇒ a new schema version (I13) · the manifest is generated (I12) · both-orders + replay tests for 616.1 · CI green on the pushed SHA · ablations shown failing · no silent no-ops · never guess the CR.
 
-## 7. Session cost rules (user, 2026-12-19)
+## 7. Session cost rules (user, 2026-12-19, Second Opinion)
 Every ruling states these in its process lines, since builders' Start docs are theirs to change.
-1. **A fresh session per slice and per PR.** Each builder slice and each review runs in its own new session, working only from `REVIEWER_STATUS.md`, its ruling and the PR. Never reuse a long-lived session.
-2. **Small reads and outputs.** Tests print only a pass/fail summary; sessions read only the file sections they need.
-3. **One report at the end.** No mid-slice check-ins, nudges or relays.
-4. **Sonnet by default;** Opus only for the risky engine areas of §10.1 and their reviews.
+1. **A fresh thread per build, per review and per fix round.** Each works only from `REVIEWER_STATUS.md`, its ruling and the PR. Never reuse a long-lived thread for a new slice.
+2. **Models:** Sonnet by default; Opus only where the ruling names it (the risky engine areas of §10.1 and their reviews). Normal-context models, not the 1M versions.
+3. **Small reads and outputs.** Tests print only a pass/fail summary plus full details of any failure; sessions read only the file sections they need.
+4. **Local gate = quick tests only.** The 1000-game fuzz and the long gate-1 run are left to CI. A builder opens the PR and ends, without watching CI; the review checks CI on the head.
+5. **One report at the end.** No mid-slice check-ins, nudges, progress cards or relays. A batch is split only when its ruling says so.
+6. **The reviewer writes the next slice's ruling inside its review,** kept to the decisions that slice needs (a long ruling only moves the cost into the next build).
 
 ## 8. Docs
 - This file, `REVIEWER_STATUS.md` and `ROADMAP.md` are the reviewer's start docs, read in that order. Nothing in the claude.ai project is state.
@@ -66,7 +68,7 @@ Every ruling states these in its process lines, since builders' Start docs are t
 
 ## 10. Credit rules (Second Opinion, adopted with the user's approval 2026-12-17)
 These hold for every ruling and review.
-1. **Model per task:** the user picks the model when starting a session. Opus only for engine work on replacement, layers, copy, pause/resume, decision types or the DSL schema, and for the reviews of that work; Sonnet for everything else (§7.4). A card batch that touches one of those areas is Opus; the ruling says which area. Every ruling names its builder model and its reviewer model at the top.
+1. **Model per task:** the user picks the model when starting a session. Opus only for engine work on replacement, layers, copy, pause/resume, decision types or the DSL schema, and for the reviews of that work; Sonnet for everything else (§7.2). A card batch that touches one of those areas is Opus; the ruling says which area. Every ruling names its builder model and its reviewer model at the top.
 2. **Direct commits by the reviewer.** The reviewer commits its rulings, reviews, relay folders and status straight to `main` of mtg-reviewer, with no pull request (the `protect-main` ruleset still blocks force-push and deletion). Fetch, rebase unpushed local commits on `origin/main`, then push; never rewrite pushed history. Builders keep pull requests in their own repos, and the reviewer session merges them.
 3. **State files stay under 10 KB by layout.** `REVIEWER_STATUS.md` and each builder's `HANDOFF.md` carry their budgets in the file: line 1 `<!-- budget total=N preamble=M -->`, each `## ` heading `<!-- budget N -->`, total at most 10000 bytes. What doesn't fit moves to the file's archive (here `notes/status-archive.md`; builders: the path their ruling names) with a one-line pointer, never deleted. CI (`tools/state_budget.py`, relayed to builders as `relay/state-budget/`) fails when a file or section is over budget, an open-item ID vanishes without staying in the file or its archive, or an archive loses a line.
 4. **Play re-pins** only when Play needs the new engine now or the user asks for a build to play; otherwise at most once per two card batches, riding along with a Play feature slice, never a slice of its own.

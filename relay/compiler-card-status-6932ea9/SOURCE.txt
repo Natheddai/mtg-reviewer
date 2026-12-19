@@ -1,1 +1,0 @@
-compiler output/v06/card-status.tsv and card-status.header.md at 6932ea9 (mtg-compiler PR 17, merge b8aae7c): 32502 rows, corpus 3346 fully supported. Replaces compiler-card-status-725ad3a.
