@@ -18,7 +18,7 @@ Source: Second Opinion proposal `Natheddai/mtg-management` `proposals/2026-11-28
 All four commanders play as written in the engine and the compiler: Dáin (engine 0.3.25), Konda (0.3.26), Vrondiss (0.3.27–0.3.30), Frodo (0.3.26–0.3.31). The four decks are published by the compiler through `relay/` and play a seeded four-player game in the engine's CI (seeds 0–9, engine `f6a4b8c`), each unsupported card a basic land of its commander's colours. What it cost and what it doesn't show: `notes/milestone-1-review.md`.
 
 ## Provisional (re-planned at the milestone-4 review)
-5. **Opponent pool:** the 11 precons in the compiler's `data/decks-precon/` fully supported (current count: `REVIEWER_STATUS.md` Coverage).
+5. **Opponent pool:** the 11 precons in the compiler's `data/decks-precon/` fully supported (current count: `REVIEWER_STATUS.md` Coverage). **Compiler long-tail slices are milestone 5 work** (Second Opinion, 2026-12-19): they run only while the compiler would otherwise be idle (waiting for its next engine batch), never ahead of a milestone 3 slice, ordered by precon cards first, then `notes/` mechanic buckets minus the cards passing in `card-status.tsv`.
 6. **Deck dataset v1,** for one deck against precon pods: win rate with a confidence range; per card: win rate when drawn vs not, how often cast, how often stuck in hand; an A/B comparison of a one-card swap. Done when it runs from one command and a sanity swap (a land replaced by a blank card) shows the expected loss. The report names the bot version it used.
 7. **The common half, then the long tail:** the ~60 blocks of `notes/universal-build-order.md` (upper bound 51% of cards), then everything else, old mechanics included. Card-count target set at the end of 6.
 
