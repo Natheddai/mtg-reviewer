@@ -12,7 +12,7 @@ Credit: START §10. Week 2026-12-16 (Wednesday evening reset) to 12-23. Target, 
 2. Engine combat preview, 1.5.0: merged 2026-12-17 (PR 16).
 3. Play bot v1 (PRs 13–15): **784/1000, seeds 5000–5999. Milestone 2 passed** (user's audit, 2026-12-17).
 4. Batch 4: engine `af50d1e`, compiler `1f40293` (14 of 17), 2026-12-18.
-5. Batch 5: compiler PR 15 `20000a5`; E6a-1 engine PR 22 `0a41cdf` (0.3.47); E6a-2 PR 23 `e541703` (0.3.48); E6a-3 PR 24 `45c929c` (0.3.49).
+5. Batch 5: compiler PR 15 `20000a5`; E6a-1 engine PR 22 `0a41cdf` (0.3.47); E6a-2 PR 23 `e541703` (0.3.48); E6a-3 PR 24 `45c929c`.
 Week lines:
 - to 2026-12-19: 16 builder PRs merged (engine 8, compiler 4, Play 4); usage not reported yet; milestone 3: about 18 slices left (12–24).
 - to 2026-12-16: 31 builder PRs merged (engine 12, compiler 9, Play 10); credit all gone in under three days (about $22 per slice); Dain 16→32, Frodo 14→32, Samurai 15→25, Vrondiss 17→26.
