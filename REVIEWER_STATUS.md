@@ -22,17 +22,17 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 25 `4d54f60` E6a part 4 (scry), 0.3.50, DSL v0.34, PlayerApi 1.9.0 (`ENGINE-2026-12-19-7e440ac-review.md`, Opus; G1–G3 carried); PR 24 `45c929c` E6a-3 | relay `engine-contract-0.3.46/`+`0.3.50/`, `engine-checkcard-0.3.46/`+`0.3.50/` | `ENGINE-2026-12-19-batch6b.md` (E6b, Opus, walkthrough first, not started). Carried: G1, O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-54 (Forge Anew), O-55 (Path of Ancestry: mana-spent trigger + shares-type selector); asks `notes/engine-asks-batch5.md`. |
+| Engine | PR 25 `4d54f60` E6a part 4 (scry), 0.3.50, DSL v0.34, PlayerApi 1.9.0 (`ENGINE-2026-12-19-7e440ac-review.md`, Opus; G1–G3 carried); PR 24 `45c929c` E6a-3 | relay `engine-contract-0.3.46/`+`0.3.50/`, `engine-checkcard-0.3.46/`+`0.3.50/` | `ENGINE-2026-12-19-batch6b.md` (E6b, Opus): walkthrough PR 26 approved and merged (`ENGINE-2026-12-19-61333c5-walkthrough-review.md`: Q1 build Hammer's `compare`, 608.2h LKI; Q2 D86; G1–G3); build next. Carried: G1, O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-54 (Forge Anew), O-55 (Path of Ancestry: mana-spent trigger + shares-type selector); asks `notes/engine-asks-batch5.md`. |
 | Compiler | PR 16 `725ad3a` (merged `32e978b`), C-status card-status.tsv (`COMPILER-2026-12-18-725ad3a-review.md`); PR 15 `20000a5` batch 5 | engine 0.3.46, DSL 0.30; relay `compiler-card-status-725ad3a/` | none; next compiler ruling orders long-tail batches by the status file. |
 | Play | PR 16 `ec03bd5`, play 0.2.3 (`PLAY-2026-12-17-11542ae-review.md`: judging seeds only on PR open; 784/1000 repeated exactly), bot-v1 1.1.0 | engine 0.3.41, decks `cfe9a2f` | none. Next Play slice P6 (milestone 3 plan) |
 
 ## Next 3 slices <!-- budget 1900 -->
 Standing rule: START §10.8.
 Milestone 3 go: 2026-12-17 20:28 UTC.
-The coordinator starts each thread on the model its ruling names; none named: ask the user (`notes/claude-code-briefs.md`). No PR open: write the next ruling.
-1. **E6b, engine batch 6b** (Opus: layers + schema; review Opus). `ENGINE-2026-12-19-batch6b.md`: walkthrough first, then build. Goal: until-end-of-turn spell effects, dice tables.
+The coordinator starts each thread on its ruling's model; none named: ask the user (`notes/claude-code-briefs.md`). No PR open: write the next ruling.
+1. **E6b, engine batch 6b** (Opus: layers + schema; review Opus). `ENGINE-2026-12-19-batch6b.md`, walkthrough ok (`…61333c5-walkthrough-review`), build. Goal: until-end-of-turn spells, dice tables.
 2. **Compiler long-tail ordering** (Sonnet; milestone 5, only when the compiler is idle): precon cards first, then mechanic buckets minus `card-status.tsv` passes. Ruling to write.
-3. **C6, compiler batch 6** (Sonnet; review Sonnet): re-pin to E6b's engine; ruling after E6b merges.
+3. **C6, compiler batch 6** (Sonnet; review Sonnet): re-pin to E6b's engine; ruling after E6b merges
 
 Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
 - R-3: Auras parked (walkthrough reviewed and sound; milestone 3, engine O-21).
