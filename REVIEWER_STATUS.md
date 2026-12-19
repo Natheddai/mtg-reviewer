@@ -30,7 +30,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 Standing rule: START §10.8.
 Milestone 3 go: 2026-12-17 20:28 UTC.
 The coordinator starts each thread on its ruling's model; none named: ask the user (`notes/claude-code-briefs.md`). No PR open: write the next ruling.
-1. **Next engine slice** (milestone 3 plan, after E6b): ruling to write; carries H1, H2 and the C6 engine findings (`COMPILER-2026-12-19-6932ea9-review.md`).
+1. **E6c checker gaps** (engine, Sonnet build, Opus review): ruling `ENGINE-2026-12-19-checker-gaps.md`, no walkthrough; carries H1, H2, C6 findings. Ready on merge.
 2. **Compiler batch 7** (Sonnet; milestone 5, when compiler idle): ruling `COMPILER-2026-12-19-long-tail-ordering.md` merged (precon cards first, then cards finished, minus `card-status.tsv` passes). Ready.
 3. **Play P6** (milestone 3 plan): re-pin to engine 0.3.51 (ScryRequest) and decks `6932ea9`; ruling to write.
 
@@ -44,6 +44,10 @@ Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth kn
 - R-9 (parked): prompts say what the choice does in plain words; rule after the card-text base (archive).
 - R-11 (parked): no upper limit on card-file numbers; reopen before any feature loads card files from outside the compiler (archive).
 Interpretations: engine `docs/cr/INTERPRETATIONS.md`. Tooling: `notes/reviewer-tooling.md`.
+
+## Slice log <!-- budget 400 -->
+Format (START §10.11): id; build/review models; sessions build+review+fixes; commits planning/status+code.
+- E6c: Sonnet/Opus; sessions and commits filled at merge.
 
 ## Coverage <!-- budget 700 -->
 Compiler `6932ea9`, engine pin 0.3.51: **Dain 46/79, Frodo 50/76, Slow Samurai 37/73, Vrondiss 48/77**. Corpus: all Commander-legal **3346/32502**, precon 129/652, own 163/280. Detail: archive.
