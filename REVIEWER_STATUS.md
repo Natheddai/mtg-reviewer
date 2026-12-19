@@ -23,7 +23,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
 | Engine | PR 27 `32aaa89` E6b (until-end-of-turn spells, dice tables), 0.3.51, DSL v0.35, PlayerApi 1.9.0 (`ENGINE-2026-12-19-747db9e-review.md`, Opus; H1 Hammer no-draw test, H2 CI link carried) | relay `engine-contract-0.3.46/`+`0.3.51/`, `engine-checkcard-0.3.46/`+`0.3.51/` | none; next engine slice per milestone 3 plan. Carried: H1, H2, G1 done, O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-54 (Forge Anew), O-55 (Path of Ancestry); asks `notes/engine-asks-batch5.md`. |
-| Compiler | PR 17 `6932ea9` (merged `b8aae7c`), C6 batch 6 (`COMPILER-2026-12-19-6932ea9-review.md`); PR 16 card-status | engine 0.3.51, DSL 0.35; relay `compiler-decks-6932ea9/`, `compiler-card-status-6932ea9/` | none; next compiler ruling orders long-tail batches by the status file. |
+| Compiler | PR 17 `6932ea9` (merged `b8aae7c`), C6 batch 6 (`COMPILER-2026-12-19-6932ea9-review.md`); PR 16 card-status | engine 0.3.51, DSL 0.35; relay `compiler-decks-6932ea9/`, `compiler-card-status-6932ea9/` | `COMPILER-2026-12-19-long-tail-ordering.md` (Sonnet/Sonnet, merged PR 79; batch 7, precon cards first; no re-pin). |
 | Play | PR 16 `ec03bd5`, play 0.2.3 (`PLAY-2026-12-17-11542ae-review.md`: judging seeds only on PR open; 784/1000 repeated exactly), bot-v1 1.1.0 | engine 0.3.41, decks `cfe9a2f` | none. Next Play slice P6 (milestone 3 plan) |
 
 ## Next 3 slices <!-- budget 1900 -->
@@ -31,7 +31,7 @@ Standing rule: START §10.8.
 Milestone 3 go: 2026-12-17 20:28 UTC.
 The coordinator starts each thread on its ruling's model; none named: ask the user (`notes/claude-code-briefs.md`). No PR open: write the next ruling.
 1. **Next engine slice** (milestone 3 plan, after E6b): ruling to write; carries H1, H2 and the C6 engine findings (`COMPILER-2026-12-19-6932ea9-review.md`).
-2. **Compiler long-tail ordering** (Sonnet; milestone 5, only when the compiler is idle): precon cards first, then mechanic buckets minus `card-status.tsv` passes. Ruling to write.
+2. **Compiler batch 7** (Sonnet; milestone 5, when compiler idle): ruling `COMPILER-2026-12-19-long-tail-ordering.md` merged (precon cards first, then cards finished, minus `card-status.tsv` passes). Ready.
 3. **Play P6** (milestone 3 plan): re-pin to engine 0.3.51 (ScryRequest) and decks `6932ea9`; ruling to write.
 
 Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
