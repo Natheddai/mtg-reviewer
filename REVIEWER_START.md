@@ -50,6 +50,7 @@ Every ruling states these in its process lines, since builders' Start docs are t
 5. **One report at the end.** No mid-slice check-ins, nudges, progress cards or relays. A batch is split only when its ruling says so.
 6. **The reviewer writes the next slice's ruling inside its review,** kept to the decisions that slice needs (a long ruling only moves the cost into the next build).
 7. **Context cap (user, 2026-12-19).** If a builder's context passes about 150k tokens mid-slice, it writes what's left to `HANDOFF.md`, pushes and stops; a fresh session picks it up.
+8. **Two systems (user, 2026-12-19; from the week starting Wednesday 2026-12-23).** Slices whose ruling names Opus (build or review) run in Duet, on the user's side; only Sonnet-named slices run as threads in this project. Never run both systems on the same repo at once: before starting a slice, check `REVIEWER_STATUS.md` ("Heads and open rulings" names any slice in progress) and, if unsure, ask the user. Both systems keep state only in `REVIEWER_STATUS.md`. Builders push and stop; the review checks CI and writes the next short ruling. Split a slice at about 150k context with a committed hand-off note (item 7). One Slice log line per slice (slice, models, sessions); the user adds the usage %.
 
 ## 8. Docs
 - This file, `REVIEWER_STATUS.md` and `ROADMAP.md` are the reviewer's start docs, read in that order. Nothing in the claude.ai project is state.
