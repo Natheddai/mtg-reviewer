@@ -30,7 +30,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 Standing rule: START §10.8.
 Milestone 3 go: 2026-12-17 20:28 UTC.
 The coordinator starts each thread on its ruling's model; none named: ask the user (`notes/claude-code-briefs.md`). No PR open: write the next ruling.
-1. **Next engine slice** (milestone 3 plan, after E6b): ruling to write; carries H1, H2 and the C6 findings (spell `scry` not in `effectsImplemented`; check-card smoke gaps: no-target cast, draw-then-discard hand count, ETB bounce of the probe; `compiler-` review file).
+1. **Next engine slice** (milestone 3 plan, after E6b): ruling to write; carries H1, H2 and the C6 findings (spell `scry` not in `effectsImplemented`; check-card smoke gaps: no-target cast, draw-then-discard hand count, ETB bounce of the probe; see `COMPILER-2026-12-19-6932ea9-review.md`).
 2. **Compiler long-tail ordering** (Sonnet; milestone 5, only when the compiler is idle): precon cards first, then mechanic buckets minus `card-status.tsv` passes. Ruling to write.
 3. **Play P6** (milestone 3 plan): re-pin to engine 0.3.51 (ScryRequest) and decks `6932ea9`; ruling to write.
 
