@@ -23,16 +23,16 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
 | Engine | PR 27 `32aaa89` E6b (until-end-of-turn spells, dice tables), 0.3.51, DSL v0.35, PlayerApi 1.9.0 (`ENGINE-2026-12-19-747db9e-review.md`, Opus; H1 Hammer no-draw test, H2 CI link carried) | relay `engine-contract-0.3.46/`+`0.3.51/`, `engine-checkcard-0.3.46/`+`0.3.51/` | none; next engine slice per milestone 3 plan. Carried: H1, H2, G1 done, O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-54 (Forge Anew), O-55 (Path of Ancestry); asks `notes/engine-asks-batch5.md`. |
-| Compiler | PR 16 `725ad3a` (merged `32e978b`), C-status card-status.tsv (`COMPILER-2026-12-18-725ad3a-review.md`); PR 15 `20000a5` batch 5 | engine 0.3.46, DSL 0.30; relay `compiler-card-status-725ad3a/` | none; next compiler ruling orders long-tail batches by the status file. |
+| Compiler | PR 17 `6932ea9` (merged `b8aae7c`), C6 batch 6 (`COMPILER-2026-12-19-6932ea9-review.md`); PR 16 card-status | engine 0.3.51, DSL 0.35; relay `compiler-decks-6932ea9/`, `compiler-card-status-6932ea9/` | none; next compiler ruling orders long-tail batches by the status file. |
 | Play | PR 16 `ec03bd5`, play 0.2.3 (`PLAY-2026-12-17-11542ae-review.md`: judging seeds only on PR open; 784/1000 repeated exactly), bot-v1 1.1.0 | engine 0.3.41, decks `cfe9a2f` | none. Next Play slice P6 (milestone 3 plan) |
 
 ## Next 3 slices <!-- budget 1900 -->
 Standing rule: START §10.8.
 Milestone 3 go: 2026-12-17 20:28 UTC.
 The coordinator starts each thread on its ruling's model; none named: ask the user (`notes/claude-code-briefs.md`). No PR open: write the next ruling.
-1. **C6, compiler batch 6** (Sonnet; review Sonnet): re-pin to engine 0.3.51 (relay `engine-contract-0.3.51/`, `engine-checkcard-0.3.51/`); E6b merged. Ruling to write.
+1. **Next engine slice** (milestone 3 plan, after E6b): ruling to write; carries H1, H2 and the C6 findings (spell `scry` not in `effectsImplemented`; check-card smoke gaps: no-target cast, draw-then-discard hand count, ETB bounce of the probe; see `COMPILER-2026-12-19-6932ea9-review.md`).
 2. **Compiler long-tail ordering** (Sonnet; milestone 5, only when the compiler is idle): precon cards first, then mechanic buckets minus `card-status.tsv` passes. Ruling to write.
-3. **Next engine slice** (milestone 3 plan, after E6b): ruling to write; carries H1, H2.
+3. **Play P6** (milestone 3 plan): re-pin to engine 0.3.51 (ScryRequest) and decks `6932ea9`; ruling to write.
 
 Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
 - R-3: Auras parked (walkthrough reviewed and sound; milestone 3, engine O-21).
@@ -46,4 +46,4 @@ Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth kn
 Interpretations: engine `docs/cr/INTERPRETATIONS.md`. Tooling: `notes/reviewer-tooling.md`.
 
 ## Coverage <!-- budget 700 -->
-Compiler `78931d3`, engine pin 0.3.46 (engine now 0.3.48; compiler re-pin not yet ordered): **Dain 45/79, Frodo 42/76, Slow Samurai 34/73, Vrondiss 36/77**. Corpus: all Commander-legal **2998/32502**, precon 110/652, own 139/280. Detail: archive.
+Compiler `6932ea9`, engine pin 0.3.51: **Dain 46/79, Frodo 50/76, Slow Samurai 37/73, Vrondiss 48/77**. Corpus: all Commander-legal **3346/32502**, precon 129/652, own 163/280. Detail: archive.
