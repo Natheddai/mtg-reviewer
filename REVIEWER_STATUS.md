@@ -22,7 +22,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 27 `32aaa89` E6b (until-end-of-turn spells, dice tables), 0.3.51, DSL v0.35, PlayerApi 1.9.0 (`ENGINE-2026-12-19-747db9e-review.md`, Opus; H1 Hammer no-draw test, H2 CI link carried) | relay `engine-contract-0.3.46/`+`0.3.51/`, `engine-checkcard-0.3.46/`+`0.3.51/` | none; next engine slice per milestone 3 plan. Carried: H1, H2, G1 done, O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-54 (Forge Anew), O-55 (Path of Ancestry); asks `notes/engine-asks-batch5.md`. |
+| Engine | PR 28 `e66301f` E6c (checker and manifest gaps; 20 of 22 named cards now pass), 0.3.52, DSL v0.35, PlayerApi 1.9.0 (`ENGINE-2026-12-19-e6dc897-review.md`, Opus; F1 enter-return helper on cards with a static, F2 report lines) | relay `engine-contract-0.3.46/`+`0.3.51/`, `engine-checkcard-0.3.46/`+`0.3.51/`, `engine-player-0.3.52/` | none; next engine slice E7a, ruling from a fresh triage, carries F1, F2. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-54 (Forge Anew), O-55 (Path of Ancestry); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md`. |
 | Compiler | PR 18 `054fcc0` (merge `9e91707`), C7 batch 7 (`COMPILER-2026-12-19-054fcc0-review.md`) | engine 0.3.51, DSL 0.35; relay `compiler-decks-6932ea9/`, `compiler-card-status-054fcc0/` | none; batch 8 waits for the engine slice (asks: `notes/engine-asks-batch7.md`). |
 | Play | PR 16 `ec03bd5`, play 0.2.3 (`PLAY-2026-12-17-11542ae-review.md`: judging seeds only on PR open; 784/1000 repeated exactly), bot-v1 1.1.0 | engine 0.3.41, decks `cfe9a2f` | none. Next Play slice P6 (milestone 3 plan) |
 
@@ -30,9 +30,9 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 Standing rule: START §10.8.
 Milestone 3 go: 2026-12-17 20:28 UTC.
 The coordinator starts each thread on its ruling's model; none named: ask the user (`notes/claude-code-briefs.md`). No PR open: write the next ruling.
-1. **E6c checker gaps** (engine, Sonnet build, Opus review): ruling `ENGINE-2026-12-19-checker-gaps.md`, no walkthrough; carries H1, H2, C6 findings. Ready on merge.
-2. **Compiler batch 8**: after the next engine slice; re-rank from `card-status.tsv`; ruling to write.
-3. **Play P6** (milestone 3 plan): re-pin to engine 0.3.51 (ScryRequest) and decks `6932ea9`; ruling to write.
+1. **Play P6** (Sonnet, here): decisions in `ENGINE-2026-12-19-e6dc897-review.md` "Next ruling" (re-pin engine 0.3.52 + decks `6932ea9`, bot scry rule, bot-v1 1.2.0, judging seeds 6000–6999, UI-3). Ready.
+2. **E7a** (engine): ruling to write from a fresh triage (`notes/engine-asks-batch7.md`); carries E6c F1, F2. Opus parts run in Duet (START §7.8).
+3. **Compiler batch 8**: after E7a; re-pin to the then-current engine, re-rank from `card-status.tsv`.
 
 Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
 - R-3: Auras parked (walkthrough reviewed and sound; milestone 3, engine O-21).
@@ -45,13 +45,10 @@ Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth kn
 - R-11 (parked): no upper limit on card-file numbers; reopen before any feature loads card files from outside the compiler (archive).
 Interpretations: engine `docs/cr/INTERPRETATIONS.md`. Tooling: `notes/reviewer-tooling.md`.
 
-## Slice log <!-- budget 400 -->
-Format (START §10.11): id; build/review models; sessions build+review+fixes; commits planning/status+code.
-- E6c: Sonnet/Opus; sessions and commits filled at merge.
-
 ## Coverage <!-- budget 700 -->
 Compiler `054fcc0`, engine pin 0.3.51: **Dain 46/79, Frodo 50/76, Slow Samurai 37/73, Vrondiss 48/77**. Corpus: all Commander-legal **3765/32502**, precon 140/652, own 163/280. Detail: archive.
 
 ## Slice log <!-- budget 600 -->
 One line per slice (START §10.11): id; build/review models; sessions build+review+fix; commits planning/status vs code.
 - C7 batch 7 (compiler PR 18): Sonnet/Sonnet; 1+1+0; 2 planning/status (ruling, report+HANDOFF) vs 2 code.
+- E6c (engine PR 28): Sonnet/Opus; 2+1+0; 4 planning/status vs 2 code. Usage %: user adds.
