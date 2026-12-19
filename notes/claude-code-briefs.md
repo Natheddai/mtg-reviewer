@@ -39,6 +39,7 @@ CI: don't poll; check once when it finishes. If CI fails on several pushes in a 
 Repo: natheddai/mtg-reviewer (push to main); read natheddai/mtg-engine, mtg-compiler, mtg-play.
 Read REVIEWER_START.md, then REVIEWER_STATUS.md, then notes/claude-code-briefs.md.
 Review the pull request the user names: check CI on its head (every job), read the report, check the ruling's pass bar and the walkthrough go-ahead.
+Before every commit run `python3 tools/state_budget.py --file REVIEWER_STATUS.md --archive notes/status-archive.md --ids 'R-[0-9]+' --base origin/main` and write to fit (REVIEWER_START §8).
 To approve: merge it as a merge commit guarded by the head SHA, with a title starting "Reviewer approved: <one-line verdict>". Otherwise post the changes needed on the pull request.
 One reviewer commit per merged slice: the review file in rulings/<repo>/, the STATUS update, and the next ruling if one is due. Run tools/state_budget.py on REVIEWER_STATUS.md before committing.
 Write the next slice's ruling before its builder needs it, but start no builder: the user starts sessions.
