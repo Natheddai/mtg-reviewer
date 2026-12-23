@@ -1,7 +1,7 @@
 # Engine ruling — E9a: equip and casting costs (first builder of a pair)
 
 Date: 2026-12-23 · **Builder model: Opus. Reviewer model: Opus** (START §10.1: activation and casting steps, new DSL schema shapes). **Walkthrough: yes**, short, reviewed before code by one fresh Opus session.
-Starts only after E8b (engine PR 32) is on `main`. Runs beside E9b, whose ruling is not written yet. **Release: 0.3.57, DSL v0.40, D91** (take the next free numbers if they are gone).
+Starts only after E8b (engine PR 32) is on `main`. Runs beside E9b (`ENGINE-2026-12-23-e9b-triggers-mass-effects.md`). **Release: 0.3.57, DSL v0.40, D91** (take the next free numbers if they are gone).
 
 **In plain terms:** six more deck cards become playable: free or instant-speed equipping, a free spell while you control a commander, and a creature that gets cheaper as your graveyard fills. What could go wrong: a "free" equip offered twice in a turn, or a cost that changes while you are paying it. Nothing is needed from you.
 
@@ -23,6 +23,8 @@ Starts only after E8b (engine PR 32) is on `main`. Runs beside E9b, whose ruling
 - **Refused:** granting a keyword ability with `grantAbility` ("a granted ability other than activated, triggered or a granted keyword ability not im…"); this is row 3.
 - **Missing:** no graveyard-leaving event among the manifest's `triggerEvents` (row 6).
 - **Not settled:** my JSON for Cyan's cost and Puresteel's draw had wrong field names, so those refusals say nothing about support. The manifest does list `per` and `totalManaValue` as cost amounts. Rows 1, 2, 4 and 7, Kíli's draw and Forge Anew's entry trigger were not probed (HANDOFF O-54 says that trigger is built). **Probe all of these first** and drop what already works.
+
+**Small carried fix (finding 1 of `ENGINE-2026-12-23-88f85e1-review.md`):** the loader refuses, by name, a card that looks for "the chosen type" but never chooses one (Herald's Horn without its entry choice; also its cost reduction alone). One test per refusal; the real Herald's Horn still loads (607.2d).
 
 ## The walkthrough answers only these (at most 8 KB, in `docs/walkthroughs/`)
 1. Where the {0} choice sits in announcing an activation, how a seat sees and answers it, and any PlayerApi change.
