@@ -4,6 +4,7 @@ One line per merged slice, written in the same commit as its review. The user su
 
 | slice | PR | build model/review model | sessions build+review+fix | start-merge time (UTC) | deck cards gained | usage % if known |
 |---|---|---|---|---|---|---|
+| E7a (2x) | engine 29 | Opus/Opus | 1+1+0 | 2026-12-23 02:06 – 03:33 | 0 yet; 10 cards ready, counted when C8b lands | |
 
 ## Usage readings (2x)
 - 2026-12-23 01:57 UTC: weekly 2%, 5-hour 8%.
