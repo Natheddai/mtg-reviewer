@@ -4,7 +4,7 @@ Date: 2026-12-23. **Builder model: Opus. Reviewer model: Opus** (as `ENGINE-2026
 
 **In plain terms:** ten more deck cards work in the engine: Path to Exile, Sword of Fire and Ice, Hero's Blade, Hammer of Nazahn, Imperial Subduer, Kitsune Dawnblade, Selfless Samurai, The Lonely Mountain, Abandoned Air Temple and Chain Reaction. The deck counts go up when the compiler half (C8b) lands. Nothing is needed from the user.
 
-**Verdict: approved.** CI on the head: @@CI@@ **Merged by this review thread** @@MERGE@@.
+**Verdict: approved.** CI on the head: `test` success twice (runs 51230384621 push, 51230455645 pull_request; full suite + 1000-game fuzz), `dist-check` ×2, `lint` ×2: https://github.com/Natheddai/mtg-engine/actions/runs/51230384621 . **Merged by this review thread** 2026-12-23 03:33 UTC (merge commit `3f9ea50`, tree equal to `f4da175`). Relay `engine-contract-0.3.53/` and `engine-checkcard-0.3.53/` added; `0.3.51/` stays until C8a merges.
 
 ## Checked
 - **Commits:** ruling verbatim first (`ddbbe21`, byte-equal); code to `e19ac35`; dist, report and HANDOFF in `f4da175`. Both `dist/` hash lists check. Schema diff: one enum value, minor. Capabilities diff: only what the ruling asked for.
