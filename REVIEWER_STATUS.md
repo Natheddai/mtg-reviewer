@@ -43,7 +43,7 @@ Milestone 3 go: 2026-12-17 20:28 UTC.
 1. **E7a + E7b** (engine pair, Opus/Opus): 10 cards and 9 cards. E7a: PR 29 open. E7b: coded, waits for PR 29.
 2. **P6** (Play, Sonnet/Sonnet): building.
 3. **C8a** (compiler, Sonnet/Sonnet): re-pin 0.3.52, 5 deck cards, lords. Ready. Then C8b after E7a merges.
-4. **E8a + E8b** (next engine pair, Opus/Opus, 9 cards each). E8a (storied, statics; no walkthrough) starts now from PR 29's head `f4da175`; PR after E7b merges. E8b (top of library, payment, colour choice): walkthrough now, code once it is approved and E7b's PR is open.
+4. **E8a + E8b** (next engine pair, Opus/Opus, 9 cards each). E8a (storied, statics; no walkthrough) starts now from PR 29's head `f4da175`; PR after E7b merges. E8b (top of library, payment, colour choice): walkthrough approved (`ENGINE-2026-12-23-24c2ddb-walkthrough-review.md`); code once E7b's PR opens.
 After that: `notes/milestone-3-plan.md` "Regrouped 2026-12-23".
 
 Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
