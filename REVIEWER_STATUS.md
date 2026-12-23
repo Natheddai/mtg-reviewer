@@ -26,7 +26,7 @@ User, 2026-12-23 22:06 UTC; replaces the fast run and wins over START (§7.7 cap
 - **Tests:** builders run what they changed; CI runs all. Engine CI (with E9b): random games in four jobs (`63c0775`), PlayerSurfaceTests in its own, each test in exactly one job; runs on pull requests and `main` only. Compiler and Play: same triggers with their next slice.
 - **Merge:** approval and a green pull_request run at the head; a red `main` is fixed first. One review at a time does the last step; one cost line per slice, with sessions.
 - Opus slices run in Builder; past 85% weekly usage, tell the user before another engine slice (Duet is the backup).
-- Order now: E9a merge, E9b, C8e; nothing new before those.
+- Order now: E9b; nothing new before it.
 - At the end: finish check, then one Play slice re-pins and makes a Windows build for the user.
 
 ## Heads and open rulings <!-- budget 2400 -->
@@ -41,8 +41,10 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 ## Next 3 slices <!-- budget 1900 -->
 Standing rule: START §10.8.
 Milestone 3 go: 2026-12-17 20:28 UTC.
-1. **E9a**, **E9b** (engine pair, Opus/Opus).
-2. **C9** (compiler, Sonnet/Sonnet): one re-pin for E9a and E9b together, after E9b merges.
+1. **E9b** (engine, Opus/Opus): merges `main` in, then PR.
+2. **C9** (compiler, Sonnet/Sonnet): after E9b merges, one re-pin for E9a and E9b, 13 deck cards. Draft `c9a-repin-0.3.57`, widened by the E9b review.
+**Known rules gap, ward**: the engine charges ward as a cost (D29). It must trigger, be paid as it resolves (702.21a, 605.3a), and never limit targets. Own slice after E9b: `notes/ward-gap.md`.
+User agreed: "first equip each turn" counts earlier equips; Kíli with Bifur draws one.
 After that: `notes/milestone-3-plan.md` "Regrouped 2026-12-23".
 
 Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).

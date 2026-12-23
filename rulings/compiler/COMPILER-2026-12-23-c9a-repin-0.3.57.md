@@ -1,6 +1,6 @@
 # Compiler ruling — C9a: re-pin to engine 0.3.57, seven deck cards with equip and casting costs
 
-**DRAFT, do not start.** One compiler slice covers E9a and E9b with a single re-pin to 0.3.58 (user, 2026-12-23 22:06 UTC). The E9b review widens this ruling; until then the 0.3.57 numbers below are provisional.
+**DRAFT, do not start.** One compiler slice covers E9a and E9b with a single re-pin to 0.3.58 (user, 2026-12-23 22:06 UTC). The E9b review widens this ruling; until then the 0.3.57 numbers below are provisional. Add findings 1–4 of `COMPILER-2026-12-23-d1d23a8-review.md` (C8e).
 
 Date: 2026-12-23 · **Builder model: Sonnet. Reviewer model: Sonnet.** Walkthrough: no (START §10.5). Milestone 3; compiler half of engine E9a. **Starts after C8e merges.**
 
