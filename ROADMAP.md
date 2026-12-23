@@ -23,6 +23,8 @@ Goal: a soft release to friends at the end of milestone 3, after the user has te
 2. **The user tests, at least one round.** Card work continues meanwhile. What the user finds is fixed before the release to friends.
 3. **Release build, after the finish check:** a second Play slice re-pins to the finished engine and decks and makes the Windows build.
 
+Both Windows builds are **self-contained**: unzip, double-click, no .NET install (user, 2026-12-23; replaces the 2026-12-10 note).
+
 ## Provisional (re-planned at the milestone-4 review)
 5. **Opponent pool:** the 11 precons in the compiler's `data/decks-precon/` fully supported (current count: `REVIEWER_STATUS.md` Coverage). **Compiler long-tail slices are milestone 5 work** (Second Opinion, 2026-12-19): they run only while the compiler would otherwise be idle (waiting for its next engine batch), never ahead of a milestone 3 slice, ordered by precon cards first, then `notes/` mechanic buckets minus the cards passing in `card-status.tsv`.
 6. **Deck dataset v1,** for one deck against precon pods: win rate with a confidence range; per card: win rate when drawn vs not, how often cast, how often stuck in hand; an A/B comparison of a one-card swap. Done when it runs from one command and a sanity swap (a land replaced by a blank card) shows the expected loss. The report names the bot version it used.
