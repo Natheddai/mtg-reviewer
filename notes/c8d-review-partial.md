@@ -23,3 +23,11 @@ Grovedancer, Supply-Line Cranes, Timberland Guide): trigger, source filter, coun
 "you may" keeps `optional`; -1/-1 counters stay refused. Checker pass is a smoke cast, not a played game.
 The rule is narrow, not wrong: it covers only the bare word "target creature". Triggered "+1/+1 counter on [another]
 target creature you control" is still refused, though `triggerListTarget` allows any `controller` (C8e).
+
+## 4. Does the Fíli fault hit other cards?
+**Newly supported: only Fíli** (text search over the 32 for "or another"; Koll is plain "another", correct). BLOCKING: Fíli only.
+**Already supported before C8d (not blocking, older batch5 collapse, O-31):** 34 other fully supported "[this creature/name]
+or another X" cards lose the self part the same way. Visibly wrong: Arahbo (token copy of itself), Headless Rider (same,
+dies), Mycoid Shepherd (dies with power below 5 must still trigger), Loran (a non-legendary copy of Loran). Deck cards with
+the collapsed shape: Giott, Hammer of Nazahn, Scourge of Valkas, Thorin King of Durin's Folk (all self-matching by type
+in normal play). `selfOrAnother` covers `entersBattlefield` only (no `dies`, no `anyKeywords`/`anySubtypes`/`stats`).
