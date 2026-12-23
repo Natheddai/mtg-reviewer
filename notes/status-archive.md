@@ -141,3 +141,17 @@ None. Milestone 2's last slice is merged (PR 15). Work stops for the user: the u
   2. **E7a** (engine): ruling to write from a fresh triage (`notes/engine-asks-batch7.md`); carries E6c F1, F2. Opus parts run in Duet (START §7.8).
   3. **Compiler batch 8**: after E7a; re-pin to the then-current engine, re-rank from `card-status.tsv`.
   One line per slice (START §10.11): id; build/review models; sessions build+review+fix; commits planning/status vs code.
+
+- 2026-12-23 22:10 UTC, replaced (user's rules until milestone 3 is done or January 3):
+  Fast run until 2026-12-24 04:00 UTC <!-- budget 1900 -->
+  User, 2026-12-23 (Wednesday 9 PM the user's time). These win over START and the plan until then; then delete this section (running slices continue; no new Opus slice here).
+  - The coordinator starts every thread on its ruling's model. Opus slices run here too (START §7.8 paused). Fresh thread per build, review and fix; quiet tests; builders never merge. Resume open slices unasked after a 5-hour limit.
+  - User 08:03: finish before starting: P6, E8a, E8b, C8b. Context cap 300k engine builders, 150k all others (no fallback).
+  - User 08:15: check the last CI run before a PR, name failing tests in PR and report. Each engine slice adds its cards to the random-game pool, checked as played. E8a merges first; E8b merges `main` in, reruns both slices' tests, full CI; its review reads the conflict fixes. No new engine pair until both are in.
+  - Priority engine, Play, compiler; a compiler half follows each engine merge without holding the next engine ruling.
+  - **Engine pair:** two builders on different areas. The second leaves version, docs, schema, contract and dist alone, notes what's left in commits, and opens its PR after the first merges and it has merged `main` in.
+  - With no pair, the next engine builder branches from the open PR's head. Walkthroughs are written while the previous slice builds.
+  - One final push per engine slice; safety pushes about hourly with `[skip ci]`.
+  - Review starts when the PR opens; merge needs approval and green CI on the head. **One review at a time does the last step** (merge, review file, relay, this file, next ruling): fetch, rebase, `state_budget.py`. Findings that don't block go into the next ruling.
+  - Each merged slice: one line in `notes/slice-costs.md`, in the review's commit.
+  - At the end, tell the user: slices merged, deck lines before (46/50/37/48) and after, what is unfinished.
