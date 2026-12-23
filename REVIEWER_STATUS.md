@@ -18,15 +18,17 @@ Week lines:
 - to 2026-12-16: 31 builder PRs merged (engine 12, compiler 9, Play 10); credit all gone in under three days (about $22 per slice); Dain 16→32, Frodo 14→32, Samurai 15→25, Vrondiss 17→26.
 
 ## Fast run until 2026-12-24 04:00 UTC <!-- budget 1900 -->
-User, 2026-12-23 (Wednesday 9 PM the user's time). These win over START and the milestone plan until then; afterwards delete this section and the normal rules return (a slice still running continues; no new Opus slice here).
-- The coordinator starts every thread on its ruling's model, next one as soon as a lane is free. Opus slices run here too (START §7.8 paused). Fresh thread per build, review and fix; 150k context cap; quiet tests; builders never merge.
-- Three lanes, priority engine, Play, compiler. The next engine ruling doesn't wait for the compiler half; a compiler half follows each engine merge.
-- **Engine pair:** two builders side by side on different areas (never both in layers, replacement or casting). The second leaves version, CHANGELOG, HANDOFF, DECISIONS ID, schema version, capabilities, contract and dist alone, notes what's left in commit messages, and opens its PR only after the first merges and it has merged `main` in. Messy merge: back to one engine slice at a time.
-- With no pair running, the next engine builder branches from the open PR's head. A walkthrough is written while the previous slice builds; its review doesn't wait for the full test run.
+User, 2026-12-23 (Wednesday 9 PM the user's time). These win over START and the plan until then; then delete this section (running slices continue; no new Opus slice here).
+- The coordinator starts every thread on its ruling's model. Opus slices run here too (START §7.8 paused). Fresh thread per build, review and fix; quiet tests; builders never merge. Resume open slices unasked after a 5-hour limit.
+- User 08:03: finish before starting: P6, E8a, E8b, C8b. Context cap 300k engine builders, 150k all others (no fallback).
+- User 08:15: check the last CI run before a PR, name failing tests in PR and report. Each engine slice adds its cards to the random-game pool, checked as played. E8a merges first; E8b merges `main` in, reruns both slices' tests, full CI; its review reads the conflict fixes. No new engine pair until both are in.
+- Priority engine, Play, compiler; a compiler half follows each engine merge without holding the next engine ruling.
+- **Engine pair:** two builders on different areas. The second leaves version, docs, schema, contract and dist alone, notes what's left in commits, and opens its PR after the first merges and it has merged `main` in.
+- With no pair, the next engine builder branches from the open PR's head. Walkthroughs are written while the previous slice builds.
 - One final push per engine slice; safety pushes about hourly with `[skip ci]`.
-- Review starts when the PR opens; merge only with approval and green CI on the head; don't poll. Reviews of different repos may overlap, but **one at a time does the last step** (merge, review file, relay, this file, next ruling): fetch, rebase, run `state_budget.py` first. Findings that don't block go into the next ruling.
+- Review starts when the PR opens; merge needs approval and green CI on the head. **One review at a time does the last step** (merge, review file, relay, this file, next ruling): fetch, rebase, `state_budget.py`. Findings that don't block go into the next ruling.
 - Each merged slice: one line in `notes/slice-costs.md`, in the review's commit.
-- At the end, one message to the user: slices merged, deck lines before (46/50/37/48) and after, what is unfinished.
+- At the end, tell the user: slices merged, deck lines before (46/50/37/48) and after, what is unfinished.
 
 ## Heads and open rulings <!-- budget 2400 -->
 Last merges and every reviewer PR up to 64: archive. Standing process (branches, PRs, the review thread merges, one review per batch, no builds to the user's PC until asked, .NET 10): START §2–§3 and archive.
@@ -35,15 +37,14 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 |---|---|---|---|
 | Engine | PR 30 `6a955d2` E7b (chosen type, counters, counted bonuses, 9 deck cards), 0.3.54, DSL v0.37, PlayerApi 1.10.0 (`ENGINE-2026-12-23-d654818-review.md`, Opus). Carried to E8a: its F1, and F1, F2 of `ENGINE-2026-12-23-f4da175-review.md` | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.53/`, `0.3.54/`; `engine-player-0.3.52/` | `ENGINE-2026-12-23-e8a-storied-statics.md` and `ENGINE-2026-12-23-e8b-library-payment-colour.md`, the pair being built. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-54 (Forge Anew), O-55 (Path of Ancestry), O-56 (named counters, "lose" keywords); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md`. |
 | Compiler | PR 19 `6710e4b` (merge `6a16863`), C8a (`COMPILER-2026-12-23-6710e4b-review.md`) | engine 0.3.52, DSL 0.35; relay `compiler-decks-6710e4b/`, `compiler-card-status-6710e4b/` | `COMPILER-2026-12-23-c8b-repin-0.3.53.md`, building; then `COMPILER-2026-12-23-c8c-repin-0.3.54.md` |
-| Play | PR 16 `ec03bd5`, play 0.2.3 (`PLAY-2026-12-17-11542ae-review.md`: judging seeds only on PR open; 784/1000 repeated exactly), bot-v1 1.1.0 | engine 0.3.41, decks `cfe9a2f` | `PLAY-2026-12-23-p6-repin-0.3.52.md`, building since 2026-12-23 01:49 UTC |
+| Play | PR 17 `314437b` (merge `26de69d`), P6, play 0.3.0 (`PLAY-2026-12-23-314437b-review.md`: **839/1000**, seeds 6000–6999), bot-v1 1.2.0 | engine 0.3.52, decks `6932ea9` | none; carried F1–F3 of that review |
 
 ## Next 3 slices <!-- budget 1900 -->
 Standing rule: START §10.8.
 Milestone 3 go: 2026-12-17 20:28 UTC.
 1. **E8a** (engine, Opus/Opus, 9 cards; storied, statics): coded; merges `main`, takes the carried findings, then opens its PR.
 2. **E8b** (engine, Opus/Opus, 9 cards; top of library, payment, colour choice): walkthrough approved (`ENGINE-2026-12-23-24c2ddb-walkthrough-review.md`); PR after E8a merges.
-3. **P6** (Play, Sonnet/Sonnet): building.
-4. **C8b** (compiler, Sonnet/Sonnet): building; re-pin 0.3.53, 10 deck cards. Then **C8c** (Sonnet/Sonnet): re-pin 0.3.54, 9 deck cards.
+3. **C8b** (compiler, Sonnet/Sonnet): building; re-pin 0.3.53, 10 deck cards. Then **C8c** (Sonnet/Sonnet): re-pin 0.3.54, 9 deck cards.
 After that: `notes/milestone-3-plan.md` "Regrouped 2026-12-23".
 
 Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
