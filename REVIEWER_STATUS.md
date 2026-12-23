@@ -36,7 +36,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
 | Engine | PR 30 `6a955d2` E7b (chosen type, counters, counted bonuses, 9 deck cards), 0.3.54, DSL v0.37, PlayerApi 1.10.0 (`ENGINE-2026-12-23-d654818-review.md`, Opus). Carried to E8a: its F1, and F1, F2 of `ENGINE-2026-12-23-f4da175-review.md` | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.53/`, `0.3.54/`; `engine-player-0.3.52/` | `ENGINE-2026-12-23-e8a-storied-statics.md` and `ENGINE-2026-12-23-e8b-library-payment-colour.md`, the pair being built. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-54 (Forge Anew), O-55 (Path of Ancestry), O-56 (named counters, "lose" keywords); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md`. |
-| Compiler | PR 21 `2b98b9a`, C8c (`COMPILER-2026-12-23-2b98b9a-review.md`) | engine 0.3.54, DSL 0.37; relay `compiler-decks-2b98b9a/`, `compiler-card-status-2b98b9a/` | none on main; C8d draft waits for E8a |
+| Compiler | PR 21 `2b98b9a` (merge `63496ff`), C8c (`COMPILER-2026-12-23-2b98b9a-review.md`) | engine 0.3.54, DSL 0.37; relay `compiler-decks-2b98b9a/`, `compiler-card-status-2b98b9a/` | none on main; C8d draft waits for E8a |
 | Play | PR 17 `314437b` (merge `26de69d`), P6, play 0.3.0 (`PLAY-2026-12-23-314437b-review.md`: **839/1000**, seeds 6000–6999), bot-v1 1.2.0 | engine 0.3.52, decks `6932ea9` | none; carried F1–F3 of that review |
 
 ## Next 3 slices <!-- budget 1900 -->

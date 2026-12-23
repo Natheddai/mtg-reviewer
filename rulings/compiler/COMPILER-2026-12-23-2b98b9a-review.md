@@ -1,5 +1,5 @@
 # Review: compiler PR 21, C8c re-pin to engine 0.3.54 (head `2b98b9a`)
-Reviewer: Sonnet, in two parts. Verdict: **approved**. CI on the head: test 3.10/3.13, corpus-line, lint all success.
+Reviewer: Sonnet, in two parts. Verdict: **approved**. CI on the head: test 3.10/3.13, corpus-line, lint all success (push and pull_request runs). Merged `63496ff`, 13:55 UTC.
 - Ruling met for sections 1, 2 and 5: ruling first, verbatim; re-pin 0.3.54, DSL 0.37; all nine deck cards pass. Section 3 not done, as the ruling's Process section allows: parked in `notes/parked-c8c-section3.md`.
 - `mtg_compiler/oracle_v06.py` ports the diff of `ManifestOracle.cs.txt` one for one (chosen `positionsSince`/`triggerSourceOf`, named counters, `removeKeywordGroup`).
 - Cards against Oracle text: the nine deck cards and the report's 20-card sample all match. CR 702.11, 702.12, 702.21, 707.10 (copies aren't cast), 205.3, 301.5, 303.4, 611.2c, 605.1a.

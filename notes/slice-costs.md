@@ -9,7 +9,7 @@ One line per merged slice, written in the same commit as its review. The user su
 | E7b (2x, 300k) | engine 30 | Opus/Opus | 2+1+0 | 2026-12-23 02:06 – 08:00 | 0 yet; 9 cards ready, counted when C8c lands | |
 | P6 (2x) | play 17 | Sonnet/Sonnet | 2+2+1 | 2026-12-23 01:49 – 09:33 | 0 (decks `6932ea9`; bot 839/1000) | |
 | C8b (2x) | compiler 20 | Sonnet/Sonnet | 1+1+0 | 2026-12-23 06:58 – 09:55 | 12 (Dain +2, Frodo +4, Samurai +5, Vrondiss +1) | |
-| C8c (2x) | compiler 21 | Sonnet/Sonnet | 5+2+0 (build in parts) | 2026-12-23 START – END | 8 (Dain +2, Frodo +2, Samurai +4, Vrondiss +2) | |
+| C8c (2x) | compiler 21 | Sonnet/Sonnet | 5+2+0 (build in parts) | 2026-12-23 09:58 – 13:55 | 8 (Dain +2, Frodo +2, Samurai +4, Vrondiss +2) | |
 
 ## Usage readings (2x)
 - 2026-12-23 01:57 UTC: weekly 2%, 5-hour 8%.
