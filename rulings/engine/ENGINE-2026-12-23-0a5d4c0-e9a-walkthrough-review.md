@@ -10,7 +10,7 @@ Date: 2026-12-23 · Reviewed: mtg-engine `0a5d4c0`, `docs/walkthroughs/2026-12-2
 3. **Refusals by name, one test each:** `limit` on a trigger with any value but `oncePerTurn`; `freeFirstEquip` for players other than `you` or with another `while`; `equipAtInstantSpeed` without `while: turn you`; `alternativeCost` with another cost or condition; `leavesGraveyard` with another controller or without "one or more"; `per` graveyard cards on anything but the card's own cost; `historic: false`. "Do this only once each turn" (603.2h) is a different ability and must not load as row 8.
 4. **An equip written out as a plain `activated` ability** passes today but has no `Keyword`, so it would escape rows 1 and 2 silently. Refuse it by name if it can be recognised (attach this Equipment to a target creature you control, sorcery speed); otherwise say in `COMPILER_README.md` that equip must use the keyword. Check that no card in `src/cards.json` or `data/shapes/` does it.
 5. **Row 6 batches:** confirm by a grep in the build report that no effect moves several cards out of a graveyard at once. If one does, test it through that effect, not only by the hook.
-6. **File list:** `EngineActivated.cs` is not "this slice only"; see C.
+6. **File list:** `Amounts.cs`, `EngineActivated.cs`, `EnginePreview.cs`, `PlayerApi.cs` and `Decisions.cs` are not "this slice only"; E9b changes them too (see C). E9a takes PlayerApi 1.13.0; if E9b changes the surface, it takes the next number after merging.
 
 ## A. Bifur with Kíli: one card
 603.2d: "rather than simply determining that such an ability has triggered, determine how many times it should trigger, then that ability triggers that many times." Kíli's own text says how many times it may: once each turn. Bifur raises the number; it doesn't lift the limit.
@@ -33,7 +33,7 @@ These are about triggers, not costs, but they read "first/second … each turn" 
 - **Row 7:** historic is legendary, artifact or Saga (700.6). Build it.
 
 ## C. Where E9a and E9b will conflict
-Sure: `Cards.cs`, `Describe.cs`, `EngineActivated.cs`, `Dsl.cs`, `DslV06.cs`, `DslV06Tables.cs`. Likely: `Events.cs`, `State.cs`, `Serialization.cs` (E9b adds a player-counter event), `EngineWatchers.cs`, `Effects.cs`, `Selectors.cs`, `ManifestOracle.cs`, `FuzzTests.cs`. In these, add new cases at the end of a list and don't move existing code. E9b's own file list, verbatim:
+Both walkthroughs list: `Cards.cs`, `Describe.cs`, `Dsl.cs`, `DslV06.cs`, `DslV06Tables.cs`, `Engine.cs`, `EngineWatchers.cs`, `EngineActivated.cs`, `EnginePreview.cs`, `Selectors.cs`, `Amounts.cs`, `Events.cs`, `Decisions.cs`, `PlayerApi.cs`, `ManifestOracle.cs`, `FuzzTests.cs`, `CheckCard.cs`. Possible: `State.cs` and `Serialization.cs` (E9b adds a player-counter event but does not list them). In these, add new cases at the end of a list and don't move existing code. E9b's own file list, verbatim:
 
 > Built in full: Ori (2), Hammers of Moradin (3 + `keyword: myriad`), Michiko (5), Karn's Bastion (1). Auron (4): no planeswalker attack. Oathkeeper (6): no changeling.
 > Row 12: not designed here, only if room. No row needs casting, layers or replacement code.
