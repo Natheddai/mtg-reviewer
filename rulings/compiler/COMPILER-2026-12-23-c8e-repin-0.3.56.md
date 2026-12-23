@@ -28,5 +28,10 @@ Recount from `card-status.tsv` after C8d and take those these shapes cover whole
 ## 4. Rules and pass bar
 C3, C4, C8: one test per shape and per named refusal. Stamp 0.39 (C6). Regenerate `output/v06/`, deck reports, corpus line and `card-status.tsv`. **Pass bar:** all nine cards supported in every deck that holds them, on top of C8d's result: Dain +2, Frodo +2, Samurai +5, Vrondiss +1; a card that misses is reported with the checker's reason.
 
+## 5. Carried from the C8d review (`COMPILER-2026-12-23-125a93e-review.md`)
+Do these after section 2; they don't move the pass bar.
+- Triggered +1/+1 counters on "[another] target creature you control" and other qualified creature targets: manifest `triggerListTarget` allows them, the compiler still refuses them.
+- O-31, "this or another X" left over: `dies` triggers (Headless Rider, Mycoid Shepherd) and keyword, stat or `anySubtypes` filters can't use `selfOrAnother`; name the engine ask in the report. Loran, Disciple of History still misses a nonlegendary copy of itself because the checker can't drive the `anyOf` shape for it: same, name the ask.
+
 ## Process
 As in `COMPILER-2026-12-23-c8c-repin-0.3.54.md`, "Process". **Install .NET first:** without it the card tests skip the engine checker and still pass; the report states that none were skipped. Check the last CI run before opening the PR and name any failing test in the PR and the report.
