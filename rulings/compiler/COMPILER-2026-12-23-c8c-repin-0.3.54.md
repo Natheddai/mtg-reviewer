@@ -35,3 +35,9 @@ C3, C4, C8 as always: one test per shape and per named refusal. Regenerate `outp
 
 ## Process
 Fresh branch from `origin/main`, this ruling verbatim as the first commit. `bash tools/prepush.sh` before each push; tests print a summary plus failures only. Push work in progress about hourly with what's left in `HANDOFF.md`; at about 150k tokens of context do that and stop. If sections 1–2 are done and section 3 won't fit, open the PR with what is done and list the rest. One PR, one report (CI run URL, corpus and deck lines before and after, status changes with reasons, a random sample of 20 newly supported cards with their Oracle text, engine findings), then stop. Never merge.
+
+## 5. From the C8b review (`COMPILER-2026-12-23-4f32d15-review.md`)
+- Start figures: Dain 50, Frodo 57, Samurai 42, Vrondiss 49; corpus 4068/32502, precon 148, own 178.
+- `HANDOFF.md` O-1 says 10 cards are "checker-unsupported"; `corpus-line.md` shows 0. Correct the line.
+- Put the CI run URL in the report.
+- C8b's section 3 is parked (`notes/parked-c8b-section3.md`); don't take it up here.
