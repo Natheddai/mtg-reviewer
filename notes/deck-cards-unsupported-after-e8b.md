@@ -1,19 +1,7 @@
-# Hand-off: E9b, second ruling of the engine pair after E8b (2026-12-23)
+# Deck cards still unsupported after E8b (2026-12-23)
 
-E9a is written: `rulings/engine/ENGINE-2026-12-23-e9a-equip-casting-costs.md` (this branch). **E9b is not written.** The P6 wait, the STATUS edits and the 06:02 usage reading in the older hand-off are settled.
+74 distinct cards. D/F/S/V = Dain, Frodo, Samurai, Vrondiss; labels are hand-made and coarse. Assigned: E9a (Kíli, Bruenor, Forge Anew, Puresteel Paladin, Flawless Maneuver, Cyan, maybe Excalibur) and E9b (Ori, Auron, Hammers of Moradin, Michiko Konda, Oathkeeper, Karn's Bastion).
 
-## Left for E9b (triggers, targets, mass effects; no casting, layers or replacement)
-Candidates: Ori, Auron, Hammers of Moradin, Michiko Konda, Oathkeeper, Karn's Bastion. Carry the E7b review's F2 (named counters from abilities and spells; "lose [keyword]" on one target).
-
-Probed with `check-card` on `88f85e1` (DSL 0.39):
-- Karn's Bastion: "effect node 'proliferate' unknown". New node needed.
-- Ori: a triggered `destroy` with `mode: each`, `controller: opponent`, `anyTypes` is refused, "selector 'target' has no engine shape yet". The life per destroyed permanent was not probed.
-- Hammers of Moradin: keyword `myriad` exists (test shape `b4-card-blade-of-selves.json`); "for each opponent, up to one target" was not probed.
-- Auron, Michiko Konda, Oathkeeper: not probed.
-
-Next: probe the rest, read the CR numbers, write the ruling in E9a's form (second builder leaves the shared files alone). Then rebase, run `state_budget.py`, delete this file, open the PR. `REVIEWER_STATUS.md` still has to point at both rulings; the E8b review edits it first.
-
-## The 74 cards (D/F/S/V = Dain, Frodo, Samurai, Vrondiss; labels are hand-made and coarse)
 ## All That Glitters [F] ['static-counted', 'aura'] {1}{W} Enchantment — Aura
 Enchant creature / Enchanted creature gets +1/+1 for each artifact and/or enchantment you control.
 ## Arena of Glory [D] ['activated-cost-kinds', 'trigger-grant', 'mana-restricted']  Land
@@ -163,16 +151,3 @@ Choose target spell or ability with one or more targets. Roll a d20 and add the 
 ## You Look Upon the Tarrasque [V] ['attack-restrictions', 'spell-continuous', 'modal', 'replacement-damage-rules'] {4}{G} Instant
 Choose one — / • Run and Hide — Prevent all combat damage that would be dealt to you and creatures you control this turn. / • Gather Your Courage — Target creature gets +5/+5 and gains indestructible until end of turn. All creatures your opponents control able to block that creature this turn do so.
 
-## E9b probes, all six cards (0.3.56 / DSL 0.39, 2026-12-23; the ruling is still not written)
-Passes: Auron's +1/+1 counter on itself; myriad when GRANTED (Blade of Selves).
-Refused:
-- Printed `myriad` on a creature: "attackingCopies not implemented in a triggered". Hammers needs it.
-- Trigger `tap` with `quantity: upTo 1`; no word at all for "for each opponent, up to one target".
-- Auron: addCounters + `reflexive` ("triggered with 2 effects"; reflexive exists only after attach or pay); `controller: defendingPlayer` unknown; target power less than the source's power (my field was a guess).
-- Michiko: `dealsDamage` watching an opponent's source: "damageWatcherNeedsCombat". `sacrifice` by another player who chooses: my `mode: choose` is not a word, so unsettled.
-- Oathkeeper: `dies` from the host, returning that card; the same for any Samurai you control; `moveZone` exile on the equipped creature.
-- Ori: `destroy` each in a trigger; `destroyAll` "not legal in a triggered". Life per permanent destroyed not probed.
-- Karn's Bastion: `proliferate` unknown.
-- E7b F2: named counters (charge, oil) and `removeKeyword` on one target, both from an activated ability.
-CR read: 701.8a-b, 701.21a, 701.34a, 603.3d, 603.10a, 603.12, 603.12a, 115.1d, 115.6, 608.2b, 608.2h, 610.3, 610.3a (spells and activated abilities only), 508.5, 508.5a, 802.2a, 120.3a, 510.2, 702.116a, 122.1, 113.10.
-Not done: official card rulings (Scryfall file in project files `scryfall/`), the ruling, removing this file.
