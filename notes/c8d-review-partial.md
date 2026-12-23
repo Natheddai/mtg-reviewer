@@ -12,3 +12,14 @@
 OK, equivalent. Intervening if is checked when it would trigger and again on resolution (CR 603.4). The condition is past
 tense about the dead creature: the trigger looks back (603.10a) and resolution uses last known information (608.2h), so the
 second check can never differ from the first. Engine tests Test_E8a_Row4_WhoComesBack and _AllLeaveTogether cover it.
+
+## Part 2 (same head eeb2713)
+
+## 3. Bifur's shared change: 15 cards vs Oracle text. NOT BLOCKING
+All 14 others compiled and read field by field (Backup Agent, Bond Beetle, Briarknit Kami, Dauntless Survivor, Generous
+Visitor, Iron Bully, Ironpaw Aspirant, Ironshell Beetle, Jeong Jeong's Deserters, Koth of the Homestead, Mm'menon, Satyr
+Grovedancer, Supply-Line Cranes, Timberland Guide): trigger, source filter, counter kind and count, any target creature
+(no controller or "other" limit) all match; keywords kept. The shape is manifest `triggerListTarget` (0.36, engine 0.3.53).
+"you may" keeps `optional`; -1/-1 counters stay refused. Checker pass is a smoke cast, not a played game.
+The rule is narrow, not wrong: it covers only the bare word "target creature". Triggered "+1/+1 counter on [another]
+target creature you control" is still refused, though `triggerListTarget` allows any `controller` (C8e).
