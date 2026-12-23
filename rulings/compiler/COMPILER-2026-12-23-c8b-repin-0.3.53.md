@@ -32,3 +32,7 @@ C3, C4, C8 as always: one test per shape and per named refusal. Regenerate `outp
 
 ## Process
 Fresh branch from `origin/main`, this ruling verbatim as the first commit. `bash tools/prepush.sh` before each push; tests print a summary plus failures only. Push work in progress about hourly with what's left in `HANDOFF.md`; at about 150k tokens of context do that and stop. If sections 1–2 are done and section 3 won't fit, open the PR with what is done and list the rest. One PR, one report (CI run URL, corpus and deck lines before and after, status changes with reasons, a random sample of 20 newly supported cards with their Oracle text, engine findings), then stop. Never merge.
+
+## 5. From the C8a review (`COMPILER-2026-12-23-6710e4b-review.md`)
+- Start figures: Dain 48, Frodo 53, Samurai 37, Vrondiss 48; corpus **3924**/32502, precon 147, own 168. C8a's HANDOFF and report say 3901; write the right figure in the new HANDOFF.
+- Expected: 63 of the failing lords pass on the 0.3.53 checker (reviewer ran them). Sachi and Seshiro the Anointed still fail: report the checker's reason, don't work around it.
