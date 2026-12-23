@@ -1,6 +1,6 @@
 # Review — E8a (engine PR 31, head `b87e790`): approved
 
-Date: 2026-12-23 · Reviewer: Opus, five sessions (the reading was split under the 150k cap). Merged as `MERGESHA`; CI: CISTATE.
+Date: 2026-12-23 · Reviewer: Opus, five sessions (the reading was split under the 150k cap). Merged as `5e743f6`; CI: at `b87e790` the pull-request run passed; the push run was cancelled at the 75-minute limit twice, with no failure. `788f4ca` changes only that limit (75 to 120 minutes, one line in `ci.yml`), and both `test` runs are green on it, the head that was merged.
 Ruling: `ENGINE-2026-12-23-e8a-storied-statics.md`. Engine 0.3.55, DSL v0.38, D89, PlayerApi 1.11.0. All nine cards built.
 
 **In plain terms:** the engine can now play nine more deck cards (Fíli, Dáin, Thorin, Koll, Magda, Sigarda's Aid, Explore, Iron Hills Blacksmith, Bifur). They count in the deck lines once the compiler half (C8d) lands.
@@ -30,4 +30,5 @@ Still open from before: F1 of `ENGINE-2026-12-23-f4da175-review.md` (a trigger g
 - Queue triggers through `QueueTrigger` only.
 - New token or zone-move paths must reach `DetectWatchers` or `CheckStory`.
 - Keep `WardOf` reading `WardPayment`. A sacrifice count above 1 must be the ability's only cost.
+- CI: the engine `test` job took 63 to 96 minutes here, and your cards add more. Its limit is now 120 minutes. Report how long your runs take, and raise the limit if they come near it; skip no tests.
 - Take findings 1, 2 and 5. If one turns out not to be small, leave it and say so in the report.
