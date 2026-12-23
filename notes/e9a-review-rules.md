@@ -62,6 +62,22 @@ By reading only; no build or tests run. CR text checked in `docs/cr/MagicCompRul
 - **F3, not blocking.** State-based actions can move two commanders of one player (partners) from the graveyard to the command zone together (903.9a, 704.6d, 704.3). Cyan should then trigger once (603.2c). `EngineWatchers.cs` says a state-based batch is one trigger group, checked once, so this should be right, but it was not run. Add a test with two partner commanders in the next engine slice; the present batch test uses a hook.
 - **F4, not blocking.** Extend the Puresteel test: activate equip {0}, drop below three artifacts, and check that it still resolves (113.7a).
 
-## Still not reached
-- The rest of the loader diff (`Dsl.cs`, `DslV06.cs`, `DslV06Tables.cs`) and the schema comparison v0.39 to v0.40.
-- `EngineZoneReturns.cs` 69 and 79, and `GraveyardCardView`.
+---
+# Part 3 (2026-12-23, same head 930f6dc): loader, schema, graveyard moves
+
+Code read in the diff; no build, no tests run. The seven card files were validated against the v0.40 schema with a script. **No blocking findings.** The rules half is complete.
+
+1. **Loader: ok.** Read the full changes in `Dsl.cs`, `DslV06.cs`, `DslV06Tables.cs` and the shape checks in `E9aLists`.
+   - Every new word needs v0.40: `alternativeCost`, `leavesGraveyard`, `historic`, `freeFirstEquip`, `equipAtInstantSpeed`, granted `equip`. `limit: oncePerTurn` stays "not implemented" in older files.
+   - Each shape is checked whole and anything beside it is refused with a reason: `alternativeCost` is only {0} with "you control a commander"; `freeFirstEquip` only without a condition, with an enduring story, or on your turn; `equipAtInstantSpeed` only on your turn; a graveyard count only as `per` on the card's own cost; `limit` only on a printed "whenever a permanent enters".
+2. **Schema 0.39 to 0.40: ok.** Only additions: card field `alternativeCost`, selector field `historic`, two static names, descriptions, version pattern. The published schema-diff says minor, nothing breaking, version ok. The `contract/` copy is identical to `src/schema/`. `limit`, `per` and `while` were already in the schema.
+3. **Loader and schema agree on the cards:** all seven E9a files validate against v0.40 with 0 errors. The schema is wider than the loader on purpose (the manifest is normative): e.g. it accepts `historic: false` and other conditions on the two statics, which the loader refuses by name. In the diff I saw nothing that the loader accepts and the schema refuses, but only the seven files were tested.
+4. **"No effect moves several cards out of a graveyard at once": confirmed by reading.** `EngineZoneReturns.cs` 69 moves the one target and 79 the source itself; the died-card return (E8a) finds one card. None of the trigger-group openings (`OpenGroup`) belongs to an effect that takes several cards out of a graveyard. The only batch is state-based (F3).
+5. **`GraveyardCardView`: ok for Cyan.** Printed types, subtypes and supertypes, with the owner as controller (404.2). Colours and mana value are not in it, but the loader lets a `leavesGraveyard` source filter by `types` only. Casting a card from a graveyard uses the same zone move, so Cyan should trigger (603.6, 601.2a).
+
+## Findings, part 3
+- **F5, not blocking.** The check that a "chosen" kind is really chosen (607.2d) applies to every version, so a v0.38/v0.39 file that loaded before can now be refused. Deliberate and in `COMPILER_README.md`, but the schema-diff can't show it. The C8e/C9a compiler re-pin should watch for a card that drops out for this reason.
+- **F6, not blocking.** I found no test by name in the E9a test files for Cyan triggering when a card is cast from the graveyard (Norika's permission). Add one next to F3's test in the next engine slice.
+
+## Not run
+- Anything that needs a build or the tests. F3, F4 and F6 are conclusions from reading, not from a played game.
