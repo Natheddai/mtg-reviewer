@@ -39,7 +39,7 @@ When the CR is vague, silent or seems to conflict, the reviewer looks up rulings
 - **Official card rulings offline:** `relay/rulings/` holds Scryfall's rulings bulk file (2026-11-13; sha256 and source in its `SHA256SUMS`/`SOURCE.txt`). Look a card up with `python3 tools/card_rulings.py "<card name>"`; only `[wotc]` lines are Wizards rulings (level 2), quoted with their date; `[scryfall]` lines carry no authority. Replace the file only with a newer bulk file the user downloads.
 
 ## 6. Standing rules (engine and compiler; Play's are its Start doc's P1–P7)
-Walkthrough before commit-path code · `versionOk:false` ⇒ a new schema version (I13) · the manifest is generated (I12) · both-orders + replay tests for 616.1 · CI green on the pushed SHA · ablations shown failing · no silent no-ops · never guess the CR.
+Walkthrough before commit-path code · `versionOk:false` ⇒ a new schema version (I13) · the manifest is generated (I12) · CI green on the pushed SHA · no silent no-ops · never guess the CR. Engine tests and process: rulings link `notes/engine-slice-checklist.md` and don't repeat it.
 
 ## 7. Session cost rules (user, 2026-12-19, Second Opinion)
 Every ruling states these in its process lines, since builders' Start docs are theirs to change.
