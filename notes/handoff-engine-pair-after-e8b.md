@@ -162,3 +162,17 @@ Exile target creature you don't control. For each creature exiled this way, its 
 Choose target spell or ability with one or more targets. Roll a d20 and add the greatest power among creatures you control. / 1—14 | You may choose new targets for that spell or ability. / 15+ | You may choose new targets for that spell or ability. Then copy it. You may choose new targets for the copy.
 ## You Look Upon the Tarrasque [V] ['attack-restrictions', 'spell-continuous', 'modal', 'replacement-damage-rules'] {4}{G} Instant
 Choose one — / • Run and Hide — Prevent all combat damage that would be dealt to you and creatures you control this turn. / • Gather Your Courage — Target creature gets +5/+5 and gains indestructible until end of turn. All creatures your opponents control able to block that creature this turn do so.
+
+## E9b probes, all six cards (0.3.56 / DSL 0.39, 2026-12-23; the ruling is still not written)
+Passes: Auron's +1/+1 counter on itself; myriad when GRANTED (Blade of Selves).
+Refused:
+- Printed `myriad` on a creature: "attackingCopies not implemented in a triggered". Hammers needs it.
+- Trigger `tap` with `quantity: upTo 1`; no word at all for "for each opponent, up to one target".
+- Auron: addCounters + `reflexive` ("triggered with 2 effects"; reflexive exists only after attach or pay); `controller: defendingPlayer` unknown; target power less than the source's power (my field was a guess).
+- Michiko: `dealsDamage` watching an opponent's source: "damageWatcherNeedsCombat". `sacrifice` by another player who chooses: my `mode: choose` is not a word, so unsettled.
+- Oathkeeper: `dies` from the host, returning that card; the same for any Samurai you control; `moveZone` exile on the equipped creature.
+- Ori: `destroy` each in a trigger; `destroyAll` "not legal in a triggered". Life per permanent destroyed not probed.
+- Karn's Bastion: `proliferate` unknown.
+- E7b F2: named counters (charge, oil) and `removeKeyword` on one target, both from an activated ability.
+CR read: 701.8a-b, 701.21a, 701.34a, 603.3d, 603.10a, 603.12, 603.12a, 115.1d, 115.6, 608.2b, 608.2h, 610.3, 610.3a (spells and activated abilities only), 508.5, 508.5a, 802.2a, 120.3a, 510.2, 702.116a, 122.1, 113.10.
+Not done: official card rulings (Scryfall file in project files `scryfall/`), the ruling, removing this file.
