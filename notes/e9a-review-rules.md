@@ -45,3 +45,23 @@ Bruenor, Forge Anew, Puresteel, Flawless Maneuver and Excalibur were compared wi
 ## Not reached
 - The loader and schema diff (`Dsl.cs`, `DslV06.cs`, `DslV06Tables.cs`, `card-dsl.v0.40.json`) beyond the refusal code above, `Describe.cs`, and the preview and mana-payment changes.
 - `GraveyardCardView`, and how the granted equip is built from the static.
+
+---
+# Part 2 (2026-12-23, same head 930f6dc)
+
+By reading only; no build or tests run. CR text checked in `docs/cr/MagicCompRules_20261106.txt`. **No blocking findings.** This part stopped at its context cap; see "Still not reached".
+
+1. **Puresteel Paladin's granted equip: ok.** It is a `grantAbility` static on Equipment you control, `asLongAs` you control 3+ artifacts, and adds a second activated ability with keyword `equip` and cost {0}. The printed equip stays usable (702.6d; official ruling 2020-08-07). It has the normal sorcery timing and target (702.6a) and counts as an equip for INT-55. Once activated it no longer needs the Paladin or three artifacts (113.7a; official ruling); the test's comment says this, but the test never removes the Paladin or an artifact. The loader refuses granting equip to anything but Equipment.
+2. **Card text: all five match** the oracle text stored in mtg-compiler `data/oracle/`: costs, types, P/T and every ability. Official rulings (`tools/card_rulings.py`) agree too: Forge Anew covers equip variants, not reconfigure; Flawless Maneuver counts anyone's commander; Excalibur's discount counts legendary, artifact and Saga.
+3. **Loader and schema: only partly read** (the granted-equip refusal and the `leavesGraveyard` entry points). Nothing wrong seen there.
+4. **Preview and mana payment: ok.** Offers price an equip at {0} when that is allowed; the printed cost has its own affordability check, and an unaffordable choice is refused with a reason (601.2h, I15). The choice comes before targets (601.2b, 602.2b) and is carried through target choice and payment. {0} replaces all printed costs, not only mana. The preview takes the first affordable way, {0} first, and records that assumption.
+5. **Descriptions: ok** for the new wording of Forge Anew, Puresteel, Flawless Maneuver, Bruenor's free equip, "historic" and "triggers only once each turn". Read in code, not printed.
+6. **"No effect moves several cards out of a graveyard at once": not fully confirmed.** The `MoveZoneTo` spell effect moves one target. `EngineZoneReturns.cs` 69 and 79 were not opened. The claim is about effects only, and one non-effect case exists: see F3.
+
+## Findings, part 2
+- **F3, not blocking.** State-based actions can move two commanders of one player (partners) from the graveyard to the command zone together (903.9a, 704.6d, 704.3). Cyan should then trigger once (603.2c). `EngineWatchers.cs` says a state-based batch is one trigger group, checked once, so this should be right, but it was not run. Add a test with two partner commanders in the next engine slice; the present batch test uses a hook.
+- **F4, not blocking.** Extend the Puresteel test: activate equip {0}, drop below three artifacts, and check that it still resolves (113.7a).
+
+## Still not reached
+- The rest of the loader diff (`Dsl.cs`, `DslV06.cs`, `DslV06Tables.cs`) and the schema comparison v0.39 to v0.40.
+- `EngineZoneReturns.cs` 69 and 79, and `GraveyardCardView`.
