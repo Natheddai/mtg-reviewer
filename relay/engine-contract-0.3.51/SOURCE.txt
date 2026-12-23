@@ -1,1 +1,0 @@
-engine contract/ at 32aaa89e8b5c27fad77648588d4d35aff5359286 (git archive 32aaa89e8b5c27fad77648588d4d35aff5359286 contract; the merge of engine PR 27, tree equal to its reviewed head 747db9e; engine 0.3.51, Card DSL 0.35), capabilities.json renamed capabilities-0.3.51.json; SHA256SUMS written by the reviewer

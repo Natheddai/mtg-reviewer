@@ -33,17 +33,17 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 29 `3f9ea50` E7a (triggers and abilities, 10 deck cards), 0.3.53, DSL v0.36, PlayerApi 1.9.0 (`ENGINE-2026-12-23-f4da175-review.md`, Opus; F1, F2 carried to E8a) | relay `engine-contract-` and `engine-checkcard-` `0.3.51/`, `0.3.52/`, `0.3.53/`; `engine-player-0.3.52/` | `ENGINE-2026-12-23-e7b-chosen-type-counts.md`; then `ENGINE-2026-12-23-e8a-storied-statics.md` and `ENGINE-2026-12-23-e8b-library-payment-colour.md`, the next pair. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-54 (Forge Anew), O-55 (Path of Ancestry); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md`. |
-| Compiler | PR 19 `6710e4b` (merge `6a16863`), C8a (`COMPILER-2026-12-23-6710e4b-review.md`) | engine 0.3.52, DSL 0.35; relay `compiler-decks-6710e4b/`, `compiler-card-status-6710e4b/` | `COMPILER-2026-12-23-c8b-repin-0.3.53.md` |
+| Engine | PR 30 `6a955d2` E7b (chosen type, counters, counted bonuses, 9 deck cards), 0.3.54, DSL v0.37, PlayerApi 1.10.0 (`ENGINE-2026-12-23-d654818-review.md`, Opus). Carried to E8a: its F1, and F1, F2 of `ENGINE-2026-12-23-f4da175-review.md` | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.53/`, `0.3.54/`; `engine-player-0.3.52/` | `ENGINE-2026-12-23-e8a-storied-statics.md` and `ENGINE-2026-12-23-e8b-library-payment-colour.md`, the pair being built. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-54 (Forge Anew), O-55 (Path of Ancestry), O-56 (named counters, "lose" keywords); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md`. |
+| Compiler | PR 19 `6710e4b` (merge `6a16863`), C8a (`COMPILER-2026-12-23-6710e4b-review.md`) | engine 0.3.52, DSL 0.35; relay `compiler-decks-6710e4b/`, `compiler-card-status-6710e4b/` | `COMPILER-2026-12-23-c8b-repin-0.3.53.md`, building; then `COMPILER-2026-12-23-c8c-repin-0.3.54.md` |
 | Play | PR 16 `ec03bd5`, play 0.2.3 (`PLAY-2026-12-17-11542ae-review.md`: judging seeds only on PR open; 784/1000 repeated exactly), bot-v1 1.1.0 | engine 0.3.41, decks `cfe9a2f` | `PLAY-2026-12-23-p6-repin-0.3.52.md`, building since 2026-12-23 01:49 UTC |
 
 ## Next 3 slices <!-- budget 1900 -->
 Standing rule: START §10.8.
 Milestone 3 go: 2026-12-17 20:28 UTC.
-1. **E7b** (engine, Opus/Opus, 9 cards): coded; merges `main`, then opens its PR.
-2. **P6** (Play, Sonnet/Sonnet): building.
-3. **C8b** (compiler, Sonnet/Sonnet): re-pin 0.3.53, 10 deck cards, chosen targets in triggers. C8a merged.
-4. **E8a + E8b** (next engine pair, Opus/Opus, 9 cards each). E8a (storied, statics; no walkthrough) starts now from PR 29's head `f4da175`; PR after E7b merges. E8b (top of library, payment, colour choice): walkthrough approved (`ENGINE-2026-12-23-24c2ddb-walkthrough-review.md`); code once E7b's PR opens.
+1. **E8a** (engine, Opus/Opus, 9 cards; storied, statics): coded; merges `main`, takes the carried findings, then opens its PR.
+2. **E8b** (engine, Opus/Opus, 9 cards; top of library, payment, colour choice): walkthrough approved (`ENGINE-2026-12-23-24c2ddb-walkthrough-review.md`); PR after E8a merges.
+3. **P6** (Play, Sonnet/Sonnet): building.
+4. **C8b** (compiler, Sonnet/Sonnet): building; re-pin 0.3.53, 10 deck cards. Then **C8c** (Sonnet/Sonnet): re-pin 0.3.54, 9 deck cards.
 After that: `notes/milestone-3-plan.md` "Regrouped 2026-12-23".
 
 Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
