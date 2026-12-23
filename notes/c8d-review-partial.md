@@ -1,0 +1,14 @@
+# C8d review, partial (compiler PR 22, head eeb2713)
+
+## 1. Nine deck cards vs Oracle text
+- OK: Dáin, Thorin, Koll, Magda, Sigarda's Aid, Explore, Iron Hills Blacksmith, Bifur (output/decks JSON read field by field).
+- **WRONG: Fíli the Pathfinder.** "Fíli or another nontoken Dwarf you control enters" compiles to only
+  `{controller: you, token: false, subtypes: [Dwarf]}` (the old batch5 collapse). "Fíli" means the object itself whatever
+  it is (CR 201.5; 603.6a), so a token copy of Fíli (or Fíli entering without the Dwarf type) must trigger; compiled, it does not.
+  The ruling's table names `selfOrAnother` and COMPILER_README "0.3.55" gives `{anyOf:[{self:true}, W(other:true)]}`; batch2.py/batch5.py
+  never emit it and no compiler test covers it (ruling section 4). The correct JSON passes the vendored check-card (run by the review).
+
+## 2. Koll "if it was enchanted or equipped" as a filter on the dying creature
+OK, equivalent. Intervening if is checked when it would trigger and again on resolution (CR 603.4). The condition is past
+tense about the dead creature: the trigger looks back (603.10a) and resolution uses last known information (608.2h), so the
+second check can never differ from the first. Engine tests Test_E8a_Row4_WhoComesBack and _AllLeaveTogether cover it.
