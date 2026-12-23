@@ -24,3 +24,17 @@ Method: read the ruling's shape table and process, `EngineE8b.cs` whole, the eng
 - Changeling cards on top of the library against the chosen type (702.73a); `LibraryMatches` reads printed subtypes.
 - Brave the Elements' group being fixed on resolution (611.2c), and protection dropping Equipment (702.16d): not traced.
 - Dsl/DslV06 loader diffs, Describe, docs/PLAYER_API.md.
+
+# Part 2 (head 88f85e1; built locally, checker and named tests run)
+
+**No blocking finding.**
+- **R1 closed, not blocking.** The full Orcrist ({3}, +2/+2, trample, trigger, equip {3}; compiler's Oracle text) gives `check-card` exit 0, pass (cast, equip), and `describe` reads right. That smoke run does not deal combat damage; the trigger is the shape file's, unchanged. Still correct `e8b-orcrist.json` to the real card.
+- **Hidden information (701.20e): ok.** Only the looker gets the request; `Test_E8b_Look_HiddenFromOtherSeats` (run, passes) finds seat 1's view, request and card facts the same with the hidden cards permuted. The ordered-hand question also goes only to its own seat; read, not separately run from another seat. Limit: the raw engine log is complete by design and holds the decisions and `LibraryBottomedEvent`. No log member was found on the seat surface (one grep), so Play must never show the raw log to a seat.
+- **Bifur (603.2d, 603.12): ok, by reading.** Both "when you do" paths (WhenPaid, Thorin) use `QueueReflexive`, which passes `reflexive: true`; `QueueTrigger` returns before either route to `QueueExtra`.
+- **Ward shown: intended.** `docs/PLAYER_API.md` and the 1.12.0 note say so: the view now shows what an opponent is charged, by the same `WardPayment` the cost uses. Only the ruling's table omits it. Not blocking.
+- **Brave the Elements (611.2c): ok.** `Test_E8b_Brave_ColourChosenGroupLocked` run, passes.
+- **Protection and Equipment (702.16, 704.5n): ok.** `Test_E8b_Feat_YourOwnEquipmentOfTheChosenColourFallsOff` run, passes. Brainstone order test (401.4) also passes.
+- **R2 (not blocking, not new in this PR).** Grep finds no changeling (702.73a) in the engine sources or shape files, so a look for a chosen type can't count such a card by that ability. Needs its own slice before changeling cards are supported.
+
+## Left
+Card loader diffs (Dsl, DslV06, DslV06Tables), Describe, the rest of docs/PLAYER_API.md. CI was not checked here.
