@@ -10,3 +10,5 @@ Reviewer-verified from `reports/2026-12-19-batch7.md` in mtg-compiler; the engin
 8. Multi-face layouts: `split` 123, `modal_dfc` 98, `prepare` 67, `flip` 19.
 9. `can't attack or block alone`, `attacks each combat if able`, `can block only creatures with flying` (5, 20, 20).
 Carried from C6 (`COMPILER-2026-12-19-6932ea9-review.md`): spell `scry` not implemented, check-card smoke gaps, draw-then-discard hand count, bounce-on-enter probe.
+
+- From the C8a review (2026-12-23): Sachi, Daughter of Seshiro (grantAbility to the checker's affected helper) and Seshiro the Anointed (dealsDamage watcher never placed) still fail the 0.3.53 checker.
