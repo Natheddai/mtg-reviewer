@@ -23,3 +23,10 @@
    named counters in enums and addCounters, removeKeywordGroup). Only test expectations changed beyond version numbers:
    3 new amount kinds (test_amounts), Shadowspear no longer expected unsupported (test_deck_report), checker pin
    0.3.54/6a955d2 (test_engine_checkcard), floor 143 -> 133 (verified in part 1). No problem found.
+4. DONE. Five rejected cards: compiled JSON matches Oracle text (Boneclub, Behemoth, Earth Servant, Guidelight,
+   Tempest Djinn). Checker fault, not compiler: CheckCard.AssertSelfStaticsLive sums the entry's fixed Power/Toughness
+   (0 for a counted amount), so any self boost whose count is above 0 on the probe board is refused. Carry to engine.
+   They are not counted supported.
+   Sample: 20/20 match Oracle text (part 1's cards plus the 15 others recompiled). CR 707.10, 301.5, 303.4, 611.2c, 605.1a.
+5. DONE. Decks 52/79, 59/76, 46/73, 51/77; corpus 4112/32502 (deck-report.json, corpus-line.md).
+Verdict pending CI on 2b98b9a.
