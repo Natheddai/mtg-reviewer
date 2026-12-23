@@ -36,15 +36,14 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
 | Engine | PR 32 `88f85e1` (merge `7e0817f`), E8b (look at top cards, pay on resolution, colour choice, 9 deck cards), 0.3.56, DSL v0.39, PlayerApi 1.12.0 (`ENGINE-2026-12-23-88f85e1-review.md`, Opus). To the next engine ruling: its findings, 3, 4, 6 of `ENGINE-2026-12-23-b87e790-review.md`, F1 of `ENGINE-2026-12-23-f4da175-review.md` | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.53/`, `0.3.54/`, `0.3.55/`, `0.3.56/`; `engine-player-0.3.52/` | `ENGINE-2026-12-23-e9a-equip-casting-costs.md` and, beside it, `ENGINE-2026-12-23-e9b-triggers-mass-effects.md`. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-54 (Forge Anew), O-55 (Path of Ancestry), O-56 (named counters, "lose" keywords); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md`. |
-| Compiler | PR 21 `2b98b9a` (merge `63496ff`), C8c (`COMPILER-2026-12-23-2b98b9a-review.md`) | engine 0.3.54, DSL 0.37; relay `compiler-decks-2b98b9a/`, `compiler-card-status-2b98b9a/` | `COMPILER-2026-12-23-c8d-repin-0.3.55.md`, then `COMPILER-2026-12-23-c8e-repin-0.3.56.md` |
+| Compiler | PR 22 `125a93e` (merge `50d1d37`), C8d (`COMPILER-2026-12-23-125a93e-review.md`) | engine 0.3.55, DSL 0.38; relay `compiler-decks-125a93e/`, `compiler-card-status-125a93e/` | `COMPILER-2026-12-23-c8e-repin-0.3.56.md` |
 | Play | PR 17 `314437b` (merge `26de69d`), P6, play 0.3.0 (`PLAY-2026-12-23-314437b-review.md`: **839/1000**, seeds 6000–6999), bot-v1 1.2.0 | engine 0.3.52, decks `6932ea9` | none; carried F1–F3 of that review |
 
 ## Next 3 slices <!-- budget 1900 -->
 Standing rule: START §10.8.
 Milestone 3 go: 2026-12-17 20:28 UTC.
-1. **C8d** (compiler, Sonnet/Sonnet): re-pin 0.3.55, 9 deck cards; compiler PR 22 open, in review.
-2. **C8e** (compiler, Sonnet/Sonnet; after C8d): re-pin 0.3.56, 9 deck cards.
-3. **E9a**, **E9b** (engine pair, Opus/Opus): rulings on main first; none starts after 2026-12-24 04:00 UTC.
+1. **C8e** (compiler, Sonnet/Sonnet; can start): re-pin 0.3.56, 9 deck cards.
+2. **E9a**, **E9b** (engine pair, Opus/Opus): rulings on main first; none starts after 2026-12-24 04:00 UTC.
 After that: `notes/milestone-3-plan.md` "Regrouped 2026-12-23".
 
 Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
@@ -59,7 +58,7 @@ Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth kn
 Interpretations: engine `docs/cr/INTERPRETATIONS.md`. Tooling: `notes/reviewer-tooling.md`.
 
 ## Coverage <!-- budget 700 -->
-Compiler `4f32d15`, engine pin 0.3.53: **Dain 50/79, Frodo 57/76, Slow Samurai 42/73, Vrondiss 49/77**. Corpus: all Commander-legal **4068/32502**, precon 148/652, own 178/280. Detail: archive.
+Compiler `125a93e`, engine pin 0.3.55: **Dain 59/79, Frodo 60/76, Slow Samurai 46/73, Vrondiss 52/77**. Corpus: all Commander-legal **4144/32502**, precon 150/652, own 196/280. Detail: archive.
 
 ## Slice log <!-- budget 600 -->
 From 2026-12-23: one line per slice in `notes/slice-costs.md`. Before that:
