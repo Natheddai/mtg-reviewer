@@ -38,3 +38,32 @@ Method: read the ruling's shape table and process, `EngineE8b.cs` whole, the eng
 
 ## Left
 Card loader diffs (Dsl, DslV06, DslV06Tables), Describe, the rest of docs/PLAYER_API.md. CI was not checked here.
+
+# Part 3: last checks (head 88f85e1; by reading the diff, nothing run except a clean Release build)
+
+- **Card loader: no blocking finding.** The Dsl, DslV06, DslV06Tables and `E8bLists` diffs were read. Refused by name: `pay` without `optional`, a zero, X or hybrid cost, two payments in a list; "when you do" without an earlier payment, or doing anything but attaching this to the trigger object; `lookTop` taking more than one card, or looking at several with rest `top`/`topOrGraveyard`; a chosen word in a target's selector, chosen twice, or chosen both on entry and in a list (607.2d); protection from anything but the one chosen colour.
+- **L1 (not blocking, not run).** `UnboundChosen` skips every triggered `lookTop`, because it may read the entry choice. In the code read, nothing refuses such a look on a card with no entry choice of that kind; it looks as if it would load and find nothing. Confirm with Herald's Horn minus its replacement ability; if it loads, refuse it by name.
+- **Look-back (603.10): nothing to check in this slice.** The one new trigger event is `gainsLife`. No e8b shape file has a dies or leaves trigger, and no `lookBack` line changes in the engine diff. The "Leave" tests are about a player leaving (800.4a).
+- **Describe: ok, by reading.** All five new effects and `gainsLife` have text. Wording nit: a one-card look still says "from among them".
+- **PLAYER_API 1.12.0: diff read in full, no problem seen.** Not compared line by line with PlayerApi.cs or Decisions.cs.
+
+## Left (stopped at the context cap)
+- `contract/capabilities.json` diff: not opened. Only the tables it is generated from were read, and they agree with `E8bLists`.
+- `Word` test helper (illegal colour and type answers) and the builder's CI time note: not checked.
+- L1's run. CI run 51368453012: not checked here.
+
+## Summary for the closing thread
+**Blocking findings:** none so far, with the items above still open.
+
+**Carry to the next engine slices:**
+- L1 above.
+- R1: correct `e8b-orcrist.json` to the real card.
+- R2: changeling (702.73a) isn't in the engine; needed before a look for a chosen type can count such cards.
+- The test gaps numbered in `notes/e8b-review-tests.md`.
+
+**Play must know:**
+- It must answer `LibraryLookRequest` (asked even when nothing can be taken) and `ChooseWordRequest` (can't be declined).
+- `ChooseObjectsRequest.Ordered`: `Chosen[0]` ends on top.
+- Payments on resolution carry `SourceStackId`; `AbilityIndex` is then -1 on `AbilityManaPaymentRequest` and null on `ManaSourcesRequest`.
+- `PermanentView.Ward` now shows what an opponent is charged.
+- Never show the raw engine log to a seat: it holds hidden library facts.
