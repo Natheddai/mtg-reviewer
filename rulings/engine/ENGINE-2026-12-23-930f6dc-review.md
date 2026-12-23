@@ -1,6 +1,6 @@
-# Review — E9a (engine PR 33, head `930f6dc`): code approved; merge waits for CI
+# Review — E9a (engine PR 33, head `930f6dc`): approved
 
-Date: 2026-12-23 · Reviewer: Opus, in parts (rules half, tests half, this combination). Merged as `MERGESHA`; CI: CISTATE
+Date: 2026-12-23 · Reviewer: Opus, in parts (rules half, tests half, this combination). Merged as `c4383a6`; CI: the push run on `930f6dc` is green (1408 of 1408 tests, all 1,000 games, 67 min). The pull_request run was cancelled twice at the 120-minute limit; both times its one failure was the leave test's own 180 s limit (225.0 s and 218.3 s; 99.5 s in the green run). `main` was still at the base, so both runs test the same code, and the user accepted the push run for a time-only failure (2026-12-23 21:56 UTC).
 Ruling: `ENGINE-2026-12-23-e9a-equip-casting-costs.md`; walkthrough review `ENGINE-2026-12-23-0a5d4c0-e9a-walkthrough-review.md`. Engine 0.3.57, DSL v0.40, D91, PlayerApi 1.13.0. All seven cards built, Excalibur included.
 Detail: `notes/e9a-review-rules.md`, `notes/e9a-review-tests.md`.
 
