@@ -6,6 +6,7 @@ One line per merged slice, written in the same commit as its review. The user su
 |---|---|---|---|---|---|---|
 | E7a (2x) | engine 29 | Opus/Opus | 1+1+0 | 2026-12-23 02:06 – 03:33 | 0 yet; 10 cards ready, counted when C8b lands | |
 | C8a (2x) | compiler 19 | Sonnet/Sonnet | 1+1+0 | 2026-12-23 02:06 – 06:57 | 5 (Dain +2, Frodo +3) | |
+| E7b (2x, 300k) | engine 30 | Opus/Opus | 2+1+0 | 2026-12-23 02:06 – 08:00 | 0 yet; 9 cards ready, counted when C8c lands | |
 
 ## Usage readings (2x)
 - 2026-12-23 01:57 UTC: weekly 2%, 5-hour 8%.
