@@ -31,3 +31,12 @@ or another X" cards lose the self part the same way. Visibly wrong: Arahbo (toke
 dies), Mycoid Shepherd (dies with power below 5 must still trigger), Loran (a non-legendary copy of Loran). Deck cards with
 the collapsed shape: Giott, Hammer of Nazahn, Scourge of Valkas, Thorin King of Durin's Folk (all self-matching by type
 in normal play). `selfOrAnother` covers `entersBattlefield` only (no `dies`, no `anyKeywords`/`anySubtypes`/`stats`).
+
+## 5. oracle_v06.py vs ManifestOracle.cs.txt, and changed tests. NOT BLOCKING
+All C# hunks (protection `from`, ruleStaticWhile, ruleStaticPlayers, ward cost, creatureOnlySince, implementedSince,
+selfOrAnother, filteredAffected fieldsSince, token constraints, search filter/destination, diedCard, sacrifice count)
+have a matching Python branch with the same conditions. The C# file matches VENDORED-engine-0.3.55.sha256.
+Changed tests (`git diff` with version bumps 0.37->0.38 normalised away): only the engine commit in
+test_engine_checkcard, one manifest list in test_oracle_e1 (`staticAffected` added by the manifest), and two
+`SUPPORTED` entries added in test_oracle_v06 for shapes the regenerated random corpus no longer draws. Golden cards
+differ only by the dsl stamp. None weakened. (The random corpus still has `engineVerdicts: null`, as before.)
