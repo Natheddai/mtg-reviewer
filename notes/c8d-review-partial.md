@@ -62,6 +62,6 @@ still running at 16:54Z; check before merge.
 
 ## For C8e
 - Triggered +1/+1 counters on "[another] target creature you control" (and other qualified creature targets): allowed by
-  `triggerListTarget`, still refused. Deck card: Feat of Resistance is in the text-search hits (check its full wording).
+  `triggerListTarget`, still refused. No unsupported deck card is waiting on this.
 - Old self-or-another collapse that fix 1 cannot reach: Headless Rider, Mycoid Shepherd (`dies`, needs an engine shape:
   relay ask), and any `enters` case with keyword/stat/anySubtypes filters.
