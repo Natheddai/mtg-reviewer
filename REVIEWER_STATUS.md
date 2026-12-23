@@ -17,18 +17,17 @@ Week lines:
 - to 2026-12-19: 16 builder PRs merged (engine 8, compiler 4, Play 4); usage not reported yet; milestone 3: about 18 slices left (12–24).
 - to 2026-12-16: 31 builder PRs merged (engine 12, compiler 9, Play 10); credit all gone in under three days (about $22 per slice); Dain 16→32, Frodo 14→32, Samurai 15→25, Vrondiss 17→26.
 
-## Fast run until 2026-12-24 04:00 UTC <!-- budget 1900 -->
-User, 2026-12-23 (Wednesday 9 PM the user's time). These win over START and the plan until then; then delete this section (running slices continue; no new Opus slice here).
-- The coordinator starts every thread on its ruling's model. Opus slices run here too (START §7.8 paused). Fresh thread per build, review and fix; quiet tests; builders never merge. Resume open slices unasked after a 5-hour limit.
-- User 08:03: finish before starting: P6, E8a, E8b, C8b. Context cap 300k engine builders, 150k all others (no fallback).
-- User 08:15: check the last CI run before a PR, name failing tests in PR and report. Each engine slice adds its cards to the random-game pool, checked as played. E8a merges first; E8b merges `main` in, reruns both slices' tests, full CI; its review reads the conflict fixes. No new engine pair until both are in.
-- Priority engine, Play, compiler; a compiler half follows each engine merge without holding the next engine ruling.
-- **Engine pair:** two builders on different areas. The second leaves version, docs, schema, contract and dist alone, notes what's left in commits, and opens its PR after the first merges and it has merged `main` in.
-- With no pair, the next engine builder branches from the open PR's head. Walkthroughs are written while the previous slice builds.
-- One final push per engine slice; safety pushes about hourly with `[skip ci]`.
-- Review starts when the PR opens; merge needs approval and green CI on the head. **One review at a time does the last step** (merge, review file, relay, this file, next ruling): fetch, rebase, `state_budget.py`. Findings that don't block go into the next ruling.
-- Each merged slice: one line in `notes/slice-costs.md`, in the review's commit.
-- At the end, tell the user: slices merged, deck lines before (46/50/37/48) and after, what is unfinished.
+## Until milestone 3 is done or January 3 <!-- budget 1900 -->
+User, 2026-12-23 22:06 UTC; replaces the fast run and wins over START (§7.7 cap, §7.8 paused).
+- **Sessions:** cap 300k for every thread, a ceiling, not a target. One build session per slice, two at most, never one per card; it ends when the slice is pushed. One session per ruling, one per walkthrough review, a fresh thread per review. Big steps, quiet tests, no CI polling. Resume open slices unasked after a 5-hour limit.
+- **Walkthrough** only for casting, replacement, layers, copy, pause/resume or a new decision type.
+- **Slices:** about 10 deck cards per engine slice, by area; next ruling ready before the PR opens; pairs only in separate areas. One compiler slice and re-pin per two engine slices. No long-tail, cleanup or process slices unless something is broken.
+- 61 deck cards are in no slice. Last: Barbarian Class, Summon: Yojimbo, Crown of Gondor, The Eternal Wanderer, The Wandering Emperor, Lorehold Archivist.
+- **Tests:** builders run what they changed; CI runs all. Engine CI (with E9b): random games in four jobs (`63c0775`), PlayerSurfaceTests in its own, each test in exactly one job; runs on pull requests and `main` only. Compiler and Play: same triggers with their next slice.
+- **Merge:** approval and a green pull_request run at the head; a red `main` is fixed first. One review at a time does the last step; one cost line per slice, with sessions.
+- Opus slices run in Builder; past 85% weekly usage, tell the user before another engine slice (Duet is the backup).
+- Order now: E9a merge, E9b, C8e; nothing new before those.
+- At the end: finish check, then one Play slice re-pins and makes a Windows build for the user.
 
 ## Heads and open rulings <!-- budget 2400 -->
 Last merges and every reviewer PR up to 64: archive. Standing process (branches, PRs, the review thread merges, one review per batch, no builds to the user's PC until asked, .NET 10): START §2–§3 and archive.
@@ -43,7 +42,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 Standing rule: START §10.8.
 Milestone 3 go: 2026-12-17 20:28 UTC.
 1. **C8e** (compiler, Sonnet/Sonnet; can start): re-pin 0.3.56, 9 deck cards.
-2. **E9a**, **E9b** (engine pair, Opus/Opus): rulings on main first; none starts after 2026-12-24 04:00 UTC.
+2. **E9a**, **E9b** (engine pair, Opus/Opus): rulings on main first.
 After that: `notes/milestone-3-plan.md` "Regrouped 2026-12-23".
 
 Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).

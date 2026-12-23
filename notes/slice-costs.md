@@ -12,8 +12,9 @@ One line per merged slice, written in the same commit as its review. The user su
 | C8c (2x) | compiler 21 | Sonnet/Sonnet | 5+2+0 (build in parts) | 2026-12-23 09:58 – 13:55 | 8 (Dain +2, Frodo +2, Samurai +4, Vrondiss +2) | |
 | E8a (2x, 300k) | engine 31 | Opus/Opus | several (count not in its report)+6+1 (fix: CI time limit) | 2026-12-23 02:06 – 14:39 | 0 yet; 9 cards ready, counted when C8d lands | |
 | E8b (2x, 300k) | engine 32 | Opus/Opus | several (count not in its report)+5+0 | 2026-12-23 02:49 – 16:54 | 0 yet; 9 cards ready, counted when C8e lands | |
-| C8d (2x) | compiler 22 | Sonnet/Sonnet | several (build in parts)+3+1 | 2026-12-23 14:42 – 18:28 | 9 (Dain +7, Frodo +1, Vrondiss +1) | |
+| C8d (2x) | compiler 22 | Sonnet/Sonnet | 11+3+3 | 2026-12-23 14:42 – 18:28 | 9 (Dain +7, Frodo +1, Vrondiss +1) | |
 
 ## Usage readings (2x)
 - 2026-12-23 01:57 UTC: weekly 2%, 5-hour 8%.
 - 2026-12-23 06:02 UTC: weekly 18%, 5-hour 100%.
+- 2026-12-23 22:05 UTC: weekly 66%, 5-hour 27%.
