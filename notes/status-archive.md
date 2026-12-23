@@ -131,3 +131,13 @@ None. Milestone 2's last slice is merged (PR 15). Work stops for the user: the u
 - 2026-12-18 00:50 UTC, Next 3 items 2-3 replaced (W1 added):
   2. **C4, compiler batch 4** (ruling after E4 merges). Goal: re-pin; batch-4 cards compile as supported.
   3. **E5, engine batch 5** (ruling after E4 merges; walkthrough first). Goal: computed amounts (O-27), "if you do"; adds The Reaver Cleaver.
+
+- 2026-12-23 02:20 UTC, replaced (fast run; E7a, E7b, C8a, P6 rulings written):
+  relay `engine-contract-0.3.46/`+`0.3.51/`, `engine-checkcard-0.3.46/`+`0.3.51/`, `engine-player-0.3.52/` | none; next engine slice E7a, ruling from a fresh triage, carries F1, F2. Carried:
+  | none; batch 8 waits for the engine slice (asks: `notes/engine-asks-batch7.md`). |
+  | none. Next Play slice P6 (milestone 3 plan) |
+  The coordinator starts each thread on its ruling's model; none named: ask the user (`notes/claude-code-briefs.md`). No PR open: write the next ruling.
+  1. **Play P6** (Sonnet, here): decisions in `ENGINE-2026-12-19-e6dc897-review.md` "Next ruling" (re-pin engine 0.3.52 + decks `6932ea9`, bot scry rule, bot-v1 1.2.0, judging seeds 6000–6999, UI-3). Ready.
+  2. **E7a** (engine): ruling to write from a fresh triage (`notes/engine-asks-batch7.md`); carries E6c F1, F2. Opus parts run in Duet (START §7.8).
+  3. **Compiler batch 8**: after E7a; re-pin to the then-current engine, re-rank from `card-status.tsv`.
+  One line per slice (START §10.11): id; build/review models; sessions build+review+fix; commits planning/status vs code.

@@ -33,6 +33,13 @@ Card counts from `tools/card_push_plan.py` logic on compiler `cfe9a2f`'s triage 
 
 Card totals check: D 39, F 43, S 46, V 47 = each deck's missing count.
 
+## Regrouped 2026-12-23 (replaces the card lists of E7a, E7b and E8)
+Second Opinion's label count (6, 9, 10, 12 cards) reproduces from `blocker-triage.json` at `9e91707`, but the labels are coarser than the engine: probe cards on the 0.3.52 checker showed five deck cards already pass (C8a), and that the first label group mixes casting costs, layers and ability copying for 6 cards. Grouped by engine area instead:
+- **E7a** (triggers and abilities, 10): Hero's Blade, Hammer of Nazahn, Imperial Subduer, Kitsune Dawnblade, Sword of Fire and Ice, Selfless Samurai, The Lonely Mountain, Abandoned Air Temple, Chain Reaction, Path to Exile.
+- **E7b** (chosen type, counters, counts, 9): Patchwork Banner, Chronicle of Victory, Vanquisher's Banner, Dragon's Hoard, Door of Destinies, Thran Power Suit, Stoneforge Masterwork, Shadowspear, Storm-Kiln Artist.
+- **Next candidates, in this order** (probe again first): top of library (Dáin's Company, Herald's Horn, Gathering Stone); storied, 702.195 (Fíli, Dáin Lord of the Iron Hills, Thorin Oakenshield, then Kíli); equip costs and timing (Bruenor, Puresteel Paladin, Forge Anew; casting area, walkthrough); optional payment in a trigger (Dawn of Hope, Ancestral Katana); chosen colour (Brave the Elements, Feat of Resistance); {X} (Tyvar's Stand, Magmaquake, Green Sun's Twilight; casting area, walkthrough).
+- If every card lands: Dain 52, Frodo 59, Samurai 46, Vrondiss 51 after C8a and the pair's compiler halves. Past batches delivered 31–74%.
+
 ## Dependencies
 - **Before E4 (user, 2026-12-17):** the user runs a separate audit once milestone 2 is done and before milestone 3 starts; this plan may change with its findings.
 - **Order (decision 2):** E4, C4 (W1 beside it, engine warnings cleanup, user 2026-12-18), E5, C5, E6a, E6b, C6, P6, E7a, E7b, C7, E8, C8, F. Each compiler step comes right after its own engine batch and **before the next engine batch starts**. It cannot come before its own batch: the compiler reads engine support only from the engine's vendored manifest (compiler C3) and never guesses (C4), so a card compiles as supported only once the engine that plays it is released. What the next engine batch gets from it: the fresh triage its ruling is drafted from, and the newest relayed decks its deck game tests run.

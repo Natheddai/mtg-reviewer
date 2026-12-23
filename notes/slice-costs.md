@@ -1,0 +1,9 @@
+# Slice costs (user, 2026-12-23)
+One line per merged slice, written in the same commit as its review. The user supplies the usage readings; add each with its time.
+**Run "2x":** slices from 2026-12-23 count at half usage (until January 3, per the user), so compare them with earlier weeks only after doubling.
+
+| slice | PR | build model/review model | sessions build+review+fix | start-merge time (UTC) | deck cards gained | usage % if known |
+|---|---|---|---|---|---|---|
+
+## Usage readings (2x)
+- 2026-12-23 01:57 UTC: weekly 2%, 5-hour 8%.
