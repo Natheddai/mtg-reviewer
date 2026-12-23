@@ -1,6 +1,6 @@
-# Review — E8b (engine PR 32, head `88f85e1`): code approved; merge waits for CI
+# Review — E8b (engine PR 32, head `88f85e1`): approved
 
-Date: 2026-12-23 · Reviewer: Opus, five sessions (split under the 150k cap). Merged as `MERGESHA`; CI: CISTATE.
+Date: 2026-12-23 · Reviewer: Opus, five sessions (split under the 150k cap). Merged as `7e0817f`; CI: all six checks green on `88f85e1`; the two `test` runs took 67 and 87 minutes (limit 120).
 Ruling: `ENGINE-2026-12-23-e8b-library-payment-colour.md`. Engine 0.3.56, DSL v0.39, D90, PlayerApi 1.12.0. All nine cards built.
 
 **In plain terms:** the engine can now play nine more deck cards (Dáin's Company, Herald's Horn, Gathering Stone, Dawn of Hope, Ancestral Katana, Brave the Elements, Feat of Resistance, Brainstone, Orcrist). They count in the deck lines once the compiler half (C8e) lands.
