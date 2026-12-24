@@ -162,3 +162,4 @@ User agreed: "first equip each turn" counts earlier equips; Kíli with Bifur dra
 ## 2026-12-24 closed IDs
 - R-3: closed 2026-12-24 (Auras, D98).
 - R-4: closed 2026-12-12 (D71, engine 0.3.38).
+- R-12: closed 2026-12-24 by the user (the code map stays; the token comparison stops).
