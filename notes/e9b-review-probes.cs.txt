@@ -1,0 +1,84 @@
+// From the E9b review (engine PR 34, head 8fb1b03). All six passed there. Paste inside class BatchE9bTests and rename Test_Probe_ to Test_E9b_.
+// Two extra cards for its Build(): e9_shield beside e9_rock, and e9_bolt in a file of its own (schemaVersion 0.5).
+        Add("{\"schemaVersion\":\"0.5\",\"cards\":[" + "{\"id\":\"e9_bolt\",\"oracleId\":\"e9_bolt\",\"name\":\"e9_bolt\",\"manaCost\":\"{0}\",\"types\":[\"Instant\"],\"abilities\":[],\"spell\":{\"targets\":\"targetAny\",\"effects\":[{\"node\":\"damage\",\"amount\":3,\"target\":\"targetAny\"}]}}" + "]}");
+            Perm("e9_shield", "Artifact", "{\"kind\":\"replacement\",\"replaces\":{\"event\":\"damage\",\"scope\":\"you\"},\"instead\":{\"node\":\"preventDamage\",\"amount\":1,\"target\":\"you\"},\"duration\":\"whileSourceRemains\"}"),
+        var eng = Setup(49206, 2, new[] { Mk, "e9_shield" }, new[] { "e9_ping" }, "e9_bear");
+
+    [MtgTest]
+    public static void Test_Probe_Michiko_ASpellsDamage()
+    {
+        var eng = Setup(49201, 3, new[] { "e9_rock", "e9_hard" }, new[] { Mk }, "e9_bolt");
+        int n0 = Of(eng, 0).Length, n1 = Of(eng, 1).Length, n2 = Of(eng, 2).Length, life = eng.State.Players[1].Life;
+        TestHelpers.Cast(eng, 0, TestHelpers.HandCardOf(eng, 0, "e9_bolt") is var h && h >= 0 ? h : throw new Exception("no bolt"), 1);
+        Settle(eng, q => q is ChooseObjectsRequest);
+        Assert.Equal(life - 3, eng.State.Players[1].Life, "hit");
+        var ask = eng.Pending as ChooseObjectsRequest ?? throw new Exception("asked");
+        Assert.True(ask.PlayerIndex == 0 && Queued(eng, 0) == 1, "the caster chooses, once for 3 damage");
+        Ok(eng.SubmitDecision(new ChooseObjectsResponse(ask.RequestId, 0, ImmutableArray.Create(One(eng, "e9_rock"))))); Settle(eng);
+        Assert.True(Of(eng, 0).Length == n0 - 1 && Of(eng, 1).Length == n1 && Of(eng, 2).Length == n2 && Count(eng, "e9_rock", 0) == 0, "only that one");
+        Finish(eng);
+    }
+    [MtgTest]
+    public static void Test_Probe_Auron_TwoAttacks_BothComeBack()
+    {
+        var (eng, a) = AuronAttacks(49202, (1, new[] { "e9_bear", "e9_ogre" }));
+        Settle(eng); TestHelpers.FinishCombat(eng); Settle(eng);
+        Assert.True(Exiled(eng, "e9_bear") && Count(eng, "e9_ogre", 1) == 1, "first attack: the 2/2");
+        var dar = TestHelpers.SetupAttack(eng, 0);
+        Ok(eng.SubmitDecision(new DeclareAttackersResponse(dar.RequestId, 0, ImmutableArray.Create(new AttackAssignment(a, 1)))));
+        Settle(eng);
+        Assert.True(O(eng, a).PlusOneCounters == 2 && Exiled(eng, "e9_ogre") && Exiled(eng, "e9_bear"), "second attack, power 4: the 3/3 too");
+        eng.TestMoveObject(a, Zone.Graveyard); Settle(eng);
+        Assert.True(Count(eng, "e9_bear", 1) == 1 && Count(eng, "e9_ogre", 1) == 1, "both back");
+        Finish(eng);
+    }
+
+    [MtgTest]
+    public static void Test_Probe_Auron_ShrinksLater_TheCreatureStaysExiled()
+    {
+        var (eng, a) = AuronAttacks(49203, (1, new[] { "e9_bear" }));
+        Settle(eng);
+        Assert.True(Exiled(eng, "e9_bear"), "exiled");
+        eng.TestCreateEffect((n, seq) => new ContinuousEffectEntry(n, a, Au, "pump", -3, 0, "", "indefinite", null, false, seq, Origin: "resolution", AffectedIds: ImmutableArray.Create(a), CreatedTurn: eng.State.TurnNumber));
+        TestHelpers.FinishCombat(eng); Settle(eng);
+        Assert.True(Exiled(eng, "e9_bear") && Count(eng, "e9_bear", 1) == 0, "still exiled (ruling 2025-06-06)");
+        Finish(eng);
+    }
+    [MtgTest]
+    public static void Test_Probe_Auron_AnExiledTokenDoesNotReturn()
+    {
+        var (eng, a) = AuronAttacks(49204, (1, new[] { "e9_bear" }));
+        int bear = One(eng, "e9_bear", 1);
+        eng = eng.TestFork(eng.State with { Objects = eng.State.Objects.SetItem(bear, O(eng, bear) with { IsToken = true }) });
+        Settle(eng);
+        Assert.True(Count(eng, "e9_bear", 1) == 0, "gone");
+        eng.TestMoveObject(a, Zone.Graveyard); Settle(eng);
+        Assert.Equal(0, Count(eng, "e9_bear", 1), "a token doesn't return (ruling 2025-06-06)");
+        FuzzTests.ValidateState(eng);
+    }
+    [MtgTest]
+    public static void Test_Probe_Hammers_NoTargetsAtAll()
+    {
+        var (eng, _) = HammersAttack(49205, (1, new[] { "e9_bear" }), (2, new[] { "e9_golem" }), (3, new[] { "e9_bear" }));
+        int log = eng.Log.Count;
+        foreach (int p in new[] { 1, 2, 3 }) Pick(eng, Ask(eng, p));
+        Resolve(eng, copies: false);
+        Assert.Equal(0, eng.Log.Skip(log).OfType<ObjectTappedEvent>().Count(), "nothing tapped");
+        Finish(eng);
+    }
+    [MtgTest]
+    public static void Test_Probe_Michiko_NoTriggerForPreventedOrCreatureDamage()
+    {
+        var eng = Setup(49206, 2, new[] { Mk, "e9_shield" }, new[] { "e9_ping" }, "e9_bear");
+        int life = eng.State.Players[0].Life;
+        Cast(eng, "e9_bear"); Settle(eng, q => q is ChooseObjectsRequest);
+        Assert.Equal(life, eng.State.Players[0].Life, "prevented"); Assert.Equal(0, Queued(eng, 0), "no damage, no trigger");
+        Finish(eng);
+        eng = Setup(49207, 2, new[] { Mk, "e9_ogre" }, new[] { "e9_bear" });
+        int at = One(eng, "e9_bear", 1), bl = One(eng, "e9_ogre");
+        var dar = TestHelpers.SetupAttack(eng, 1);
+        Ok(eng.SubmitDecision(new DeclareAttackersResponse(dar.RequestId, 1, ImmutableArray.Create(new AttackAssignment(at, 0)))));
+        TestHelpers.FinishCombat(eng, _ => ImmutableArray.Create(new BlockAssignment(bl, at))); Settle(eng);
+        Assert.True(InGrave(eng, "e9_bear", 1), "blocked and killed"); Assert.Equal(0, Queued(eng, 0), "damage to a creature isn't damage to you");
+        Finish(eng);
+    }

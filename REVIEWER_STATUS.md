@@ -23,10 +23,10 @@ User, 2026-12-23 22:06 UTC; replaces the fast run and wins over START (§7.7 cap
 - **Walkthrough** only for casting, replacement, layers, copy, pause/resume or a new decision type.
 - **Slices:** about 10 deck cards per engine slice, by area; next ruling ready before the PR opens; pairs only in separate areas. One compiler slice and re-pin per two engine slices. No long-tail, cleanup or process slices unless something is broken.
 - 61 deck cards are in no slice. Last: Barbarian Class, Summon: Yojimbo, Crown of Gondor, The Eternal Wanderer, The Wandering Emperor, Lorehold Archivist.
-- **Tests:** builders run what they changed; CI runs all. Engine CI (with E9b): random games in four jobs (`63c0775`), PlayerSurfaceTests in its own, each test in exactly one job; runs on pull requests and `main` only. Compiler and Play: same triggers with their next slice.
+- **Tests:** builders run what they changed; CI runs all. Engine CI: random games in four jobs, PlayerSurfaceTests in its own, each test in exactly one job; pull requests and `main` only. Compiler and Play: same triggers with their next slice.
 - **Merge:** approval and a green pull_request run at the head; a red `main` is fixed first. One review at a time does the last step; one cost line per slice, with sessions.
 - Opus slices run in Builder; past 85% weekly usage, tell the user before another engine slice (Duet is the backup).
-- Order now: E9b; nothing new before it.
+- Order now: code map; when it merges, E10 at once. C9a beside them.
 - At the end: finish check, then one Play slice re-pins and makes a Windows build for the user.
 
 ## Heads and open rulings <!-- budget 2400 -->
@@ -34,17 +34,17 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 33 `930f6dc` (merge `c4383a6`), E9a (equip and casting costs, 7 deck cards), 0.3.57, DSL v0.40, PlayerApi 1.13.0 (`ENGINE-2026-12-23-930f6dc-review.md`, Opus). To E9b: `notes/e9b-carried-from-e9a.md`. To the next engine ruling: findings 3-7 of `ENGINE-2026-12-23-88f85e1-review.md`, 3, 4, 6 of `ENGINE-2026-12-23-b87e790-review.md`, F1 of `ENGINE-2026-12-23-f4da175-review.md` | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.53/`, `0.3.54/`, `0.3.55/`, `0.3.56/`, `0.3.57/`; `engine-player-0.3.52/` | `ENGINE-2026-12-23-e9b-triggers-mass-effects.md`, being built. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-55 (Path of Ancestry), O-56 (named counters, "lose" keywords); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md`. |
-| Compiler | PR 23 `d1d23a8` (merge `3d85202`), C8e (`COMPILER-2026-12-23-d1d23a8-review.md`; findings 1–4 to C9) | engine 0.3.56, DSL 0.39; relay `compiler-decks-d1d23a8/`, `compiler-card-status-d1d23a8/` | none until E9b merges |
+| Engine | PR 34 `8fb1b03` (merge `9ddf0c8`), E9b (6 deck cards, faster CI), 0.3.58, DSL v0.41, PlayerApi 1.14.0 (`ENGINE-2026-12-23-8fb1b03-review.md`, Opus) | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`; `engine-player-0.3.52/` | `ENGINE-2026-12-23-e10-mana-dice-counts.md`, starts after the code map; holds the open findings of the E7a to E9b reviews. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-55 (Path of Ancestry), O-56 (named counters, "lose" keywords); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md`. |
+| Compiler | PR 23 `d1d23a8` (merge `3d85202`), C8e (`COMPILER-2026-12-23-d1d23a8-review.md`) | engine 0.3.56, DSL 0.39; relay `compiler-decks-d1d23a8/`, `compiler-card-status-d1d23a8/` | `COMPILER-2026-12-23-c9a-repin-0.3.58.md`, ready to build |
 | Play | PR 17 `314437b` (merge `26de69d`), P6, play 0.3.0 (`PLAY-2026-12-23-314437b-review.md`: **839/1000**, seeds 6000–6999), bot-v1 1.2.0 | engine 0.3.52, decks `6932ea9` | none; carried F1–F3 of that review |
 
 ## Next 3 slices <!-- budget 1900 -->
-Standing rule: START §10.8.
-Milestone 3 go: 2026-12-17 20:28 UTC.
-1. **E9b** (engine, Opus/Opus): merges `main` in, then PR.
-2. **C9** (compiler, Sonnet/Sonnet): after E9b merges, one re-pin for E9a and E9b, 13 deck cards. Draft `c9a-repin-0.3.57`, widened by the E9b review.
-**Known rules gap, ward**: the engine charges ward as a cost (D29). It must trigger, be paid as it resolves (702.21a, 605.3a), and never limit targets. Own slice after E9b: `notes/ward-gap.md`.
-User agreed: "first equip each turn" counts earlier equips; Kíli with Bifur draws one.
+Standing rule: START §10.8. Milestone 3 go: 12-17.
+1. **Code map and trimmed routine** (engine, Sonnet): start now; also `CLAUDE.md` step 4 (CI) and the GitHub plugin lines.
+2. **C9a** (compiler, Sonnet/Sonnet): start now. 13 deck cards, wrong-card fixes, text check.
+3. **E10** (engine, Opus/Opus): as soon as 1 merges. Speed, 9 deck cards.
+**Known rules gap, ward**: charged as a cost (D29), not a trigger (702.21a). Own slice, may run beside E10: `notes/ward-gap.md`.
+User agreed: "first equip each turn" counts earlier equips; Kíli with Bifur draws one; Sword of Hours compares one roll with all damage; Puzzlebox adds up its dice.
 After that: `notes/milestone-3-plan.md` "Regrouped 2026-12-23".
 
 Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).

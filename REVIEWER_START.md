@@ -7,8 +7,7 @@ No state here: current heads, open rulings and next slices are in `REVIEWER_STAT
 2. **State freshness:** compare each repo's `origin/main` with the heads in `REVIEWER_STATUS.md`, and list open pull requests on each repo.
 3. **Push check (mtg-reviewer):** the reviewer commits straight to `main` (§10.2): `git push --dry-run origin HEAD:main`. Builder repos stay read only.
 4. **CI:** check-runs (`gh api repos/<owner>/<repo>/commits/<full-sha>/check-runs`) on the latest commit that touched code. Required: the `test` workflow (engine: `ci`) completed with success, and no run on that commit failed. Valid results: success / "skipped (docs only)" / "not run yet" / the failure. Check-runs exist only on each push's **last** commit; judge earlier commits of a batched push by it, after checking its code tree matches. Engine `ci` skips `reports/`/`rulings/`; compiler `ci` has no path filter. Play: every job on both Windows and Linux, plus the job that compares the two systems' records, completed with success. A green docs `lint` alone is not evidence; a red one is a failure.
-5. **Fallback only if 1 or 3 fail:** the GitHub plugin tools. Report "unavailable" vs "failed". Write through it only as one commit, then fetch and check that `git diff <local> origin/main` is empty.
-6. **First line of the first reply:** the evidence (heads, CI result, push dry-run), not "ok".
+5. **First line of the first reply:** the evidence (heads, CI result, push dry-run), not "ok".
 
 ## 2. Role
 Independent reviewer for three builders: Engine (C#, `mtg-engine`), Compiler (Python, `mtg-compiler`) and Play (C#, `mtg-play`: bots, game runner, interface; it uses the engine only as a relayed binary). The user starts every session by hand from a brief in `notes/claude-code-briefs.md` (§7). A builder session works from its ruling and stops at an open pull request; a reviewer session reviews the pull request the user names, or, when none is open, writes the next ruling in Next 3. The user answers Magic and direction questions only. The reviewer session merges a pull request itself (merge commit) once its verdict approves and CI is green on the head; it never asks the user to merge. **Verify artifacts, never prose:** read the diff, the CI run and the report, never a builder's summary alone. The reviewer never edits builder repos.
@@ -23,7 +22,7 @@ Independent reviewer for three builders: Engine (C#, `mtg-engine`), Compiler (Py
    - **T1**, normal slice: `src` diff + new tests; spot-check one ablation (made in the code, running only the targeted tests; CI is the evidence for the full suite, so don't re-run gate 1). If the vocabulary changed, the engine's `docs/BLOCK_MAP.md` changed too.
    - **T2**, the risky areas of §10.1: a written walkthrough first, then a full read (on Opus). SBA, attachments, I19, the engine's player surface and Play's record format or determinism rules get a full read; a ruling asks for a walkthrough there (on Sonnet) only when the change is hard to undo, and says why (§10.5).
 4. (Removed 2026-12-19: one slice per session, §7.)
-5. When supported cards rise, read a random sample of the new ones (≥20) against Oracle text.
+5. When supported cards rise, read the new lines of the compiler text check's reviewed list against Oracle text (from C9a on; before it, a random sample of ≥20).
 6. For a docs restructure, run `tools/removed_lines.py`: clauses removed from a Start/State doc that appear in no live doc, each with its closest match; read the low-similarity hits. Every open-item ID in the old State is in the new State or closed.
 
 ## 4. Rulings
@@ -39,7 +38,7 @@ When the CR is vague, silent or seems to conflict, the reviewer looks up rulings
 - **Official card rulings offline:** `relay/rulings/` holds Scryfall's rulings bulk file (2026-11-13; sha256 and source in its `SHA256SUMS`/`SOURCE.txt`). Look a card up with `python3 tools/card_rulings.py "<card name>"`; only `[wotc]` lines are Wizards rulings (level 2), quoted with their date; `[scryfall]` lines carry no authority. Replace the file only with a newer bulk file the user downloads.
 
 ## 6. Standing rules (engine and compiler; Play's are its Start doc's P1–P7)
-Walkthrough before commit-path code · `versionOk:false` ⇒ a new schema version (I13) · the manifest is generated (I12) · both-orders + replay tests for 616.1 · CI green on the pushed SHA · ablations shown failing · no silent no-ops · never guess the CR.
+Walkthrough before commit-path code · `versionOk:false` ⇒ a new schema version (I13) · the manifest is generated (I12) · CI green on the pushed SHA · no silent no-ops · never guess the CR. Engine tests and process: rulings link `notes/engine-slice-checklist.md` and don't repeat it.
 
 ## 7. Session cost rules (user, 2026-12-19, Second Opinion)
 Every ruling states these in its process lines, since builders' Start docs are theirs to change.
