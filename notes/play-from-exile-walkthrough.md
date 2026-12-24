@@ -1,6 +1,6 @@
 # Walkthrough: playing cards from exile
 
-Date: 2026-12-24 · For `rulings/engine/ENGINE-2026-12-24-play-from-exile.md`; row numbers are that ruling's. Read from engine `943064d`. **Design only; no code was tried.** Not checked by a second session yet. Modes and {X} come first and will have changed `BeginCast`: follow their shape, keep the rules here.
+Date: 2026-12-24 · For `rulings/engine/ENGINE-2026-12-24-play-from-exile.md`; row numbers are that ruling's. Read from engine `943064d`. **Design only; no code was tried.** Checked and corrected by a second session, 2026-12-24. Modes and {X} come first and will have changed `BeginCast`: follow their shape, keep the rules here.
 
 ## 1. What exists
 `PlayPermission(ObjectId, Player, Rule, FromGraveyard, UntilEndOfTurn)` in state already lets a player cast an exiled card (an Adventure, 716.3d) or a graveyard card (Norika). It is granted and ended by logged events, and disappears when the card changes zone (`DropPermissions`, 400.7). Extend it; don't build a second store.
@@ -40,14 +40,16 @@ One helper answers "may this player play this object from outside the hand, and 
 2. Move them as **one** event group, as the blink's exile does (`OpenGroup`, `ContinueMoves`, `CloseGroupTail`). A 616.1 choice may pause it.
 3. In the tail, find the cards by this ability's own logged moves (400.7j), still in exile and cards. Grant one permission each.
 
-`ExiledByPreviousEffect` does step 3 for **targets** only. Give the run the list of ids it took, and look those up.
+`ExiledByPreviousEffect` does step 3 for **targets** only. Give the run the list of ids it took, and look those up. A new method that reads `_log` must respect `SandboxLogFloor` and be listed in `PreviewTests.Test_PS15_LogReaders_Listed`.
 Add the effect to `ReadsHiddenOrRandom` and `EffectMovesLibraryCard`: a preview must not show the next card (I24).
-Row 3 also needs `stats` in a count's selector (refused by name today). Power is read through the layers.
+Row 3 also needs `stats` in a count's selector (`check-card` refuses it today). Power is read through the layers.
 
 ## 5. "At the beginning of your next end step" (row 3)
 `DelayedTrigger` holds a fixed turn number. For "your", add a flag: it fires at the first end step whose active player is its controller, from `FireTurnNumber` on. Set `FireTurnNumber` as `MovedByPreviousEffect` does: this turn, or the next one if this end step has begun.
 
 The cards travel in an `ExileLink` with source -1, as Eerie Interlude's do; the trigger names the link. When the trigger resolves: count the link's ids still in exile, end the link, deal 2 times that number to each opponent as one damage event with Dragonhawk as the source (last known information if it left, 608.2h), through the single hook (I6). An object that left exile has a new id, so replayed and re-exiled cards drop out by themselves.
+- **Room for the numbers:** `EffectValue` holds the link's id, as Eerie Interlude's does, so the 2 needs its own place. `FireDueDelayed` passes on only `EffectValue`, `Amount`, the target player and the commander condition; anything else is silently lost. Use `Amount`, or add a field (left out of the JSON when unset) and pass it.
+- **Trap, the source:** `DelayedTrigger.LastKnown` is taken when the trigger is **created**. If Dragonhawk changes and leaves later, that is too old. Do as `Engine.cs` does for an ability's damage: the live object, else `LastKnownFromLog(source)`. This also covers a Dragonhawk that died before its first trigger resolved, where `MovedByPreviousEffect` falls back to the printed card.
 - X = 0, or an empty library: make the empty link and the trigger anyway, as Eerie Interlude does. It then deals no damage (120.8).
 - `LinkedReturnStep` ignores links with source -1. Keep it so: these cards never return.
 - `ResolveReturnLinked` must not take this link. Use a separate effect, not a word on the old one.
@@ -56,8 +58,8 @@ The cards travel in an `ExileLink` with source -1, as Eerie Interlude's do; the 
 - `instead choose` gets the kind `word` with `options`. It uses the same `EntryChoiceRequest`, asked inside the entry pass (D71), so pauses and copies already work: a permanent entering as a copy of a Siege applies the copied entry and is asked itself.
 - Store `ChosenWord` on the object beside `ChosenType` and `ChosenColor`. It leaves with the object (400.7).
 - `ifChosen` on a triggered ability is a filter in `EffectiveTriggers`. The ability doesn't exist otherwise (614.12c), so this is not an intervening "if" and nothing is rechecked on resolution. Every trigger scan must go through it; one that reads `def.Triggers` directly is the likely bug (`PlayerApi.cs` does, for sentences only).
-- The look-back at a group event reads the object as it was before the event, so the word is there for "leaves together".
-- Tokens aren't asked for entry choices (O-47), so a token copy has neither ability. That limit stays; name it in the report.
+- The look-back for "a creature you control leaves" reads the Siege as it was before the event (`DetectLeaveWatchers`), so the word is there for "leaves together". **Trap:** for a permanent's own "when this leaves", `DetectZoneTriggers` builds a bare `GameObject` when the move isn't part of a group, and that has no word. Copy the word into it (put it on `LastKnownInfo`, unset by default), or refuse `ifChosen` on that trigger by name. No deck card needs it.
+- Tokens aren't asked for entry choices (O-47), so a token copy has neither ability (607.5a: an undefined choice does nothing). The rules would ask (ruling 2014-11-24). That limit stays; name it in the report.
 - `Describe`: the card shows both lines; the permanent's view shows the word, as it shows a chosen type.
 
 ## 7. Mystic Forge (row 4, only if it can be finished)
@@ -80,4 +82,6 @@ The cards travel in an `ExileLink` with source -1, as Eerie Interlude's do; the 
 | Dragonhawk attacks twice in a turn (extra combat) | two triggers, each with its own cards |
 | Dragonhawk's controller leaves before the end step | no trigger, no permission, replay equal |
 | A Siege changes controller; bounced and cast again | same word; new choice |
+| Bofur exiled by Cori on your turn, its instant half cast on an opponent's turn | allowed; then the creature from exile, on your turn, with no time limit |
+| Dragonhawk, as a made-up copy with printed lifelink, dies before the end step | the later damage still happens and gains life |
 | Preview while `exileTop` is on the stack | no card named |
