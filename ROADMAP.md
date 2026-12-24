@@ -37,7 +37,7 @@ Placed from the compiler's blocker list (which cards each gap blocks). Today's k
 | Multiple card types (Artifact Land, Artifact Creature, Enchantment Creature): the engine loads single types only; about 1,600 Commander-legal cards; Ancient Den is in Dáin and Frodo, and 9 more cards compile and wait only on it (compiler `f2076dc`) | engine gap | 3 |
 | Mana during casting (601.2g–h) | R-7 | 3 (commander casting didn't need it) |
 | Protection (702.16) | queued keyword | 3 |
-| Auras: Frodo's Ethereal Armor, Knight's Pledge (enchant creature) and Ossification (enchant basic land you control) | R-3, engine O-21 | 3 |
+| Auras: Frodo's Ethereal Armor, All That Glitters (enchant creature) and Ossification (enchant basic land you control) | R-3, engine O-21 | 3 |
 | Amounts not yet computed: X in a mana cost, die results (dice rolls shipped in 0.3.30; results tables are engine O-32), "this way", "that much", `triggerObject`, "its controller" (counts and "for each" shipped in 0.3.25) | engine O-27, O-32 | 3 |
 | Token copies keep "enters with" replacements (707.5) | R-4 | 3, when a deck card needs it |
 | Engine CI checks the compiler's output | R-5(b) | first piece done (`f6a4b8c`: every compiled card of the four decks loads and passes `check-card` in engine CI); the rest (the precons, the corpus) when milestone 5 needs it |
