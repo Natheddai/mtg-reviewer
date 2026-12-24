@@ -1,1 +1,0 @@
-compiler output/decks/ at d1d23a8 (mtg-compiler PR 23, C8e; engine pin 0.3.56, DSL 0.39): the four deck files byte-for-byte. Supported distinct non-basic cards: dain 61/79, frodo 62/76, slow_samurai 51/73, vrondiss 53/77. Play needs engine 0.3.56 or later. Adventure and double-faced cards: match a list line to its card by the part of the name before ' // '.
