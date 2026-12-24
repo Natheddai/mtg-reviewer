@@ -34,7 +34,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 34 `8fb1b03` (merge `@@M@@`), E9b (6 deck cards, faster CI), 0.3.58, DSL v0.41, PlayerApi 1.14.0 (`ENGINE-2026-12-23-8fb1b03-review.md`, Opus) | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`; `engine-player-0.3.52/` | `ENGINE-2026-12-23-e10-mana-dice-counts.md`, starts after the code map; holds the open findings of the E7a to E9b reviews. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-55 (Path of Ancestry), O-56 (named counters, "lose" keywords); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md`. |
+| Engine | PR 34 `8fb1b03` (merge `9ddf0c8`), E9b (6 deck cards, faster CI), 0.3.58, DSL v0.41, PlayerApi 1.14.0 (`ENGINE-2026-12-23-8fb1b03-review.md`, Opus) | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`; `engine-player-0.3.52/` | `ENGINE-2026-12-23-e10-mana-dice-counts.md`, starts after the code map; holds the open findings of the E7a to E9b reviews. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-55 (Path of Ancestry), O-56 (named counters, "lose" keywords); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md`. |
 | Compiler | PR 23 `d1d23a8` (merge `3d85202`), C8e (`COMPILER-2026-12-23-d1d23a8-review.md`) | engine 0.3.56, DSL 0.39; relay `compiler-decks-d1d23a8/`, `compiler-card-status-d1d23a8/` | `COMPILER-2026-12-23-c9a-repin-0.3.58.md`, ready to build |
 | Play | PR 17 `314437b` (merge `26de69d`), P6, play 0.3.0 (`PLAY-2026-12-23-314437b-review.md`: **839/1000**, seeds 6000–6999), bot-v1 1.2.0 | engine 0.3.52, decks `6932ea9` | none; carried F1–F3 of that review |
 

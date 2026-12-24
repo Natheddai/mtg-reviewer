@@ -1,6 +1,6 @@
 # Review — E9b (engine PR 34, head `8fb1b03`): approved
 
-Date: 2026-12-23 · Reviewer: Opus, one fresh session. Merged as `@@M@@`; CI @@CI@@
+Date: 2026-12-23 · Reviewer: Opus, one fresh session. Merged as `9ddf0c8`; CI green on the head's pull_request run: 1448 of 1448 tests, all 1,000 games, combined floors pass, 32 min.
 Ruling: `ENGINE-2026-12-23-e9b-triggers-mass-effects.md`; walkthrough review `ENGINE-2026-12-23-e9b-walkthrough-review.md`. Engine 0.3.58, DSL v0.41, D92, PlayerApi 1.14.0.
 
 **In plain terms:** the engine can now play six more deck cards: Ori and Hammers of Moradin (Dain); Auron, Michiko Konda, Oathkeeper and Karn's Bastion (Slow Samurai). With E9a's seven, thirteen cards count in the deck lines once the compiler half (C9a) lands.
