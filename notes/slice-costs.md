@@ -20,6 +20,7 @@ One line per merged slice, written in the same commit as its review. The user su
 | C9a (2x) | compiler 24 | Sonnet/Sonnet | 1+1+0, plus 1 ruling | 2026-12-24 00:21 – 07:43 (review paused at the usage limit) | 13 (Dain +5, Frodo +2, Samurai +6); includes the E9a and E9b cards; sessions: 1 build, 1 review; mistakes found: 1 doc wording in review (plus 1 engine checker fault, not this slice's), 0 after merge so far | |
 | Play 0.4.0 (2x) | play 18 | Sonnet/Sonnet | 1+1+0 | 2026-12-24 03:02 (first commit) – 07:45 | 0 (no cards); sessions: 1 build, 1 review; mistakes found: 0 blocking and 2 minor in review (F4, F5), 0 after merge so far | |
 | E10 (2x) | engine 36 | Opus/Opus | 1+1+0, plus 1 ruling, 1 review stopped before merging | 2026-12-24 03:06 (first commit) – 09:08 | 0 yet; 9 cards ready, counted when the next compiler slice lands; mistakes found: 0 blocking, 2 rules and 1 unreported skipped test in review, 0 after merge so far | |
+| Ward (2x) | engine 37 | Opus/Opus | 1+1+0, plus 1 ruling, 1 walkthrough, 1 plan check | 2026-12-24 09:12 – 10:23 | 0 yet; 1 card ready (Samurai), counted when the next compiler slice lands; three cards already counted now follow the rules; mistakes found: 0 in play, 2 untested cases in review, 0 after merge so far | |
 
 ## Usage readings (2x)
 - 2026-12-23 01:57 UTC: weekly 2%, 5-hour 8%.
