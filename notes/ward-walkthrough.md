@@ -26,7 +26,7 @@ Step 3 needs no new code. A trigger placed by `PlaceInOrder` queues ward, and th
 
 ## 3. The payment: one runner for "[effect] unless that player pays [cost]"
 Ward: effect = counter the stamped stack item. Esper Sentinel: effect = you draw a card.
-1. **Ward only:** the stamped item is no longer on the stack. Nothing is asked, the ability resolves.
+1. **Ward only:** the stamped item is no longer on the stack. With a cost of plain mana nothing is asked and the ability resolves; any other cost is still asked (user, 2026-12-24).
 2. The cost is worked out once, now (608.2h). Below zero counts as {0}.
 3. The payer has left the game, or can't pay from pool and sources: not paid (800.4f, 118.3). No question.
 4. Otherwise ask the **payer** yes or no, also at {0} (Sentinel ruling 2021-06-18: they may decline).
