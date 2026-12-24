@@ -21,7 +21,7 @@ Detail: `notes/e9a-review-rules.md`, `notes/e9a-review-tests.md`.
 Ward is charged as a cost (D29) instead of being a trigger (702.21a). The user wants it replaced: own engine slice after E9a and E9b, before milestone 3 closes (`REVIEWER_STATUS.md`).
 
 ## Findings (none blocks)
-All go to the E9b builder: `notes/e9b-carried-from-e9a.md`. F5 goes to the compiler ruling `COMPILER-2026-12-23-c9a-repin-0.3.57.md`.
+All go to the E9b builder: `notes/e9b-carried-from-e9a.md`. F5 goes to the compiler ruling `COMPILER-2026-12-23-c9a-repin-0.3.58.md`.
 
 ## Not checked
 The two halves were not repeated here. `CheckCard.cs` was not read line by line; the 250 shape-card games were not rerun by the reviewer. CI covers the full suite and all 1,000 games.

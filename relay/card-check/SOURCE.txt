@@ -1,0 +1,2 @@
+render_check.py: turns each compiled card back into rules text and compares it with the official text. Given by the user, 2026-12-23 (card check of compiler 50d1d37), copied unchanged by the reviewer. Input: one JSON object per line {name, decks, dsl, scry}; output: match / flag / unread per card.
+Unlike other relay files, the compiler may change its copy: it is a starting point (ruling COMPILER-2026-12-23-c9a-repin-0.3.58).

@@ -11,6 +11,7 @@ Time per game action rose from 0.66 ms (0.3.52) to 2.07 ms, over the user's 25% 
 - **Cause, profiled for this ruling** (`dotnet-trace`, seeds 0-11): about 70% of the games' time is `CheckStory` → `StoryHolds` (`EngineE8a.cs`). After every event it works out, through all the layers, whether each permanent on the battlefield has storied, for each player.
 - **Trial:** returning early when no permanent's own definition has storied and no continuous effect gives it took the same 12 games from 95.1 s to 33.9 s, with identical reach counts. That suggests about 0.74 ms per action. It was a trial in a scratch copy, not a finished fix.
 - **Do:** that fix or a better one. It must still see storied from a copy, a token and a granted keyword, and lose it with "loses all abilities" (702.195a, c). `fuzz-digest` must be identical before and after. Report time per action before and after on one machine, seeds 0-249, next to 0.66.
+- **Required test (ruling 2026-06-29):** the enduring story is gained at exactly the same moment as before the fix, including when the third permanent enters and leaves right away.
 - Profile once more only if it is still above 0.83 ms; then report the next cause, don't chase it. Expect this step to take a small part of the session, so the card list isn't cut for it.
 
 ## Step 2: triggers that quietly do too little (before the cards; Sword of Hours and Puzzlebox need it)
@@ -42,8 +43,8 @@ D = Dain, F = Frodo, S = Slow Samurai, V = Vrondiss. "Passes today" was checked 
 
 **Risky cases:**
 - **Row 1:** other mana in the pool still empties. The kept mana survives combat, a second combat phase and Ventmaw leaving (ruling 2015-02-25), and is gone next turn. Partly spent, the rest stays. It is an ordinary triggered ability that uses the stack (605.1b needs a mana ability to trigger it).
-- **Row 3:** the Puzzlebox ability is a mana ability although it rolls (ruling 2022-06-10): usable while paying for a spell, no response possible, and its own roll triggers the counters, which wait until a player would get priority (603.3). Nothing may roll a die in a preview or an affordability check (I24).
-- **Row 4:** the creature died in the same damage: still roll, nothing to double (ruling 2021-07-23). Equal to the damage is not greater; a 12 always counts. Zero counters stay zero. Double strike rolls twice.
+- **Row 3:** the Puzzlebox ability is a mana ability although it rolls (ruling 2022-06-10): usable while paying for a spell, no response possible, and its own roll triggers the counters, which wait until a player would get priority (603.3). An ignored die doesn't count; a number added to the roll does. **Required tests:** each of these four, citing the ruling. Nothing may roll a die in a preview or an affordability check (I24).
+- **Row 4 (rulings 2021-07-23, required tests):** the creature died in the same damage: the d12 is still rolled, nothing is doubled. Doubling means putting that many more counters on it, so replacement effects apply (701.10e). Double strike triggers twice, each roll compared with its own damage. Also: equal to the damage is not greater; a 12 always counts; zero counters stay zero.
 - **Row 5:** zero creatures of the type gives no mana. `check-card` can't play a land that asks for a choice as it enters ("land did not enter the battlefield"); the engine asks correctly. Fix the checker.
 - **Row 6:** each creature spell the mana helps pay for gains haste (ruling 2024-06-07). Exerting twice before that untap step is one skipped untap. If another player controls the land at that player's untap step, it untaps. The logged untap event must say what stayed tapped, so replay needs no guess (I3, I4).
 - **Row 7:** X counts Sphere itself, is read when attackers are declared and is locked in then; two Spheres add up; the defender's enchantments count, not the attacker's.
@@ -64,9 +65,10 @@ D = Dain, F = Frodo, S = Slow Samurai, V = Vrondiss. "Passes today" was checked 
 3. From `ENGINE-2026-12-23-88f85e1-review.md`: finding 4 (its missing tests; also answer a colour question with a real creature type). From `ENGINE-2026-12-23-b87e790-review.md`: finding 3 (a few statics tested with fixed numbers) and finding 4 (the story-gate check must fail when a bonus only affects others).
 4. **If room:** F1 of `ENGINE-2026-12-23-f4da175-review.md`: one trigger gives one target +N/+N **and** a keyword. It is the only blocker of 20 cards, and row 4 already touches triggered lists.
 5. Left out, on purpose: schema version gaps (finding 6 of both reviews) and mutation coverage (finding 7) wait for the schema review after milestone 3; changeling gets its own slice; `Describe.cs` wording comes before the soft release. Already done by E9a/E9b: chosen type without a choice, Orcrist, the E9a review's tests.
-6. The E9b review adds any finding of its own here, before the build starts.
+6. From the E9b review (`ENGINE-2026-12-23-8fb1b03-review.md`): paste in the six tests of `notes/e9b-review-probes.cs.txt` (all passed at `8fb1b03`; rename `Test_Probe_` to `Test_E9b_`), and cite Ori's own rulings (2026-06-29) instead of the 2024-11-08 one.
+7. **If room**, from the compiler's C8e report: a `dies` trigger can't say "this creature or another X" (`selfOrAnother` exists for `entersBattlefield` only), nor filter X by power, toughness, keyword or several subtypes. Add it, reading the creature as it last existed (603.10a). In "this creature or another creature with power 5 or greater" its own power doesn't matter (Mycoid Shepherd, ruling 2009-05-01). And let `check-card` drive Loran's `anyOf` target. The report's third request, a chosen type without a choice, is done (E9a).
 
-If the session runs short, drop in this order: 4.4, rows 11 and 10, row 9. Steps 1, 2 and 4.1 are not optional.
+If the session runs short, drop in this order: 4.7, 4.4, rows 11 and 10, row 9. Steps 1, 2 and 4.1 are not optional.
 
 ## Versions
 Next free engine version and DECISIONS ID. **DSL v0.42, and it stays open** until the next compiler hand-off: the engine slice after this one adds to it (user, 2026-12-23: one DSL version per compiler hand-off).
@@ -77,7 +79,7 @@ It can run beside E10 as the second of the pair: its area is becoming a target, 
 - E10 leaves alone `WardOf`, how a trigger's targets are offered, and payment on resolution. Ward leaves alone the `dealsDamage` and dice watchers.
 - Ward needs its own ruling and a walkthrough first (another player pays as an ability resolves). Put Esper Sentinel (Samurai) in it: "unless that player pays {X}" is the same mechanism.
 
-## For the user: readings without an official ruling
-1. **Sword of Hours, damage split:** a trampling creature deals 3 to a blocker and 4 to the player at once. Planned: one roll, compared with all 7. (Double strike gives two rolls.)
-2. **Vexing Puzzlebox, several dice at once:** planned: the results are added up, so 5 and 9 give 14 counters. No card built so far for your decks rolls two dice at once.
-Build both as planned, record them in `INTERPRETATIONS.md` as awaiting the user, and keep each in one place so it is easy to change.
+## Readings without an official ruling: agreed by the user, 2026-12-23 23:19Z
+1. **Sword of Hours, damage split:** a trampling creature deals 3 to a blocker and 4 to the player at once. One roll, compared with all 7. (Double strike gives two rolls.)
+2. **Vexing Puzzlebox, several dice at once:** the results are added up, so 5 and 9 give 14 counters. No card built so far for your decks rolls two dice at once.
+Record both in `INTERPRETATIONS.md` as agreed by the user, 2026-12-23.

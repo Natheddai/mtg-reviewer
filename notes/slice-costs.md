@@ -15,6 +15,7 @@ One line per merged slice, written in the same commit as its review. The user su
 | C8d (2x) | compiler 22 | Sonnet/Sonnet | 11+3+3 | 2026-12-23 14:42 – 18:28 | 9 (Dain +7, Frodo +1, Vrondiss +1) | |
 | C8e (2x) | compiler 23 | Sonnet/Sonnet | 4+1+0 | 2026-12-23 18:30 – 23:40 | 10 (Dain +2, Frodo +2, Samurai +5, Vrondiss +1) | |
 | E9a (2x, 300k) | engine 33 | Opus/Opus | 6+6+0, plus 1 ruling, 1 walkthrough, 1 walkthrough review | 2026-12-23 16:55 – 23:42 | 0 yet; 7 cards ready, counted when C9 lands | |
+| E9b (2x, 300k) | engine 34 | Opus/Opus | several (count not in its report)+1+0, plus 1 ruling, 1 walkthrough review | 2026-12-23 16:57 – @@T@@ | 0 yet; 6 cards ready, counted when C9a lands | |
 
 ## Usage readings (2x)
 - 2026-12-23 01:57 UTC: weekly 2%, 5-hour 8%.
