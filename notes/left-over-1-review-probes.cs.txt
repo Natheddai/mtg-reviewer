@@ -1,0 +1,110 @@
+// Probes from the review of engine PR 44 (left-over cards 1, head c7c5fcb, 0.3.67).
+// Part 1: a test that FAILS on c7c5fcb and passes with the fix (review, R1). Paste as src/MtgEngine.Tests/ExileUntilWordTests.cs.
+using System; using System.Linq; using System.Text.Json; using MtgEngine;
+namespace MtgEngine.Tests;
+/// <summary>PR 44 review, R1: a word for a target (V06Tables.Shorthands) must not change a card that names the same target in "exile ... until ~ leaves the battlefield" (610.3).</summary>
+public static class ExileUntilWordTests
+{
+    private static string Card(string id, string target) => "{\"schemaVersion\":\"0.44\",\"cards\":[{\"id\":\"" + id + "\",\"oracleId\":\"" + id + "\",\"name\":\"" + id + "\",\"manaCost\":\"{1}{W}{W}\",\"types\":[\"Creature\"],\"power\":2,\"toughness\":2,\"abilities\":[{\"kind\":\"triggered\",\"trigger\":{\"on\":\"entersBattlefield\",\"source\":{\"self\":true}},\"effects\":[{\"node\":\"moveZone\",\"destination\":\"exile\",\"until\":\"sourceLeaves\",\"target\":" + target + "}]}]}]}";
+    [MtgTest] public static void Test_ExileUntil_ATargetThatHasAWord_LoadsAndPlays()
+    {
+        // Banisher Priest, Fairgrounds Warden, Trapjaw Tyrant and Stasis Snare say the first one
+        string[] own = { "{\"of\":\"permanent\",\"controller\":\"opponent\",\"types\":[\"Creature\"],\"mode\":\"target\"}" };
+        var words = V06Tables.Default.Shorthands["target"].Where(w => { using var d = JsonDocument.Parse(w.Value); return V06Tables.IsExileUntilTargetShape(d.RootElement); }).Select(w => w.Value);
+        int n = 0;
+        foreach (string t in own.Concat(words).Distinct())
+        {
+            string json = Card("eu_" + n, t); using var doc = JsonDocument.Parse(json);
+            bool says = V06Checker.Check(doc.RootElement.GetProperty("cards")[0], minor: 44).Supported; var d = DslLoader.LoadFromJson(json).All.First();
+            Assert.Equal(says, d.Supported, t + ": the checker and the loader agree: " + d.UnsupportedReason);
+            if (n++ == 0) Assert.True(d.Supported, t);
+            if (d.Supported) Assert.True(CheckCard.RunJson(json).Contains("\"pass\"", StringComparison.Ordinal), t + ": check-card passes");
+        }
+        Assert.True(n > 3, "words read: " + n);
+    }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Part 2: two tests. The first passes on c7c5fcb (it wasn't tested); the second FAILS (review, R2: step 0 of the next slice).
+// Paste as src/MtgEngine.Tests/CastWaysMoreTests.cs (needs AuraTests.Shape and ModesTests.Start, which are internal already).
+using System; using System.Collections.Generic; using System.Collections.Immutable; using System.Linq; using MtgEngine; using static MtgEngine.Tests.WardTests;
+namespace MtgEngine.Tests;
+public static class CastWaysMoreTests
+{
+    private static CardDatabase With(params string[] cards)
+    {
+        var all = CastFreeTests.Db().All.ToDictionary(d => d.Id, StringComparer.OrdinalIgnoreCase);
+        void Add(string json) { foreach (var d in DslLoader.LoadFromJson(json).All) { Assert.True(d.Supported, d.Id + ": " + d.UnsupportedReason); all[d.Id] = d; } }
+        foreach (var f in CastWaysTests.Files) Add(AuraTests.Shape(f));
+        Add("{\"schemaVersion\":\"0.44\",\"cards\":[" + string.Join(",", cards) + "]}"); return new CardDatabase(all.Values);
+    }
+    private static string Samurai(string id, string cost) => "{\"id\":\"" + id + "\",\"oracleId\":\"" + id + "\",\"name\":\"" + id + "\",\"manaCost\":\"" + cost + "\",\"types\":[\"Creature\"],\"subtypes\":[\"Samurai\"],\"power\":2,\"toughness\":2}";
+    private static void Mana(GameEngine e, ManaColor c, int n) { e.TestFact(new ManaAddedEvent(0, 0, c, n)); LeaveForced.Until(e, x => x.Pending != null); }
+    private static void Pass(GameEngine eng) { while (eng.Pending is PriorityActionRequest p && !eng.State.Stack.IsEmpty) Ok(eng.SubmitDecision(new PriorityActionResponse(p.RequestId, p.PlayerIndex, PriorityActionType.Pass))); }
+
+    /// <summary>Wizards 2019-06-14, 111.7, 903.9a: tokens and a commander that goes to the command zone were exiled this way too. Passes on 0.3.67.</summary>
+    [MtgTest] public static void Test_Winds_TokensAndACommander_Count()
+    {
+        var eng = BoardOn(With(Samurai("m_boss", "{1}{W}{W}")), 5, new[] { 0, 0, 0 }, Array.Empty<(int, string)>(), new[] { "winds_of_abandon", "plains", "c_bear" }, new List<List<string>> { new(), new() { "m_boss" }, new() });
+        eng.TestMoveObject(eng.State.Command.Single(x => O(eng, x).DefinitionId == "m_boss"), Zone.Battlefield);
+        for (int i = 0; i < 2; i++) eng.TestFact(new TokenCreatedEvent(0, new GameObject(eng.State.NextObjectId, "c_bear", 1, 1, Zone.Battlefield, false, 0, 0, eng.State.TurnNumber) { IsToken = true }, "setup", null));
+        LeaveForced.Until(eng, e => e.Pending != null); Mana(eng, ManaColor.White, 6); int h = Put(eng, 0, "winds_of_abandon", Zone.Hand); PassTo(eng, 0);
+        CastWaysTests.Pay = "overload"; try { ModesTests.Say(eng, ModesTests.Start(eng, 0, h, -1), null, null); } finally { CastWaysTests.Pay = null; }
+        Pass(eng); var q = (SearchLibraryRequest)eng.Pending!; Assert.Equal("1 3", q.PlayerIndex + " " + q.Max, "two tokens and the commander");
+        Ok(eng.SubmitDecision(new SearchLibraryResponse(q.RequestId, 1, q.Eligible.Take(3).ToImmutableArray()))); Assert.Equal(3, All(eng, "plains", 1).Count, "three lands"); FuzzTests.ValidateState(eng);
+    }
+
+    /// <summary>107.3b: paid by mana value, X of the spell's own mana cost can only be 0. FAILS on 0.3.67: it asks for X and offers 0 to 1,048,575 for nothing.</summary>
+    [MtgTest] public static void Test_Kentaro_ASamuraiWithX_XIsZero()
+    {
+        var eng = BoardOn(With(Samurai("m_x", "{X}{W}")), 5, new[] { 0, 0 }, new[] { (0, "kentaro_the_smiling_cat") }, new[] { "m_x" });
+        Mana(eng, ManaColor.Colorless, 1); int h = Put(eng, 0, "m_x", Zone.Hand); PassTo(eng, 0); Ok(ModesTests.Start(eng, 0, h, -1));
+        var q = (AlternativeCostRequest)eng.Pending!; Ok(eng.SubmitDecision(new AlternativeCostResponse(q.RequestId, 0, q.Options.ToList().FindIndex(o => o.Kind == "manaValue"))));
+        Assert.True(eng.Pending is not ChooseXRequest, "X isn't asked: it is 0"); FuzzTests.ValidateState(eng);
+    }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Part 3: does every supported card still load? About a minute for both versions. Put your own folders for COMPILER, REVIEWER and OUT.
+// The reviewer runs it (it needs the compiler's repo); an engine builder gets the card files c0.json to c7.json from the reviewer, or leaves it to them.
+//  1. python3 gen.py    writes OUT/c0.json to c7.json: every card the compiler counts as supported (the status folder below names the compiler's commit; use the newest).
+//  2. for each version V (66 = relay/engine-checkcard-0.3.66, 67 = the new build) and N = 0 to 7, four at a time:
+//     dotnet <folder>/MtgEngine.Tests.dll check-card OUT/cN.json > OUT/oV_N.json
+//  3. python3 cmp.py    prints every card whose answer differs. On c7c5fcb: 4. With the fix: 0.
+/* gen.py
+import sys,json,re,os
+sys.path[:0]=['COMPILER','COMPILER/tools']
+os.chdir('COMPILER')
+import corpus_line as cl
+from deck_report import judge_card
+from pathlib import Path
+import inspect
+from multiprocessing import Pool
+names={l.split('\t')[0] for l in open('REVIEWER/relay/compiler-card-status-7a002ab/card-status.tsv',encoding='utf-8') if l.split('\t')[1]=='fully-supported'}
+def work(k):
+    ctx=cl.load_context(); out=[]
+    for c in cards[k::8]:
+        r=judge_card(c['name'],c,ctx['oracle'],ctx['schema'],cl.ORACLE_STAMP,False,ctx['manifest'])
+        if r.get('card') and r['compilerVerdict']=='supported': out.append(r['card'])
+    json.dump({"schemaVersion":cl.ORACLE_STAMP,"cards":out},open(f'OUT/c{k}.json','w')); return len(out)
+if __name__=='__main__' or True:
+    ents=cl.universe_of(cl.read_oracle(cl.ORACLE_FILE))
+    cards=[c for c in ents if cl.nfc(c['name']) in names]; print(len(names),len(cards))
+    with Pool(8) as p: print(p.map(work,range(8)))
+
+*/
+/* cmp.py
+import json
+from collections import Counter
+def L(v):
+    o={}
+    for i in range(8):
+        t=open(f'OUT/o{v}_{i}.json').read(); d=json.loads(t[t.index('{'):],strict=False)
+        for k,r in enumerate(d['results']): o[f'{i}/{k}']=r
+    return o
+a,b=L(66),L(67); key=lambda x:json.dumps(x,sort_keys=True)
+print(len(a),len(b),Counter(x['outcome'] for x in a.values()),Counter(x['outcome'] for x in b.values()))
+d=[k for k in a if key(a[k])!=key(b.get(k))]; print(len(d))
+for k in d[:8]: print(a[k],'\n   ',b.get(k))
+
+*/
