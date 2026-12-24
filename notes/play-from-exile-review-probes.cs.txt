@@ -1,0 +1,161 @@
+// Probes from the play-from-exile review (engine PR 42, head a16e30c), run on 0.3.65.
+// Part 1: two tests that FAIL on 0.3.65, both from one old fault: a damage source that has left is read as having no colour (step 0 of
+// ENGINE-2026-12-24-cast-while-resolving). To use: paste as a file of the test project (PlayFromExileTests is `partial`).
+using System; using System.Collections.Generic; using System.Collections.Immutable; using System.Linq; using MtgEngine; using static MtgEngine.Tests.AuraTests;
+namespace MtgEngine.Tests;
+public static partial class PlayFromExileTests
+{
+    // Two old faults in one place: a damage source that has left is read as having no colour. Both tests fail on 0.3.65.
+    private static CardDatabase? _goneDb;
+    private static GameEngine Gone(string mine)
+    {
+        if (_goneDb == null)
+        {
+            var all = Db().All.ToDictionary(d => d.Id, StringComparer.OrdinalIgnoreCase);
+            foreach (var d in DslLoader.LoadFromJson(File43(
+                C("p_reddies", "Creature", ",\"colors\":[\"R\"]" + PT, "{\"kind\":\"triggered\",\"trigger\":{\"on\":\"dies\",\"source\":{\"self\":true}},\"effects\":[{\"node\":\"damage\",\"amount\":3,\"target\":{\"of\":\"any\",\"mode\":\"target\"}}]}"),
+                C("p_prored", "Creature", PT, "{\"kind\":\"keyword\",\"keyword\":\"protection\",\"from\":{\"colors\":[\"R\"]}}"))).All) { if (!d.Supported) throw new Exception(d.UnsupportedReason); all[d.Id] = d; }
+            _goneDb = new CardDatabase(all.Values);
+        }
+        var was = Db(); _db = _goneDb; try { return Game(mine); } finally { _db = was; }
+    }
+    private static AbilityTargetsRequest Dies(GameEngine eng)
+    {
+        eng.TestMoveObject(On(eng, "p_reddies"), Zone.Graveyard);
+        for (int i = 0; i < 20 && eng.Pending is not AbilityTargetsRequest; i++) { var p = (PriorityActionRequest)eng.Pending!; LeaveForced.Ok(eng.SubmitDecision(new PriorityActionResponse(p.RequestId, p.PlayerIndex, PriorityActionType.Pass))); }
+        return (AbilityTargetsRequest)eng.Pending!;
+    }
+    /// <summary>608.2h, 113.7a: the red creature that died is still a red source you control: Torbran adds 2.</summary>
+    [MtgTest] public static void Test_GoneSource_TorbranAdds()
+    {
+        var eng = Gone("torbran p_reddies"); var t = Dies(eng); LeaveForced.Ok(eng.SubmitDecision(new AbilityTargetsResponse(t.RequestId, 0, ImmutableArray.Create(new Target(TargetType.Player, 1))))); Settle(eng);
+        Assert.Equal(15, Life(eng, 1), "3, and Torbran's 2"); Done(eng);
+    }
+    /// <summary>702.16b: and a creature with protection from red can't be its target.</summary>
+    [MtgTest] public static void Test_GoneSource_ProtectionFromRed()
+    {
+        var eng = Gone("p_reddies p_bear p_prored"); var t = Dies(eng); Assert.True(t.Options.Any(o => o.Id == On(eng, "p_bear")), "the other creature can");
+        Assert.False(t.Options.Any(o => o.Id == On(eng, "p_prored")), "protection from red");
+    }
+}
+
+// Part 2: two sweeps over every supported card (measuring tools, not tests; both clean on 0.3.65). CORPUS is the folder with the compiler's supported cards as
+// DSL files c0.json to c7.json; SH = 0 to 3 picks a quarter (about 25 s each).
+//  - Test_RP_CopyEqualsTheRealCard: 438 permanents with a static or replacement ability: a second real one and a copy of the first give the same entries, power,
+//    toughness, keywords and number of triggers.
+//  - Test_RP_ExileEqualsHand: 4,693 cards: cast or played from exile, the log is the one of the same card from hand. Seven differ, rightly: an ability used from the hand is
+//    not offered in exile.
+using System; using System.Collections.Generic; using System.Collections.Immutable; using System.Linq; using System.IO; using MtgEngine;
+using static MtgEngine.Tests.AuraTests;
+namespace MtgEngine.Tests;
+public static partial class ReviewProbeTests
+{
+    static CardDatabase? _c;
+    static CardDatabase Corp()
+    {
+        if (_c != null) return _c;
+        var all = PlayFromExileTests.Db().All.ToDictionary(d => d.Id, StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i < 8; i++) foreach (var d in DslLoader.LoadFromJson(File.ReadAllText($"{Environment.GetEnvironmentVariable("CORPUS")}/c{i}.json")).All) if (d.Supported) all.TryAdd(d.Id, d);
+        return _c = new CardDatabase(all.Values);
+    }
+    static int Shard => int.Parse(Environment.GetEnvironmentVariable("SH") ?? "0");
+    static IEnumerable<CardDefinition> Cards(Func<CardDefinition, bool> f) => Corp().All.Where(d => d.Supported && !d.Id.StartsWith("p_") && !d.Id.StartsWith("a_") && f(d)).OrderBy(d => d.Id, StringComparer.Ordinal).Where((_, i) => i % 4 == Shard);
+    static void Ans(GameEngine eng, string? copy = null)
+    {
+        for (int g = 0; g < 200; g++)
+        {
+            if (eng.Pending is EntryChoiceRequest q) { LeaveForced.Ok(eng.SubmitDecision(new EntryChoiceResponse(q.RequestId, q.PlayerIndex, q.EntryKind == "copy" && copy != null ? copy : q.Options.Length > 0 ? q.Options[0] : "none"))); if (q.EntryKind == "copy") copy = null; continue; }
+            if (eng.Pending is ReplacementOrderRequest ro) { LeaveForced.Ok(eng.SubmitDecision(new ReplacementOrderResponse(ro.RequestId, ro.PlayerIndex, ro.CandidateReplacementIds))); continue; }
+            return;
+        }
+    }
+    static void Quiet(GameEngine eng)
+    {
+        for (int i = 0; i < 300 && !eng.State.IsGameOver && !(eng.Pending is PriorityActionRequest && eng.State.Stack.IsEmpty && eng.State.QueuedTriggers.IsEmpty); i++)
+        {
+            var was = eng.Pending; Ans(eng);
+            if (eng.Pending is PriorityActionRequest p && !(eng.State.Stack.IsEmpty && eng.State.QueuedTriggers.IsEmpty)) LeaveForced.Ok(eng.SubmitDecision(new PriorityActionResponse(p.RequestId, p.PlayerIndex, PriorityActionType.Pass)));
+            else if (eng.Pending is not PriorityActionRequest) { bool w = TestHelpers.AutoAnswerTriggerTargets; TestHelpers.AutoAnswerTriggerTargets = true; try { TestHelpers.AutoHandleNonPriority(eng); TestHelpers.AutoHandleCombat(eng); } finally { TestHelpers.AutoAnswerTriggerTargets = w; } }
+            if (ReferenceEquals(was, eng.Pending)) throw new Exception("stuck on " + was?.GetType().Name);
+        }
+    }
+    static GameEngine Start(params string[] ids)
+    {
+        var decks = Enumerable.Range(0, 2).Select(p => TestHelpers.Deck((p == 0 ? ids : new[] { "p_bear" }).GroupBy(x => x).Select(g => (g.Key, g.Count())).Prepend(("plains", 40)).ToArray())).ToList();
+        var eng = TestHelpers.NewGame(decks, 11, Corp()); TestHelpers.KeepAllMulligans(eng);
+        LeaveForced.Until(eng, e => LeaveForced.PriorityFor(e, 0, true) && e.State.TurnNumber > 1); return eng;
+    }
+    static int Fnd(GameEngine eng, string id) => eng.State.Objects.Values.First(o => o.OwnerIndex == 0 && o.DefinitionId == id && o.Zone is Zone.Library or Zone.Hand && o.OwnerIndex == 0 && o.DefinitionId == id).Id;
+
+    /// <summary>Every supported permanent with a static or replacement ability: a second real one against a copy.</summary>
+    [MtgTest] public static void Test_RP_CopyEqualsTheRealCard()
+    {
+        int n = 0, same = 0, had = 0; var bad = new List<string>();
+        foreach (var d in Cards(d => d.Types != null && !d.Types.Contains("Land") && (d.Types.Contains("Artifact") || d.Types.Contains("Creature") || d.Types.Contains("Enchantment")) && !Auras.IsAura(d)
+            && ((d.Statics?.Count ?? 0) > 0 || (d.Replacements?.Any(r => !(r.ReplacesEvent == DslVocabulary.EntryEvent && r.Scope != "other")) ?? false))))
+        {
+            string copier = d.Types!.Contains("Creature") ? "clone" : d.Types.Contains("Enchantment") ? "copy_enchantment" : (d.Subtypes?.Contains("Equipment") ?? false) ? "masterwork_of_ingenuity" : "sculpting_steel";
+            if (d.Id == copier) continue;
+            try
+            {
+                string[] r = new[] { d.Id, copier }.Select(second =>
+                {
+                    var eng = Start(d.Id, d.Id, copier, "p_bear");
+                    eng.TestMoveObject(Fnd(eng, "p_bear"), Zone.Battlefield); Ans(eng); Quiet(eng);
+                    eng.TestMoveObject(Fnd(eng, d.Id), Zone.Battlefield); Ans(eng); Quiet(eng); int first = On(eng, d.Id); if (first < 0) return "gone";
+                    int from = eng.Log.Count; int moving = Fnd(eng, second);
+                    eng.TestMoveObject(moving, Zone.Battlefield, keepQuestion: false); Ans(eng, first.ToString());
+                    int id = eng.Log.Skip(from).OfType<ObjectMovedZoneEvent>().First(m => m.OldObjectId == moving).NewObject.Id;
+                    var fx = eng.Log.Skip(from).OfType<ContinuousCreatedEvent>().Where(c => c.Effect.SourceObjectId == id).Select(c => (c.Effect with { Id = 0, SourceObjectId = 0, Timestamp = 0 }).ToString())
+                        .Concat(eng.Log.Skip(from).OfType<ReplacementCreatedEvent>().Where(c => c.Effect.SourceObjectId == id).Select(c => (c.Effect with { Id = 0, SourceObjectId = 0, Timestamp = 0 }).ToString()));
+                    string s = string.Join("\n", fx); if (s != "") had++;
+                    if (eng.State.Objects.TryGetValue(id, out var o) && o.Zone == Zone.Battlefield)
+                    {
+                        int bear = On(eng, "p_bear", 0);
+                        if ((d.Subtypes?.Contains("Equipment") ?? false) && !d.Types.Contains("Creature") && bear > 0) eng.TestFact(new AttachedEvent(0, id, null, new Target(TargetType.Permanent, bear), "probe", null));
+                        s += "\n" + string.Join(";", eng.State.Battlefield.Select(x => eng.State.Objects[x]).Where(x => x.OwnerIndex == 0).Select(x => { var pt = EffectHooks.LayeredPT(x, eng.State, eng.Cards); return $"{pt} [{string.Join(",", EffectHooks.EffectiveKeywords(x, eng.State, eng.Cards).OrderBy(k => k))}] {EffectHooks.EffectiveTriggers(x, eng.State, eng.Cards).Count}"; }));
+                    }
+                    Quiet(eng); if (!eng.State.IsGameOver) CostModifierTests.Finish(eng);
+                    return s;
+                }).ToArray();
+                n++; if (r[0] == r[1]) same++; else bad.Add($"{d.Id} ({copier}):\n   REAL {r[0]}\n   COPY {r[1]}");
+            }
+            catch (Exception e) { bad.Add($"{d.Id}: EXC {e.Message.Split('\n')[0]}"); }
+        }
+        Console.WriteLine($"PROBE copies n={n} same={same} withEffects={had}"); foreach (var b in bad.Take(40)) Console.WriteLine("DIFF " + b);
+    }
+
+    /// <summary>Every supported card: from hand against from exile, the same log apart from where it came from.</summary>
+    [MtgTest] public static void Test_RP_ExileEqualsHand()
+    {
+        int n = 0, same = 0, lands = 0, both = 0; var bad = new List<string>();
+        foreach (var d in Cards(d => d.FrontFaceOf == null && !Corp().All.Any(x => x.AdventureId == d.Id)))
+        {
+            string[] r = new[] { false, true }.Select(exile =>
+            {
+                try
+                {
+                    var eng = Start(d.Id, "p_turn", "p_bear", "p_big");
+                    foreach (var x in new[] { "p_turn", "p_bear", "p_big" }) { eng.TestMoveObject(Fnd(eng, x), Zone.Battlefield); Quiet(eng); }
+                    PlayFromExileTests.Top(eng, d.Id);
+                    int card;
+                    if (exile) { LeaveForced.Ok(ActivatedAbilityTests.Act(eng, 0, On(eng, "p_turn"), 0)); Quiet(eng); card = eng.State.Exile.First(x => O(eng, x).DefinitionId == d.Id); }
+                    else { eng.TestMoveObject(Fnd(eng, d.Id), Zone.Hand); card = TestHelpers.HandCardOf(eng, 0, d.Id); }
+                    foreach (var c in new[] { ManaColor.White, ManaColor.Blue, ManaColor.Black, ManaColor.Red, ManaColor.Green, ManaColor.Colorless }) eng.TestFact(new ManaAddedEvent(0, 0, c, 8));
+                    int from = eng.Log.Count;
+                    var types = ((PriorityActionRequest)eng.Pending!).Available.Where(a => a.CardObjectId == card).Select(a => $"{a.Type}/{a.TargetsRequired}").ToArray();
+                    string s = string.Join(",", types);
+                    if (types.Length == 0) return "no offer";
+                    if (d.IsLand) TestHelpers.PlayLand(eng, 0, card); else TestHelpers.Cast(eng, 0, card);
+                    Quiet(eng);
+                    s += "|" + string.Join(" ", eng.Log.Skip(from).Select(e => e.GetType().Name.Replace("Event", "")));
+                    if (!eng.State.IsGameOver) CostModifierTests.Finish(eng);
+                    return s;
+                }
+                catch (Exception e) { return "EXC " + e.Message.Split('\n')[0]; }
+            }).ToArray();
+            n++; if (r[0] == r[1]) { same++; if (d.IsLand) lands++; if (r[0].StartsWith("EXC") || r[0] == "no offer") { both++; if (both < 12) Console.WriteLine($"BOTH {d.Id} {r[0]}"); } } else bad.Add($"{d.Id}\n   HAND {r[0]}\n   EXIL {r[1]}");
+        }
+        Console.WriteLine($"PROBE exile n={n} same={same} lands={lands} sameButNothing={both}"); foreach (var b in bad.Take(25)) Console.WriteLine("DIFF " + b);
+    }
+}

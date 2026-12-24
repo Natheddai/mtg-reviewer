@@ -1,12 +1,18 @@
 # Engine ruling: casting a card while something resolves
 
 Date: 2026-12-24 · **Builder model: Opus. Reviewer model: Opus** (casting, pause and resume, a new decision type, new DSL shapes). **Walkthrough: written, `notes/cast-while-resolving-walkthrough.md`.** The builder writes no other; where the code contradicts it, stop and say so. **Both checked 2026-12-24 by a second Opus session against the CR, the Wizards rulings and the engine code, and corrected: go.**
-Advances: ROADMAP milestone 3. Base read and probed: engine `943064d`, 0.3.58, DSL v0.41 (trial cards through `check-card`, and a throwaway prototype of the nested cast that was played; see the walkthrough §1). **Starts when E10, ward, modes, {X}, convoke, Auras and play from exile are on `main`** (see Order).
+Advances: ROADMAP milestone 3. Base read and probed: engine `943064d`, 0.3.58, DSL v0.41 (trial cards through `check-card`, and a throwaway prototype of the nested cast that was played; see the walkthrough §1). **E10, ward, modes, {X}, convoke, Auras and play from exile are on `main` now (0.3.65); updated for them 2026-12-24:** step 0, Records, Order and walkthrough §0.
 Tests, random games, process and report: `notes/engine-slice-checklist.md`. Only what is special to this slice is below.
 
 **In plain terms:** the engine learns "you may cast a spell from your hand without paying its mana cost" in the middle of another card's effect. That finishes three deck lines, and a fourth if there is room. What could go wrong: the first card starts over, or never finishes, when the free cast is taken back or interrupted.
 
 **Does it fit one builder session? Yes, by my estimate, for rows 1 and 2:** one new effect and one new question; the cast itself uses the steps that exist. **Row 3 is expected to drop:** it shares only the last step and needs face-down exiled cards, which the engine doesn't have. Don't start it unless it can be finished; what is left becomes its own short slice from this ruling.
+
+## First: step 0, one old fault from the play-from-exile review
+Before any card (`ENGINE-2026-12-24-a16e30c-review.md`). Two tests to paste, both fail today: part 1 of `notes/play-from-exile-review-probes.cs.txt`.
+- **A source that has left is read as having no colour** (608.2h, 113.7a). Played: a red creature dies and its own trigger deals damage. Torbran (Dain) doesn't add 2, and the trigger may target a creature with protection from red (702.16b). A Dragonhawk that left does the same. Old, not from play from exile; O-42 says such a source has its **printed** colours, but `EffectHooks.SourceColors` returns nothing once the object is gone. Its readers: protection from damage and `DamageSourceView` (`Effects.cs`), the target check (`Engine.cs`), `AbilityAsSpell`.
+- Give it the colours the source last had. If that takes more than a small change, its printed colours are enough, as O-42 says. A new field in the log is left out when unset, so older games stay byte for byte the same.
+- Not required, name it in the report if you leave it: when a source changed controller after its ability was made, lifelink and "a source you control" go by the ability's controller, not the source's (702.15b).
 
 ## Cards
 | # | Card (deck) | Passes today | To build | CR |
@@ -48,18 +54,18 @@ Not in the map, search the name: `BeginCast`, `ChooseCastTargets`, `ContinueCast
 `docs/INVARIANTS.md`: read it whole, this is a commit-path slice. Most at stake: I7, I8, I15, I18, I24.
 
 ## Records
-- DSL: the open version. Next free engine version and DECISIONS ID. PlayerApi: next minor.
+- DSL: v0.43 is still open unless it was handed off (STATUS says so; check on GitHub before the push). Next free: DECISIONS D100, engine 0.3.66, PlayerApi 1.22.0.
 - For Play's next re-pin: one new question (which spell to cast free, or none), then the usual cast questions while another card is still resolving. "Cancel" there goes back to that question, not to priority. Bots must answer both and must not cancel for ever.
 
 ## Order
-**E10, ward, modes, {X}, convoke, Auras, play from exile, then this slice.** One engine slice at a time.
+**E10, ward, modes, {X}, convoke, Auras, play from exile (all merged), then this slice.** One engine slice at a time.
 | Slice | What this one needs from it |
 |---|---|
 | E10 | its step 2: "that damage" on a combat damage trigger. Today it loads and gives 1 |
 | Ward | a targeted free spell must not be priced for ward; ward then triggers on it like any other |
 | Modes, {X} | both rewrite the first steps of a cast, which this slice enters from a new side |
-| Convoke, Auras | nothing. One test each if they are there: convoke pays an increase; an Aura cast free |
-| Play from exile | **rows 1 and 2: nothing.** Row 3 uses its land play from exile |
+| Convoke, Auras | nothing. One test each: convoke pays an increase; an Aura cast free |
+| Play from exile | **rows 1 and 2: nothing.** Row 3 uses its land play from exile (walkthrough §0) |
 
 **Why last (decided 2026-12-24):** convoke, Auras and play from exile finish three deck lines each, four with room, and so does this one, but its fourth (Mosswort Bridge) needs play from exile first. Nothing waits for this slice, and it wraps the payment and stack steps that convoke changes, so building it once, on their final shape, is less work. Moving it up would gain no deck line and would send three checked plans back for a second look.
 
@@ -89,7 +95,7 @@ From the compiler's deck report at `8e6059a` (C9a merged): 62 unfinished cards, 
 | Leonardo, Sewer Samurai (S) | sneak (702.190), finality counters (122.1h), casting from the graveyard by a static |
 
 **Groups that share code, for choosing the next slices:** token copies with a beginning-of-combat trigger (Helm, two deck lines; Cadric; the step also serves Chaos Dragon); copying and retargeting on the stack (Strionic, Wyll's); small separate shapes (Mauler, Glóin, Sensei, Vigilantes, Dáin Ironfoot, Druid, Rhythm). My advice is token copies first, then the small shapes.
-**May join this list:** Mosswort Bridge (row 3 here), and rows the plans mark "if room" or as first to drop: Banishing Slash and Underdark Rift (E10), Winds of Abandon and Prismatic Strands (modes), Banner of Kinship (convoke), Konda's Banner and Ossification (Auras), Mystic Forge and Dragonhawk (play from exile), and what {X} doesn't reach.
+**May join this list:** Mosswort Bridge (row 3 here), and rows the plans mark "if room" or as first to drop: Banishing Slash and Underdark Rift (E10), Winds of Abandon and Prismatic Strands (modes), Banner of Kinship (convoke), Konda's Banner (Auras), Mystic Forge (play from exile), and {X}'s Klauth, Depala, Kentaro and Crucible. Ossification and Dragonhawk are built.
 
 ## Readings for the user
 None. Each case above has a rule number or a Wizards ruling.
