@@ -1,7 +1,7 @@
 # Engine ruling: token copies (Helm of the Host, Cadric)
 
 Date: 2026-12-24 · **Builder model: Opus. Reviewer model: Opus** (copy effects, triggers, state-based actions). **This page is also the walkthrough:** "Design" below; no second one and no stop before code. Where the code contradicts it, stop and say so.
-Advances: ROADMAP milestone 3. Base: the engine after the left-over cards. Tests, random games, process and report: `notes/engine-slice-checklist.md`. Order by the user (12-24): point 5, after the left-over cards.
+Advances: ROADMAP milestone 3. Base: 0.3.69 (`ENGINE-2026-12-24-3b3e5b5-review.md`); every name below was looked up again there and still fits. Tests, random games, process and report: `notes/engine-slice-checklist.md`. Order by the user (12-24): point 5, after the left-over cards.
 
 **In plain terms:** an ability can make a token that is a copy of a creature or another permanent in play. Finishes three deck lines: Helm (Dain, Frodo) and Cadric (Dain). What could go wrong: a copy that keeps what it shouldn't (counters, a borrowed bonus, "legendary"), or a token that stays after it should be sacrificed.
 **Why it is general:** 435 cards make token copies, and 397 say "at the beginning of combat". Copying "it", a target, the host or the card itself covers most of the first group.
@@ -51,7 +51,7 @@ If one must go, Cadric goes whole. Helm never does.
 
 **The legend rule.** A rule static with an `affected` selector ("tokens you control"; the same static then says "permanents you control" for Mirror Box). It is read from the state before the batch, once per permanent, before the groups are formed: a permanent it matches is in no group. Which duplicate stays is still the oldest one (O-9); that is not part of this slice.
 
-**Limits, to be recorded by name:** choices "as it enters" are still not asked for a token (O-47), and a copy that would enter as an Aura isn't made. No permanent in the four decks that these two can copy has either. If the pause turns out to be small, ask; otherwise leave it.
+**Limits, to be recorded by name:** choices "as it enters" are still not asked for a token (O-47), and a copy that would enter as an Aura isn't made. No permanent in the four decks that these two can copy has either. If the pause turns out to be small, ask; otherwise leave it. A token copy of Banner of Kinship (not legendary, so not Cadric's) has no type and no counters for the same reason.
 
 ## Cases to test, beyond the checklist
 | Case | Expected |
@@ -64,14 +64,17 @@ If one must go, Cadric goes whole. Helm never does.
 | Cadric: the entering permanent is bounced, stolen, or was a Clone of a legend, before you pay | still copied, as it last existed |
 | Cadric with Embercleave, Bofur (Adventure), Mithril Coat at the end step | the copy's own "enters" trigger works; the creature only; sacrificed a turn later |
 | The token was stolen, or bounced, before the end step; Cadric left | nothing; nothing; still sacrificed |
+| Helm on Depala (legendary); Konda's Banner on the token | the token isn't legendary: the Banner may target it and stays where it was; two Depalas give each other +1/+1 |
+| Cadric copies Konda's Banner (legendary) | the token enters attached to nothing, keeps "only to a legendary creature", and stays beside the first; both equipped: the bonuses add up |
 | Two legendary cards of one name and a token, with Cadric; then without him | one card goes, the token stays; the tokens count again |
 | Your Cadric, an opponent's two legendary tokens of one name | the rule applies to them |
 | Ablations | counters copied; haste copied; "legendary" kept; "next end step" always this turn; tokens in the legend groups: each fails, named |
 
+**What an ordering question says (0.3.68):** hand the ability over in `QueueTrigger`, and give the delayed sacrifice a text of its own ("Sacrifice [the token]", set off by the end step); otherwise two of them show the whole card (`EngineOrderItems.cs`).
 **Trap:** a new target word changes how older cards are read (left-over ruling, "What the ways to pay left"). The reviewer compares all supported cards: `notes/left-over-1-review-probes.cs.txt`, part 3.
 
 ## Records
-The open DSL version (STATUS says which). DECISIONS, engine and PlayerApi: the next free numbers. Play's bots get no new kind of question.
+DSL v0.45, open unless STATUS says the compiler took it (then v0.46); look again just before the push. **No existing schema file changes once it is frozen:** v0.44 is. DECISIONS, engine and PlayerApi: the next free numbers. Play's bots get no new kind of question.
 
 ## Readings for the user
 None. Every case has a rule number or a Wizards ruling.

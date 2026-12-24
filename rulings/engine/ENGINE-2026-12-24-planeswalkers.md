@@ -22,6 +22,8 @@ Advances: ROADMAP milestone 3. Read and probed at engine `344d179` (0.3.68, DSL 
 **Drop first:** row 7. Rows 1 to 6 never drop. Out of room before row 6 is done: push, leave the type refused by name, write the hand-off and finish in the second session.
 Test cards: a made-up planeswalker with "+1: You gain 3 life", "0: Draw a card", "−1: Add {R}{R}" and "−2: 2 damage to any target" (all four effects pass `check-card` in an activated ability today), and one real, whole planeswalker the engine can already play, if you find one. Its text comes from `relay/oracle/`, never from memory.
 
+If goad is built by then (Glóin, `ENGINE-2026-12-24-small-shapes.md`): "attacks a player other than you" is not obeyed by attacking a planeswalker (701.15b); add that case.
+
 ## Slice 2: the cards (three deck lines, all Slow Samurai)
 Texts: `relay/engine-card-data-20261127/cards.jsonl`. Rulings: `python3 tools/card_rulings.py "<card>"` (1, 6 and 2, all Wizards').
 

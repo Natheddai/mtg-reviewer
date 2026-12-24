@@ -39,20 +39,20 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 45 `fa3fc83` (merge `344d179`), names in ordering questions, Klauth, Crucible, 0.3.68, **DSL v0.44 (open; v0.43 frozen, last in `0.3.65/`; pin `0.3.68/`: it freezes v0.44)**, PlayerApi 1.24.0 (`ENGINE-2026-12-24-fa3fc83-review.md`). **Waiting for v0.44: 7 cards (Expertise, Buster Sword, Winds of Abandon, Kentaro, Prismatic Strands, Klauth, Crucible); no `72270b2` card changes verdict. For Play: `notes/play-ordering-names.md`** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.68/`; `engine-player-` `0.3.52/`, `0.3.60/` to `0.3.68/` | `ENGINE-2026-12-24-left-over-cards.md` (order: "Next 3 slices"). Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords), O-69 (slow big boards); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (new: destroy/exile target artifact or enchantment, 28 cards, Disenchant). |
+| Engine | PR 46 `3b3e5b5` (merge `a24d424`), Depala, both Banners, 0.3.69, **DSL v0.45 (open; v0.44 frozen, last in `0.3.67/`)**, PlayerApi 1.25.0 (`ENGINE-2026-12-24-3b3e5b5-review.md`). **Builder: C12 stays on 0.3.67; C13 pins `0.3.69/`, v0.45 (freezes it). Waiting for v0.44: 5 cards (C12); for v0.45: 5 (Klauth, Crucible, Depala, both Banners); no `72270b2` card changes verdict. For Play: `notes/play-ordering-names.md`** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/`; `engine-player-` `0.3.52/`, `0.3.60/` to `0.3.67/`, `0.3.69/` (no 0.3.68) | `ENGINE-2026-12-24-token-copies.md` (order: "Next 3 slices"). Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords), O-69 (slow big boards); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (destroy/exile target artifact or enchantment, 28 cards). |
 | Compiler | PR 26 `72270b2` (merge `8834aa6`), C11 (`COMPILER-2026-12-24-72270b2-review.md`) | engine 0.3.65, DSL 0.43; relay `compiler-decks-72270b2/` (needs engine 0.3.65+), `compiler-card-status-72270b2/` | `COMPILER-2026-12-24-c12-v044.md` (pin 0.3.67, 5 deck cards, memory limit trial) |
 | Play | PR 20 `261292d` (merge `dc7f4d7`), play 0.5.0, the early Windows build (`PLAY-2026-12-24-261292d-review.md`); bot-v1 1.3.0, **no win rate yet** (finish line stopped by O-28) | engine 0.3.60, decks `7a002ab` | none. Re-pin and finish line now; then `PLAY-2026-12-24-test-build.md` |
 
 ## Next 3 slices <!-- budget 2050 -->
 **Duet's engine order (user, 12-24 23:07 UTC),** Opus/Opus; (deck lines); reasons: `notes/engine-order.md`:
-1. **Left-over cards 3** (3): two labels, Depala, both Banners; Mystic Forge if room. `ENGINE-2026-12-24-left-over-cards.md`.
-2. **Token copies** (3): Helm, Cadric. `ENGINE-2026-12-24-token-copies.md`.
-3. **Small separate shapes** (7; Mystic Forge if left): slice 1's reviewer writes the ruling, may split it.
+1. **Token copies** (3): Helm, Cadric. `ENGINE-2026-12-24-token-copies.md`.
+2. **Small shapes A, combat** (3): Dáin Ironfoot, Dwarven Vigilantes, Glóin. `ENGINE-2026-12-24-small-shapes.md`.
+3. **Small shapes B** (3-4): Taurean Mauler, Rhythm of the Wild, Sensei Golden-Tail; Druid of Purification if room. Same ruling.
 4. **Planeswalkers, the rule** (0). `ENGINE-2026-12-24-planeswalkers.md`.
 5. **Wandering Emperor, Eternal Wanderer, Banishing Slash** (3), same ruling.
 6. Barbarian Class, Underdark Rift, Summon: Yojimbo (3).
-7. Crown of Gondor, Leonardo (2).
-8. Mosswort Bridge, Lorehold Archivist (2).
+7. Mosswort Bridge, **Mystic Forge**, Lorehold Archivist (3).
+8. Crown of Gondor, Leonardo (2), and what 2, 3 or 6 drop.
 Limits (user): one engine slice at a time; no supported card lost; no slowdown; none started that the remaining credit can't finish (lately $28-35 each).
 In no slice, **not approved**: Strionic Resonator, Wyll's Reversal, Chaos Dragon, two banding lands.
 Play now (O-28): re-pin to 0.3.67, finish line; trim routine.

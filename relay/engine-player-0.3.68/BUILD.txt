@@ -1,3 +1,0 @@
-commit 71fa7e2b88eb72a7c526de003f9a424b8554c586
-sdk 10.0.116
-command dotnet publish src/MtgEngine -c Release -p:DebugType=none -o <out>
