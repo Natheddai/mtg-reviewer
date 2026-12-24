@@ -1,7 +1,7 @@
 # Engine ruling: casting a card while something resolves
 
-Date: 2026-12-24 · **Builder model: Opus. Reviewer model: Opus** (casting, pause and resume, a new decision type, new DSL shapes). **Walkthrough: written, `notes/cast-while-resolving-walkthrough.md`.** The builder writes no other; where the code contradicts it, stop and say so. **Not checked by a second session yet: no go before that.**
-Advances: ROADMAP milestone 3. Base read and probed: engine `943064d`, 0.3.58, DSL v0.41 (trial cards through `check-card`, and a throwaway prototype of the nested cast that was played; see the walkthrough §1). **Starts when E10, ward, modes and {X} are on `main`; planned place: after play from exile** (see Order).
+Date: 2026-12-24 · **Builder model: Opus. Reviewer model: Opus** (casting, pause and resume, a new decision type, new DSL shapes). **Walkthrough: written, `notes/cast-while-resolving-walkthrough.md`.** The builder writes no other; where the code contradicts it, stop and say so. **Both checked 2026-12-24 by a second Opus session against the CR, the Wizards rulings and the engine code, and corrected: go.**
+Advances: ROADMAP milestone 3. Base read and probed: engine `943064d`, 0.3.58, DSL v0.41 (trial cards through `check-card`, and a throwaway prototype of the nested cast that was played; see the walkthrough §1). **Starts when E10, ward, modes, {X}, convoke, Auras and play from exile are on `main`** (see Order).
 Tests, random games, process and report: `notes/engine-slice-checklist.md`. Only what is special to this slice is below.
 
 **In plain terms:** the engine learns "you may cast a spell from your hand without paying its mana cost" in the middle of another card's effect. That finishes three deck lines, and a fourth if there is room. What could go wrong: the first card starts over, or never finishes, when the free cast is taken back or interrupted.
@@ -32,11 +32,12 @@ Each is a required test. Rulings: Rishkar's Expertise 2017-02-09, Buster Sword 2
 - **No second alternative cost** (118.9a): no overload, no Flawless Maneuver question. Gift is an additional cost (702.174a), so it is asked. Modes and targets are chosen as usual; without a legal target the spell isn't offered.
 - **{X} is 0** (107.3b), without a question. Magmaquake has mana value 2 in hand (202.3e).
 - **Mana value** is the printed one: no increases, reductions or tax. A commander in **hand** is allowed, without tax, and doesn't raise it (903.8). A land never is.
+- **A split card** (none in the decks): its mana value in hand is that of both halves together, then either half may be cast (202.3d, 709.3a; ruling Rishkar's Expertise 2017-04-18). If the engine has no split cards yet, nothing to do.
 - **An adventurer card** may be cast as either half, and the **half's own** type and mana value count (716.3a; ruling 2026-06-29, Bofur, Reliable Guardian, about Gandalf, Party Guest). The offer names the half.
 - **It is a real cast:** "whenever you cast" triggers, spells-this-turn counts it, it can be countered.
 - **Row 1:** a card drawn by it can be cast. No creatures: draw nothing, still cast. The Expertise is on the stack during the cast: a free counterspell (made-up) may target it, and then has an illegal target (608.2b). A copy of the Expertise gives its controller a cast too.
 - **Row 2:** "that damage" is what was dealt to that player, after replacement and without what a blocker took from a trampler. The limit is fixed by the event and doesn't change if the Sword or the creature is gone (113.7a). Double strike: two triggers, each with its own number. Test with damage other than 1, and with a card of exactly that mana value and one above. Damage 0 is no trigger (120.8).
-- **Row 3 (rulings 2022-04-29; Collector's Cage 2024-04-12):** exiling one card is not optional. Everybody who has controlled the Bridge since then may look at the card, also later; nobody else, not even its owner. Power is counted as the ability **resolves**; under 10, nothing happens. A land may be played only on your own turn and only with a land play left, and uses it (305.2a-b, 305.3); step and stack don't matter. The Bridge gone in response: the ability still finds the card. A new Bridge finds nothing of the old one (400.7). Not played: the card stays, and can be played by a later activation. It is turned face up just before it is played (406.3a).
+- **Row 3 (rulings 2022-04-29; Collector's Cage 2024-04-12):** exiling one card is not optional. The player who exiled it, and everybody who has controlled the Bridge since then, may look at the card, also later (406.3, 702.75a); nobody else, not even its owner. Power is counted as the ability **resolves**; under 10, nothing happens. A land may be played only on your own turn and only with a land play left, and uses it (305.2a-b, 305.3); step and stack don't matter. The Bridge gone in response: the ability still finds the card. A new Bridge finds nothing of the old one (400.7). Not played: the card stays, and can be played by a later activation. It is turned face up just before it is played (406.3a).
 
 `check-card` must drive it: the free cast taken once and declined once; for row 2 with damage that allows a card.
 **Random games:** counted and never 0 over the 1,000: free casts made, declined, and taken back; free casts with an additional cost paid.
@@ -51,7 +52,7 @@ Not in the map, search the name: `BeginCast`, `ChooseCastTargets`, `ContinueCast
 - For Play's next re-pin: one new question (which spell to cast free, or none), then the usual cast questions while another card is still resolving. "Cancel" there goes back to that question, not to priority. Bots must answer both and must not cancel for ever.
 
 ## Order
-**After play from exile, as the last of the planned slices.** One engine slice at a time.
+**E10, ward, modes, {X}, convoke, Auras, play from exile, then this slice.** One engine slice at a time.
 | Slice | What this one needs from it |
 |---|---|
 | E10 | its step 2: "that damage" on a combat damage trigger. Today it loads and gives 1 |
@@ -60,10 +61,10 @@ Not in the map, search the name: `BeginCast`, `ChooseCastTargets`, `ContinueCast
 | Convoke, Auras | nothing. One test each if they are there: convoke pays an increase; an Aura cast free |
 | Play from exile | **rows 1 and 2: nothing.** Row 3 uses its land play from exile |
 
-So rows 1 and 2 can move up to any place after {X}. They finish three deck lines, as many as Auras or play from exile, and look smaller than either.
+**Why last (decided 2026-12-24):** convoke, Auras and play from exile finish three deck lines each, four with room, and so does this one, but its fourth (Mosswort Bridge) needs play from exile first. Nothing waits for this slice, and it wraps the payment and stack steps that convoke changes, so building it once, on their final shape, is less work. Moving it up would gain no deck line and would send three checked plans back for a second look.
 
 ## Deck cards no plan covers yet
-From the compiler's deck report at `d1d23a8`: 75 unfinished cards, 54 of them in a plan (this one included), **21 in none**. Dáin Ironfoot is missing from `notes/deck-cards-unsupported-after-e8b.md`, which lists 74. "Probed" means a trial card on 0.3.58; the rest is read from the card text.
+From the compiler's deck report at `8e6059a` (C9a merged): 62 unfinished cards, 41 of them in a plan (this one included), **21 in none**. Checked card by card against every plan. Dáin Ironfoot is missing from `notes/deck-cards-unsupported-after-e8b.md`, which lists 74. "Probed" means a trial card on 0.3.58; the rest is read from the card text.
 
 | Card (deck) | What blocks it |
 |---|---|
@@ -88,7 +89,7 @@ From the compiler's deck report at `d1d23a8`: 75 unfinished cards, 54 of them in
 | Leonardo, Sewer Samurai (S) | sneak (702.190), finality counters (122.1h), casting from the graveyard by a static |
 
 **Groups that share code, for choosing the next slices:** token copies with a beginning-of-combat trigger (Helm, two deck lines; Cadric; the step also serves Chaos Dragon); copying and retargeting on the stack (Strionic, Wyll's); small separate shapes (Mauler, Glóin, Sensei, Vigilantes, Dáin Ironfoot, Druid, Rhythm). My advice is token copies first, then the small shapes.
-**May join this list:** rows the plans mark "if room" or as first to drop: Banishing Slash and Underdark Rift (E10), Winds of Abandon and Prismatic Strands (modes), Banner of Kinship (convoke), Konda's Banner and Ossification (Auras), Mystic Forge and Dragonhawk (play from exile), and what {X} doesn't reach.
+**May join this list:** Mosswort Bridge (row 3 here), and rows the plans mark "if room" or as first to drop: Banishing Slash and Underdark Rift (E10), Winds of Abandon and Prismatic Strands (modes), Banner of Kinship (convoke), Konda's Banner and Ossification (Auras), Mystic Forge and Dragonhawk (play from exile), and what {X} doesn't reach.
 
 ## Readings for the user
 None. Each case above has a rule number or a Wizards ruling.

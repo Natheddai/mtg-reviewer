@@ -1,6 +1,6 @@
 # Walkthrough: casting a card while something resolves
 
-Date: 2026-12-24 · For `rulings/engine/ENGINE-2026-12-24-cast-while-resolving.md`; row numbers are that ruling's. Read from engine `943064d`. Not checked by a second session yet. Ward, modes and {X} will have changed `BeginCast` and what follows: follow their shape, keep the rules here.
+Date: 2026-12-24 · For `rulings/engine/ENGINE-2026-12-24-cast-while-resolving.md`; row numbers are that ruling's. Read from engine `943064d`. **Both checked 2026-12-24 by a second Opus session against the CR, the Wizards rulings and the engine code, and corrected: go.** The second session read the code and didn't repeat the prototype. Ward, modes and {X} will have changed `BeginCast` and what follows: follow their shape, keep the rules here.
 
 ## 1. What was tried
 A throwaway prototype (not kept): an effect in a list asks for a hand card, enters the normal cast at `ChooseCastTargets` with the way "free", and `CastTail` goes on with the rest of the list instead of giving priority. Played with a sorcery and with an entry trigger, casting a {4}{G} creature:
@@ -27,10 +27,10 @@ So the idea holds, and the work is in the ways back. Not tried: targets, additio
 | 6 | The rest of the list, then the first card's own end | 608.2g, 608.2n |
 | 7 | Only now `AutoAdvance`: state-based actions, triggers, priority to the active player | 117.5 |
 
-The new spell's `StackItem` is above the resolving one from step 5 on. `ApplyResolved` removes by id, so that is fine. Look for any other code that takes `State.Stack[^1]` as "the item resolving".
+The new spell's `StackItem` is above the resolving one from step 5 on. `ApplyResolved` removes by id, so that is fine. `State.Stack[^1]` is read in one place, where a resolution starts (checked at `943064d`); look again for new ones.
 
 ## 3. The question
-A new request, `FreeCastRequest`: options of (card id, definition id, printed mana value), so an adventurer card gives up to two options; the answer is an index, or none. It replaces the yes/no of `optional`: declining sets `LastOptionalDeclined`, casting clears it.
+A new request, `FreeCastRequest`: options of (card id, definition id, printed mana value), so an adventurer card gives up to two options; the answer is an index, or none. It replaces the yes/no of `optional`: `RunAbilityEffects` asks that question before it reaches the effect, so except `castFree` there, or the player is asked twice. Declining sets `LastOptionalDeclined`, casting clears it, in the run that the staged `AbilityEffectsTail` carries (as `DeclinePayment` does).
 One helper says what can be cast. It is the check `BeginCast` makes, with these differences:
 
 | Check | Here |
@@ -57,14 +57,16 @@ Hand cards are hidden: the request goes to the caster only, and the logged decis
 `CastPayTail` and `CastTail` carry the continuation (`Then`, the list's `AbilityEffectsTail`), left out when unset. It must travel in the tails, not in an engine field: a sacrificed Treasure or a discard may pause on a 616.1 choice, and the rest runs at the resume (I18).
 - `CastTail` with `Then`: `SpellCastEvent`, **no** `PriorityResetEvent`, then `RunTail(Then)`.
 - **Trap, the cast that never happens:** `CastTail` has `RunOnSkip` false and an `AppliesTo`. If a replacement sends the card elsewhere on its way to the stack, the tail isn't run, and the first card would never finish. `Then` must run in that case too, without `SpellCastEvent`. No deck card does this; test it with a made-up replacement, or say why it can't be built.
-- **Trap, `SubmitMana`:** after the commit it reads `_castMove`, sets `_cast` and `Pending` to null and calls `AutoAdvance`. With `Then`, the list has gone on inside the commit: `Pending` may hold a new question and `_cast` even a new cast. Clear `_cast` **before** the commit, and afterwards return when anything is pending, as `AfterResolutionPay` does. Test it with a question after the cast and with two casts in one list; the loader refuses two, so build that test's list in code.
-- The same end is reached from `SubmitManaSources` and from the resume after a pause. One helper for all three.
+- **Same trap, the caster leaves during a pause in the payment:** `RebuildProposed` gives nothing and the tail runs for a player who is gone. `RunCastPay` has no check for that: it goes on to pay and to move a card that has left the game, and `MoveZone` throws on a missing object (read, not run; a normal cast has the same path). Check at the start of `RunCastPay` that the caster is still in the game and the card still exists; if not, no cast, and `Then` runs once. Test it with and without `Then`; if a normal cast throws today, report it as a bug found.
+- **Trap, `SubmitMana`:** after the commit it reads `_castMove`, sets `_cast` and `Pending` to null and calls `AutoAdvance`. With `Then`, the list has gone on inside the commit: `Pending` may hold a new question and `_cast` even a new cast. Clear `_cast` **before** the commit, and afterwards return when anything is pending, as `AfterResolutionPay` does. Its two "Cast replaced" refusals must not be reached with `Then`: by then things are committed, so the answer is a success. Test it with a question after the cast and with two casts in one list; the loader refuses two, so build that test's list in code.
+- The same end is reached from the resume after a pause: one helper for both. (`SubmitManaSources` never commits; it always goes on to the payment question. Check that this still holds after convoke.)
 - `AutoAdvanceCore` returns early only for the request types it lists. Add the new one there, and to `ValidateState`'s staging guards.
 
 ## 6. A player leaves
 | Who, when | What happens |
 |---|---|
-| the caster, at any question | drop the cast, run the continuation as `RecheckEffectChoiceAfterLeave` does (INT-11); their items are gone, and the tails already check that |
+| the caster, at any question | drop the cast, run the continuation as `RecheckEffectChoiceAfterLeave` does (INT-11); their items are gone, and `ResolveSpellTail` and `ResolveTriggerTail` already check that. Set `ran`, or `LeavePlayer` adds a priority reset |
+| the caster, during a pause in the payment | §5, the trap about leaving |
 | another player, at the question of §3 | work out the options again; same list: same request; none left: go on |
 | another player, at targets | `RecheckTargets`; no target left: back to §3, not to priority |
 | another player, at sources or payment | `RecheckPaymentAfterLeave`; no longer payable: back to §3 |
@@ -79,7 +81,7 @@ The trigger carries the damage as its amount (E10 step 2); the limit reads `even
 
 ## 9. Mosswort Bridge (row 3, only if it can be finished)
 - **Hideaway:** `lookTop` with a new destination, exile face down, exactly one card (all there is if the library is short, 609.3), the rest on the bottom at random, through the one move path (I5, I6).
-- **Face down:** a flag on the exiled object, and the list of players who may look. The list starts with the Bridge's controller and grows when its controller changes (logged, so replay needs no guess). It stays when the Bridge leaves (406.3). `ViewFor`, `VisibleTo`, `Redact` and the logged look must all hide the card from everyone else, its owner included; extend the non-interference test, with an ablation that shows it to all.
+- **Face down:** a flag on the exiled object, and the list of players who may look. The list starts with the player who exiled the card and the Bridge's controller (usually the same; 406.3, 702.75a) and grows when its controller changes (logged, so replay needs no guess). It stays when the Bridge leaves (406.3). `ViewFor`, `VisibleTo`, `Redact` and the logged look must all hide the card from everyone else, its owner included; extend the non-interference test, with an ablation that shows it to all.
 - **Link:** an `ExileLink` from the Bridge to the card (607.2a) that isn't a return link. The ability on the stack still reads it when the Bridge has left.
 - **Condition:** `compare` in an effect's `if` refuses `>=` and is for spell and triggered lists only (probed). It needs a total of power on the battlefield, on resolution, in an activated list. It is not an `activateIf`: activating with less than 10 power is legal.
 - **Playing:** turn the card face up (406.3a), then §2 with `from` the link. A land: `PlayLandTail`'s count without its priority reset, only on your own turn with a land play left. Taken back: face down again, with the same people allowed to look. So turn it up in the commit and show it only to the player until then.
