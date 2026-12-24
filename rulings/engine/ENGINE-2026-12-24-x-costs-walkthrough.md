@@ -1,6 +1,14 @@
 # Walkthrough — {X} costs
 
-Date: 2026-12-24 · Written by the reviewer who wrote `ENGINE-2026-12-24-x-costs.md`, from engine `943064d` (0.3.58). Row numbers are that ruling's. **Design only; no code was tried.** Checked against the code and corrected by a second session, 2026-12-24. Ward and modes will have changed some of this code: follow their shape, keep the rules here.
+Date: 2026-12-24 · Written by the reviewer who wrote `ENGINE-2026-12-24-x-costs.md`, from engine `943064d` (0.3.58). Row numbers are that ruling's. **Design only; no code was tried.** Checked against the code and corrected by a second session, 2026-12-24. Ward and modes have changed some of this code since: §0 says where; elsewhere follow their shape, keep the rules here.
+
+## 0. What modes left (0.3.61, D95; added 2026-12-24 by the modes reviewer, read in the code)
+- **The place for the X question** is `ContinueCastChoices` (`EngineCastChoices.cs`): modes, way to pay, gift, **X**, then targets. All spells go through it, modal or not.
+- **What was chosen** travels as one record, `CastChoices`, on the staged cast, `CastPayTail`, `CastTail`, `SpellCastEvent`, `StackItem` and `SpellCopiedEvent`; both places that create a copy use `CopiedChoices`. X can ride it, for abilities too. **Trap:** `ResolveTop` sends every spell with a `CastChoices` to `ResolveSpellParts`, which throws for a spell that isn't an effect list (Magmaquake as a whole spell). Send only modes and gift there, or lower such a spell to a list.
+- **"Up to X targets" in a mode:** a mode takes exactly one target today. `ModeLegal` calls a mode with no legal target unchoosable, which is wrong for "up to" (Klauth's Will's second mode with nothing to hit is legal). The mode's target question has a least and a most of 1; `SubmitModeTargets` and `SubmitModalCopyTargets` want exactly `TargetsRequired` and don't refuse the same target twice; `CopyTargetsNeeded` says 1. `ResolveSpellParts` hands on several targets only for `AnyNumberOfTargets`, and the destroy effect of a list hits one. The storage is ready: targets are kept per mode, as a list.
+- **Klauth's Will's first mode:** the pattern `damageEach` takes a fixed number only; X needs an amount there. `ModesTests` has the card without its X (`m_will`): replace it with the real one.
+- The two places that rebuild a `SpellCastEvent` from a copy for "cast or copy" triggers don't pass `CastChoices` on. Harmless for modes; with X there it must be passed (§3).
+- `check-card` plays a card once per mode (`CheckModes.cs`): its X goes there too.
 
 ## 1. Where X is asked (601.2b; 602.2b for abilities)
 | Step | After this slice |

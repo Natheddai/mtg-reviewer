@@ -1,7 +1,7 @@
 # Engine ruling — {X} costs, and the amounts the last {X} deck cards need
 
 Date: 2026-12-24 · **Builder model: Opus. Reviewer model: Opus** (casting, a new decision type, new DSL shapes). **Walkthrough: yes, already written:** `ENGINE-2026-12-24-x-costs-walkthrough.md` beside this file. The builder doesn't write a second one; where the code contradicts it, stop and say so. **Both checked 2026-12-24 by a second Opus session against the CR, the Wizards rulings and the engine code, and corrected: go.**
-Advances: ROADMAP milestone 3. **Base read and probed:** engine `943064d`, 0.3.58, DSL v0.41 (60 trial cards through `check-card`; the second reader played one, see row 5). **Starts when E10, ward and modes are on `main`** (reasons at the end).
+Advances: ROADMAP milestone 3. **Base read and probed:** engine `943064d`, 0.3.58, DSL v0.41 (60 trial cards through `check-card`; the second reader played one, see row 5). **E10, ward and modes are on `main` now (0.3.61); updated for them 2026-12-24:** the versions, the table at the end, and walkthrough §0.
 Tests, random games, process and report: `notes/engine-slice-checklist.md`. Only what is special to this slice is below.
 
 **In plain terms:** the engine learns to ask "how much is X?" when a spell is cast or an ability is used, and to remember the answer. That opens 536 legal cards with {X} in their mana cost (first writer's count), and here four deck cards, all for Vrondiss, or up to eight if there is room. What could go wrong: X is forgotten on the way (a copy, a pause), or the player is offered an X they can't pay.
@@ -49,7 +49,7 @@ V = Vrondiss, S = Slow Samurai, D = Dain. "Passes" was checked with trial cards 
 Rows 1-4 are not optional; the rest as under "Size". A row whose X is lost in a copy or a pause counts as not built.
 
 ## Versions
-Correct INT-14, which says the engine has no {X}. Next free engine version and DECISIONS ID; the open DSL version (v0.42 unless handed off); next free PlayerApi minor (new questions: X, a mix of colours; a wider library look). Play's bots must answer them; say so in the report.
+Correct INT-14, which says the engine has no {X}. Next free engine version and DECISIONS ID; DSL v0.43, which is open (v0.42 is frozen; if v0.43 was handed to the compiler meanwhile, STATUS says so and the next one is yours); next free PlayerApi minor (new questions: X, a mix of colours; a wider library look). Play's bots must answer them; say so in the report.
 
 ## Order with the other slices
 One engine slice at a time. **E10, ward, modes, {X}:**
@@ -57,9 +57,10 @@ One engine slice at a time. **E10, ward, modes, {X}:**
 |---|---|
 | E10 | rows 5 and 6 reuse its mana from an attack trigger, its mana that doesn't empty, its counted mana and its named counters |
 | Ward | it rebuilds "pay as it resolves" so that any player can pay; row 8 adds X to that. It also takes ward out of the price, so the greatest X no longer depends on the target |
-| Modes | Klauth's Will needs its modes, its targets per mode (kept as a list) and its "both instead"; its walkthrough keeps the place for X. It also makes `SpellTotal` take the base cost of the chosen way, which row 7 uses. Its rows 4 and 6 (overload, flashback) may have been left out: nothing here needs them, but if that base cost wasn't built, row 7 builds it |
+| Modes | Klauth's Will needs its modes, its targets per mode (kept as a list) and its "both instead"; its walkthrough keeps the place for X. It also makes `SpellTotal` take the base cost of the chosen way, which row 7 uses. **Merged 2026-12-24 (0.3.61, D95) without rows 4 and 6 (overload, flashback):** nothing here needs them. The base cost of the chosen way wasn't built either (`SpellTotal` still knows only `free`), so row 7 builds it |
 
-**Klauth's Will is finished here**, as the modes ruling says. If one of the three isn't merged when this slice is due, stop and ask the reviewer.
+**Klauth's Will is finished here**, as the modes ruling says. All three are merged.
+**Left over from the modes review, to do here** (copies' targets change in this slice anyway): `notes/modes-review-probes.cs.txt`, pasted into `ModesTests`. Three of its four tests pass on 0.3.61. The third fails and shows a small fault to fix: a copy with two targeted modes stops asking when the first mode's targets leave with a player.
 Convoke comes after: creatures then raise the greatest X, through the same affordability check. Auras and play from exile share nothing that matters here.
 
 ## Readings without an official ruling: agreed by the user, 2026-12-24
