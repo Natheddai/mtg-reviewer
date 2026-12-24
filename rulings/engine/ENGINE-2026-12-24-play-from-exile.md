@@ -1,7 +1,7 @@
 # Engine ruling: playing cards from exile
 
 Date: 2026-12-24 · **Builder model: Opus. Reviewer model: Opus** (casting, a choice as a permanent enters, new DSL shapes). **Walkthrough: written, `notes/play-from-exile-walkthrough.md`.** The builder writes no other; where the code contradicts it, stop and say so. **Both checked 2026-12-24 by a second Opus session against the CR, the Wizards rulings and the engine code, and corrected: go.**
-Advances: ROADMAP milestone 3. Base read and probed: engine `943064d`, 0.3.58, DSL v0.41 (trial cards through `check-card`, the main ones repeated by the second reader; nothing was played). **Starts when E10, ward, modes, {X} and Auras are on `main`** (see Order).
+Advances: ROADMAP milestone 3. Base read and probed: engine `943064d`, 0.3.58, DSL v0.41 (trial cards through `check-card`, the main ones repeated by the second reader; nothing was played). **Starts when E10, ward, modes, {X}, convoke and Auras are on `main`** (see Order).
 Tests, random games, process and report: `notes/engine-slice-checklist.md`. Only what is special to this slice is below.
 
 **In plain terms:** the engine learns "exile the top card of your library; you may play it this turn". That finishes three deck cards, and a fourth if there is room. What could go wrong: a card that stays playable too long or not long enough, or an exiled land that can't be played.
@@ -51,9 +51,10 @@ Not in the map, search the name: `PlayPermission`, `ValidatePlayLand`, `BeginCas
 - For Play's next re-pin: `PlayLand`, `CastSpell` and `CastAdventure` can name a card in **exile**, so a bot or the screen must not look it up in the hand only; one new kind of entry choice (Khans or Dragons); exiled cards show who may play them and until when.
 
 ## Order
-**E10, ward, modes, {X}, Auras, then this slice.** One engine slice at a time. Convoke has its own plan and may come before or after; neither needs the other.
+**E10, ward, modes, {X}, convoke, Auras, then this slice.** One engine slice at a time.
 | Slice | What this one needs from it |
 |---|---|
+| Convoke | nothing. A card played from exile can be paid for with creatures as usual |
 | E10, ward | nothing. The Dragons ability targets, so ward triggers on it as on any other |
 | Auras | nothing, but both add a kind to `EntryChoiceRequest` (`enchant` there, `word` here). An Aura card exiled here is cast from exile like any other spell: one test |
 | Modes | goes first: it changes the first checks of a cast, and its flashback (its row 6, may have been left out) adds another reason to cast from outside the hand. If it is there, extend it |
