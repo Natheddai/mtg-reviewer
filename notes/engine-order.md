@@ -7,16 +7,19 @@
 
 | # | Slice | Deck cards | Why here |
 |---|---|---|---|
-| 1 | Left-over 3: Depala (D), Konda's Banner (S), Banner of Kinship (S); Mystic Forge (F) if there is room | 3 | set before |
-| 2 | Token copies: Helm of the Host (D, F), Cadric (D) | 3 | set before |
-| 3 | Small separate shapes: Dáin Ironfoot, Glóin, Dwarven Vigilantes (D), Rhythm of the Wild, Taurean Mauler, Druid of Purification (V), Sensei Golden-Tail (S); Mystic Forge if left | 7 | set before. Slices have finished two to four cards each, so its ruling will probably split it |
+| 1 | Left-over 3: Depala (D), Konda's Banner (S), Banner of Kinship (S) | 3 | **merged** (engine PR 46, 0.3.69) |
+| 2 | Token copies: Helm of the Host (D, F), Cadric (D) | 3 | set before; **next** |
+| 3a | Small shapes, combat: Dáin Ironfoot, Dwarven Vigilantes, Glóin (D) | 3 | set before as one slice of seven; split, because slices have finished two to four cards each. First to drop: Glóin, to slice 8 |
+| 3b | Small shapes, types and entering: Taurean Mauler, Rhythm of the Wild (V), Sensei Golden-Tail (S); Druid of Purification (V) if there is room | 3 (4) | the same. The Druid otherwise goes to slice 8 |
 | 4 | Planeswalkers, the rule | 0 (1 if there is room) | the user's second point; everything later that attacks or targets a planeswalker builds on it |
 | 5 | The Wandering Emperor, The Eternal Wanderer, **Banishing Slash** (S) | 3 | the Slash needs the same two things as the planeswalkers, "up to one target" and "tapped creature" as a target, and makes nearly the Emperor's token |
-| 6 | Barbarian Class, **Underdark Rift** (V), Summon: Yojimbo (S) | 3 | the most deck cards of what is left. Class levels and Saga chapters are one idea, abilities switched on by a number on the permanent. The Rift rolls a die, which Barbarian Class changes (706.6), and may target a planeswalker, so it comes after slice 4. Yojimbo's first chapter uses slice 5's target. First to drop: Yojimbo, to slice 7 |
-| 7 | Crown of Gondor, Leonardo (S) | 2 | both turn on combat: the monarch changes hands by combat damage; sneak puts a creature in attacking the same player or planeswalker (702.190b), so it needs slice 4. Before 8, because with it every Slow Samurai card has its engine part, the first deck to get there |
-| 8 | **Mosswort Bridge** (V), Lorehold Archivist (D) | 2 | both keep something in exile that one permanent's controller may cast from there. The Bridge is planned already (`notes/cast-while-resolving-walkthrough.md` §9). The Archivist's own spell makes a token copy, so it comes after slice 2 |
+| 6 | Barbarian Class, **Underdark Rift** (V), Summon: Yojimbo (S) | 3 | Class levels and Saga chapters are one idea, abilities switched on by a number on the permanent. The Rift rolls a die, which Barbarian Class changes (706.6), and may target a planeswalker, so it comes after slice 4. Yojimbo's first chapter uses slice 5's target. First to drop: Yojimbo, to slice 8 |
+| 7 | **Mosswort Bridge** (V), **Mystic Forge** (F), Lorehold Archivist (D) | 3 | all three let a player cast a card from somewhere other than the hand because of one permanent. The Bridge and the Forge also show one hidden card to one player, in the same three places of the code (view, refusal text, preview) and with the same test, so together they cost little more than one. Both have a finished walkthrough. The Archivist's own spell makes a token copy, so it comes after slice 2; first to drop, it needs a new card layout |
+| 8 | Crown of Gondor, Leonardo (S); Glóin (D), Druid (V), Yojimbo (S) if an earlier slice left them | 2 or more | both turn on combat: the monarch changes hands by combat damage; sneak puts a creature in attacking the same player or planeswalker (702.190b), so it needs slice 4 |
 
-**Rulings:** 1, 2, 4 and 5 are written (`ENGINE-2026-12-24-left-over-cards.md`, `-token-copies.md`, `-planeswalkers.md`). 3: the reviewer of slice 1. 6: the reviewer of slice 4. 7 and 8, which touch casting and need a walkthrough: the reviewers of 5 and 6.
+**Changed 2026-12-24 by the review of slice 1:** Mystic Forge moved from the small shapes to the Bridge (it shares no code with the small shapes). That slice now has the most deck cards of the last two, so by the user's rule it comes before Crown of Gondor and Leonardo.
+
+**Rulings:** written: token copies (`ENGINE-2026-12-24-token-copies.md`), 3a and 3b (`ENGINE-2026-12-24-small-shapes.md`), 4 and 5 (`ENGINE-2026-12-24-planeswalkers.md`); the Bridge (`notes/cast-while-resolving-walkthrough.md` §9) and the Forge (`notes/play-from-exile-walkthrough.md` §7). To write: 6, by the reviewer of slice 4; the Archivist, by the reviewer of 5; 8, by the reviewer of 6 (it touches casting and needs a walkthrough).
 
 ## In no slice
 Five cards that no order covers, checked against the coverage line: with these, the slices above and the seven cards that wait for the compiler, all 38 missing deck lines are accounted for. **Not approved; suggested after slice 8:**
