@@ -25,5 +25,5 @@ The current Play slice (re-pin to 0.3.67, finish line, auto-pass toggle) is merg
 - The report gives: the download link for that run's `mtg-play-windows` zip (self-contained: no .NET install), the list of deck cards that don't work, the known faults, how to send a bug report (3 lines, plain words), and what no machine checked.
 - The build is not copied to your PC unless you ask.
 
-## Readings for Sir
+## Readings for the user
 None.
