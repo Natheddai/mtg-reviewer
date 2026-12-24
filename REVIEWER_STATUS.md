@@ -25,8 +25,8 @@ User, 2026-12-23 22:06 UTC; replaces the fast run and wins over START (§7.7 cap
 - 21 deck cards are in no plan: list, blockers and groups in `ENGINE-2026-12-24-cast-while-resolving.md`. Last: Barbarian Class, Summon: Yojimbo, Crown of Gondor, The Eternal Wanderer, The Wandering Emperor, Lorehold Archivist, Leonardo.
 - **Tests:** builders run what they changed; CI runs all. Engine CI: random games in four jobs, PlayerSurfaceTests in its own, each test in exactly one job; pull requests and `main` only. Compiler and Play: same triggers with their next slice.
 - **Merge:** approval and a green pull_request run at the head; a red `main` is fixed first. One review at a time does the last step; one cost line per slice, with sessions.
-- Opus slices run in Builder; past 85% weekly usage, tell the user before another engine slice (Duet is the backup).
-- Order now: E10, then ward, modes, {X}, convoke, Auras, play from exile, casting while resolving.
+- **Engine is Duet's (user, 12-24; over START §7.8):** from E10 it builds, reviews and merges; nothing from here. Both update this file.
+- Duet's order: E10, then ward, modes, {X}, convoke, Auras, play from exile, casting while resolving.
 - At the end: finish check, then one Play slice re-pins and makes a Windows build for the user.
 
 ## Four targets <!-- budget 900 -->
@@ -38,13 +38,13 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 35 `cbe54f5` (merge `943064d`), code map and shorter routine (`ENGINE-2026-12-24-cbe54f5-review.md`); before it PR 34 E9b (`9ddf0c8`), 0.3.58, DSL v0.41 (frozen), PlayerApi 1.14.0 | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`; `engine-player-0.3.52/` | `ENGINE-2026-12-23-e10-mana-dice-counts.md`, ready to build; has the open E7a-E9b findings. Then `ENGINE-2026-12-24-ward-trigger.md`, `ENGINE-2026-12-24-modes-cast-choices.md`, `ENGINE-2026-12-24-x-costs.md`, `ENGINE-2026-12-24-convoke.md`, `ENGINE-2026-12-24-auras.md`, `ENGINE-2026-12-24-play-from-exile.md`, `ENGINE-2026-12-24-cast-while-resolving.md`. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-55 (Path of Ancestry), O-56 (named counters, "lose" keywords); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md`. For an engine slice: the checker fails Shattered Angel (`COMPILER-2026-12-24-8e6059a-review.md`). |
+| Engine | PR 35 `cbe54f5` (merge `943064d`), code map and shorter routine (`ENGINE-2026-12-24-cbe54f5-review.md`); before it PR 34 E9b (`9ddf0c8`), 0.3.58, DSL v0.41 (frozen), PlayerApi 1.14.0 | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`; `engine-player-0.3.52/` | `ENGINE-2026-12-23-e10-mana-dice-counts.md`, in Duet, PR 36; has the open E7a-E9b findings. Then `ENGINE-2026-12-24-ward-trigger.md`, `ENGINE-2026-12-24-modes-cast-choices.md`, `ENGINE-2026-12-24-x-costs.md`, `ENGINE-2026-12-24-convoke.md`, `ENGINE-2026-12-24-auras.md`, `ENGINE-2026-12-24-play-from-exile.md`, `ENGINE-2026-12-24-cast-while-resolving.md`. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-55 (Path of Ancestry), O-56 (named counters, "lose" keywords); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md`. For an engine slice: the checker fails Shattered Angel (`COMPILER-2026-12-24-8e6059a-review.md`). |
 | Compiler | PR 24 `8e6059a` (merge `ab7955b`), C9a (`COMPILER-2026-12-24-8e6059a-review.md`) | engine 0.3.58, DSL 0.41; relay `compiler-decks-8e6059a/`, `compiler-card-status-8e6059a/` | none; next compiler slice after two more engine slices |
 | Play | PR 18 `79f4944` (merge `d80aa72`), play 0.4.0, self-contained Windows zip (CI artifact `mtg-play-windows`), bug report, cards not working yet (`PLAY-2026-12-24-79f4944-review.md`); bot unchanged, **839/1000** | engine 0.3.52, decks `6932ea9` | none; findings F1–F6 of that review for the verify and re-pin slice |
 
 ## Next 3 slices <!-- budget 1900 -->
-Rule: START §10.8.
-1. **E10** (engine, Opus/Opus): 9 deck cards.
+Rule: START §10.8. Engine slices are built, reviewed and merged by Duet.
+1. **E10** (engine, Opus/Opus): 9 deck cards. Built, in review by Duet (PR 36, head `4f56a20`), not merged.
 2. **Ward** (engine, Opus/Opus): plan checked. +1 deck card.
 3. **Modes** (engine): plan checked, 4–6 cards.
 Then, checked: **{X}** (4–8), **convoke** (3–4), **Auras** (3–4), **play from exile** (3–4), **casting while resolving** (3–4).
