@@ -51,7 +51,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 Then the **small separate shapes** of the casting ruling. Not in the order: Banishing Slash, Underdark Rift, Mosswort Bridge. Coordinator's suggestion (**user has not approved**): add them to the left-over cards, step c.
 Play (O-28): re-pin to `engine-player-0.3.66/`, full finish line on fresh seeds, before the 275-card build.
 Play: trim routine next slice.
-R-12: tokens/slice vs E9a/E9b; drop the map if no help.
+R-12 closed (user, 12-24): map stays, no comparison.
 After that: `notes/milestone-3-plan.md` "Regrouped 2026-12-23".
 
 Reviewer IDs R-n; builders O-n in `HANDOFF.md`. Closed and older: archive.
