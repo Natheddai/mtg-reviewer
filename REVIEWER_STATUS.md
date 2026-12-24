@@ -29,7 +29,11 @@ User, 2026-12-23 22:06 UTC; replaces the fast run and wins over START (§7.7 cap
 - Order now: E10, C9a beside it; then ward, modes, {X}, convoke, Auras, play from exile.
 - At the end: finish check, then one Play slice re-pins and makes a Windows build for the user.
 
-## Heads and open rulings <!-- budget 2400 -->
+## Four targets <!-- budget 900 -->
+- **Four targets (user, 2026-12-24 06:30 UTC):** (1) E10 speed step done near 0.66 ms per action, then engine CI under 20 min with all 1,000 games. (2) One build and one review session per slice; cost lines give sessions, deck cards, mistakes found in review or after merge; trial of three slices from C9a, no other process change meanwhile. (3) A script plays each newly supported deck card and checks its text: build into the next compiler slice. (4) Small Play slice beside card work: packaged app played on real Windows as a `verify` skill; after E10 and C9a merge, an early self-contained build with the list of unsupported deck cards and a bug report saving seed and log.
+- New rulings: goal, how we know it's done, hard limits; Magic rules and shared engine/compiler points exact. Existing rulings stand until milestone 3 is done.
+
+## Heads and open rulings <!-- budget 1850 -->
 Last merges and every reviewer PR up to 64: archive. Standing process (branches, PRs, the review thread merges, one review per batch, no builds to the user's PC until asked, .NET 10): START §2–§3 and archive.
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
@@ -60,10 +64,10 @@ Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth kn
 - R-11 (parked): no upper limit on card-file numbers; reopen before any feature loads card files from outside the compiler (archive).
 Interpretations: engine `docs/cr/INTERPRETATIONS.md`. Tooling: `notes/reviewer-tooling.md`.
 
-## Coverage <!-- budget 700 -->
+## Coverage <!-- budget 350 -->
 Compiler `8e6059a`, engine pin 0.3.58: **Dain 66/79, Frodo 64/76, Slow Samurai 57/73, Vrondiss 53/77**. Corpus: all Commander-legal **4276/32502**, precon 154/652, own 218/280. Detail: archive.
 
-## Slice log <!-- budget 600 -->
+## Slice log <!-- budget 400 -->
 From 2026-12-23: one line per slice in `notes/slice-costs.md`. Before that:
 - C7 batch 7 (compiler PR 18): Sonnet/Sonnet; 1+1+0; 2 planning/status (ruling, report+HANDOFF) vs 2 code.
 - E6c (engine PR 28): Sonnet/Opus; 2+1+0; 4 planning/status vs 2 code. Usage %: user adds.
