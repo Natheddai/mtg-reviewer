@@ -45,9 +45,9 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 ## Next 3 slices <!-- budget 1900 -->
 Rule: START §10.8.
 1. **E10** (engine, Opus/Opus): 9 deck cards.
-2. **Ward** (engine, Opus/Opus): plan checked. +1 deck card. Open for the user: no payment asked if the spell is gone.
+2. **Ward** (engine, Opus/Opus): plan checked. +1 deck card.
 3. **Modes** (engine): plan checked, 4–6 cards.
-Then, checked: **{X}** (4–8), **convoke** (3–4), **Auras** (3–4), **play from exile** (3–4), **casting while resolving** (3–4). Open for the user: Green Sun's Twilight, two readings.
+Then, checked: **{X}** (4–8), **convoke** (3–4), **Auras** (3–4), **play from exile** (3–4), **casting while resolving** (3–4).
 Compiler and Play trim their routine with their next slice (user, 2026-12-23).
 R-12: tokens a slice, E9a/E9b against the next two; drop the map if no help.
 Readings the user agreed to on 2026-12-23: archive.
