@@ -1,11 +1,19 @@
 # Walkthrough: convoke, and mana that triggers when spent
 
-**Design only**, written with ruling `ENGINE-2026-12-24-convoke.md`; it stands in for the builder's walkthrough. Code read at engine `943064d` (0.3.58); no convoke code was tried. Checked and corrected 2026-12-24 by a second Opus session. Ward, modes and {X} will have changed some of this code: follow their shape, keep the rules here. Where the code contradicts this page, stop and say so.
+**Design only**, written with ruling `ENGINE-2026-12-24-convoke.md`; it stands in for the builder's walkthrough. Code read at engine `943064d` (0.3.58); no convoke code was tried. Checked and corrected 2026-12-24 by a second Opus session. Ward, modes and {X} have changed some of this code since: §0 says where; elsewhere follow their shape, keep the rules here. Where the code contradicts this page, stop and say so.
+
+## 0. What ward, modes and {X} left (0.3.62; added 2026-12-24 by the {X} reviewer, read in the code)
+- **Questions before the payment** all come from `ContinueCastChoices` (`EngineCastChoices.cs`): modes, way to pay, gift, X, then targets. X is `PendingCast.X`; `TotalCastCost` reads it by itself. `LockedCost` never has an {X} left in it (`CanPay` throws on one), so "what is left" of it doesn't either.
+- **The greatest X** (`CastXRequest`, `EngineXCosts.cs`) asks only `CastAffordable`, by doubling and halving. Once that counts creatures, X follows; it relies on "if X can be paid, every smaller X can too", which creatures keep. The offer prices the spell at X = 0.
+- **What was chosen** rides on `CastPayTail.Choices` and `CastTail.Choices`; the creatures get a field of their own on `CastPayTail`, as §4 says, since a copy must not take them along.
+- **A leave** while modes, gift, X or a mode's targets are asked goes through `RecheckChoicesAfterLeave`, which asks again and so counts the creatures afresh. `RecheckPaymentAfterLeave` covers only §1's steps 3 and 4 and still uses `AffordableWithSources` (§3).
+- **Ward built no check before the commit of a cast.** For payments on resolution, `RunResolutionPay` treats "can't pay any more after a leave" as declined. A cast still throws there: the check of §5's last row is yours.
+- **Restricted mana** (§6, first cause) now also makes the greatest X too high: see step 1 of the ruling.
 
 ## 1. Order of events
 | Step | What happens | CR |
 |---|---|---|
-| 1 | Modes, way to pay, X, targets: unchanged | 601.2b-c |
+| 1 | Modes, way to pay, gift, X, targets: unchanged | 601.2b-c |
 | 2 | The total is locked in | 601.2f |
 | 3 | **One question:** which mana sources, and which creatures | 601.2g, 702.51a |
 | 4 | How the rest is paid from the pool, as today, on **what is left** of the total | 601.2h |
@@ -55,7 +63,7 @@ The creatures ride on `CastPayTail` as a list of ids, like `DiscardIds`. `RunCas
 | The caster leaves | the cast is dropped |
 | After the last answer, while a sacrificed source waits for a 616.1 choice, someone leaves and takes a staged creature | today's code would throw at the payment. Check just before tapping: every creature is still there, untapped, yours, a creature, and of the colour it pays for, and the pool pays what is left. If not, the cast is reversed: nothing tapped, the card stays where it was, the mana made stays in the pool |
 
-The last row is a declared approximation: 734.1 would also let the player take back the mana abilities. Ward's walkthrough §5 found the same gap for payments on resolution; use its check if it built one.
+The last row is a declared approximation: 734.1 would also let the player take back the mana abilities. Ward's walkthrough §5 found the same gap for payments on resolution; what it built is in §0.
 
 ## 6. Tags on mana made while paying (step 1 of the ruling)
 - `CommitSources` adds mana with `ManaAddedEvent` and no pile, in two places: the plain path and `RunStagedSourcesTail`. Both must pass `PileFor(…)`, as the ordinary activation does. `StagedSourcesTail.Adds` has to carry it.

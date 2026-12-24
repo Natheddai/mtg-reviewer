@@ -11,6 +11,12 @@ Tests, random games, process and report: `notes/engine-slice-checklist.md`. Only
 - **If room, in this order:** row 5, row 8, row 7, row 6. Start one only if it can be finished. **Row 6 drops out first,** then 7, 8, 5: row 6 needs the most that nothing else here uses (X counters as a cost, mana for abilities of Dragons), row 8 the least (row 4's look, ward's payment).
 - What is left becomes its own short slice from this same ruling and walkthrough; no new plan.
 
+**State 2026-12-24: rows 1-4 are merged (engine 0.3.62, D96; `ENGINE-2026-12-24-3952d10-review.md`). Rows 5, 8, 7 and 6 (Klauth, Depala, Kentaro, Crucible of the Spirit Dragon) are not built; the Builder project decides when they come.** What that slice finds:
+- The amount `x`, `ChooseXRequest`, X on spells, abilities and copies are there. `ChooseXRequest` is answered only for a cast or an activation (`SubmitX`): row 8 adds the payment as something resolves.
+- `addMana` doesn't take the amount `x` yet (refused by name). Row 6 needs it, row 5 the total power, both the mix of colours.
+- Reveal and choose takes one card for each filter; `all` (row 8) isn't built.
+- `SpellTotal` still knows only `free`: row 7 builds the base cost of the chosen way.
+
 ## Cards
 | # | Card (deck) | Passes today | To build | CR |
 |---|---|---|---|---|
