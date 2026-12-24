@@ -19,12 +19,12 @@ Week lines:
 - to 2026-12-19: 16 builder PRs merged (engine 8, compiler 4, Play 4); usage not reported yet; milestone 3: about 18 slices left (12–24).
 - to 2026-12-16: 31 builder PRs merged (engine 12, compiler 9, Play 10); credit all gone in under three days (about $22 per slice); Dain 16→32, Frodo 14→32, Samurai 15→25, Vrondiss 17→26.
 
-## Until milestone 3 is done or January 3 <!-- budget 1900 -->
+## Until milestone 3 is done or January 3 <!-- budget 1750 -->
 User, 2026-12-23 22:06 UTC; replaces the fast run and wins over START (§7.7 cap, §7.8 paused).
 - **Sessions:** cap 300k for every thread, a ceiling, not a target. One build session per slice, two at most, never one per card; it ends when the slice is pushed. One session per ruling, one per walkthrough review, a fresh thread per review. Big steps, quiet tests, no CI polling. Resume open slices unasked after a 5-hour limit.
 - **Walkthrough** only for casting, replacement, layers, copy, pause/resume or a new decision type.
 - **Slices:** about 10 deck cards per engine slice, by area; next ruling ready before the PR opens; pairs only in separate areas. One compiler slice and re-pin per two engine slices. No long-tail, cleanup or process slices unless something is broken.
-- 21 deck cards are in no plan: list, blockers and groups in `ENGINE-2026-12-24-cast-while-resolving.md`. Last: Barbarian Class, Summon: Yojimbo, Crown of Gondor, The Eternal Wanderer, The Wandering Emperor, Lorehold Archivist, Leonardo.
+- The 21 deck cards once in no plan (blockers: `ENGINE-2026-12-24-cast-while-resolving.md`), the "last" ones too: order in "Next 3 slices".
 - **Tests:** builders run what they changed; CI runs all. Engine CI: random games in four jobs, PlayerSurfaceTests in its own, each test in exactly one job; pull requests and `main` only. Compiler and Play: same triggers with their next slice.
 - **Merge:** approval and a green pull_request run at the head; a red `main` is fixed first. One review at a time does the last step; one cost line per slice, with sessions.
 - Duet's order: "Next 3 slices" (user, 12-24). Duet never waits for a plan.
@@ -43,17 +43,20 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 | Compiler | PR 26 `72270b2` (merge `8834aa6`), C11 (`COMPILER-2026-12-24-72270b2-review.md`) | engine 0.3.65, DSL 0.43; relay `compiler-decks-72270b2/` (needs engine 0.3.65+), `compiler-card-status-72270b2/` | `COMPILER-2026-12-24-c12-v044.md` (pin 0.3.67, 5 deck cards, memory limit trial) |
 | Play | PR 20 `261292d` (merge `dc7f4d7`), play 0.5.0, the early Windows build (`PLAY-2026-12-24-261292d-review.md`); bot-v1 1.3.0, **no win rate yet** (finish line stopped by O-28) | engine 0.3.60, decks `7a002ab` | none. Re-pin and finish line now; then `PLAY-2026-12-24-test-build.md` |
 
-## Next 3 slices <!-- budget 1900 -->
-**Duet's engine order (user, 12-24).** Next (Opus/Opus), plans in `ENGINE-2026-12-24-left-over-cards.md`:
-1. **Left-over cards 3** (3 deck lines): first two wrong labels (Path of Ancestry, Hedge-Mage); Depala, Konda's Banner, Banner of Kinship; Mystic Forge only if there is room.
-2. **Token copies** (3; Helm of the Host, Cadric): `ENGINE-2026-12-24-token-copies.md`.
-3. **Small separate shapes** of the casting ruling, with Mystic Forge if left; slice 1's reviewer writes the ruling.
-Unordered (suggested, **user has not approved**): Banishing Slash, Underdark Rift, Mosswort Bridge.
+## Next 3 slices <!-- budget 2050 -->
+**Duet's engine order (user, 12-24 23:07 UTC),** Opus/Opus; (deck lines); reasons: `notes/engine-order.md`:
+1. **Left-over cards 3** (3): two labels, Depala, both Banners; Mystic Forge if room. `ENGINE-2026-12-24-left-over-cards.md`.
+2. **Token copies** (3): Helm, Cadric. `ENGINE-2026-12-24-token-copies.md`.
+3. **Small separate shapes** (7; Mystic Forge if left): slice 1's reviewer writes the ruling, may split it.
+4. **Planeswalkers, the rule** (0). `ENGINE-2026-12-24-planeswalkers.md`.
+5. **Wandering Emperor, Eternal Wanderer, Banishing Slash** (3), same ruling.
+6. Barbarian Class, Underdark Rift, Summon: Yojimbo (3).
+7. Crown of Gondor, Leonardo (2).
+8. Mosswort Bridge, Lorehold Archivist (2).
+Limits (user): one engine slice at a time; no supported card lost; no slowdown; none started that the remaining credit can't finish (lately $28-35 each).
+In no slice, **not approved**: Strionic Resonator, Wyll's Reversal, Chaos Dragon, two banding lands.
 Play now (O-28): re-pin to 0.3.67, finish line; trim routine.
 Written ahead: compiler `COMPILER-2026-12-24-c13-leftover-and-token-copies.md` (after C12, left-over 2 and 3); Play test build (after C12 and Play now, not C13).
-**Duet, before soft release:** card texts of Buried Ruin, Argentum Armor, Duergar Hedge-Mage: now step 0 of slice 1.
-R-12 closed (user, 12-24).
-Then `notes/milestone-3-plan.md` "Regrouped".
 
 Reviewer IDs R-n; builders O-n in `HANDOFF.md`. Closed and older: archive.
 - R-5: engine checks compiler verdicts: (a) done; (b) four decks done, rest at milestone 5.
