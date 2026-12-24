@@ -40,10 +40,10 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 ## Next 3 slices <!-- budget 1900 -->
 Rule: START §10.8.
-1. **E10** (engine, Opus/Opus): start now. Speed, 9 deck cards.
-2. **C9a** (compiler, Sonnet/Sonnet): 13 deck cards, wrong-card fixes, text check.
+1. **E10** (engine, Opus/Opus): start now. 9 deck cards.
+2. **C9a** (compiler, Sonnet/Sonnet): 13 deck cards, wrong-card fixes.
 3. **Ward** (engine, Opus/Opus), after E10: plan checked. +1 deck card. Open for the user: no payment asked if the spell is gone.
-After ward: **modes** (plan checked, 4–6 deck cards), then **{X}** (plan checked, 4–8; finishes Klauth's Will). Open for the user: two Green Sun's Twilight readings.
+Then **modes** (plan checked, 4–6 cards), then **{X}** (checked, 4–8 cards). Open for the user: Green Sun's Twilight, two readings.
 Compiler and Play trim their routine with their next slice (user, 2026-12-23).
 R-12: compare tokens a slice, E9a/E9b against the next two; drop the map if it does not help.
 Readings the user agreed to on 2026-12-23: archive.
