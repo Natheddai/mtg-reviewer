@@ -155,3 +155,6 @@ None. Milestone 2's last slice is merged (PR 15). Work stops for the user: the u
   - Review starts when the PR opens; merge needs approval and green CI on the head. **One review at a time does the last step** (merge, review file, relay, this file, next ruling): fetch, rebase, `state_budget.py`. Findings that don't block go into the next ruling.
   - Each merged slice: one line in `notes/slice-costs.md`, in the review's commit.
   - At the end, tell the user: slices merged, deck lines before (46/50/37/48) and after, what is unfinished.
+
+## Moved 2026-12-24 (from "Next 3 slices")
+User agreed: "first equip each turn" counts earlier equips; Kíli with Bifur draws one; Sword of Hours compares one roll with all damage; Puzzlebox adds up its dice.
