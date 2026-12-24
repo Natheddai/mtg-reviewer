@@ -83,7 +83,7 @@ From the compiler's deck report at `8e6059a` (C9a merged): 62 unfinished cards, 
 | Wyll's Reversal (V) | new targets for a spell **or ability**; copying either; the die table itself exists |
 | Mountain Stronghold (D), Cathedral of Serra (D) | "bands with other legendary creatures" (702.22): attack in bands, and who divides damage. Two cards, one large combat change |
 | Crown of Gondor (S) | the monarch (726; probed); a cheaper equip for the monarch. The bonus passes |
-| Barbarian Class (V) | Class levels (717; subtype refused, probed); "roll one more and ignore the lowest" |
+| Barbarian Class (V) | Class levels (717; subtype refused, probed); "roll one more and ignore the lowest"; a required test with Vexing Puzzlebox: an ignored die gives no counters and triggers nothing (706.6; ruling 2022-06-10) |
 | Summon: Yojimbo (S) | Sagas (715; subtype refused, probed), here on a creature; an attack tax that lasts until your next turn |
 | The Wandering Emperor (S), The Eternal Wanderer (S) | planeswalkers (type refused, probed): loyalty, being attacked and damaged |
 | Leonardo, Sewer Samurai (S) | sneak (702.190), finality counters (122.1h), casting from the graveyard by a static |

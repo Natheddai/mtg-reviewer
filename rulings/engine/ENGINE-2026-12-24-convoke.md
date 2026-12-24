@@ -4,12 +4,12 @@ Date: 2026-12-24 · **Builder model: Opus. Reviewer model: Opus** (casting, paus
 Advances: ROADMAP milestone 3 (part of R-7; engine O-55). Base read and probed: engine `943064d`, 0.3.58, DSL v0.41 (29 trial cards through `check-card`; short casts played by both sessions, see step 1). **Starts when E10, ward, modes and {X} are on `main`** (see Order).
 Tests, random games, process and report: `notes/engine-slice-checklist.md`. Only what is special to this slice is below.
 
-**In plain terms:** the engine learns to let you tap creatures to help pay for a spell. It also fixes three mistakes in paying with special mana that are in your decks today, unless E10 has already done so. What could go wrong: a creature that pays twice, or more creatures tapped than the spell costs.
+**In plain terms:** the engine learns to let you tap creatures to help pay for a spell. It also fixes two mistakes in paying with special mana that are in your decks today (E10 fixed a third). What could go wrong: a creature that pays twice, or more creatures tapped than the spell costs.
 
 **Size: one builder session.** Only **two** deck cards have convoke, both in Slow Samurai. Path of Ancestry is added because its missing part sits in the same payment step. A fourth is there if there is room. For later: 104 legal cards have convoke, and it is the only thing missing on 33 of them (compiler count, 2026-12-19).
 
 ## Step 1: three mistakes in today's payment, before any card
-All were played on `943064d`, with made-up cards of the same shape. All sit in code convoke must build on (`EngineManaPayment.cs`, `EngineAffordable.cs`). **The E10 builder knows of them and may have fixed some:** check first; for one that is fixed, keep only the test with the real card.
+All were played on `943064d`, with made-up cards of the same shape. All sit in code convoke must build on (`EngineManaPayment.cs`, `EngineAffordable.cs`). **After E10 (0.3.59) the first two are still there. The third is fixed** (`Plus` keeps the tagged mana, `Test_E10_PilesPayBesideLands`), so for it add only the test with the real card.
 
 | Card today | What happens | Right |
 |---|---|---|
@@ -17,7 +17,12 @@ All were played on `943064d`, with made-up cards of the same shape. All sit in c
 | Carnelian Orb of Dragonkind (Vrondiss): a Dragon is cast and the Orb is tapped **while paying** | the Dragon has no haste. Tapped beforehand, it does | haste both ways (106.6) |
 | Carnelian Orb again: its {R} is **already in the pool**, only Plains are untapped, a {2}{R} Dragon is cast (found by the second reader) | The offer says affordable and suggests two Plains; that suggested answer is refused, and so is every other. With enough red lands it works only by paying as if the Orb's mana weren't there | the suggestion works, and the Dragon has haste (601.2g, 106.6) |
 
-Causes: `SourcesRequest` and `CheckSourcesAnswer` leave out all restricted mana, while `CastAffordable` counts what this spell may use; `CommitSources` adds a source's mana without its tag; `Plus` builds a new pool without the tagged mana of the old one, so `CheckSourcesAnswer` and `Projected` lose it as soon as one source is chosen. The third also touches abilities and payments on resolution, which share that check, and E10's mana that stays until end of turn if that is kept as a pile: test one of each. Fixing the first alone runs into the third. Haven of the Spirit Dragon makes restricted mana too, so it should have the first problem; not played. **Make each a test with the real card.**
+Causes: `SourcesRequest` and `CheckSourcesAnswer` leave out all restricted mana, while `CastAffordable` counts what this spell may use; `CommitSources` adds a source's mana without its tag; `Plus` builds a new pool without the tagged mana of the old one, so `CheckSourcesAnswer` and `Projected` lost it as soon as one source was chosen (fixed in E10). The third also touches abilities and payments on resolution, which share that check, and E10's mana that stays until end of turn if that is kept as a pile: test one of each. Fixing the first alone runs into the third. Haven of the Spirit Dragon makes restricted mana too, so it should have the first problem; not played. **Make each a test with the real card.**
+
+**Carried from the E10 review** (`ENGINE-2026-12-24-4f56a20-review.md`), small, in the same step. Tests to paste: `notes/e10-review-probes.cs.txt`; the first two fail today.
+- **A mana ability that sacrifices its source and rolls a die, used while paying,** gives its mana and never rolls. `CommitSources` calls `RollWithMana` only when the source stays; the sacrifice path (`StagedSourcesTail`) has no roll. It must roll once the mana is added (605.3b).
+- **"Whenever one or more creatures you control deal combat damage to a player"** must trigger once for each player hit, each trigger with that player's damage only (603.2c; rulings 2019-10-04 Keeper of Fables, 2023-09-01 Alela, Cunning Conqueror). `QueueWatcher` keeps the first hit and adds all amounts. Without a recipient it stays one trigger.
+- **`check-card` wrongly fails Shattered Angel:** `DriveEntries` puts its blank land in under player 0 only. Put it under player 1 when the source says `opponent` (`COMPILER-2026-12-24-8e6059a-review.md`).
 
 ## Step 2: cards
 | # | Card (deck) | Passes today | To build | CR |
