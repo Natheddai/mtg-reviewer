@@ -26,7 +26,7 @@ User, 2026-12-23 22:06 UTC; replaces the fast run and wins over START (§7.7 cap
 - **Tests:** builders run what they changed; CI runs all. Engine CI: random games in four jobs, PlayerSurfaceTests in its own, each test in exactly one job; pull requests and `main` only. Compiler and Play: same triggers with their next slice.
 - **Merge:** approval and a green pull_request run at the head; a red `main` is fixed first. One review at a time does the last step; one cost line per slice, with sessions.
 - Opus slices run in Builder; past 85% weekly usage, tell the user before another engine slice (Duet is the backup).
-- Order now: E10, C9a beside it; then ward; then modes; then {X}; then convoke; then Auras; then play from exile.
+- Order now: E10, C9a beside it; then ward, modes, {X}, convoke, Auras, play from exile.
 - At the end: finish check, then one Play slice re-pins and makes a Windows build for the user.
 
 ## Heads and open rulings <!-- budget 2400 -->
@@ -34,7 +34,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 35 `cbe54f5` (merge `943064d`), code map and shorter routine (`ENGINE-2026-12-24-cbe54f5-review.md`); before it PR 34 E9b (`9ddf0c8`), 0.3.58, DSL v0.41 (frozen), PlayerApi 1.14.0 | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`; `engine-player-0.3.52/` | `ENGINE-2026-12-23-e10-mana-dice-counts.md`, ready to build; holds the open findings of the E7a to E9b reviews. Then `ENGINE-2026-12-24-ward-trigger.md`, `ENGINE-2026-12-24-modes-cast-choices.md`, `ENGINE-2026-12-24-x-costs.md`, `ENGINE-2026-12-24-auras.md`, `ENGINE-2026-12-24-play-from-exile.md`. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-55 (Path of Ancestry), O-56 (named counters, "lose" keywords); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md`. |
+| Engine | PR 35 `cbe54f5` (merge `943064d`), code map and shorter routine (`ENGINE-2026-12-24-cbe54f5-review.md`); before it PR 34 E9b (`9ddf0c8`), 0.3.58, DSL v0.41 (frozen), PlayerApi 1.14.0 | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`; `engine-player-0.3.52/` | `ENGINE-2026-12-23-e10-mana-dice-counts.md`, ready to build; holds the open findings of the E7a to E9b reviews. Then `ENGINE-2026-12-24-ward-trigger.md`, `ENGINE-2026-12-24-modes-cast-choices.md`, `ENGINE-2026-12-24-x-costs.md`, `ENGINE-2026-12-24-convoke.md`, `ENGINE-2026-12-24-auras.md`, `ENGINE-2026-12-24-play-from-exile.md`. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-55 (Path of Ancestry), O-56 (named counters, "lose" keywords); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md`. |
 | Compiler | PR 23 `d1d23a8` (merge `3d85202`), C8e (`COMPILER-2026-12-23-d1d23a8-review.md`) | engine 0.3.56, DSL 0.39; relay `compiler-decks-d1d23a8/`, `compiler-card-status-d1d23a8/` | `COMPILER-2026-12-23-c9a-repin-0.3.58.md`, ready to build |
 | Play | PR 17 `314437b` (merge `26de69d`), P6, play 0.3.0 (`PLAY-2026-12-23-314437b-review.md`: **839/1000**, seeds 6000–6999), bot-v1 1.2.0 | engine 0.3.52, decks `6932ea9` | none; carried F1–F3 of that review |
 
@@ -43,18 +43,18 @@ Rule: START §10.8.
 1. **E10** (engine, Opus/Opus): 9 deck cards.
 2. **C9a** (compiler, Sonnet/Sonnet): 13 deck cards, wrong-card fixes.
 3. **Ward** (engine, Opus/Opus): plan checked. +1 deck card. Open for the user: no payment asked if the spell is gone.
-Then, checked: **modes** (4–6 cards), **{X}** (4–8), **Auras** (3–4), **play from exile** (3–4). Open for the user: Green Sun's Twilight, two readings.
+Then, checked: **modes** (4–6 cards), **{X}** (4–8), **convoke** (3–4), **Auras** (3–4), **play from exile** (3–4). Open for the user: Green Sun's Twilight, two readings.
 Compiler and Play trim their routine with their next slice (user, 2026-12-23).
-R-12: compare tokens a slice, E9a/E9b against the next two; drop the map if it does not help.
+R-12: tokens a slice, E9a/E9b against the next two; drop the map if no help.
 Readings the user agreed to on 2026-12-23: archive.
 After that: `notes/milestone-3-plan.md` "Regrouped 2026-12-23".
 
 Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
-- R-3: Auras: plan checked 2026-12-24, builds after {X} (engine O-10, O-1).
+- R-3: Auras: plan checked, after convoke (engine O-10, O-1).
 - R-4: closed 2026-12-12 (D71, engine 0.3.38).
 - R-5: compiler verdicts checked against the engine: (a) done in compiler CI; (b) first piece done (engine CI checks the four decks); the rest waits for milestone 5.
 - R-6 and other doc fixes, parked: folded into whichever batch next edits each file (`notes/parked-r6-r7-r8.md`).
-- R-7: mana abilities during casting: {T}-only (0.3.34), untargeted (0.3.36), sacrifice-self (0.3.40) done; still open: other costs mid-payment, convoke/improvise/delve, "spend as though" (`notes/parked-r6-r7-r8.md`).
+- R-7: mana abilities during casting: {T}-only (0.3.34), untargeted (0.3.36), sacrifice-self (0.3.40) done; still open: other costs mid-payment, convoke/improvise (planned), delve, "spend as though" (`notes/parked-r6-r7-r8.md`).
 - R-8 (parked): scenario files in card names (`notes/parked-r6-r7-r8.md`).
 - R-9 (parked): prompts say what the choice does in plain words; rule after the card-text base (archive).
 - R-11 (parked): no upper limit on card-file numbers; reopen before any feature loads card files from outside the compiler (archive).
