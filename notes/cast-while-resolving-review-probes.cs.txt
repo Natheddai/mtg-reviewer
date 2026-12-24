@@ -1,0 +1,159 @@
+// Probes from the casting-while-resolving review (engine PR 43, head a3be3f9), run on 0.3.66.
+// Part 1: a test that FAILS on 0.3.66 (old, since 0.3.42): the suggested payment takes more life than it has to, down to 0 (step 0 of
+// ENGINE-2026-12-24-left-over-cards). To use: paste as a file of the test project (CastFreeTests is `partial`).
+using System; using System.Collections.Generic; using System.Collections.Immutable; using System.Linq; using MtgEngine; using static MtgEngine.Tests.AuraTests;
+namespace MtgEngine.Tests;
+public static partial class CastFreeTests
+{
+    /// <summary>508.1h, 107.4f, 119.4: with mana for only some of the {W/P} symbols, the suggestion uses all of it and takes the least life.</summary>
+    [MtgTest] public static void Test_AttackCost_SuggestionTakesTheLeastLife()
+    {
+        foreach (var (attackers, elves, life, after) in new[] { (3, 2, 20, 18), (3, 2, 6, 4), (4, 2, 6, 2), (5, 3, 8, 4), (3, 3, 6, 6), (3, 0, 6, 0) })
+        {
+            var eng = Game(string.Concat(Enumerable.Repeat("b4_atkbear ", attackers).Concat(Enumerable.Repeat("b4_vigelf ", elves))), "", "b4_annex", db: Batch4AttackCostTests.Db());
+            eng.TestFact(new LifeChangedEvent(0, 0, life)); var dar = TestHelpers.PassToDeclare(eng, 0);
+            Ok(eng.SubmitDecision(new DeclareAttackersResponse(dar.RequestId, 0, eng.State.Battlefield.Where(x => O(eng, x).DefinitionId == "b4_atkbear" && O(eng, x).OwnerIndex == 0).Select(x => new AttackAssignment(x, 1)).ToImmutableArray())));
+            var q = (AttackCostRequest)eng.Pending!; Assert.Equal(elves, q.Suggested.Length, $"{attackers} attackers, {elves} sources, {life} life: every source suggested");
+            Ok(eng.SubmitDecision(new AttackCostResponse(q.RequestId, 0, q.Suggested))); Assert.Equal(after, eng.State.Players[0].Life, "the least life"); if (after > 0) Done(eng);
+        }
+    }
+}
+
+// Part 2: measuring tools, not tests; all clean on 0.3.66. Two files: put the usings of part 1 (and System.Diagnostics, System.IO) above each.
+//  - Test_ZProbe_AnnexTimes: the time to ask and pay an attack cost: 40 attackers 57 ms and 11 ms, 100 attackers 204 ms and 17 ms.
+//  - Test_ZProbe_SmallBoardsEveryAnswer: every choice of sources and halves on boards of 1 to 4 attackers, against the old listing: 136 answers, the same.
+//  - Test_ZSweep_FreeEqualsPaid: every supported card cast free during a resolution, against the same card cast with mana: 4,288 cards, the same events.
+//    CORPUS is the folder with the compiler's supported cards as DSL files c0.json to c7.json; SH = 0 to 3 of OF = 4 picks a quarter (about a minute each).
+namespace MtgEngine.Tests;
+public static partial class CastFreeTests
+{
+    static string Rp(string s, int n) => string.Concat(Enumerable.Repeat(s, n));
+    static (AttackCostRequest? q, string? why, double ms) Try(GameEngine eng, int n)
+    {
+        var dar = TestHelpers.PassToDeclare(eng, 0);
+        var bears = eng.State.Battlefield.Where(x => O(eng, x).DefinitionId == "b4_atkbear" && O(eng, x).OwnerIndex == 0).Take(n);
+        var c = Stopwatch.StartNew();
+        var r = eng.SubmitDecision(new DeclareAttackersResponse(dar.RequestId, 0, bears.Select(i => new AttackAssignment(i, 1)).ToImmutableArray()));
+        return (eng.Pending as AttackCostRequest, r.Ok ? null : r.Rejection!.Reason, c.Elapsed.TotalMilliseconds);
+    }
+    [MtgTest] public static void Test_ZProbe_AnnexTimes()
+    {
+        foreach (var (n, elves, lands, theirs) in new[] { (1, 1, 0, "b4_annex"), (10, 0, 0, "b4_annex"), (20, 20, 0, "b4_annex"), (40, 32, 0, "b4_annex"), (40, 32, 0, "b4_annex b4_annex"), (40, 40, 40, "b4_annex b4_annex"), (40, 25, 0, "b4_annex"), (100, 90, 0, "b4_annex") })
+        {
+            var eng = Game(Rp("b4_atkbear ", n) + Rp("b4_vigelf ", elves) + Rp("plains ", Math.Min(lands, 20)), "", theirs, db: Batch4AttackCostTests.Db());
+            var (q, why, ms) = Try(eng, n); double pay = 0; string end = "";
+            if (q != null)
+            {
+                var c = Stopwatch.StartNew(); int life = Life(eng);
+                var r = eng.SubmitDecision(new AttackCostResponse(q.RequestId, 0, q.Suggested)); pay = c.Elapsed.TotalMilliseconds; end = $"suggested {q.Suggested.Length} of {q.Options.Length}: ok={r.Ok} life {life}->{Life(eng)}";
+            }
+            Console.WriteLine($"PROBE annex n={n} elves={elves} lands={lands} [{theirs}] ask {ms:0} ms pay {pay:0} ms {end} {why?.Substring(0, Math.Min(90, why.Length))}");
+        }
+    }
+    /// every answer (sources subset x halves) on boards of 1..5 attackers: accepted now iff accepted with the old listing
+    [MtgTest] public static void Test_ZProbe_SmallBoardsEveryAnswer()
+    {
+        int n = 0, ok = 0;
+        foreach (var (k, elves, theirs) in new[] { (1, 1, "b4_annex"), (2, 1, "b4_annex"), (3, 2, "b4_annex"), (4, 3, "b4_annex"), (2, 2, "b4_annex b4_annex") })
+        {
+            GameEngine Mk() => Game(Rp("b4_atkbear ", k) + Rp("b4_vigelf ", elves), "", theirs, db: Batch4AttackCostTests.Db());
+            var probe = Try(Mk(), k).q!; int sym = probe.Cost.HybridSymbols.Count, opts = probe.Options.Length;
+            for (int s = 0; s < 1 << opts; s++) for (int h = -1; h < 1 << sym; h++)
+            {
+                var src = Enumerable.Range(0, opts).Where(i => (s >> i & 1) != 0).ToImmutableArray();
+                string Go(bool old)
+                {
+                    ManaCost.TestEveryResolution = old;
+                    try
+                    {
+                        var eng = Mk(); var q = Try(eng, k).q!; if (!q.Suggested.SequenceEqual(probe.Suggested)) return "suggestion differs";
+                        var a = new AttackCostResponse(q.RequestId, 0, src); if (h >= 0) a = a with { HybridAs = Enumerable.Range(0, sym).Select(i => (h >> i & 1) != 0 ? "P" : "W").ToImmutableArray() };
+                        var r = eng.SubmitDecision(a); return r.Ok + "/" + Life(eng) + "/" + eng.State.Players[0].Mana + "/" + (eng.State.Combat?.Attackers.Length ?? 0);
+                    }
+                    finally { ManaCost.TestEveryResolution = false; }
+                }
+                if (sym > 3 && h % 3 != 0 && h != -1) continue;
+                string now = Go(false), was = Go(true); n++; if (now.StartsWith("True")) ok++; Assert.Equal(was, now, $"k={k} src={string.Join(",", src)} h={h}");
+            }
+        }
+        Console.WriteLine($"PROBE small boards: {n} answers, {ok} accepted, all as before");
+    }
+}
+
+// ---- second file
+namespace MtgEngine.Tests;
+public static partial class CastFreeTests
+{
+    static CardDatabase? _corp;
+    static CardDatabase Corp()
+    {
+        if (_corp != null) return _corp;
+        var all = Db().All.ToDictionary(d => d.Id, StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i < 8; i++) foreach (var d in DslLoader.LoadFromJson(File.ReadAllText($"{Environment.GetEnvironmentVariable("CORPUS")}/c{i}.json")).All) if (d.Supported) all.TryAdd(d.Id, d);
+        return _corp = new CardDatabase(all.Values);
+    }
+    static bool AnyStep(GameEngine eng)
+    {
+        DecisionResponse? r = eng.Pending switch
+        {
+            TargetSelectionRequest t => new TargetSelectionResponse(t.RequestId, t.PlayerIndex, t.Options.Take(Math.Max(1, t.Min ?? 1)).Select(o => new Target(o.Type, o.Id)).ToImmutableArray()),
+            ChooseModesRequest m => new ChooseModesResponse(m.RequestId, m.PlayerIndex, m.Options.Where(o => o.Legal).Take(m.Least).Select(o => o.Index).ToImmutableArray()),
+            GiftRequest g => new GiftResponse(g.RequestId, g.PlayerIndex, null),
+            ChooseXRequest x => new ChooseXResponse(x.RequestId, x.PlayerIndex, 0),
+            AlternativeCostRequest q => new AlternativeCostResponse(q.RequestId, q.PlayerIndex, 0),
+            AbilityCostChoiceRequest a => new AbilityCostChoiceResponse(a.RequestId, a.PlayerIndex, 0),
+            ManaSourcesRequest s => ManaSourcesBot.Respond(s, null),
+            ManaPaymentRequest p => new ManaPaymentResponse(p.RequestId, p.PlayerIndex, null),
+            _ => null
+        };
+        if (r == null) return false;
+        var res = eng.SubmitDecision(r); if (!res.Ok) throw new Exception(eng.Pending!.GetType().Name + ": " + res.Rejection!.Reason);
+        return true;
+    }
+    static void Quiet(GameEngine eng)
+    {
+        for (int i = 0; i < 300 && !eng.State.IsGameOver && !(eng.Pending is PriorityActionRequest && eng.State.Stack.IsEmpty && eng.State.QueuedTriggers.IsEmpty); i++)
+        {
+            var was = eng.Pending;
+            if (eng.Pending is EntryChoiceRequest q) LeaveForced.Ok(eng.SubmitDecision(new EntryChoiceResponse(q.RequestId, q.PlayerIndex, q.Options.Length > 0 ? q.Options[0] : "none")));
+            else if (eng.Pending is ReplacementOrderRequest ro) LeaveForced.Ok(eng.SubmitDecision(new ReplacementOrderResponse(ro.RequestId, ro.PlayerIndex, ro.CandidateReplacementIds)));
+            else if (eng.Pending is PriorityActionRequest p) LeaveForced.Ok(eng.SubmitDecision(new PriorityActionResponse(p.RequestId, p.PlayerIndex, PriorityActionType.Pass)));
+            else { bool w = TestHelpers.AutoAnswerTriggerTargets; TestHelpers.AutoAnswerTriggerTargets = true; try { TestHelpers.AutoHandleNonPriority(eng); TestHelpers.AutoHandleCombat(eng); } finally { TestHelpers.AutoAnswerTriggerTargets = w; } }
+            if (ReferenceEquals(was, eng.Pending)) throw new Exception("stuck on " + was?.GetType().Name);
+        }
+    }
+    static readonly ManaColor[] Six = { ManaColor.White, ManaColor.Blue, ManaColor.Black, ManaColor.Red, ManaColor.Green, ManaColor.Colorless };
+    [MtgTest] public static void Test_ZSweep_FreeEqualsPaid()
+    {
+        int sh = int.Parse(Environment.GetEnvironmentVariable("SH") ?? "0"), of = int.Parse(Environment.GetEnvironmentVariable("OF") ?? "4"), n = 0, same = 0, none = 0; var bad = new List<string>(); var clock = System.Diagnostics.Stopwatch.StartNew();
+        var backs = Corp().All.Where(d => d.AdventureId != null).Select(d => d.AdventureId).ToHashSet();
+        foreach (var d in Corp().All.Where(d => d.Supported && !d.IsLand && d.FrontFaceOf == null && !backs.Contains(d.Id) && !d.Id.StartsWith("c_") && !d.Id.StartsWith("p_") && !d.Id.StartsWith("a_")).OrderBy(d => d.Id, StringComparer.Ordinal).Where((_, i) => i % of == sh))
+        {
+            string[] r = new[] { false, true }.Select(free =>
+            {
+                try
+                {
+                    // a creature each, something to reanimate, an artifact (c_any) and an enchantment in play
+                    var eng = Game("c_any c_bear", $"{d.Id} c_one plains plains", "c_ogre", players: 2, db: Corp());
+                    foreach (var c in Six) eng.TestFact(new ManaAddedEvent(0, 0, c, 8));
+                    int card = eng.State.Players[0].Hand.First(x => O(eng, x).DefinitionId == d.Id);
+                    bool offered = ((PriorityActionRequest)eng.Pending!).Available.Any(a => a.CardObjectId == card && a.Type == PriorityActionType.CastSpell);
+                    // both games use the ability; only one casts by it
+                    Ok(ActivatedAbilityTests.Act(eng, 0, On(eng, "c_any"), 0)); var f = Ask(eng); int at = f.Options.ToList().FindIndex(o => o.DefinitionId == d.Id); string mv = at < 0 ? "-" : f.Options[at].ManaValue.ToString();
+                    int from;
+                    if (free) { if (at < 0) return "not offered"; from = eng.Log.Count; Ok(eng.SubmitDecision(new FreeCastResponse(f.RequestId, 0, at))); }
+                    else { None(eng); if (!offered) return "not offered"; from = eng.Log.Count; var p = (PriorityActionRequest)eng.Pending!; Ok(eng.SubmitDecision(new PriorityActionResponse(p.RequestId, 0, PriorityActionType.CastSpell, card))); }
+                    while (AnyStep(eng) && !eng.Log.Skip(from).Any(e => e is SpellCastEvent)) { }
+                    Quiet(eng);
+                    var ev = eng.Log.Skip(from).Where(e => e is not (DecisionLoggedEvent or ManaPoolSetEvent or ManaAddedEvent or PriorityResetEvent)).Select(e => e.GetType().Name.Replace("Event", "") + (e is DamageDealtEvent dd ? dd.Amount.ToString() : e is LifeChangedEvent l ? "=" + l.ToString().GetHashCode(StringComparison.Ordinal).ToString("x").Substring(0, 0) : "")).ToList();
+                    int k = ev.IndexOf("SpellCast"); if (free && k >= 0 && ev.IndexOf("SpellResolved", k) is >= 0 and var sr) ev.RemoveAt(sr); string s = string.Join(" ", ev.Where(x => !x.StartsWith("Stack")).ToArray());
+                    FuzzTests.ValidateState(eng);
+                    return mv == "-" ? s : s;
+                }
+                catch (Exception e) { return "EXC " + e.Message.Split('\n')[0]; }
+            }).ToArray();
+            n++; if (r[0] == r[1]) { same++; if (r[0].StartsWith("EXC") || r[0] == "not offered") { none++; Console.WriteLine($"BOTH {d.Id}: {r[0]}"); } } else bad.Add($"{d.Id} {d.Cost}\n   PAID {r[0]}\n   FREE {r[1]}");
+        }
+        Console.WriteLine($"PROBE sweep n={n} same={same} neither={none} bad={bad.Count} {clock.Elapsed.TotalSeconds:0} s"); foreach (var b in bad) Console.WriteLine("DIFF " + b);
+    }
+}

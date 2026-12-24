@@ -2,6 +2,7 @@
 
 Date: 2026-12-24 · **Builder model: Opus. Reviewer model: Opus** (casting, pause and resume, a new decision type, new DSL shapes). **Walkthrough: written, `notes/cast-while-resolving-walkthrough.md`.** The builder writes no other; where the code contradicts it, stop and say so. **Both checked 2026-12-24 by a second Opus session against the CR, the Wizards rulings and the engine code, and corrected: go.**
 Advances: ROADMAP milestone 3. Base read and probed: engine `943064d`, 0.3.58, DSL v0.41 (trial cards through `check-card`, and a throwaway prototype of the nested cast that was played; see the walkthrough §1). **E10, ward, modes, {X}, convoke, Auras and play from exile are on `main` now (0.3.65); updated for them 2026-12-24:** step 0, Records, Order and walkthrough §0.
+**Built and merged 2026-12-24, 0.3.66 (`e047260`; `ENGINE-2026-12-24-a3be3f9-review.md`): step 0, rows 1 and 2, in DSL v0.44. Open: row 3, Mosswort Bridge, by this ruling and walkthrough §9; it is in no slice yet.** Next: `ENGINE-2026-12-24-left-over-cards.md`.
 Tests, random games, process and report: `notes/engine-slice-checklist.md`. Only what is special to this slice is below.
 
 **In plain terms:** the engine learns "you may cast a spell from your hand without paying its mana cost" in the middle of another card's effect. That finishes three deck lines, and a fourth if there is room. What could go wrong: the first card starts over, or never finishes, when the free cast is taken back or interrupted.
