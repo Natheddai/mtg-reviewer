@@ -23,6 +23,7 @@ One line per merged slice, written in the same commit as its review. The user su
 | Ward (2x) | engine 37 | Opus/Opus | 1+1+0, plus 1 ruling, 1 walkthrough, 1 plan check | 2026-12-24 09:12 – 10:23 | 0 yet; 1 card ready (Samurai), counted when the next compiler slice lands; three cards already counted now follow the rules; mistakes found: 0 in play, 2 untested cases in review, 0 after merge so far | |
 | Play 0.4.1 (2x) | play 19 | Sonnet/Sonnet | 1+1+0 | 2026-12-24 08:33 (first commit) – 11:48 | 0 (no cards); sessions: 1 build, 1 review; mistakes found: 0 blocking; 3 display or script faults and 3 minor in review (R1–R6), 0 after merge so far | |
 | Modes (2x) | engine 38 | Opus/Opus | 1+1+0 (the builder's session also moved it to DSL v0.43 before review), plus 1 ruling, 1 walkthrough, 1 plan check | 2026-12-24 10:26 – 12:14 | 0 yet; 4 cards ready (Frodo 2, Vrondiss 2), counted when a compiler slice on DSL v0.43 lands; mistakes found: 0 in supported cards, 1 small fault and 1 untested case in review, 0 after merge so far | |
+| C10 (2x) | compiler 25 | Sonnet/Sonnet | 1+1+0 (one small fix by the builder during review), plus 1 ruling | 2026-12-24 11:55 (first commit) – 13:13 | 14 (Dain +3, Frodo +1, Samurai +2, Vrondiss +4); sessions: 1 build, 1 review; mistakes found: 3 card checks that could not fail and 1 minor in review, 0 after merge so far | |
 
 ## Usage readings (2x)
 - 2026-12-23 01:57 UTC: weekly 2%, 5-hour 8%.
