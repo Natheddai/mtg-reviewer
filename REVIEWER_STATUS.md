@@ -39,10 +39,10 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 | Play | PR 17 `314437b` (merge `26de69d`), P6, play 0.3.0 (`PLAY-2026-12-23-314437b-review.md`: **839/1000**, seeds 6000–6999), bot-v1 1.2.0 | engine 0.3.52, decks `6932ea9` | none; carried F1–F3 of that review |
 
 ## Next 3 slices <!-- budget 1900 -->
-Standing rule: START §10.8. Milestone 3 go: 2026-12-17.
-1. **Code map and trimmed routine** (engine, small, Sonnet): start now; also `CLAUDE.md` step 4 (CI) and the GitHub plugin lines.
+Standing rule: START §10.8. Milestone 3 go: 12-17.
+1. **Code map and trimmed routine** (engine, Sonnet): start now; also `CLAUDE.md` step 4 (CI) and the GitHub plugin lines.
 2. **C9a** (compiler, Sonnet/Sonnet): start now. 13 deck cards, wrong-card fixes, text check.
-3. **E10** (engine, Opus/Opus, no walkthrough): as soon as 1 merges. Speed, then 9 deck cards.
+3. **E10** (engine, Opus/Opus): as soon as 1 merges. Speed, 9 deck cards.
 **Known rules gap, ward**: charged as a cost (D29), not a trigger (702.21a). Own slice, may run beside E10: `notes/ward-gap.md`.
 User agreed: "first equip each turn" counts earlier equips; Kíli with Bifur draws one; Sword of Hours compares one roll with all damage; Puzzlebox adds up its dice.
 After that: `notes/milestone-3-plan.md` "Regrouped 2026-12-23".
