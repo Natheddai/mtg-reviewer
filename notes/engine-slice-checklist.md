@@ -1,6 +1,6 @@
 # Engine slice checklist (every engine ruling links here; it holds only what is the same each time)
 
-Replaces the "Tests" and "Process" lists that engine rulings repeated up to E9b. A ruling adds only its own risky cases. Where the engine's `CLAUDE.md` says otherwise, it wins.
+Replaces the "Tests" and "Process" lists that engine rulings repeated up to E9b. A ruling adds only its own risky cases and names the `docs/CODE_MAP.md` entries its slice needs (what is not an entry, it says to search for). It does not repeat this list. Where the engine's `CLAUDE.md` says otherwise, it wins.
 
 ## Tests, per new shape
 - The behaviour, citing the CR rule. `FuzzTests.ValidateState`, and replay from the log gives the same state.
@@ -22,4 +22,4 @@ Replaces the "Tests" and "Process" lists that engine rulings repeated up to E9b.
 - Run the tests for what you changed plus about 20 random games. CI runs the full suite and the 1,000 games. Don't watch CI.
 - One build session, two at most, 300k tokens as a ceiling. Few, big steps; quiet output, failures in full. Out of room: stop after a complete card, push with a short hand-off note.
 - A row that turns out to need casting, replacement, layers, copy, pause/resume or a new kind of decision, and has no walkthrough: drop it and say so.
-- Report: `card | shape | built or why not`, deviations, bugs found in your own work, skips, capabilities diff, what Play's bots must answer, time per action, 2-3 Magic scenarios to check. Never merge.
+- Report (the slice's only record; it links the ruling at its commit, which the engine no longer copies): CI link, `card | shape | built or why not`, deviations, bugs found in your own work, skips, capabilities diff, what Play's bots must answer, time per action, 2-3 Magic scenarios to check. Never merge.
