@@ -1,6 +1,14 @@
 # Walkthrough: casting a card while something resolves
 
-Date: 2026-12-24 · For `rulings/engine/ENGINE-2026-12-24-cast-while-resolving.md`; row numbers are that ruling's. Read from engine `943064d`. **Both checked 2026-12-24 by a second Opus session against the CR, the Wizards rulings and the engine code, and corrected: go.** The second session read the code and didn't repeat the prototype. Ward, modes and {X} will have changed `BeginCast` and what follows: follow their shape, keep the rules here.
+Date: 2026-12-24 · For `rulings/engine/ENGINE-2026-12-24-cast-while-resolving.md`; row numbers are that ruling's. Read from engine `943064d`. **Both checked 2026-12-24 by a second Opus session against the CR, the Wizards rulings and the engine code, and corrected: go.** The second session read the code and didn't repeat the prototype. Later slices have changed `BeginCast` and what follows: §0 says how; follow their shape, keep the rules here.
+
+## 0. What the earlier slices left (0.3.65; added 2026-12-24 by the play-from-exile reviewer, read in the code)
+- **Every function this page and the ruling name is still there.** The questions of a cast come from `ContinueCastChoices` (`EngineCastChoices.cs`): modes, the way to pay, the gift, X, then targets. They work on the card's id and don't ask where it is. `FreeSpell` (`EngineE9a.cs`) is the "free with a commander" way; yours is another reason for the same total.
+- **A third way back, new since convoke and Auras:** `RunCastPay` looks once more before anything is paid (`CastStillPayable`) and can take the cast back (`ReverseCast`): it logs a `PriorityResetEvent`, sets `_castReversed`, and `SubmitMana` then clears `Pending` and calls `AutoAdvance`. With `Then` none of that may happen: back to the question of §3, as for a cancel. The mana made stays in the pool. It can also come from a resume after a pause, where `SubmitMana` is not on the way. Test it with the board of `Test_PlayExile_CastsThatFail` (`p_cradle`, `p_spawn`).
+- **§5's trap about the caster leaving** is closed for the first pass: `CastStillPayable` asks that the caster lives and the card exists. Not for a second pass: after a discard that paused, `Checked` is set and it isn't asked again. Look there, and run `Then` once.
+- **`CastTail`** also queues the mana riders (`QueueSpentRiders`) before its `PriorityResetEvent`: keep them, they wait like cast triggers.
+- **What one effect hands to the next** goes through `HandOn` (`EnginePlayFromExile.cs`), as `exileTop` does with its cards. The declined or cast flag of §3 can go the same way.
+- **Row 3:** `PlayableOutsideHand` is the one answer for offers from exile. Mosswort's card is not one of them: grant no `PlayPermission`, or it could be played at any later time. What you can use is the land play from exile: `PlayLandTail` counts it.
 
 ## 1. What was tried
 A throwaway prototype (not kept): an effect in a list asks for a hand card, enters the normal cast at `ChooseCastTargets` with the way "free", and `CastTail` goes on with the rest of the list instead of giving priority. Played with a sorcery and with an entry trigger, casting a {4}{G} creature:
