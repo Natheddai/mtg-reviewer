@@ -1,6 +1,15 @@
 # Walkthrough: playing cards from exile
 
-Date: 2026-12-24 · For `rulings/engine/ENGINE-2026-12-24-play-from-exile.md`; row numbers are that ruling's. Read from engine `943064d`. **Design only; no code was tried.** Checked and corrected by a second session, 2026-12-24. Modes and {X} come first and will have changed `BeginCast`: follow their shape, keep the rules here.
+Date: 2026-12-24 · For `rulings/engine/ENGINE-2026-12-24-play-from-exile.md`; row numbers are that ruling's. Read from engine `943064d`. **Design only; no code was tried.** Checked and corrected by a second session, 2026-12-24. Later slices have moved some code: §0 says where; elsewhere follow their shape, keep the rules here.
+
+## 0. What ward, modes, {X}, convoke and Auras left (0.3.64; added 2026-12-24 by the Auras reviewer, read in the code)
+- **Every function this page names is still there,** and the four gaps in §1 are still open. `stats` in a count's selector is still refused (probed).
+- **The questions of a cast** come from `ContinueCastChoices` (`EngineCastChoices.cs`): modes, the way to pay, the gift, X, then targets. They work on the card's id and don't ask where it is, so a card in exile goes through unchanged once `BeginCast` lets it in. Modes' flashback isn't built: Norika's is still the only permission from a graveyard.
+- **A cast can be taken back just before it is paid** (`ReverseCast`): the card hasn't moved yet, so it stays in exile with its permission. One test, with the board of `Test_Rv_C`.
+- **Entry choices** (§6): the kind `enchant` is not in the pass but after it (`Auras.Entry`), always the last question. `word` belongs inside the pass, beside `creatureType` and `color`. When a player leaves and the 616.1 order is asked again, the entry answers are asked again too, all but the copy choice; nothing to do for `word`.
+- **A Siege that enters as a copy** (§6): its triggers already come from the copied card; after the ruling's step 0 so do copied static and replacement abilities.
+- `InTurnOrder` sorts cards that **return** to the battlefield. `exileTop` moves one player's cards: don't use it.
+- `ExileLink` and `LinkedReturnStep` (§5) are as they were.
 
 ## 1. What exists
 `PlayPermission(ObjectId, Player, Rule, FromGraveyard, UntilEndOfTurn)` in state already lets a player cast an exiled card (an Adventure, 716.3d) or a graveyard card (Norika). It is granted and ended by logged events, and disappears when the card changes zone (`DropPermissions`, 400.7). Extend it; don't build a second store.
