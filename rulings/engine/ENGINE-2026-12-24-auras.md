@@ -78,7 +78,7 @@ Card 4: equip may target any creature you control, and on a nonlegendary one the
 - For the compiler: `enchant` with its selector; a count with `anyTypes`.
 
 ## Order
-**E10, ward, modes, {X}, then Auras.** One engine slice at a time.
+**E10, ward, modes, {X}, convoke, then Auras, then play from exile.** One engine slice at a time. (Convoke before Auras: decided 2026-12-24, reasons in `ENGINE-2026-12-24-convoke.md`; Auras needs nothing from it.)
 | Slice | What Auras need from it |
 |---|---|
 | E10 | nothing it can't do without; it may bring "creature or planeswalker" as a target |
