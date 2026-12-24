@@ -26,7 +26,7 @@ User, 2026-12-23 22:06 UTC; replaces the fast run and wins over START (§7.7 cap
 - **Tests:** builders run what they changed; CI runs all. Engine CI: random games in four jobs, PlayerSurfaceTests in its own, each test in exactly one job; pull requests and `main` only. Compiler and Play: same triggers with their next slice.
 - **Merge:** approval and a green pull_request run at the head; a red `main` is fixed first. One review at a time does the last step; one cost line per slice, with sessions.
 - Opus slices run in Builder; past 85% weekly usage, tell the user before another engine slice (Duet is the backup).
-- Order now: E10, C9a beside it; then ward; then modes; then {X}; then Auras; then play from exile.
+- Order now: E10, C9a beside it; then ward; then modes; then {X}; then convoke; then Auras; then play from exile.
 - At the end: finish check, then one Play slice re-pins and makes a Windows build for the user.
 
 ## Heads and open rulings <!-- budget 2400 -->
