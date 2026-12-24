@@ -32,6 +32,21 @@ One line per merged slice, written in the same commit as its review. The user su
 | Play 0.5.0 (2x) | play 20 | Sonnet/Sonnet | 1+1+0 (three small fixes by the builder during review) | 2026-12-24 12:17 (first commit) – 19:53 | 0 (no cards); sessions: 1 build, 1 review; mistakes found: 1 page or script fault in review (two tries) and 1 report line, 0 after merge so far | |
 | C11 (2x) | compiler 26 | Sonnet/Sonnet | 1+1+0 (small fixes by the builder during review), plus 1 ruling | 2026-12-24 19:32 (first commit) – 20:43 | 17 (Dain +1, Frodo +5, Samurai +2, Vrondiss +9); sessions: 1 build, 1 review; mistakes found: 1 misread wording (no card today), 1 card check that could not fail, 3 missing checks and 1 report line in review, 0 after merge so far | |
 
+## Memory limit trial (user, 2026-12-24)
+CLAUDE_CODE_AUTO_COMPACT_WINDOW=250000 (was 500000) is tried on C12, in a new thread; check there that it is active. Compare with C11's build session ("Add 17 waiting deck cards"):
+
+| figure | C11 build |
+|---|---|
+| tokens read | 36.9M (plus 0.6M written to cache) |
+| model steps | 172 |
+| cost | $7.97 ($0.046 a step) |
+| times it summarized itself | 1 (at 379k, down to 98k) |
+| files read before that and read again after | 30 |
+| mistakes found in review | 1 misread wording, 1 check that could not fail, 3 missing checks, 1 report line |
+
+For scale, review found 1 wording mistake in C9a and 4 in C10. **Keep only if** cost per step falls, total cost does not rise and review finds no more mistakes than usual; otherwise tell the user to remove the variable. One slice is weak evidence: check again after three.
+Measure with `list_events` on the build session (the last result event has the totals).
+
 ## Usage readings (2x)
 - 2026-12-23 01:57 UTC: weekly 2%, 5-hour 8%.
 - 2026-12-23 06:02 UTC: weekly 18%, 5-hour 100%.
