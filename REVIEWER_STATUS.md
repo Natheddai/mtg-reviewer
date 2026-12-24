@@ -36,7 +36,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 |---|---|---|---|
 | Engine | PR 35 `cbe54f5` (merge `943064d`), code map and shorter routine (`ENGINE-2026-12-24-cbe54f5-review.md`); before it PR 34 E9b (`9ddf0c8`), 0.3.58, DSL v0.41 (frozen), PlayerApi 1.14.0 | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`; `engine-player-0.3.52/` | `ENGINE-2026-12-23-e10-mana-dice-counts.md`, ready to build; holds the open findings of the E7a to E9b reviews. Then `ENGINE-2026-12-24-ward-trigger.md`, `ENGINE-2026-12-24-modes-cast-choices.md`, `ENGINE-2026-12-24-x-costs.md`, `ENGINE-2026-12-24-convoke.md`, `ENGINE-2026-12-24-auras.md`, `ENGINE-2026-12-24-play-from-exile.md`. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-55 (Path of Ancestry), O-56 (named counters, "lose" keywords); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md`. |
 | Compiler | PR 23 `d1d23a8` (merge `3d85202`), C8e (`COMPILER-2026-12-23-d1d23a8-review.md`) | engine 0.3.56, DSL 0.39; relay `compiler-decks-d1d23a8/`, `compiler-card-status-d1d23a8/` | `COMPILER-2026-12-23-c9a-repin-0.3.58.md`, ready to build |
-| Play | PR 17 `314437b` (merge `26de69d`), P6, play 0.3.0 (`PLAY-2026-12-23-314437b-review.md`: **839/1000**, seeds 6000–6999), bot-v1 1.2.0 | engine 0.3.52, decks `6932ea9` | none; carried F1–F3 of that review |
+| Play | PR 18 `79f4944` (merge `d80aa72`), play 0.4.0, self-contained Windows zip (CI artifact `mtg-play-windows`), bug report, cards not working yet (`PLAY-2026-12-24-79f4944-review.md`); bot unchanged, **839/1000** | engine 0.3.52, decks `6932ea9` | none; findings F1–F6 of that review for the verify and re-pin slice |
 
 ## Next 3 slices <!-- budget 1900 -->
 Rule: START §10.8.

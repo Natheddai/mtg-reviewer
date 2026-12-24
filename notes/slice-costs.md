@@ -17,6 +17,7 @@ One line per merged slice, written in the same commit as its review. The user su
 | E9a (2x, 300k) | engine 33 | Opus/Opus | 6+6+0, plus 1 ruling, 1 walkthrough, 1 walkthrough review | 2026-12-23 16:55 – 23:42 | 0 yet; 7 cards ready, counted when C9 lands | |
 | E9b (2x, 300k) | engine 34 | Opus/Opus | several (count not in its report)+1+0, plus 1 ruling, 1 walkthrough review | 2026-12-23 16:57 – 12-24 00:21 | 0 yet; 6 cards ready, counted when C9a lands | |
 | Code map (2x) | engine 35 | Sonnet/Sonnet | 1+1+0 | 2026-12-24 00:21 – 02:41 (paused at the usage limit) | 0 (no cards) | |
+| Play 0.4.0 (2x) | play 18 | Sonnet/Sonnet | 1+1+0 | 2026-12-24 03:02 (first commit) – 07:45 | 0 (no cards); sessions: 1 build, 1 review; mistakes found: 0 blocking and 2 minor in review (F4, F5), 0 after merge so far | |
 
 ## Usage readings (2x)
 - 2026-12-23 01:57 UTC: weekly 2%, 5-hour 8%.
