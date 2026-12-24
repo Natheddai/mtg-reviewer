@@ -158,3 +158,7 @@ None. Milestone 2's last slice is merged (PR 15). Work stops for the user: the u
 
 ## Moved 2026-12-24 (from "Next 3 slices")
 User agreed: "first equip each turn" counts earlier equips; Kíli with Bifur draws one; Sword of Hours compares one roll with all damage; Puzzlebox adds up its dice.
+
+## 2026-12-24 closed IDs
+- R-3: closed 2026-12-24 (Auras, D98).
+- R-4: closed 2026-12-12 (D71, engine 0.3.38).

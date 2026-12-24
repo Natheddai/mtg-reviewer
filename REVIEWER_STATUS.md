@@ -27,7 +27,7 @@ User, 2026-12-23 22:06 UTC; replaces the fast run and wins over START (§7.7 cap
 - 21 deck cards are in no plan: list, blockers and groups in `ENGINE-2026-12-24-cast-while-resolving.md`. Last: Barbarian Class, Summon: Yojimbo, Crown of Gondor, The Eternal Wanderer, The Wandering Emperor, Lorehold Archivist, Leonardo.
 - **Tests:** builders run what they changed; CI runs all. Engine CI: random games in four jobs, PlayerSurfaceTests in its own, each test in exactly one job; pull requests and `main` only. Compiler and Play: same triggers with their next slice.
 - **Merge:** approval and a green pull_request run at the head; a red `main` is fixed first. One review at a time does the last step; one cost line per slice, with sessions.
-- Duet's order: E10, ward, modes, {X}, convoke, Auras, play from exile (merged), then casting while resolving.
+- Duet's order: "Next 3 slices" (user, 12-24). Duet never waits for a plan.
 - At the end: finish check, then one Play slice re-pins and makes a Windows build for the user.
 
 ## Four targets <!-- budget 900 -->
@@ -39,29 +39,28 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 42 `a16e30c` (merge `4bb23f7`), play from exile, 0.3.65, **DSL v0.43 (open; v0.42 frozen, wrong in `0.3.59/`)**, PlayerApi 1.21.0 (`ENGINE-2026-12-24-a16e30c-review.md`). **17 cards wait for v0.43 (modes 4, {X} 4, convoke 3, Auras 3, exile 3); no `7a002ab` card changes verdict; Masterwork of Ingenuity fixed. Known fault: a source that has left counts as colourless (Torbran, protection)** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.65/`; `engine-player-` `0.3.52/`, `0.3.60/` to `0.3.65/` | `ENGINE-2026-12-24-cast-while-resolving.md`, in Duet, the last planned. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md`. The exile findings are in that ruling. |
+| Engine | PR 42 `a16e30c` (merge `4bb23f7`), play from exile, 0.3.65, **DSL v0.43 (open; v0.42 frozen, wrong in `0.3.59/`)**, PlayerApi 1.21.0 (`ENGINE-2026-12-24-a16e30c-review.md`). **17 cards wait for v0.43 (modes 4, {X} 4, convoke 3, Auras 3, exile 3); no `7a002ab` card changes verdict; Masterwork of Ingenuity fixed. Known fault: a source that has left counts as colourless (Torbran, protection)** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.65/`; `engine-player-` `0.3.52/`, `0.3.60/` to `0.3.65/` | `ENGINE-2026-12-24-cast-while-resolving.md` (order: "Next 3 slices"). Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md`. The exile findings are in that ruling. |
 | Compiler | PR 25 `7a002ab` (merge `2cf6482`), C10 (`COMPILER-2026-12-24-7a002ab-review.md`) | engine 0.3.60, DSL 0.42; relay `compiler-decks-7a002ab/`, `compiler-card-status-7a002ab/` | none. Next: a slice on DSL v0.43+ after two engine slices (modes' 4 cards wait; Balin finding in the review). |
 | Play | PR 19 `89b491c` (merge `cb80173`), play 0.4.1, the Windows zip played by clicking on a Windows runner (`verify` skill) (`PLAY-2026-12-24-89b491c-review.md`); bot unchanged, **839/1000** | engine 0.3.52, decks `6932ea9` | none; re-pin and early build being built; that review's R1–R6 and hand-below-the-fold are for it |
 
 ## Next 3 slices <!-- budget 1900 -->
-Rule: START §10.8. Engine slices are built, reviewed and merged by Duet.
-1. **Casting while resolving** (engine, Opus/Opus): plan checked, 3–4 cards; first the colour fault. Then Builder picks.
-Left, Builder decides when: modes rows 4, 6 (Winds of Abandon, Prismatic Strands); {X} rows 5, 8, 7, 6 (Klauth, Depala, Kentaro, Crucible); convoke row 4 (Banner of Kinship); Auras (Konda's Banner); exile row 4 (Mystic Forge).
-Compiler and Play trim their routine with their next slice (user, 2026-12-23).
+**Duet's engine order (user, 12-24);** Duet builds, reviews, merges:
+1. **Norn's Annex memory fault** (Play O-28): `notes/engine-asks-annex.md`. With the fix in `relay/`, Play re-pins and runs the full finish line on fresh seeds; it must complete before the 275-card build.
+2. **Casting while resolving** (Opus/Opus): 3–4 cards; first the colour fault (a source that has left counts as colourless).
+3. **Left-over planned cards:** Klauth, Depala, Kentaro, Crucible of the Spirit Dragon, Winds of Abandon, Prismatic Strands, Banner of Kinship, Konda's Banner, Mystic Forge.
+Then **token copies** (Helm of the Host, Cadric), then the **small separate shapes** of the casting ruling. Not in the order: Banishing Slash, Underdark Rift, Mosswort Bridge (casting row 3, if room).
+Compiler, Play: trim routine with their next slice.
 R-12: tokens a slice, E9a/E9b against the next two; drop the map if no help.
-Readings the user agreed to on 2026-12-23: archive.
-After that: `notes/milestone-3-plan.md` "Regrouped 2026-12-23".
+Agreed readings (12-23): archive. After that: `notes/milestone-3-plan.md` "Regrouped 2026-12-23".
 
-Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
-- R-3: closed 2026-12-24 (Auras, D98).
-- R-4: closed 2026-12-12 (D71, engine 0.3.38).
-- R-5: compiler verdicts checked against the engine: (a) done in compiler CI; (b) first piece done (engine CI checks the four decks); the rest waits for milestone 5.
-- R-6 and other doc fixes, parked: folded into whichever batch next edits each file (`notes/parked-r6-r7-r8.md`).
+Reviewer IDs R-n; builders O-n in `HANDOFF.md`. Closed and older: archive.
+- R-5: engine checks compiler verdicts: (a) done; (b) four decks done, rest at milestone 5.
+- R-6, doc fixes (parked): with the next edit of each file (`notes/parked-r6-r7-r8.md`).
 - R-7: mana abilities during casting: {T}-only (0.3.34), untargeted (0.3.36), sacrifice-self (0.3.40), convoke and improvise (0.3.63) done; still open: other costs mid-payment, delve, "spend as though" (`notes/parked-r6-r7-r8.md`).
 - R-8 (parked): scenario files in card names (`notes/parked-r6-r7-r8.md`).
-- R-9 (parked): prompts say what the choice does in plain words; rule after the card-text base (archive).
-- R-11 (parked): no upper limit on card-file numbers; reopen before any feature loads card files from outside the compiler (archive).
-Interpretations: engine `docs/cr/INTERPRETATIONS.md`. Tooling: `notes/reviewer-tooling.md`.
+- R-9 (parked): prompts say what the choice does in plain words; after the card-text base.
+- R-11 (parked): no upper limit on card-file numbers; reopen before loading card files not from the compiler.
+CR readings: engine `docs/cr/INTERPRETATIONS.md`. Tooling: `notes/reviewer-tooling.md`.
 
 ## Coverage <!-- budget 350 -->
 Compiler `7a002ab`, engine pin 0.3.60: **Dain 69/79, Frodo 65/76, Slow Samurai 59/73, Vrondiss 57/77**. Corpus: all Commander-legal **4290/32502**, precon 157/652, own 228/280. Detail: archive.
