@@ -1,4 +1,4 @@
-# Engine ruling: the nine left-over cards, in three slices
+# Engine ruling: the nine left-over cards
 
 Date: 2026-12-24 · **Builder model: Opus. Reviewer model: Opus** (casting, alternative costs, pause and resume, new kinds of question). **No new plan and no new walkthrough:** each card is built from the ruling and walkthrough it already has, named below; both were checked on 2026-12-24. Where the code contradicts one, stop and say so.
 Advances: ROADMAP milestone 3. Base: 0.3.66 (casting while resolving, `ENGINE-2026-12-24-a3be3f9-review.md`). Tests, random games, process and report: `notes/engine-slice-checklist.md`.
@@ -48,14 +48,24 @@ Order by the user (12-24): "as few slices as fit one build session each, most de
 
 **Why together:** rows 1 and 2 share one new question, a mix of colours, and mana for Dragons' abilities; they belong together and never drop. Konda's Banner is small and touches none of it. **Drop first:** row 3; the steps 0 and 0b never.
 
-## Slice 3: the top of your library, Banner of Kinship (three deck lines)
+**State 2026-12-24:** steps 0 and 0b and rows 1 and 2 are built (engine PR 45, 0.3.68, D102, PlayerApi 1.24.0; review `ENGINE-2026-12-24-fa3fc83-review.md`). Row 3 is not started: slice 3.
+
+## Slice 3: labels, Depala, the two Banners (three deck lines, a fourth if there is room)
+**Step 0, small, first** (from the review of slice 2; both tests are in `notes/left-over-2-review-probes.cs.txt`, part 1, and fail on 0.3.68). Only words change: no ids, no order, no results, no player API fields.
+- **Path of Ancestry (V):** the item of its scry reads "When you do, scry 1." and "Path of Ancestry became the target of [the spell]". Wanted: "When that mana is spent on …, scry 1." and "[player] cast [the spell]". `TriggerCause` (`EngineOrderItems.cs`) takes every trigger without an ability of its own that cites a cast for ward; only ward is.
+- **Duergar Hedge-Mage (D):** its two triggers always come together, and both items show the whole card with "(an ability this text doesn't describe yet)", word for word the same. Teach `Describe.cs` the triggered "destroy target [type]", with "you may" and its "if". That also gives a text to Argentum Armor (F) and most of the 19 supported cards the probe lists.
+- While in `Describe.cs`: Buried Ruin's text drops the word "artifact" (F).
+
 | # | Card (deck) | Ruling: row | Walkthrough |
 |---|---|---|---|
-| 1 | **Depala, Pilot Exemplar** (D) | {X} ruling row 8 | {X} walkthrough §7 |
-| 2 | **Banner of Kinship** (S) | `ENGINE-2026-12-24-convoke.md` row 4 | `notes/convoke-walkthrough.md` §9 |
-| 3 | **Mystic Forge** (F) | `ENGINE-2026-12-24-play-from-exile.md` row 4 | `notes/play-from-exile-walkthrough.md` §7 |
+| 1 | **Depala, Pilot Exemplar** (D) | {X} ruling row 8 | {X} walkthrough §7 (and §5, "Reveal and choose") |
+| 2 | **Konda's Banner** (S) | `ENGINE-2026-12-24-auras.md` card 4, reading 3 | `notes/aura-walkthrough.md` §7 |
+| 3 | **Banner of Kinship** (S) | `ENGINE-2026-12-24-convoke.md` row 4 | `notes/convoke-walkthrough.md` §9 |
+| 4 | **Mystic Forge** (F), only if there is room | `ENGINE-2026-12-24-play-from-exile.md` row 4 | `notes/play-from-exile-walkthrough.md` §7 |
 
-Each stands alone. **Drop first:** row 3 (half of it would leak a hidden card), then row 2. Konda's Banner, if slice 2 dropped it, comes in after row 1.
+**Where to split:** after row 3. Slice 1 finished three cards and a step, slice 2 two cards and two steps, so four cards and a step are probably too much for one session. Each row stands alone and is one deck line, so the order is by size.
+**Mystic Forge is all or nothing** (half of it would leak a hidden card). If it doesn't fit, it goes into the slice after token copies, with the small separate shapes: a slice for one card costs a whole build and review.
+**Drop first:** row 4, then row 3. Step 0 never drops.
 
 F = Frodo, S = Slow Samurai, V = Vrondiss, D = Dain.
 
@@ -71,11 +81,17 @@ F = Frodo, S = Slow Samurai, V = Vrondiss, D = Dain.
 - **`Costs.SpellTotal` takes the way's name** in place of `free`. Restricted mana (rows 1 and 2) isn't touched by it.
 - **Trap: a new target word changes older cards.** A word in `V06Tables.Shorthands` is put in place of its selector in every card that has that selector; in slice 1 this made the engine refuse four supported cards. After adding one, search `ReduceEffects` for the paths that need the selector whole, and run the test `ExileUntilWordTests`. The reviewer compares all supported cards.
 
+## What the names and the mixed mana left (0.3.68, read in the code)
+- **`MayName` (`EngineOrderItems.cs`) asks `VisibleTo`.** Mystic Forge makes the top card visible to its owner; the names follow by themselves. `MayName` also names a card to its **owner** wherever it is (A-3). I found no question today that orders something about an unknown card of one's own library, except one's own commander being drawn, which 903.9b asks about anyway. A card that moves cards from the top of a library to a graveyard would change that: then a card in its owner's library must read "a hidden card".
+- **A new trigger site must hand over its ability** (`ability: tr` in `QueueTrigger`), or its item shows the whole card's text and may name the wrong cause.
+- **Every check of an activation's cost counts the pool through `PoolForAbility`.** A payment as something resolves doesn't: restricted mana never pays it.
+- **A shape for one kind of ability no longer catches another** (`ReduceEffects`, triggers only).
+
 ## Records
-DSL v0.44 is open unless STATUS says it was handed off (then v0.45). Next free: DECISIONS D102, engine 0.3.68, PlayerApi 1.24.0. Say in the report what Play's bots must answer that is new.
+DSL v0.44 is open unless STATUS says it was handed off (then v0.45): C12 closes it, so look again just before the push. Next free: DECISIONS D103, engine 0.3.69, PlayerApi 1.25.0 (only if a question or a field is new). Say in the report what Play's bots must answer that is new.
 
 ## Readings for the user
 None new. The rulings named above hold their own, each with a rule number or a Wizards ruling.
 
 ## After these
-Token copies (Helm of the Host, Cadric): `ENGINE-2026-12-24-token-copies.md`, which is its own walkthrough. Then the small separate shapes in `ENGINE-2026-12-24-cast-while-resolving.md`, "Deck cards no plan covers yet"; they have no ruling yet, and the reviewer of slice 3 writes it.
+Token copies (Helm of the Host, Cadric): `ENGINE-2026-12-24-token-copies.md`, which is its own walkthrough. Then the small separate shapes in `ENGINE-2026-12-24-cast-while-resolving.md`, "Deck cards no plan covers yet"; they have no ruling yet, and the reviewer of slice 3 writes it, and Mystic Forge joins them if slice 3 left it.

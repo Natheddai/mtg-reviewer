@@ -39,19 +39,19 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 44 `75b1094` (merge `263bffd`), other ways to pay, 0.3.67, **DSL v0.44 (open; v0.43 frozen, last in `0.3.65/`; pinning `0.3.66/` or `0.3.67/` freezes v0.44)**, PlayerApi 1.23.0 (`ENGINE-2026-12-24-c7c5fcb-review.md`). **Waiting for v0.44: 5 cards (Expertise, Buster Sword, Winds of Abandon, Kentaro, Prismatic Strands); no `72270b2` card changes verdict. O-28 fixed; the suggested payment now takes the least life** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`; `engine-player-` `0.3.52/`, `0.3.60/` to `0.3.67/` | `ENGINE-2026-12-24-left-over-cards.md` (order: "Next 3 slices"). Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords), O-69 (slow big boards); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (new: destroy/exile target artifact or enchantment, 28 cards, Disenchant). |
+| Engine | PR 45 `fa3fc83` (merge `344d179`), names in ordering questions, Klauth, Crucible, 0.3.68, **DSL v0.44 (open; v0.43 frozen, last in `0.3.65/`; pin `0.3.68/`: it freezes v0.44)**, PlayerApi 1.24.0 (`ENGINE-2026-12-24-fa3fc83-review.md`). **Waiting for v0.44: 7 cards (Expertise, Buster Sword, Winds of Abandon, Kentaro, Prismatic Strands, Klauth, Crucible); no `72270b2` card changes verdict. For Play: `notes/play-ordering-names.md`** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.68/`; `engine-player-` `0.3.52/`, `0.3.60/` to `0.3.68/` | `ENGINE-2026-12-24-left-over-cards.md` (order: "Next 3 slices"). Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords), O-69 (slow big boards); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (new: destroy/exile target artifact or enchantment, 28 cards, Disenchant). |
 | Compiler | PR 26 `72270b2` (merge `8834aa6`), C11 (`COMPILER-2026-12-24-72270b2-review.md`) | engine 0.3.65, DSL 0.43; relay `compiler-decks-72270b2/` (needs engine 0.3.65+), `compiler-card-status-72270b2/` | `COMPILER-2026-12-24-c12-v044.md` (pin 0.3.67, 5 deck cards, memory limit trial) |
 | Play | PR 20 `261292d` (merge `dc7f4d7`), play 0.5.0, the early Windows build (`PLAY-2026-12-24-261292d-review.md`); bot-v1 1.3.0, **no win rate yet** (finish line stopped by O-28) | engine 0.3.60, decks `7a002ab` | none. Re-pin and finish line now; then `PLAY-2026-12-24-test-build.md` |
 
 ## Next 3 slices <!-- budget 1900 -->
 **Duet's engine order (user, 12-24).** Next (Opus/Opus), plans in `ENGINE-2026-12-24-left-over-cards.md`:
-1. **Left-over cards 2** (3 deck lines): first the Kentaro {X} fault and names for triggers and replacements being ordered (user, 12-24); Klauth, Crucible of the Spirit Dragon, Konda's Banner.
-2. **Left-over cards 3** (3 lines): Depala, Banner of Kinship, Mystic Forge.
-3. **Token copies** (3; Helm of the Host, Cadric): `ENGINE-2026-12-24-token-copies.md`.
-Then the **small separate shapes** of the casting ruling. Unordered (suggested, **user has not approved**): Banishing Slash, Underdark Rift, Mosswort Bridge.
+1. **Left-over cards 3** (3 deck lines): first two wrong labels (Path of Ancestry, Hedge-Mage); Depala, Konda's Banner, Banner of Kinship; Mystic Forge only if there is room.
+2. **Token copies** (3; Helm of the Host, Cadric): `ENGINE-2026-12-24-token-copies.md`.
+3. **Small separate shapes** of the casting ruling, with Mystic Forge if left; slice 1's reviewer writes the ruling.
+Unordered (suggested, **user has not approved**): Banishing Slash, Underdark Rift, Mosswort Bridge.
 Play now (O-28): re-pin to 0.3.67, finish line; trim routine.
 Written ahead: compiler `COMPILER-2026-12-24-c13-leftover-and-token-copies.md` (after C12, left-over 2 and 3); Play test build (after C12 and Play now, not C13).
-**Duet, before soft release:** `Describe.cs` at 0.3.67 drops "artifact" for Buried Ruin and skips Argentum Armor's and Duergar Hedge-Mage's triggers.
+**Duet, before soft release:** card texts of Buried Ruin, Argentum Armor, Duergar Hedge-Mage: now step 0 of slice 1.
 R-12 closed (user, 12-24).
 Then `notes/milestone-3-plan.md` "Regrouped".
 
