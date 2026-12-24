@@ -40,7 +40,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
 | Engine | PR 38 `8d547c9` (merge `cc9b93a`), modes, gift, 0.3.61, **DSL v0.43 (open; v0.42 frozen, wrong in `0.3.59/`)**, PlayerApi 1.17.0 (`ENGINE-2026-12-24-8d547c9-review.md`). **C10: 0.3.61 is stricter on v0.42; no `8e6059a` card changes verdict** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/`, `0.3.61/`; `engine-player-` `0.3.52/`, `0.3.60/`, `0.3.61/` | `ENGINE-2026-12-24-x-costs.md`, in Duet. Then `ENGINE-2026-12-24-convoke.md`, `ENGINE-2026-12-24-auras.md`, `ENGINE-2026-12-24-play-from-exile.md`, `ENGINE-2026-12-24-cast-while-resolving.md`. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-55 (Path of Ancestry), O-56 (named counters, "lose" keywords); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md`. The E10 findings and Shattered Angel are in the convoke ruling. |
-| Compiler | PR 24 `8e6059a` (merge `ab7955b`), C9a (`COMPILER-2026-12-24-8e6059a-review.md`) | engine 0.3.58, DSL 0.41; relay `compiler-decks-8e6059a/`, `compiler-card-status-8e6059a/` | `COMPILER-2026-12-24-c10-e10-ward.md` (C10), being built. **It pins DSL v0.42, so v0.42 is handed off and frozen; modes adds to v0.43.** |
+| Compiler | PR 25 `7a002ab` (merge `2cf6482`), C10 (`COMPILER-2026-12-24-7a002ab-review.md`) | engine 0.3.60, DSL 0.42; relay `compiler-decks-7a002ab/`, `compiler-card-status-7a002ab/` | none. Next: a slice on DSL v0.43+ after two engine slices (modes' 4 cards wait; Balin finding in the review). |
 | Play | PR 19 `89b491c` (merge `cb80173`), play 0.4.1, the Windows zip played by clicking on a Windows runner (`verify` skill) (`PLAY-2026-12-24-89b491c-review.md`); bot unchanged, **839/1000** | engine 0.3.52, decks `6932ea9` | none; re-pin and early build being built; that review's R1–R6 and hand-below-the-fold are for it |
 
 ## Next 3 slices <!-- budget 1900 -->
@@ -67,7 +67,7 @@ Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth kn
 Interpretations: engine `docs/cr/INTERPRETATIONS.md`. Tooling: `notes/reviewer-tooling.md`.
 
 ## Coverage <!-- budget 350 -->
-Compiler `8e6059a`, engine pin 0.3.58: **Dain 66/79, Frodo 64/76, Slow Samurai 57/73, Vrondiss 53/77**. Corpus: all Commander-legal **4276/32502**, precon 154/652, own 218/280. Detail: archive.
+Compiler `7a002ab`, engine pin 0.3.60: **Dain 69/79, Frodo 65/76, Slow Samurai 59/73, Vrondiss 57/77**. Corpus: all Commander-legal **4290/32502**, precon 157/652, own 228/280. Detail: archive.
 
 ## Slice log <!-- budget 400 -->
 From 2026-12-23: one line per slice in `notes/slice-costs.md`. Before that:
