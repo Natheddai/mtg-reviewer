@@ -27,7 +27,7 @@ User, 2026-12-23 22:06 UTC; replaces the fast run and wins over START (§7.7 cap
 - 21 deck cards are in no plan: list, blockers and groups in `ENGINE-2026-12-24-cast-while-resolving.md`. Last: Barbarian Class, Summon: Yojimbo, Crown of Gondor, The Eternal Wanderer, The Wandering Emperor, Lorehold Archivist, Leonardo.
 - **Tests:** builders run what they changed; CI runs all. Engine CI: random games in four jobs, PlayerSurfaceTests in its own, each test in exactly one job; pull requests and `main` only. Compiler and Play: same triggers with their next slice.
 - **Merge:** approval and a green pull_request run at the head; a red `main` is fixed first. One review at a time does the last step; one cost line per slice, with sessions.
-- Duet's order: E10, ward, modes, {X} (merged), then convoke, Auras, play from exile, casting while resolving.
+- Duet's order: E10, ward, modes, {X}, convoke (merged), then Auras, play from exile, casting while resolving.
 - At the end: finish check, then one Play slice re-pins and makes a Windows build for the user.
 
 ## Four targets <!-- budget 900 -->
@@ -39,28 +39,27 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 39 `3952d10` (merge `f1909c1`), {X}, 0.3.62, **DSL v0.43 (open; v0.42 frozen, wrong in `0.3.59/`)**, PlayerApi 1.18.0 (`ENGINE-2026-12-24-3952d10-review.md`). **8 cards wait for v0.43 (modes 4, {X} 4); no `7a002ab` card changes verdict** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.62/`; `engine-player-` `0.3.52/`, `0.3.60/` to `0.3.62/` | `ENGINE-2026-12-24-convoke.md`, in Duet. Then `ENGINE-2026-12-24-auras.md`, `ENGINE-2026-12-24-play-from-exile.md`, `ENGINE-2026-12-24-cast-while-resolving.md`. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-55 (Path of Ancestry), O-56 (named counters, "lose" keywords); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md`. The E10 and {X} findings and Shattered Angel are in the convoke ruling. |
+| Engine | PR 40 `c495a70` (merge `2d360ac`), convoke, 0.3.63, **DSL v0.43 (open; v0.42 frozen, wrong in `0.3.59/`)**, PlayerApi 1.19.0 (`ENGINE-2026-12-24-c495a70-review.md`). **11 cards wait for v0.43 (modes 4, {X} 4, convoke 3); no `7a002ab` card gets worse, 3 legal ones wrongly failed now pass** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.63/`; `engine-player-` `0.3.52/`, `0.3.60/` to `0.3.63/` | `ENGINE-2026-12-24-auras.md`, in Duet. Then `ENGINE-2026-12-24-play-from-exile.md`, `ENGINE-2026-12-24-cast-while-resolving.md`. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md`. The convoke findings are in the Auras ruling. |
 | Compiler | PR 25 `7a002ab` (merge `2cf6482`), C10 (`COMPILER-2026-12-24-7a002ab-review.md`) | engine 0.3.60, DSL 0.42; relay `compiler-decks-7a002ab/`, `compiler-card-status-7a002ab/` | none. Next: a slice on DSL v0.43+ after two engine slices (modes' 4 cards wait; Balin finding in the review). |
 | Play | PR 19 `89b491c` (merge `cb80173`), play 0.4.1, the Windows zip played by clicking on a Windows runner (`verify` skill) (`PLAY-2026-12-24-89b491c-review.md`); bot unchanged, **839/1000** | engine 0.3.52, decks `6932ea9` | none; re-pin and early build being built; that review's R1–R6 and hand-below-the-fold are for it |
 
 ## Next 3 slices <!-- budget 1900 -->
 Rule: START §10.8. Engine slices are built, reviewed and merged by Duet.
-1. **Convoke** (engine, Opus/Opus): plan checked, 3–4 cards.
-2. **Auras** (engine): plan checked, 3–4 cards.
-3. **Play from exile** (engine): plan checked, 3–4 cards.
-Then **casting while resolving** (3–4).
-Left, planned, Builder decides when: modes rows 4, 6 (Winds of Abandon, Prismatic Strands); {X} rows 5, 8, 7, 6 (Klauth, Depala, Kentaro, Crucible).
+1. **Auras** (engine, Opus/Opus): plan checked, 3–4 cards.
+2. **Play from exile** (engine): plan checked, 3–4 cards.
+3. **Casting while resolving** (engine): plan checked, 3–4 cards.
+Left, Builder decides when: modes rows 4, 6 (Winds of Abandon, Prismatic Strands); {X} rows 5, 8, 7, 6 (Klauth, Depala, Kentaro, Crucible); convoke row 4 (Banner of Kinship).
 Compiler and Play trim their routine with their next slice (user, 2026-12-23).
 R-12: tokens a slice, E9a/E9b against the next two; drop the map if no help.
 Readings the user agreed to on 2026-12-23: archive.
 After that: `notes/milestone-3-plan.md` "Regrouped 2026-12-23".
 
 Reviewer IDs R-n; builders keep O-n in their `HANDOFF.md` (engine items worth knowing, reviewer notes (a)–(c): archive).
-- R-3: Auras: plan checked, after convoke (engine O-10, O-1).
+- R-3: Auras: next in Duet, plan checked (engine O-10, O-1).
 - R-4: closed 2026-12-12 (D71, engine 0.3.38).
 - R-5: compiler verdicts checked against the engine: (a) done in compiler CI; (b) first piece done (engine CI checks the four decks); the rest waits for milestone 5.
 - R-6 and other doc fixes, parked: folded into whichever batch next edits each file (`notes/parked-r6-r7-r8.md`).
-- R-7: mana abilities during casting: {T}-only (0.3.34), untargeted (0.3.36), sacrifice-self (0.3.40) done; still open: other costs mid-payment, convoke/improvise (planned), delve, "spend as though" (`notes/parked-r6-r7-r8.md`).
+- R-7: mana abilities during casting: {T}-only (0.3.34), untargeted (0.3.36), sacrifice-self (0.3.40), convoke and improvise (0.3.63) done; still open: other costs mid-payment, delve, "spend as though" (`notes/parked-r6-r7-r8.md`).
 - R-8 (parked): scenario files in card names (`notes/parked-r6-r7-r8.md`).
 - R-9 (parked): prompts say what the choice does in plain words; rule after the card-text base (archive).
 - R-11 (parked): no upper limit on card-file numbers; reopen before any feature loads card files from outside the compiler (archive).
