@@ -1,0 +1,66 @@
+// From the modes review (engine PR 38, head 8d547c9). Paste inside class ModesTests.
+// The first two and the last pass at 8d547c9 (nothing pinned what the last one checks: review, finding 2). The third FAILS there: review, finding 1. Fix the leave branch for ChooseCopyTargetsRequest (Engine.cs,
+// "fewer live options than the copy needs"), which commits the copy at once although a later mode still has targets to ask for.
+    /// <summary>509.1c: "this turn" covers every declare blockers step, a second combat phase too.</summary>
+    [MtgTest]
+    public static void Test_Modes_Tarrasque_SecondCombatPhase()
+    {
+        var eng = Game(71002, new[] { (0, "m_big"), (1, "m_wall"), (1, "m_wall") }, "you_look_upon_the_tarrasque"); int big = One(eng, "m_big", 0);
+        CastM(eng, 0, "you_look_upon_the_tarrasque", new[] { 1 }, null, big); Ask(eng); eng.TestFact(new ExtraPhaseAddedEvent(0, 0));
+        foreach (int walls in new[] { 2, 1 }) // the first combat kills one
+        {
+            LeaveForced.Until(eng, x => x.Pending is DeclareAttackersRequest); var da = (DeclareAttackersRequest)eng.Pending!;
+            Ok(eng.SubmitDecision(new DeclareAttackersResponse(da.RequestId, 0, ImmutableArray.Create(new AttackAssignment(big, 1)))));
+            LeaveForced.Until(eng, x => x.Pending is DeclareBlockersRequest); var q = (DeclareBlockersRequest)eng.Pending!;
+            Assert.Equal(walls, q.MustObey, "every wall left must block");
+            Ok(eng.SubmitDecision(new DeclareBlockersResponse(q.RequestId, 1, q.Suggested!.Value)));
+            LeaveForced.Until(eng, x => x.State.Step != TurnStep.DeclareBlockers || x.Pending is DeclareAttackersRequest); eng.TestFact(new ObjectTappedEvent(0, big, false));
+        }
+        Done(eng);
+    }
+
+    /// <summary>608.2h (Wizards 2005-02-01): the Jitte is moved, then destroyed, with two +2/+2 abilities waiting: both go to the creature it was last on.</summary>
+    [MtgTest]
+    public static void Test_Modes_Jitte_MovedThenDestroyed()
+    {
+        var eng = Game(71001, new[] { (0, "umezawas_jitte"), (0, "m_big"), (0, "m_wall") }); int j = One(eng, "umezawas_jitte", 0), a = One(eng, "m_big", 0), b = One(eng, "m_wall", 0);
+        PassTo(eng, 0); Rich(eng, 0); Say(eng, Start(eng, 0, j, 1), null, null, a); Ask(eng); PassTo(eng, 0); eng.TestSetCounters(j, 2, "charge");
+        for (int i = 0; i < 2; i++) Say(eng, Start(eng, 0, j, 0), new[] { 0 }, null);
+        eng.TestFact(new AttachedEvent(0, j, new Target(TargetType.Permanent, a), new Target(TargetType.Permanent, b), "test", null), keepQuestion: true);
+        eng.TestMoveObject(j, Zone.Graveyard, keepQuestion: true); Done(eng);
+        Assert.True(PT(eng, a) == (4, 6) && PT(eng, b) == (4, 13), "the creature it was last on");
+    }
+
+    /// <summary>800.4a, 707.10c: new targets for a copy with two targeted modes; the player with the only target for the first mode leaves: the first mode keeps
+    /// its target, the second is still asked.</summary>
+    [MtgTest]
+    public static void Test_Modes_Copy_TargetsOfTheFirstModeLeave_SecondStillAsked()
+    {
+        var eng = Game(71004, new[] { (1, "w_rock"), (2, "m_wall") }, "m_mix", "w_choose"); int rock = One(eng, "w_rock", 1);
+        int s = CastM(eng, 0, "m_mix", new[] { 0, 2 }, null, rock, 0); CastM(eng, 0, "w_choose", null, null, s);
+        TestHelpers.AutoAnswerChooseCopyTargets = false;
+        try
+        {
+            Ask(eng); Assert.Equal((int?)0, ((ChooseCopyTargetsRequest)eng.Pending!).Mode, "the first mode's targets"); eng.LeavePlayer(1); FuzzTests.ValidateState(eng);
+            Assert.True(eng.Pending is ChooseCopyTargetsRequest { Mode: 2 }, "the damage mode still has targets, not " + eng.Pending?.GetType().Name);
+        }
+        finally { TestHelpers.AutoAnswerChooseCopyTargets = true; }
+        Done(eng);
+    }
+
+    /// <summary>800.4a, 601.2b, 700.2a: a player leaves during the announcement: the modes are asked again as they can be chosen now, the gift with the opponents
+    /// still there; the promised opponent leaves before the cast is finished: the cast goes back, nothing paid.</summary>
+    [MtgTest]
+    public static void Test_Modes_LeaveWhileChoosing_AsksWhatIsStillPossible()
+    {
+        var eng = Asked(Game(71006, new[] { (1, "m_relic") }, "return_to_nature"), "return_to_nature");
+        Assert.True(((ChooseModesRequest)eng.Pending!).Options[0].Legal, "p1's artifact"); eng.LeavePlayer(1); FuzzTests.ValidateState(eng);
+        Assert.True(eng.Pending is ChooseModesRequest m ? !m.Options[0].Legal && !m.Options[1].Legal : eng.Pending is PriorityActionRequest, "no artifact or enchantment is left to destroy");
+        if (eng.Pending is ChooseModesRequest c) Ok(eng.SubmitDecision(new CancelResponse(c.RequestId, 0))); Done(eng);
+
+        eng = Asked(Game(71007, new[] { (0, "m_bear") }, "dawns_truce"), "dawns_truce"); eng.LeavePlayer(2); FuzzTests.ValidateState(eng);
+        Assert.Equal("1,3", string.Join(",", ((GiftRequest)eng.Pending!).Opponents), "who can still be promised");
+        int hand = eng.State.Players[0].Hand.Length; var mana = eng.State.Players[0].Mana; Ok(eng.SubmitDecision(new GiftResponse(eng.Pending!.RequestId, 0, 1)));
+        Assert.True(eng.Pending is ManaPaymentRequest, "to be paid"); eng.LeavePlayer(1); FuzzTests.ValidateState(eng);
+        Assert.True(eng.Pending is PriorityActionRequest && eng.State.Stack.IsEmpty && eng.State.Players[0].Hand.Length == hand && eng.State.Players[0].Mana == mana, "the cast goes back"); Done(eng);
+    }
