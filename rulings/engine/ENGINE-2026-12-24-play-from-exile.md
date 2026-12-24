@@ -1,7 +1,7 @@
 # Engine ruling: playing cards from exile
 
 Date: 2026-12-24 · **Builder model: Opus. Reviewer model: Opus** (casting, a choice as a permanent enters, new DSL shapes). **Walkthrough: written, `notes/play-from-exile-walkthrough.md`.** The builder writes no other; where the code contradicts it, stop and say so. **Both checked 2026-12-24 by a second Opus session against the CR, the Wizards rulings and the engine code, and corrected: go.**
-Advances: ROADMAP milestone 3. Base read and probed: engine `943064d`, 0.3.58, DSL v0.41 (trial cards through `check-card`, the main ones repeated by the second reader; nothing was played). **Starts when E10, ward, modes, {X}, convoke and Auras are on `main`** (see Order).
+Advances: ROADMAP milestone 3. Base read and probed: engine `943064d`, 0.3.58, DSL v0.41 (trial cards through `check-card`, the main ones repeated by the second reader; nothing was played). **E10, ward, modes, {X}, convoke and Auras are on `main` now (0.3.64); updated for them 2026-12-24:** step 0, the DSL version, Records, Order and walkthrough §0.
 Tests, random games, process and report: `notes/engine-slice-checklist.md`. Only what is special to this slice is below.
 
 **In plain terms:** the engine learns "exile the top card of your library; you may play it this turn". That finishes three deck cards, and a fourth if there is room. What could go wrong: a card that stays playable too long or not long enough, or an exiled land that can't be played.
@@ -11,6 +11,13 @@ Tests, random games, process and report: `notes/engine-slice-checklist.md`. Only
 2. **Dragonhawk,** with its duration and its later trigger.
 
 Rows 1 and 2 belong together and never drop.
+
+## First: step 0, two small faults from the Auras review
+Before any card (`ENGINE-2026-12-24-65aff79-review.md`). Tests to paste: `notes/auras-review-probes.cs.txt`; two of them fail today, both from the first fault.
+- **A permanent that enters as a copy doesn't get the copied static and replacement abilities** (707.2). Masterwork of Ingenuity (Dain) copying a +2/+0 Equipment can be equipped but gives nothing (played; for replacement abilities read in the code only). Old, not from Auras. `DetectStaticEntry` and `DetectReplacementEntry` (`Engine.cs`) read the printed card; the `CopiedEvent` is already logged by then, so on the battlefield they must read `EffectHooks.TryEffectiveDef`. Tried in a scratch copy: both failing tests then pass, and `AuraTests`, `CopyTests` and `B3EntryTests` stay green. A graveyard static keeps reading the printed card. Test besides: a copy of a creature with a bonus for others, a copy of a permanent with a replacement ability, and that both end when the copy leaves. `check-card` never noticed: make its copy check look for a copied static.
+- **The random-game floor `auraAskedOnReturn` holds only by luck:** 2 times in the 62 Aura games, and 1 time in 170 further ones. Any later change to those games can turn CI red with nothing wrong. More copies of the cards or 40 life don't help (tried: 1 in 30 games each). Set it up instead: in Aura games, begin with an Aura already exiled by an opponent's Banishing Light and removal for that Light at hand, or something as direct. Aim for 20 or more over the 1,000.
+
+If there is room, not required: `check-card` calls a legal Aura a failure when nothing on its test board can be enchanted ("creature an opponent controls", "nonbasic land"; about 7 legal cards, none in the decks). Give it the helper it needs.
 
 ## Cards
 | # | Card (deck) | Passes today | To build | CR |
@@ -46,7 +53,7 @@ D = Dain, F = Frodo, V = Vrondiss. Build in this order: Dain +1, Vrondiss +2, an
 Not in the map, search the name: `PlayPermission`, `ValidatePlayLand`, `BeginCast`, `EmitPriorityRequest`, `GoToStep`, `ApplyPlayerGone`, `ExileLink`, `ExiledByPreviousEffect`, `DelayedTrigger`, `FireDueDelayed`, `EffectiveTriggers`, `ChosenType`, `ChooseOptions`, `ReadsHiddenOrRandom`, `DetectZoneTriggers`, `LastKnownFromLog`, `ApplyPermissionEnded`; row 4: `ViewFor`, `VisibleTo`, `Redact`. New code goes in `EnginePlayFromExile.cs`.
 
 ## Records
-- DSL: the open version. Next free engine version and DECISIONS ID. PlayerApi: next minor.
+- DSL: v0.43 is still open unless it was handed off (STATUS says so). Next free: DECISIONS D99, engine 0.3.65, PlayerApi 1.21.0.
 - INTERPRETATIONS: the Belzenlok and Aethermage's Touch rulings above, applied to Dragonhawk.
 - For Play's next re-pin: `PlayLand`, `CastSpell` and `CastAdventure` can name a card in **exile**, so a bot or the screen must not look it up in the hand only; one new kind of entry choice (Khans or Dragons); exiled cards show who may play them and until when.
 
@@ -56,11 +63,10 @@ Not in the map, search the name: `PlayPermission`, `ValidatePlayLand`, `BeginCas
 |---|---|
 | Convoke | nothing. A card played from exile can be paid for with creatures as usual |
 | E10, ward | nothing. The Dragons ability targets, so ward triggers on it as on any other |
-| Auras | nothing, but both add a kind to `EntryChoiceRequest` (`enchant` there, `word` here). An Aura card exiled here is cast from exile like any other spell: one test |
+| Auras | nothing. `enchant` is asked after every other entry choice, so `word` goes beside creature type and colour (walkthrough §0). An Aura card exiled here is cast from exile like any other spell: one test. With nothing it can enchant it can't be cast and stays in exile |
 | Modes | goes first: it changes the first checks of a cast, and its flashback (its row 6, may have been left out) adds another reason to cast from outside the hand. If it is there, extend it |
-| {X} | goes first: same casting steps. A card played from exile asks for X as usual. See if its "times N" amount can be reused for "2 for each card" |
+| {X} | goes first: same casting steps. A card played from exile asks for X as usual. `times` works in a count (probed on 0.3.64), so "2 for each card" only needs the new thing to count |
 
-Nothing here waits on Auras, so the two can swap: both finish three deck cards, but Auras also completes cards that already count as working.
 
 ## Left out, and where it should go
 - **Buster Sword (F, S), Rishkar's Expertise (V), Mosswort Bridge (V):** these cast or play a card **while an ability is resolving** (608.2g), free and ignoring timing. The engine has to run a whole cast inside a half-finished ability, which is a pause-and-resume change with its own ruling and walkthrough. **Agreed at the check: a slice of its own, after the ones already planned:** three cards, four deck lines. Mosswort Bridge last, because it also needs face-down exiled cards (406.3), which the engine doesn't have.
