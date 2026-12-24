@@ -9,7 +9,7 @@ Tests, random games, process and report: `notes/engine-slice-checklist.md`. Only
 **Size: one builder session.** Only **two** deck cards have convoke, both in Slow Samurai. Path of Ancestry is added because its missing part sits in the same payment step. A fourth is there if there is room. For later: 104 legal cards have convoke, and it is the only thing missing on 33 of them (compiler count, 2026-12-19).
 
 ## Step 1: three mistakes in today's payment, before any card
-All were played on `943064d`, with made-up cards of the same shape. All sit in code convoke must build on (`EngineManaPayment.cs`, `EngineAffordable.cs`). **After E10 (0.3.59): the first two are still there; the third is fixed** (`Plus` keeps the tagged mana, `Test_E10_PilesPayBesideLands`), so for it add only the test with the real card.
+All were played on `943064d`, with made-up cards of the same shape. All sit in code convoke must build on (`EngineManaPayment.cs`, `EngineAffordable.cs`). **After E10 (0.3.59) the first two are still there. The third is fixed** (`Plus` keeps the tagged mana, `Test_E10_PilesPayBesideLands`), so for it add only the test with the real card.
 
 | Card today | What happens | Right |
 |---|---|---|
@@ -19,10 +19,10 @@ All were played on `943064d`, with made-up cards of the same shape. All sit in c
 
 Causes: `SourcesRequest` and `CheckSourcesAnswer` leave out all restricted mana, while `CastAffordable` counts what this spell may use; `CommitSources` adds a source's mana without its tag; `Plus` builds a new pool without the tagged mana of the old one, so `CheckSourcesAnswer` and `Projected` lost it as soon as one source was chosen (fixed in E10). The third also touches abilities and payments on resolution, which share that check, and E10's mana that stays until end of turn if that is kept as a pile: test one of each. Fixing the first alone runs into the third. Haven of the Spirit Dragon makes restricted mana too, so it should have the first problem; not played. **Make each a test with the real card.**
 
-**Carried from the E10 review** (`ENGINE-2026-12-24-4f56a20-review.md`), small, in the same step:
-- A mana ability that sacrifices its source **and** rolls a die, used while paying, never rolls: `CommitSources` calls `RollWithMana` only when the source isn't sacrificed. Played at `4f56a20`. Roll, or refuse the shape by name.
-- "Whenever one or more creatures you control deal combat damage **to a player**" triggers once in all when two players are hit; it must trigger once for each of those players, each with its own "that much" (603.2c; rulings 2023-09-01 Alela, Cunning Conqueror, 2024-09-20 Locker Room). `QueueWatcher` takes the first hit and adds all amounts. No supported card has it yet.
-- `check-card` fails Shattered Angel (`COMPILER-2026-12-24-8e6059a-review.md`): put the probe land under player 1 when the source says `opponent`.
+**Carried from the E10 review** (`ENGINE-2026-12-24-4f56a20-review.md`), small, in the same step. Tests to paste: `notes/e10-review-probes.cs.txt`; the first two fail today.
+- **A mana ability that sacrifices its source and rolls a die, used while paying,** gives its mana and never rolls. `CommitSources` calls `RollWithMana` only when the source stays; the sacrifice path (`StagedSourcesTail`) has no roll. It must roll once the mana is added (605.3b).
+- **"Whenever one or more creatures you control deal combat damage to a player"** must trigger once for each player hit, each trigger with that player's damage only (603.2c; rulings 2019-10-04 Keeper of Fables, 2023-09-01 Alela, Cunning Conqueror). `QueueWatcher` keeps the first hit and adds all amounts. Without a recipient it stays one trigger.
+- **`check-card` wrongly fails Shattered Angel:** `DriveEntries` puts its blank land in under player 0 only. Put it under player 1 when the source says `opponent` (`COMPILER-2026-12-24-8e6059a-review.md`). The same kind of fault: with Magda in the file it fails **Thorin, Company's Leader**, because `SmokeWatchers` never lets an attack through to a player (`ENGINE-2026-12-24-5305ba7-review.md`, finding 3).
 
 ## Step 2: cards
 | # | Card (deck) | Passes today | To build | CR |

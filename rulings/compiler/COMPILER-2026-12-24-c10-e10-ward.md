@@ -1,19 +1,17 @@
 # Compiler ruling — C10: re-pin, ten deck cards, and every new deck card played
 
-**DRAFT, not in force: kept on a branch, 2026-12-24.**
-
 Date: 2026-12-24 · **Builder model: Sonnet. Reviewer model: Sonnet.** Walkthrough: no (START §10.5). Milestone 3; compiler half of engine E10 and the ward slice.
-**Starts when the ward slice is merged** and its review has put `engine-contract-<version>/` and `engine-checkcard-<version>/` in `relay/`. Pin that version, not 0.3.59.
+**Final: start now.** E10 (0.3.59) and ward (0.3.60) are merged. **Pin engine 0.3.60, DSL 0.42**, from `relay/engine-contract-0.3.60/` and `relay/engine-checkcard-0.3.60/`. Don't read the 0.3.59 folders: their copy of v0.42 is out of date.
 
 **In plain terms:** ten more of your deck cards become playable, and from now on a script plays each new deck card and checks that it does what the card says. Rakish Heir is why: its text was right, but its counter never appeared.
 
 ## Goal 1: the cards
 Arena of Glory, Balin, Loremaster, Duergar Mine-Captain (Dain) · Sphere of Safety (Frodo) · Three Tree City, Esper Sentinel (Samurai) · Component Pouch, Savage Ventmaw, Sword of Hours, Vexing Puzzlebox (Vrondiss).
 
-**Done when** all ten pass the engine checker and the text check: **Dain 66 → 69/79, Frodo 64 → 65/76, Slow Samurai 57 → 59/73, Vrondiss 53 → 57/77.** Without Esper Sentinel if the ward slice dropped it. A card that misses is reported with the checker's reason. Other cards the same shapes cover whole come along.
+**Done when** all ten pass the engine checker and the text check: **Dain 66 → 69/79, Frodo 64 → 65/76, Slow Samurai 57 → 59/73, Vrondiss 53 → 57/77.** Esper Sentinel is in: ward built it (`ENGINE-2026-12-24-5305ba7-review.md`). A card that misses is reported with the checker's reason. Other cards the same shapes cover whole come along.
 
-**Exact, shared with the engine:** `COMPILER_README.md`, "Engine 0.3.59" and the ward slice's section, and the manifest keys `abilityShapes`, `eventReferences`, `triggerAddManaNot`. A listed shape is taken only as listed: every field, nothing more. Read them from the manifest (C3).
-**Cards that drop out:** the engine now refuses "it" and "that much" on an event that doesn't supply them. Compare `card-status.tsv` before and after the re-pin alone, and name each card lost and why. Such a card did nothing before; it stays refused unless the compiler wrote it wrongly.
+**Exact, shared with the engine:** `COMPILER_README.md`, "Engine 0.3.60" and "Engine 0.3.59", and the manifest keys `abilityShapes`, `eventReferences`, `triggerAddManaNot`. Esper Sentinel needs `trigger.nth: 1` and the shape `drawUnlessPaid`, whose `generic` is this creature's power. A listed shape is taken only as listed: every field, nothing more. Read them from the manifest (C3).
+**Cards that drop out:** the engine now refuses "it" and "that much" on an event that doesn't supply them. The engine reviews checked the four decks and 375 other cards and found none lost; the whole corpus wasn't checked. Compare `card-status.tsv` before and after the re-pin alone, and name each card lost and why. Such a card did nothing before; it stays refused unless the compiler wrote it wrongly.
 
 ## Goal 2: a script plays every newly supported deck card
 **Done when:**
@@ -30,7 +28,9 @@ Arena of Glory, Balin, Loremaster, Duergar Mine-Captain (Dain) · Sphere of Safe
 - One general player with a short description per card, not a program per card.
 - An engine fault found this way goes in the report with the card, what was played and what happened. The card then counts as not supported until it is fixed.
 
-**Rulings to play:** Sword of Hours 2021-07-23 (the creature died: rolled, nothing doubled) · Vexing Puzzlebox 2022-06-10 (mana at once, no stack, the counters come after) · Savage Ventmaw 2015-02-25 (the mana stays when it leaves, gone next turn) · Arena of Glory 2024-06-07 (two creature spells both get haste) · Duergar Mine-Captain 2008-08-01 (not while untapped; a creature that attacks later gets nothing) · Balin 2026-06-29 (an empty hand may be discarded) · Esper Sentinel 2021-06-18 (power 0: you draw unless they pay {0}).
+**Known, not yours to fix:** the checker still fails Shattered Angel (engine, convoke slice).
+
+**Rulings to play:** Sword of Hours 2021-07-23 (the creature died: rolled, nothing doubled) · Vexing Puzzlebox 2022-06-10 (mana at once, no stack, the counters come after) · Savage Ventmaw 2015-02-25 (the mana stays when it leaves, gone next turn) · Arena of Glory 2024-06-07 (two creature spells both get haste) · Duergar Mine-Captain 2008-08-01 (not while untapped; a creature that attacks later gets nothing) · Balin 2026-06-29 (an empty hand may be discarded) · Esper Sentinel 2021-06-18 (power 0: {0} is asked, and you draw if they decline; it died: its last power counts).
 
 ## Also
 - `docs/WORKING.md` "Docs lint" says "this file" and "above" where it means `CLAUDE.md`.

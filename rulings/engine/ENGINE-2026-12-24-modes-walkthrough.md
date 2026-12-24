@@ -1,6 +1,6 @@
 # Walkthrough — modes, overload, gift, flashback
 
-Date: 2026-12-24 · Written by the reviewer who wrote `ENGINE-2026-12-24-modes-cast-choices.md`, from engine `cbe54f5` (on `main` as `943064d`). Row numbers are that ruling's. **Design only; no code was tried.** Checked against the code and corrected by a second session, 2026-12-24. The ward slice comes first and will have changed target choice and payment on resolution: follow its shape, keep the rules here.
+Date: 2026-12-24 · Written by the reviewer who wrote `ENGINE-2026-12-24-modes-cast-choices.md`, from engine `cbe54f5` (on `main` as `943064d`). Row numbers are that ruling's. **Design only; no code was tried.** Checked against the code and corrected by a second session, 2026-12-24. Ward is merged (0.3.60, D94): ward is no part of a price or of what is offered, and a payment on resolution now carries the whole pending choice (`ResolutionPayTail.Choice`), because the payer can be someone other than the ability's controller. Follow that shape, keep the rules here.
 
 ## 1. Order of the announcement (601.2b-h)
 | Step | Today | After |
@@ -63,6 +63,7 @@ Make modes effect lists: `destroy.targetArtifact` and `destroy.targetEnchantment
 | Made-up "choose two" with two targeted modes, same creature for both | allowed (115.3); one illegal, the other still works |
 | Cancel after modes, gift and target | hand, mana and log as before |
 | Two modes target the same creature with ward {2} | one ward trigger; not paid: the whole spell is countered |
+| Two modes target two creatures with ward {2}, one ward paid | two triggers; the whole spell is countered (ruling 2021-04-16, Bronze Guardian) |
 | Mode picked, then answer with a wrong, doubled or illegal number | rejected, question stays |
 | Gift and an extra cost increase | both apply |
 | Flashback spell countered; copied | card exiled; copy gone, card still exiled later |
