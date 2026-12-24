@@ -1,0 +1,37 @@
+// From the ward review (engine PR 37, head 5305ba7). Paste inside class WardTests; both pass at 5305ba7.
+// The first pins the branch of ResolveSpellTail (Engine.cs) for a countered spell whose ward ability left with its controller. No test pins
+// it today: with that branch taken out all 24 WardTests still pass, because in them the creature leaves with the ward's controller.
+    /// <summary>800.4a, 701.6a: p1 has stolen p2's creature with ward. The countered spell's card waits on two exile effects (616.1) and p1, the ward's
+    /// controller, leaves: the creature goes back to p2, and the spell is countered all the same.</summary>
+    [MtgTest]
+    public static void Test_Ward_StolenCreature_WardsControllerLeavesWhileTheSpellIsCountered()
+    {
+        foreach (int leaver in new[] { -1, 0, 1, 2, 3 })
+        {
+            var eng = Board(60014, new[] { 0, 0, 0, 0 }, new[] { (2, "w_ward"), (1, "c_thief"), (3, "w_void"), (3, "w_void2") }, "w_kill");
+            int w = eng.State.Battlefield.First(x => O(eng, x).DefinitionId == "w_ward");
+            Assert.Equal(1, EffectHooks.DerivedController(O(eng, w), eng.State, eng.Cards), "setup: stolen");
+            Cast(eng, 0, "w_kill", w);
+            TestHelpers.AutoAnswerReplacementOrder = false;
+            try { Ask(eng); } finally { TestHelpers.AutoAnswerReplacementOrder = true; }
+            Assert.True(eng.Pending is ReplacementOrderRequest, "setup: an order is asked");
+            if (leaver >= 0) eng.LeavePlayer(leaver);
+            FuzzTests.ValidateState(eng); Done(eng);
+            Assert.Equal(leaver != 2, OnBf(eng, w), $"p{leaver} leaves: the creature lives unless its owner left");
+        }
+    }
+    /// <summary>800.4a, 800.4f: the fifth point where someone can leave: the payer is choosing which of their floating mana pays for ward.</summary>
+    [MtgTest]
+    public static void Test_Ward_SomeoneLeavesWhileTheManaIsChosen()
+    {
+        for (int leaver = 0; leaver < 4; leaver++)
+        {
+            var eng = Board(60100, new[] { 2, 0, 0, 0 }, new[] { (1, "w_ward") }, "w_kill"); int w = One(eng, "w_ward", 1);
+            Cast(eng, 0, "w_kill", w); Assert.True(Ask(eng) != null, "setup: the payment is asked");
+            eng.TestFact(new ManaAddedEvent(0, 0, ManaColor.White, 2)); eng.TestFact(new ManaAddedEvent(0, 0, ManaColor.Red, 2));
+            Yes(eng); Assert.True(eng.Pending is AbilityManaPaymentRequest { PlayerIndex: 0 }, "setup: which mana");
+            eng.LeavePlayer(leaver); FuzzTests.ValidateState(eng);
+            if (leaver >= 2) Assert.True(eng.Pending is AbilityManaPaymentRequest { PlayerIndex: 0 }, "still asked");
+            Done(eng); Assert.Equal(leaver == 0, OnBf(eng, w), $"p{leaver} leaves");
+        }
+    }

@@ -22,7 +22,7 @@ Causes: `SourcesRequest` and `CheckSourcesAnswer` leave out all restricted mana,
 **Carried from the E10 review** (`ENGINE-2026-12-24-4f56a20-review.md`), small, in the same step. Tests to paste: `notes/e10-review-probes.cs.txt`; the first two fail today.
 - **A mana ability that sacrifices its source and rolls a die, used while paying,** gives its mana and never rolls. `CommitSources` calls `RollWithMana` only when the source stays; the sacrifice path (`StagedSourcesTail`) has no roll. It must roll once the mana is added (605.3b).
 - **"Whenever one or more creatures you control deal combat damage to a player"** must trigger once for each player hit, each trigger with that player's damage only (603.2c; rulings 2019-10-04 Keeper of Fables, 2023-09-01 Alela, Cunning Conqueror). `QueueWatcher` keeps the first hit and adds all amounts. Without a recipient it stays one trigger.
-- **`check-card` wrongly fails Shattered Angel:** `DriveEntries` puts its blank land in under player 0 only. Put it under player 1 when the source says `opponent` (`COMPILER-2026-12-24-8e6059a-review.md`).
+- **`check-card` wrongly fails Shattered Angel:** `DriveEntries` puts its blank land in under player 0 only. Put it under player 1 when the source says `opponent` (`COMPILER-2026-12-24-8e6059a-review.md`). The same kind of fault: with Magda in the file it fails **Thorin, Company's Leader**, because `SmokeWatchers` never lets an attack through to a player (`ENGINE-2026-12-24-5305ba7-review.md`, finding 3).
 
 ## Step 2: cards
 | # | Card (deck) | Passes today | To build | CR |

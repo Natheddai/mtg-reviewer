@@ -54,12 +54,12 @@ One engine slice at a time; this one starts from `main` after ward.
 | Slice | What it means here |
 |---|---|
 | E10 (before) | loader tables, `removeCounters`, manifest; not the casting steps. No conflict in meaning |
-| Ward (`ENGINE-2026-12-24-ward-trigger.md`, before) | targets are no longer priced or filtered for ward, so don't add that anywhere. Its becomes-a-target check reads a spell's targets: it must see those of **every** chosen mode, also on a copy, and none for an overloaded spell. Its countering moves a spell through `MoveSpellToGraveyardOrCeasePausable`, so a flashback spell it counters is exiled |
+| Ward (merged 2026-12-24, 0.3.60, D94: `EngineWard.cs`) | targets are no longer priced or filtered for ward, so don't add that anywhere. Its becomes-a-target check, `DetectTargetTriggers`, reads the one flat `Targets` list of the cast, copy, activation and placement events: keep in it the targets of **every** chosen mode, also on a copy, and none for an overloaded spell. Its countering moves a spell through `MoveSpellToGraveyardOrCeasePausable`, so a flashback spell it counters is exiled |
 | {X} (after; its plan is `ENGINE-2026-12-24-x-costs.md`) | asks X after the modes and the way to pay, before targets, and **builds Klauth's Will** on the modes made here |
 | Convoke (later) | a creature tapped for flashback can't also be tapped for something else |
 | Play from exile (later) | casting from another zone; takes **Outpost Siege** |
 
-If ward is not merged when this slice is due, stop and ask the reviewer; don't build around the old ward cost.
+**Two tests left over from ward, to add here:** `notes/ward-review-probes.cs.txt`, pasted into `WardTests`; both pass on 0.3.60. And the walkthrough's row "two modes, two creatures with ward": ward could test that only with an ability, because no spell the loader took had two targets an opponent controls.
 
 **Modal-looking deck cards kept out:** Outpost Siege chooses a word as it enters (an anchor word, 614.12c), which isn't a mode; its Dragons half passes today, its Khans half needs play from exile. Wyll's Reversal and Strionic Resonator change targets or copy abilities; they need their own slice, and may meet a modal spell or ability (700.2f-g). Druid of Purification and The Eternal Wanderer choose on resolution (608.2d).
 
