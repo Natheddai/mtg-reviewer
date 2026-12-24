@@ -39,20 +39,20 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 43 `a3be3f9` (merge `e047260`), casting while resolving and the Annex fix, 0.3.66, **DSL v0.44 (open; v0.43 frozen, last in `0.3.65/`; pinning `0.3.66/` freezes v0.44)**, PlayerApi 1.22.0 (`ENGINE-2026-12-24-a3be3f9-review.md`). **Waiting: 17 cards for v0.43, 2 for v0.44 (Expertise, Buster Sword); no `7a002ab` card changes verdict. O-28 fixed. Known fault: the suggested attack payment can take a player to 0 life (Norn's Annex; Play's bots use it)** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.66/`; `engine-player-` `0.3.52/`, `0.3.60/` to `0.3.66/` | `ENGINE-2026-12-24-left-over-cards.md` (order: "Next 3 slices"). Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords), O-69 (slow big boards); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md`. |
-| Compiler | PR 25 `7a002ab` (merge `2cf6482`), C10 (`COMPILER-2026-12-24-7a002ab-review.md`) | engine 0.3.60, DSL 0.42; relay `compiler-decks-7a002ab/`, `compiler-card-status-7a002ab/` | `COMPILER-2026-12-24-c11-v043.md`, Sonnet/Sonnet: the 17 cards and Balin; pins 0.3.65 or newer, which freezes v0.43. |
+| Engine | PR 43 `a3be3f9` (merge `e047260`), casting while resolving and the Annex fix, 0.3.66, **DSL v0.44 (open; v0.43 frozen, last in `0.3.65/`; pinning `0.3.66/` freezes v0.44)**, PlayerApi 1.22.0 (`ENGINE-2026-12-24-a3be3f9-review.md`). **Waiting: 2 cards for v0.44 (Expertise, Buster Sword; the 17 for v0.43 landed, C11). O-28 fixed. Known fault: the suggested attack payment can take a player to 0 life (Norn's Annex; Play's bots use it)** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.66/`; `engine-player-` `0.3.52/`, `0.3.60/` to `0.3.66/` | `ENGINE-2026-12-24-left-over-cards.md` (order: "Next 3 slices"). Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords), O-69 (slow big boards); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (new: destroy/exile target artifact or enchantment, 28 cards, Disenchant). |
+| Compiler | PR 26 `72270b2` (merge `8834aa6`), C11 (`COMPILER-2026-12-24-72270b2-review.md`) | engine 0.3.65, DSL 0.43; relay `compiler-decks-72270b2/` (needs engine 0.3.65+), `compiler-card-status-72270b2/` | none written. |
 | Play | PR 20 `261292d` (merge `dc7f4d7`), play 0.5.0, the early Windows build (`PLAY-2026-12-24-261292d-review.md`); bot-v1 1.3.0, **no win rate yet** (finish line stopped by O-28) | engine 0.3.60, decks `7a002ab` | none. After the Annex fix is in relay/: re-pin and a full finish line on fresh seeds |
 
 ## Next 3 slices <!-- budget 1900 -->
-**Duet's engine order (user, 12-24);** Duet builds, reviews, merges. The Annex fix and casting while resolving are merged. Next (Opus/Opus), plans in `ENGINE-2026-12-24-left-over-cards.md`:
+**Duet's engine order (user, 12-24);** Duet builds, reviews, merges. Annex fix and casting while resolving merged. Next (Opus/Opus), plans in `ENGINE-2026-12-24-left-over-cards.md`:
 1. **Left-over cards 1** (6 deck lines): first the suggested attack payment; Winds of Abandon, Kentaro, Prismatic Strands, Konda's Banner, Banner of Kinship.
 2. **Left-over cards 2** (4 lines): Klauth, Crucible of the Spirit Dragon, Depala, Mystic Forge.
-3. **Token copies** (Helm of the Host, Cadric): no ruling yet; slice 1's reviewer writes it.
-Then the **small separate shapes** of the casting ruling. Not in the order: Banishing Slash, Underdark Rift, Mosswort Bridge.
-Play (O-28): re-pin to `engine-player-0.3.66/`, full finish line on fresh seeds, complete before the 275-card build.
-Compiler, Play: trim routine with their next slice.
-R-12: tokens a slice, E9a/E9b against the next two; drop the map if no help.
-Agreed readings (12-23): archive. After that: `notes/milestone-3-plan.md` "Regrouped 2026-12-23".
+3. **Token copies** (Helm of the Host, Cadric): slice 1's reviewer writes the ruling.
+Then the **small separate shapes** of the casting ruling. Not in the order: Banishing Slash, Underdark Rift, Mosswort Bridge. Coordinator's suggestion (**user has not approved**): add them to the left-over cards, step c.
+Play (O-28): re-pin to `engine-player-0.3.66/`, full finish line on fresh seeds, before the 275-card build.
+Play: trim routine next slice.
+R-12: tokens/slice vs E9a/E9b; drop the map if no help.
+After that: `notes/milestone-3-plan.md` "Regrouped 2026-12-23".
 
 Reviewer IDs R-n; builders O-n in `HANDOFF.md`. Closed and older: archive.
 - R-5: engine checks compiler verdicts: (a) done; (b) four decks done, rest at milestone 5.
@@ -64,7 +64,7 @@ Reviewer IDs R-n; builders O-n in `HANDOFF.md`. Closed and older: archive.
 CR readings: engine `docs/cr/INTERPRETATIONS.md`. Tooling: `notes/reviewer-tooling.md`.
 
 ## Coverage <!-- budget 350 -->
-Compiler `7a002ab`, engine pin 0.3.60: **Dain 69/79, Frodo 65/76, Slow Samurai 59/73, Vrondiss 57/77**. Corpus: all Commander-legal **4290/32502**, precon 157/652, own 228/280. Detail: archive.
+Compiler `72270b2`, engine pin 0.3.65: **Dain 70/79, Frodo 70/76, Slow Samurai 61/73, Vrondiss 66/77**. Corpus: all Commander-legal **4383/32502**, precon 163/652, own 245/280. Detail: archive.
 
 ## Slice log <!-- budget 400 -->
 From 2026-12-23: one line per slice in `notes/slice-costs.md`. Before that:

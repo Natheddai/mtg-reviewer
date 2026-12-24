@@ -12,3 +12,4 @@ Reviewer-verified from `reports/2026-12-19-batch7.md` in mtg-compiler; the engin
 Carried from C6 (`COMPILER-2026-12-19-6932ea9-review.md`): spell `scry` not implemented, check-card smoke gaps, draw-then-discard hand count, bounce-on-enter probe.
 
 - From the C8a review (2026-12-23): Sachi, Daughter of Seshiro (grantAbility to the checker's affected helper) and Seshiro the Anointed (dealsDamage watcher never placed) still fail the 0.3.53 checker.
+- From the C11 review (2026-12-24, compiler O-34): `destroy` and `moveZone` (exile) on the target word `targetArtifactOrEnchantment` are built only for "destroy up to X". Confirmed on the 0.3.65 checker (cause `Constraint`) with Disenchant and Revoke Existence. 28 cards wait (22 destroy, 6 exile). No deck card is known to.
