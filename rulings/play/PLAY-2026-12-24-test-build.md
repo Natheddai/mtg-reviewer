@@ -19,6 +19,9 @@ The current Play slice (re-pin to 0.3.67, finish line, auto-pass toggle) is merg
 
 **Card wording is not this slice.** Wrong or missing target text comes from `Describe.cs`, which is in the engine (Duet's). The page shows what the pinned engine says. Don't patch it in Play.
 
+## Keep in mind
+Don't build anything that makes a second human seat harder (ROADMAP "Candidates after milestone 3": online play). No extra work for it now.
+
 ## Done when
 - CI green on Windows and Linux, replays match, and the finish line completes on 1,000 unused seeds (`HANDOFF.md` names the used ones). A win rate under 70% is reported, not tuned.
 - The `verify` skill run on real Windows ends with 0 faults.

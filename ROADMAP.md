@@ -25,6 +25,12 @@ Goal: a soft release to friends at the end of milestone 3, after the user has te
 
 Both Windows builds are **self-contained**: unzip, double-click, no .NET install (user, 2026-12-23; replaces the 2026-12-10 note).
 
+## Candidates after milestone 3 (not planned or built yet)
+1. **Online play with friends** (first candidate; user, 2026-12-24).
+   - **Goal:** the user and up to three friends play one Commander game together over the internet. The user hosts, friends join from a browser with nothing to install, and computer players fill empty seats.
+   - **Hard limits:** nobody can see another player's hidden cards; strangers can't join; there is no public server to run or pay for.
+   - **Until then** (every Play ruling keeps to this): don't build anything in `mtg-play` that makes a second human seat harder. No extra work for it now.
+
 ## Provisional (re-planned at the milestone-4 review)
 5. **Opponent pool:** the 11 precons in the compiler's `data/decks-precon/` fully supported (current count: `REVIEWER_STATUS.md` Coverage). **Compiler long-tail slices are milestone 5 work** (Second Opinion, 2026-12-19): they run only while the compiler would otherwise be idle (waiting for its next engine batch), never ahead of a milestone 3 slice, ordered by precon cards first, then `notes/` mechanic buckets minus the cards passing in `card-status.tsv`.
 6. **Deck dataset v1,** for one deck against precon pods: win rate with a confidence range; per card: win rate when drawn vs not, how often cast, how often stuck in hand; an A/B comparison of a one-card swap. Done when it runs from one command and a sanity swap (a land replaced by a blank card) shows the expected loss. The report names the bot version it used.
