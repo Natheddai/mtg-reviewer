@@ -1,6 +1,14 @@
 # Walkthrough: Auras
 
-Date: 2026-12-24 · Written by the reviewer who wrote `ENGINE-2026-12-24-auras.md`, from engine `943064d` (0.3.58). **Design only; the only code tried is one scratch test** (§5). Checked and corrected by a second session, 2026-12-24. The engine's 2026-11-20 walkthrough was reviewed and sound; this keeps its design and says what is different now. Ward, modes and {X} will have moved some code: follow their shape, keep the rules here.
+Date: 2026-12-24 · Written by the reviewer who wrote `ENGINE-2026-12-24-auras.md`, from engine `943064d` (0.3.58). **Design only; the only code tried is one scratch test** (§5). Checked and corrected by a second session, 2026-12-24. The engine's 2026-11-20 walkthrough was reviewed and sound; this keeps its design and says what is different now. Ward, modes, {X} and convoke have moved some code: §0 says where; elsewhere follow their shape, keep the rules here.
+
+## 0. What ward, modes, {X} and convoke left (0.3.63; added 2026-12-24 by the convoke reviewer, read in the code)
+- **Every function this page names is still there,** and the entry code (§4, §5) hasn't changed. `EntryKind` for the preview's rule label is still in `EnginePreview.cs`.
+- **Targets of a cast** (§3): the questions come from `ContinueCastChoices` (`EngineCastChoices.cs`), which also calls `LegalTargetOptions` and `ValidateTarget`. An Aura has no modes and goes the plain way in `Engine.cs`; the branch inside those two functions covers both.
+- **`AbilityAsSpell`** (§3, trap) is now also called for modes and for an ability's X. Clearing the enchant selector inside it covers them all.
+- **Selectors** know `state: tapped | untapped` and `sharesTypeWith: commander` since 0.3.63. Each works only where the caller fills it in, and `tapped` throws elsewhere. The enchant selector refuses both by name; `Selector.AllRead` is the ready test for that.
+- **A cast can be taken back just before it is paid** (`ReverseCast`). It leaves nothing behind, so an Aura spell needs nothing for it.
+- **Shared creature type** (§7): use `CreatureTypes` in `EngineConvoke.cs`, after the ruling's step 0.
 
 ## 1. The card
 - `{"kind":"keyword","keyword":"enchant","selector":{…}}`, in the open DSL version. The selector is a permanent selector, read like a target's: types, subtypes, supertypes, their "any" and "not" forms, `anyOf`, controller. `of: player` and cards in a graveyard are refused by name.

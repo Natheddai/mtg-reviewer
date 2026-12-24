@@ -1,7 +1,7 @@
 # Engine ruling: Auras
 
 Date: 2026-12-24 · **Builder model: Opus. Reviewer model: Opus** (casting, pause and resume, new DSL shapes). **Walkthrough: written, `notes/aura-walkthrough.md`.** It updates the one reviewed on 2026-11-20 (engine `docs/walkthroughs/2026-11-20-auras-enchantment.md`) and wins where they differ. The builder writes no other; where the code contradicts it, stop and say so. **Both checked 2026-12-24 by a second Opus session against the CR, the Wizards rulings and the engine code, and corrected: go.**
-Advances: ROADMAP milestone 3 (R-3; engine O-10, O-1). Base read and probed: engine `943064d`, 0.3.58, DSL v0.41. **Starts when E10, ward, modes and {X} are on `main`** (see Order).
+Advances: ROADMAP milestone 3 (R-3; engine O-10, O-1). Base read and probed: engine `943064d`, 0.3.58, DSL v0.41. **E10, ward, modes, {X} and convoke are on `main` now (0.3.63); updated for them 2026-12-24:** step 0, the DSL version, step 3, Records, Order and walkthrough §0.
 Tests, random games, process and report: `notes/engine-slice-checklist.md`. Only what is special to this slice is below.
 
 **In plain terms:** the engine learns to cast an enchantment onto a creature or land, keep it there, and put it in the graveyard when what it enchants is gone. That finishes three Frodo cards and opens the way for about 1,190 legal Auras. What could go wrong: an Aura left lying on the battlefield with nothing to enchant, or one that comes back without its owner being asked where it goes.
@@ -22,9 +22,12 @@ The old plan refused every effect that puts an Aura onto the battlefield without
 F = Frodo, S = Slow Samurai. "Passes" means `check-card` accepted a trial card; the bonuses weren't played.
 
 ## Build, in this order
-1. **Auras** (walkthrough §1-4), general: `enchant` takes a selector for any permanent, so "creature", "creature you control", "land", "artifact or creature" and "nonland permanent" are one mechanic. DSL in the open v0.42 unless it was handed off.
+0. **Two small faults from the convoke review** (`ENGINE-2026-12-24-c495a70-review.md`), before any card. Tests to paste: `notes/convoke-review-probes.cs.txt`; two of them fail today, the rest hold code that no test held.
+   - **A cast that can no longer be paid must be taken back, not throw.** A counted source ("{T}: add {G} for each creature you control") chosen with a creature that is sacrificed for mana first makes less than the answer was checked with. `CastStillPayable` calls that an engine bug unless a player has ever left. Take the cast back when a chosen source made less mana than it was chosen for, or a player left **during this payment**; anything else still throws. The same check for activations (`EngineActivated.cs`), attack costs and payments on resolution, which throw too: an activation is taken back, the attack is declared again, a payment on resolution counts as not paid. 601.2h, 734.1.
+   - **`OtherSubtypes`** (`EngineConvoke.cs`) lacks Book, Communicator, Heartwood, Vibranium and Plan (205.3g-h). Better: ask whether a subtype is in the CR's own list of creature types (205.3m), which `docs/cr/cr-205.3-subtypes-20261106.json` has by kind, through the generator (`tools/gen-subtype-table.py`), so that a new CR can't leave them behind again.
+1. **Auras** (walkthrough §1-4), general: `enchant` takes a selector for any permanent, so "creature", "creature you control", "land", "artifact or creature" and "nonland permanent" are one mechanic. DSL in the open v0.43 unless it was handed off (STATUS says so).
 2. **An Aura that enters without being cast** (§5). Same pull request, not optional.
-3. **Cards 1-3.** `anyTypes` becomes legal in a count, for every count. "Creature or planeswalker" needs two things, both probed on 0.3.58: `Planeswalker` isn't a known type in a selector ({X}'s Magmaquake row may have added it), and an exile-until target with `anyTypes` is refused even for "artifact or creature". The planeswalker half matches nothing yet and doesn't count as tested.
+3. **Cards 1-3.** `anyTypes` becomes legal in a count, for every count. "Creature or planeswalker" needs two things, both probed on 0.3.58: `Planeswalker` isn't in the list of `anyTypes` (still so on 0.3.63; `types` has it, and {X}'s Magmaquake got an `anyOf` wording of its own), and an exile-until target with `anyTypes` is refused even for "artifact or creature". The planeswalker half matches nothing yet and doesn't count as tested.
 4. **Cards that were waiting for Auras,** one test each with a real Aura: Open the Armory finds one, Sigarda's Aid casts one at instant speed, Thran Power Suit counts one, Koll, Reyav and Warchanter Skald see "enchanted", Sram draws, Norika casts one from the graveyard, Banishing Light (below).
 5. Card 4, if there is room.
 
@@ -73,6 +76,7 @@ Card 4: equip may target any creature you control, and on a nonlegendary one the
 `docs/INVARIANTS.md`: read it whole, this is a commit-path slice. Most at stake: I4, I5, I6, I15, I18, I20 (its text changes), I21, I23.
 
 ## Records
+- Next free: DECISIONS D98, engine 0.3.64, PlayerApi 1.20.0.
 - DECISIONS: a new entry; D24 (host chosen before the 616.1 order) is retired, because the choice now comes after it. O-47 and D84 (when a linked return runs) stay. Close O-10 and O-1; O-21 loses its Aura half; O-47 stays (tokens).
 - `PLAYER_API.md`: `EntryChoiceRequest` gets the kind `enchant`; its options are permanents. Next minor. For Play's next re-pin: bots must answer it, and should put a helpful Aura on their own creature, not on an opponent's.
 - For the compiler: `enchant` with its selector; a count with `anyTypes`.
@@ -83,6 +87,7 @@ Card 4: equip may target any creature you control, and on a nonlegendary one the
 |---|---|
 | E10 | nothing it can't do without; it may bring "creature or planeswalker" as a target |
 | Ward | **must come first:** an Aura is a targeted spell, and today's surcharge would have to be built in and taken out again |
+| Convoke | nothing. For card 4, `CreatureTypes` (`EngineConvoke.cs`) already says which subtypes are creature types |
 | Modes, {X} | nothing. Both change the same casting steps, so not beside them. They go first only because they finish more cards (6 and 8 against 3); Auras can move up to any place after ward |
 
 ## The three readings: all settled, nothing is open for the user

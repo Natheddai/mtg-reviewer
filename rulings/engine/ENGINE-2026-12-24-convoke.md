@@ -2,6 +2,7 @@
 
 Date: 2026-12-24 · **Builder model: Opus. Reviewer model: Opus** (casting, pause and resume, new DSL shapes). **Walkthrough: written, `notes/convoke-walkthrough.md`.** The builder writes no other; where the code contradicts it, stop and say so. **Both checked 2026-12-24 by a second Opus session against the CR, the Wizards rulings and the engine code, and corrected: go.**
 Advances: ROADMAP milestone 3 (part of R-7; engine O-55). Base read and probed: engine `943064d`, 0.3.58, DSL v0.41 (29 trial cards through `check-card`; short casts played by both sessions, see step 1). **E10, ward, modes and {X} are on `main` now (0.3.62); updated for them 2026-12-24:** step 1, the versions, the Order table and walkthrough §0.
+**Built and merged 2026-12-24, 0.3.63 (`2d360ac`; `ENGINE-2026-12-24-c495a70-review.md`): step 1, rows 1 to 3, improvise. Open: row 4, Banner of Kinship, by this ruling and walkthrough §9; the Builder project decides when.** Its counted number, `EntryAmountKinds` and `EntryCounterKinds` are untouched by the build.
 Tests, random games, process and report: `notes/engine-slice-checklist.md`. Only what is special to this slice is below.
 
 **In plain terms:** the engine learns to let you tap creatures to help pay for a spell. It also fixes two mistakes in paying with special mana that are in your decks today (E10 fixed a third). What could go wrong: a creature that pays twice, or more creatures tapped than the spell costs.
