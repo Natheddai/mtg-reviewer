@@ -1,5 +1,7 @@
 # Review: compiler PR 24, C9a re-pin to engine 0.3.58 (head `8e6059a`)
-Reviewer: Sonnet. Verdict: **approved, waiting for CI** on the head (first complete clean run). Not merged yet.
+Reviewer: Sonnet. Verdict: **approved**. CI on the head: test 3.10/3.13, corpus-line, lint all success. Merged `ab7955b`.
+
+Numbers: decks **Dain 61→66/79, Frodo 62→64/76, Samurai 51→57/73, Vrondiss 53/77** (pass bar met). Corpus **4244→4276**/32502, precon 154/652, own 205→218/280.
 
 ## Checked
 - Ruling sections 1 to 6 against the diff. Vendored checker folder and schema files equal the relay.
