@@ -67,7 +67,7 @@ public static class CastWaysMoreTests
 // ---------------------------------------------------------------------------------------------------------------------------------
 // Part 3: does every supported card still load? About a minute for both versions. Put your own folders for COMPILER, REVIEWER and OUT.
 // The reviewer runs it (it needs the compiler's repo); an engine builder gets the card files c0.json to c7.json from the reviewer, or leaves it to them.
-//  1. python3 gen.py    writes OUT/c0.json to c7.json: the 4,290 cards the compiler counts as supported.
+//  1. python3 gen.py    writes OUT/c0.json to c7.json: every card the compiler counts as supported (the status folder below names the compiler's commit; use the newest).
 //  2. for each version V (66 = relay/engine-checkcard-0.3.66, 67 = the new build) and N = 0 to 7, four at a time:
 //     dotnet <folder>/MtgEngine.Tests.dll check-card OUT/cN.json > OUT/oV_N.json
 //  3. python3 cmp.py    prints every card whose answer differs. On c7c5fcb: 4. With the fix: 0.

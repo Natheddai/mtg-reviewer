@@ -39,17 +39,17 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 43 `a3be3f9` (merge `e047260`), casting while resolving and the Annex fix, 0.3.66, **DSL v0.44 (open; v0.43 frozen, last in `0.3.65/`; pinning `0.3.66/` freezes v0.44)**, PlayerApi 1.22.0 (`ENGINE-2026-12-24-a3be3f9-review.md`). **Waiting: 2 cards for v0.44 (Expertise, Buster Sword; the 17 for v0.43 landed, C11). O-28 fixed. Known fault: the suggested attack payment can take a player to 0 life (Norn's Annex; Play's bots use it)** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.66/`; `engine-player-` `0.3.52/`, `0.3.60/` to `0.3.66/` | `ENGINE-2026-12-24-left-over-cards.md` (order: "Next 3 slices"). Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords), O-69 (slow big boards); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (new: destroy/exile target artifact or enchantment, 28 cards, Disenchant). |
+| Engine | PR 44 `75b1094` (merge `263bffd`), other ways to pay, 0.3.67, **DSL v0.44 (open; v0.43 frozen, last in `0.3.65/`; pinning `0.3.66/` or `0.3.67/` freezes v0.44)**, PlayerApi 1.23.0 (`ENGINE-2026-12-24-c7c5fcb-review.md`). **Waiting for v0.44: 5 cards (Expertise, Buster Sword, Winds of Abandon, Kentaro, Prismatic Strands); no `72270b2` card changes verdict. O-28 fixed; the suggested payment now takes the least life** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`; `engine-player-` `0.3.52/`, `0.3.60/` to `0.3.67/` | `ENGINE-2026-12-24-left-over-cards.md` (order: "Next 3 slices"). Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords), O-69 (slow big boards); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (new: destroy/exile target artifact or enchantment, 28 cards, Disenchant). |
 | Compiler | PR 26 `72270b2` (merge `8834aa6`), C11 (`COMPILER-2026-12-24-72270b2-review.md`) | engine 0.3.65, DSL 0.43; relay `compiler-decks-72270b2/` (needs engine 0.3.65+), `compiler-card-status-72270b2/` | none written. |
 | Play | PR 20 `261292d` (merge `dc7f4d7`), play 0.5.0, the early Windows build (`PLAY-2026-12-24-261292d-review.md`); bot-v1 1.3.0, **no win rate yet** (finish line stopped by O-28) | engine 0.3.60, decks `7a002ab` | none. After the Annex fix is in relay/: re-pin and a full finish line on fresh seeds |
 
 ## Next 3 slices <!-- budget 1900 -->
-**Duet's engine order (user, 12-24);** Duet builds, reviews, merges. Annex fix and casting while resolving merged. Next (Opus/Opus), plans in `ENGINE-2026-12-24-left-over-cards.md`:
-1. **Left-over cards 1** (6 deck lines): first the suggested attack payment; Winds of Abandon, Kentaro, Prismatic Strands, Konda's Banner, Banner of Kinship.
-2. **Left-over cards 2** (4 lines): Klauth, Crucible of the Spirit Dragon, Depala, Mystic Forge.
-3. **Token copies** (Helm of the Host, Cadric): slice 1's reviewer writes the ruling.
+**Duet's engine order (user, 12-24);** Duet builds, reviews, merges. Left-over cards 1 merged. Next (Opus/Opus), plans in `ENGINE-2026-12-24-left-over-cards.md`:
+1. **Left-over cards 2** (3 deck lines): first the Kentaro {X} fault and names for triggers and replacements being ordered (user, 12-24); Klauth, Crucible of the Spirit Dragon, Konda's Banner.
+2. **Left-over cards 3** (3 lines): Depala, Banner of Kinship, Mystic Forge.
+3. **Token copies** (3; Helm of the Host, Cadric): `ENGINE-2026-12-24-token-copies.md`.
 Then the **small separate shapes** of the casting ruling. Not in the order: Banishing Slash, Underdark Rift, Mosswort Bridge. Coordinator's suggestion (**user has not approved**): add them to the left-over cards, step c.
-Play (O-28): re-pin to `engine-player-0.3.66/`, full finish line on fresh seeds, before the 275-card build.
+Play (O-28): re-pin to `engine-player-0.3.67/`, full finish line on fresh seeds, before the 275-card build.
 Play: trim routine next slice.
 R-12: tokens/slice vs E9a/E9b; drop the map if no help.
 After that: `notes/milestone-3-plan.md` "Regrouped 2026-12-23".
