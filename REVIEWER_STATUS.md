@@ -23,7 +23,7 @@ User, 2026-12-23 22:06 UTC; replaces the fast run and wins over START (§7.7 cap
 - **Tests:** builders run what they changed; CI runs all. Engine CI: random games in four jobs, PlayerSurfaceTests in its own, each test in exactly one job; pull requests and `main` only. Compiler and Play: same triggers with their next slice.
 - **Merge:** approval and a green pull_request run at the head; a red `main` is fixed first. One review at a time does the last step; one cost line per slice, with sessions.
 - Duet's order: "Next 3 slices" (user, 12-24). Duet never waits for a plan.
-- At the end: finish check, then one Play slice re-pins and makes a Windows build for the user.
+- At the end: finish check (only the two banding lands replaced, listed under "Known problems" in the game), then one Play slice re-pins and makes a Windows build for the user.
 
 ## Four targets <!-- budget 900 -->
 - **Four targets (user, 2026-12-24 06:30 UTC):** (1) E10 speed step done near 0.66 ms per action, then engine CI under 20 min with all 1,000 games. (2) One build and one review session per slice; cost lines give sessions, deck cards, mistakes found in review or after merge; trial of three slices from C9a, no other process change meanwhile. (3) A script plays each newly supported deck card and checks its text: build into the next compiler slice. (4) Small Play slice beside card work: packaged app played on real Windows as a `verify` skill; after E10 and C9a merge, an early self-contained build with the list of unsupported deck cards and a bug report saving seed and log.
@@ -39,12 +39,15 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 | Play | PR 22 `93ca41d` (merge `f078d3c`), play 0.7.0, the test build (`PLAY-2026-12-25-93ca41d-review.md`); bot-v1 1.4.1, finish line met: 940/1,000 (seeds 11000-11999) | engine 0.3.70, decks `8bfadfb` (279/305) | `PLAY-2026-12-25-sixteen-cards.md` (after C14b; the user's findings come first) |
 
 ## Next 3 slices <!-- budget 2050 -->
-**Duet's engine order (user, 12-24 23:07 UTC),** Opus/Opus; (deck lines); reasons: `notes/engine-order.md`:
+**Duet's engine order (user, 12-25 19:04 UTC),** Opus/Opus; (deck lines); reasons: `notes/engine-order.md`:
 8. **Crown of Gondor**, **Leonardo** (2), myriad at a planeswalker. `ENGINE-2026-12-25-monarch-sneak.md`, one build session. Starts after a check of the credit.
-9. Sagas, Summon: Yojimbo (1): row 4 of `ENGINE-2026-12-25-classes-dice-sagas.md`.
-10. Lorehold Archivist (1).
+9. The slow big boards, O-69 (0).
+10. Strionic Resonator, Wyll's Reversal, and Chaos Dragon if it has room, else alone after slice 12 (3).
+11. Sagas, Summon: Yojimbo (1): row 4 of `ENGINE-2026-12-25-classes-dice-sagas.md`.
+12. Lorehold Archivist (1).
+Each ruling is written before the slice ahead of it merges.
 Limits (user): one engine slice at a time; no supported card lost; no slowdown; none started that the remaining credit can't finish (lately $26-35 each).
-In no slice, **not approved**: Strionic Resonator, Wyll's Reversal, Chaos Dragon, two banding lands.
+**Finish line (user, 12-25):** 303 of 305 (`ROADMAP.md` 3). Mountain Stronghold and Cathedral of Serra stay basic lands; banding is long tail.
 Play test build merged (PR 22, 2026-12-25). Compiler C14 and the Play slice: "This week".
 
 Reviewer IDs R-n; builders O-n in `HANDOFF.md`. Closed and older: archive.
