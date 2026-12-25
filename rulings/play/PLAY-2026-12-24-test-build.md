@@ -15,7 +15,7 @@ The current Play slice (re-pin to 0.3.67, finish line, auto-pass toggle) is merg
    - The trigger-order and replacement questions show each item's card name, what the ability does and what set it off, when the pinned engine gives them (Left-over cards 2). Without that engine version, keep what is there.
    - For triggers the page says in plain words that the first one you click resolves last. No rule number in the text.
 4. **Already there since play 0.5.0, so check, don't rebuild:** the list of deck cards that don't work yet (made from the deck files) and "Report a bug" (seed, plain-words game log, your answers). Check that the list matches the new decks, and that a report saved from this build replays to the same game.
-5. **Known faults:** the page's notes name each still-open fault that hits a deck card (from `REVIEWER_STATUS.md` and the engine reviews since the pin), and drop fixed ones.
+5. **Known faults:** the page's notes name each still-open fault that hits a deck card (from `REVIEWER_STATUS.md` and the engine reviews since the pin), and drop fixed ones. Include: a very long game with a large board can slow to a crawl (engine O-69, play O-29). Also look at the refused click in `PLAY-2026-12-25-7d5cb80-review.md`.
 
 **Card wording is not this slice.** Wrong or missing target text comes from `Describe.cs`, which is in the engine (Duet's). The page shows what the pinned engine says. Don't patch it in Play.
 
