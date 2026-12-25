@@ -39,9 +39,9 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 46 `3b3e5b5` (merge `a24d424`), Depala, both Banners, 0.3.69, **DSL v0.45 (open; v0.44 frozen, last in `0.3.67/`)**, PlayerApi 1.25.0 (`ENGINE-2026-12-24-3b3e5b5-review.md`). **C13 pins `0.3.69/`, v0.45 (freezes it). Waiting for it: 5 cards (Klauth, Crucible, Depala, both Banners). For Play: `notes/play-ordering-names.md`** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/`; `engine-player-` `0.3.52/`, `0.3.60/` to `0.3.67/`, `0.3.69/` (no 0.3.68) | `ENGINE-2026-12-24-token-copies.md` (order: "Next 3 slices"). Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords), O-69 (slow big boards); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (destroy/exile target artifact or enchantment, 28 cards). |
+| Engine | PR 46 `3b3e5b5` (merge `a24d424`), Depala, both Banners, 0.3.69, **DSL v0.45 (open; v0.44 frozen, last in `0.3.67/`)**, PlayerApi 1.25.0 (`ENGINE-2026-12-24-3b3e5b5-review.md`). **C13 pins `0.3.69/`, v0.45 (freezes it). Waiting for it: 5 cards (Klauth, Crucible, Depala, both Banners). For Play: `notes/play-ordering-names.md`** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/`; `engine-player-` `0.3.52/`, `0.3.60/` to `0.3.67/`, `0.3.69/` (no 0.3.68) | `ENGINE-2026-12-24-token-copies.md` (order: "Next 3 slices"). Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords), O-69 (slow big boards; Play seed 9757 never finishes); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (destroy/exile target artifact or enchantment, 28 cards). |
 | Compiler | PR 27 `db5c6b1` (merge `57e3aee`), C12 (`COMPILER-2026-12-24-db5c6b1-review.md`) | engine 0.3.67, DSL 0.44; relay `compiler-decks-db5c6b1/` (needs engine 0.3.67+), `compiler-card-status-db5c6b1/` | `COMPILER-2026-12-24-c13-leftover-and-token-copies.md` (pin 0.3.69; memory limit trial) |
-| Play | PR 20 `261292d` (merge `dc7f4d7`), play 0.5.0, the early Windows build (`PLAY-2026-12-24-261292d-review.md`); bot-v1 1.3.0, **no win rate yet** (finish line stopped by O-28) | engine 0.3.60, decks `7a002ab` | none. Re-pin and finish line now; then `PLAY-2026-12-24-test-build.md` |
+| Play | PR 21 `7d5cb80` (merge `cb52f4f`), play 0.6.0 (`PLAY-2026-12-25-7d5cb80-review.md`); bot-v1 1.4.0, **finish line met: 919/1,000** (seeds 9000-9999) | engine 0.3.69, decks `72270b2` | `PLAY-2026-12-24-test-build.md` |
 
 ## Next 3 slices <!-- budget 2050 -->
 **Duet's engine order (user, 12-24 23:07 UTC),** Opus/Opus; (deck lines); reasons: `notes/engine-order.md`:
@@ -55,8 +55,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 8. Crown of Gondor, Leonardo (2), and what 2, 3 or 6 drop.
 Limits (user): one engine slice at a time; no supported card lost; no slowdown; none started that the remaining credit can't finish (lately $28-35 each).
 In no slice, **not approved**: Strionic Resonator, Wyll's Reversal, Chaos Dragon, two banding lands.
-Play now (O-28): re-pin to 0.3.67, finish line; trim routine.
-Ready: compiler C13 (C12 and left-over 3 merged); Play test build (after Play now, not C13; C12 is merged).
+Ready: compiler C13 (C12 and left-over 3 merged); Play test build (PR 21 merged; not waiting on C13).
 
 Reviewer IDs R-n; builders O-n in `HANDOFF.md`. Closed and older: archive.
 - R-5: engine checks compiler verdicts: (a) done; (b) four decks done, rest at milestone 5.
