@@ -41,7 +41,7 @@ It was never run on the engine's tests. Use it or write your own.
 - **Lazy:** most states are read little. The trial makes five dictionaries for each state; that is what point 3 of "Done when" will catch.
 - **The effect's layer** is settled when the entry is made, as a number that is not in the JSON (logs and hashes keep their bytes). A record compares every field, private ones too: set it at construction, never at first read, and not wrongly after `with { Node = ... }`.
 - **`KnownDefinitions`:** kept while state, pending request and seat are the same. Better still: collect the ids without building the view. The view's own rules on hidden cards decide what is known, so if you do that, a test compares both ways.
-- **Test-only switches** change answers without changing the state. The memo needs one switch that turns it off, like `BypassLayerMemo`, and the tests that flip an ablation in the middle of a state must not read an old answer: find them by running the suite, and say how you solved it.
+- **Test-only switches** change answers without changing the state. The memo needs one switch that turns it off, like `BypassLayerMemo`, and the tests that flip an ablation in the middle of a state must not read an old answer: find them by running the suite whole and in one process, and say how you solved it.
 
 ## Cases to test
 | Case | Expected |

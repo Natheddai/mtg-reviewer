@@ -1,0 +1,1 @@
+engine dist/engine-checkcard-0.3.77/ at f9898b896ea48ef8aa41a0c5851af8812e2bfe96 (the merge of engine PR 54, tree equal to its reviewed head 74a779f; engine 0.3.77, Card DSL 0.47; built per BUILD.txt), copied byte-for-byte; reviewer checked SHA256SUMS; the engine's dist-check rebuilt it on the same tree in CI and all files match
