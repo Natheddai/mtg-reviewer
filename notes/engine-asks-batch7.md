@@ -9,6 +9,8 @@ Reviewer-verified from `reports/2026-12-19-batch7.md` in mtg-compiler; the engin
 7. `{M}: regenerate ~.` and "can't be regenerated": precon 4, all 59/119. `convoke`, `prowess`, `crew N`, `echo`, `exalted`, `surveil N`, `madness`, `changeling`, `infect` (19 to 34 single each).
 8. Multi-face layouts: `split` 123, `modal_dfc` 98, `prepare` 67, `flip` 19.
 9. `can't attack or block alone`, `attacks each combat if able`, `can block only creatures with flying` (5, 20, 20).
+- From the Play PR 21 review (2026-12-25, engine O-69): Play seed 9757 does not finish (0.3.67 and 0.3.69). Reproduce: `rulings/play/PLAY-2026-12-25-7d5cb80-review.md`, "Slow games".
+
 Carried from C6 (`COMPILER-2026-12-19-6932ea9-review.md`): spell `scry` not implemented, check-card smoke gaps, draw-then-discard hand count, bounce-on-enter probe.
 
 - From the C8a review (2026-12-23): Sachi, Daughter of Seshiro (grantAbility to the checker's affected helper) and Seshiro the Anointed (dealsDamage watcher never placed) still fail the 0.3.53 checker.
