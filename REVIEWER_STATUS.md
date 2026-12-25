@@ -34,14 +34,14 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 53 `ca3858f` (merge `6a98e2c`), 0.3.76, **DSL v0.46 (open)**, PlayerApi 1.31.0 (`ENGINE-2026-12-25-ca3858f-review.md`). **C14 pins `0.3.76/`, which freezes v0.46: new engine vocabulary goes to v0.47.** Play, in `notes/`: `play-goad.md` before Glóin, `play-hidden-cards.md` before the Bridge (or games end), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.76/`; `engine-player-` the same without `0.3.56/`, `0.3.58/` | `ENGINE-2026-12-25-monarch-sneak.md`. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords), O-69 (slow big boards; Play seed 9757 hangs); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (destroy/exile artifact or enchantment, 28 cards). |
+| Engine | PR 54 `74a779f` (merge `f9898b8`), 0.3.77, **DSL v0.47 (open)**, PlayerApi 1.32.0 (`ENGINE-2026-12-25-ae09a9e-review.md`). **v0.46 is frozen as `0.3.76/` ships it (C14's pin).** Play, in `notes/`: `play-goad.md` before Glóin, `play-hidden-cards.md` before the Bridge (or games end), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md` | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.77/`; `engine-player-` the same without `0.3.56/`, `0.3.58/` | `ENGINE-2026-12-25-slow-boards.md`. Carried: O-40, O-21, L2, O-52 (Mask) and O-69 (slow boards; both in that ruling), O-53 (D84), O-56 (named counters, "lose" keywords), O-81; asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (destroy/exile artifact or enchantment, 28 cards). |
 | Compiler | PR 28 `8bfadfb` (merge `4a70f08`), C13 (`COMPILER-2026-12-25-8bfadfb-review.md`) | engine 0.3.69, DSL 0.45; relay `compiler-decks-8bfadfb/` (needs engine 0.3.69+), `compiler-card-status-8bfadfb/` | `COMPILER-2026-12-25-sixteen-cards.md` (C14a: 8 cards, 288/305; C14b: 8 cards, 296/305) |
 | Play | PR 22 `93ca41d` (merge `f078d3c`), play 0.7.0, the test build (`PLAY-2026-12-25-93ca41d-review.md`); bot-v1 1.4.1, finish line met: 940/1,000 (seeds 11000-11999) | engine 0.3.70, decks `8bfadfb` (279/305) | `PLAY-2026-12-25-sixteen-cards.md` (after C14b; the user's findings come first) |
 
 ## Next 3 slices <!-- budget 2050 -->
 **Duet's engine order (user, 12-25 19:04 UTC),** Opus/Opus; (deck lines); reasons: `notes/engine-order.md`:
-8. **Crown of Gondor**, **Leonardo** (2), myriad at a planeswalker. `ENGINE-2026-12-25-monarch-sneak.md`, one build session. Starts after a check of the credit.
-9. The slow big boards, O-69 (0).
+8. **Crown of Gondor**, **Leonardo** (2): merged. They count after a compiler slice on 0.3.77.
+9. **Next:** the slow big boards, O-69, with Mask of Memory (0): `ENGINE-2026-12-25-slow-boards.md`, less than a full session. Starts after a check of the credit.
 10. Strionic Resonator, Wyll's Reversal, and Chaos Dragon if it has room, else alone after slice 12 (3).
 11. Sagas, Summon: Yojimbo (1): row 4 of `ENGINE-2026-12-25-classes-dice-sagas.md`.
 12. Lorehold Archivist (1).

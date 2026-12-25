@@ -1,0 +1,149 @@
+Trial of the slow-boards fix, written by the reviewer against engine ae09a9e (0.3.77) to find out whether the cause is right.
+Not reviewed code: it was run on Play games only, never on the engine's tests. Take from it what you want.
+Ruling: rulings/engine/ENGINE-2026-12-25-slow-boards.md
+
+--- a/src/MtgEngine/Effects.cs
++++ b/src/MtgEngine/Effects.cs
+@@ -271,6 +271,12 @@
+     /// the characteristics view without colours (the loader allows it on layer 5-7 statics only, so the layer-2/4 pass never asks).</summary>
+     internal static bool StaticConditionHolds(string json, GameObject src, int you, GameState state, CardDatabase cards, bool inPass)
+     {
++        var m = inPass ? null : ReadMemoFor(src, state, cards); if (m == null) return StaticConditionHoldsNow(json, src, you, state, cards, inPass);
++        var key = (src.Id, you, json); if (!m.Conds.TryGetValue(key, out bool v)) m.Conds[key] = v = StaticConditionHoldsNow(json, src, you, state, cards, inPass);
++        return v;
++    }
++    private static bool StaticConditionHoldsNow(string json, GameObject src, int you, GameState state, CardDatabase cards, bool inPass)
++    {
+         if (TestIgnoreStaticCondition) return true;
+         var c = _staticConds.GetOrAdd(json, j =>
+         {
+@@ -320,7 +326,7 @@
+     /// agree. L5+ see the fully derived values.</summary>
+     public static bool EntryAppliesTo(ContinuousEffectEntry e, GameObject obj, GameState state, CardDatabase cards)
+     {
+-        int layer = LayerOf(e.Node);
++        int layer = e.Layer;
+         if (layer is 2 or 4) return AppliedLayerEntries(obj, layer, state, cards).Any(a => a.Id == e.Id);
+         return EntryAppliesTo(e, obj, DerivedController(obj, state, cards), DerivedTypes(obj, state, cards).types, state, cards);
+     }
+@@ -329,12 +335,18 @@
+     /// `LayerPass` (613.8, I11); asking for them here is an engine bug.</summary>
+     private static List<ContinuousEffectEntry> LayerEntriesFor(GameObject obj, int layer, int controller, List<string> types, GameState state, CardDatabase cards)
+     {
++        var m = ReadMemoFor(obj, state, cards); if (m == null) return LayerEntriesForNow(obj, layer, controller, types, state, cards);
++        if (!m.Entries.TryGetValue((obj.Id, layer), out var v)) m.Entries[(obj.Id, layer)] = v = LayerEntriesForNow(obj, layer, controller, types, state, cards);
++        return v;
++    }
++    private static List<ContinuousEffectEntry> LayerEntriesForNow(GameObject obj, int layer, int controller, List<string> types, GameState state, CardDatabase cards)
++    {
+         if (layer is 2 or 4) throw new ArgumentException("layers 2 and 4 are ordered by LayerPass only (613.8, I11)", nameof(layer));
+         var ops = new List<ContinuousEffectEntry>();
+         foreach (var e in state.ContinuousEffects)
+         {
+             // Layer 7 groups 7a/7b/7c (71/72/73) so define/set/modify order together.
+-            if (layer == 7 ? LayerOf(e.Node) is not (71 or 72 or 73) : LayerOf(e.Node) != layer) continue;
++            if (layer == 7 ? e.Layer is not (71 or 72 or 73) : e.Layer != layer) continue;
+             if (!EntryAppliesTo(e, obj, controller, types, state, cards)) continue;
+             ops.Add(e);
+         }
+@@ -372,7 +384,7 @@
+ 
+     private static bool HasLayer24(GameState state)
+     {
+-        foreach (var e in state.ContinuousEffects) if (LayerOf(e.Node) is 2 or 4) return true;
++        foreach (var e in state.ContinuousEffects) if (e.Layer is 2 or 4) return true;
+         return false;
+     }
+ 
+@@ -445,7 +457,7 @@
+             }
+             return false;
+         }
+-        var rem2 = state.ContinuousEffects.Where(e => LayerOf(e.Node) == 2).ToList();
++        var rem2 = state.ContinuousEffects.Where(e => e.Layer == 2).ToList();
+         while (rem2.Count > 0)
+         {
+             var afters = rem2.ToDictionary(f => f.Id, f => After2(f, R));
+@@ -474,7 +486,7 @@
+             foreach (var x in objs) if (A4(f, x, tt)) n[x] = ChangeTypes(tt[x], f.RemoveTypes, f.AddTypes);
+             return n;
+         }
+-        var rem4 = state.ContinuousEffects.Where(e => LayerOf(e.Node) == 4).ToList();
++        var rem4 = state.ContinuousEffects.Where(e => e.Layer == 4).ToList();
+         while (rem4.Count > 0)
+         {
+             var afters = rem4.ToDictionary(f => f.Id, f => After4(f, T));
+@@ -639,7 +651,19 @@
+     /// Imprisoned / Song intra-application tiebreak, stated globally: no real
+     /// card needs grant-then-retract, so no per-effect flag). Later-timestamp
+     /// strippers clear earlier grants; later grants re-add after strippers.</summary>
+-    public static HashSet<string> EffectiveKeywords(GameObject obj, GameState state, CardDatabase cards) => WalkKeywords(obj, state, cards, null);
++    public static HashSet<string> EffectiveKeywords(GameObject obj, GameState state, CardDatabase cards)
++    {
++        var m = ReadMemoFor(obj, state, cards); if (m == null) return WalkKeywords(obj, state, cards, null);
++        if (!m.Keywords.TryGetValue(obj.Id, out var k)) m.Keywords[obj.Id] = k = WalkKeywords(obj, state, cards, null);
++        return new HashSet<string>(k, StringComparer.OrdinalIgnoreCase);
++    }
++    private sealed class ReadMemo { public readonly System.Collections.Concurrent.ConcurrentDictionary<(int, int), List<ContinuousEffectEntry>> Entries = new(); public readonly System.Collections.Concurrent.ConcurrentDictionary<(int, int, string), bool> Conds = new(); public CardDatabase? Cards; public readonly System.Collections.Concurrent.ConcurrentDictionary<int, HashSet<string>> Keywords = new(); public readonly System.Collections.Concurrent.ConcurrentDictionary<int, (int, int)> PT = new(); public readonly System.Collections.Concurrent.ConcurrentDictionary<int, object> Ward = new(); }
++    private static readonly ConditionalWeakTable<GameState, ReadMemo> ReadMemos = new();
++    private static ReadMemo? ReadMemoFor(GameObject obj, GameState state, CardDatabase cards)
++    {
++        if (!state.Objects.TryGetValue(obj.Id, out var live) || !ReferenceEquals(live, obj)) return null;
++        var m = ReadMemos.GetValue(state, _ => new ReadMemo { Cards = cards }); return ReferenceEquals(m.Cards, cards) ? m : null;
++    }
+ 
+     /// <summary>The one layer-6 keyword walk. <paramref name="wards"/>, when given, receives each instance of ward ("ward:{cost}") with the
+     /// application that granted it: the set returned keeps one of two equal grants.</summary>
+@@ -898,6 +922,7 @@
+     /// additional triggers included (603.2d). Not a price: ward triggers and is paid as it resolves. Null: no ward.</summary>
+     public static ManaCost? WardPayment(GameObject obj, GameState state, CardDatabase cards)
+     {
++        if (!EffectiveKeywords(obj, state, cards).Any(k => k.StartsWith(Keywords.WardPrefix, StringComparison.Ordinal))) if (!(TryEffectiveDef(obj, state, cards, out var dw) && dw?.WardCost != null)) return null;
+         var each = WardCosts(obj, state, cards);
+         if (each.Count == 0) return null;
+         int times = 1 + ExtraTriggers(obj.Id, state, cards);
+@@ -913,6 +938,12 @@
+     /// only the layer-6 grant (trample) differs by timestamp.</summary>
+     public static (int power, int toughness) LayeredPT(GameObject obj, GameState state, CardDatabase cards)
+     {
++        var m = ReadMemoFor(obj, state, cards); if (m == null) return LayeredPTNow(obj, state, cards);
++        if (!m.PT.TryGetValue(obj.Id, out var k)) m.PT[obj.Id] = k = LayeredPTNow(obj, state, cards);
++        return k;
++    }
++    private static (int power, int toughness) LayeredPTNow(GameObject obj, GameState state, CardDatabase cards)
++    {
+         int p = 0, t = 0;
+         if (TryEffectiveDef(obj, state, cards, out var def) && def != null)
+         { p = def.Power ?? 0; t = def.Toughness ?? 0; }
+--- a/src/MtgEngine/Objects.cs
++++ b/src/MtgEngine/Objects.cs
+@@ -272,7 +272,11 @@
+     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? SourceZone = null,      // 0.3.36: "graveyard" (113.6b, Anger); null = battlefield
+     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? GrantIndex = null,         // 0.3.36: grantAbility: index into the source definition's GrantedAbilities
+     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Amounts = null          // 0.3.45: modifyPT's computed amounts (v0.6 JSON), read in layer 7c
+-);
++)
++{
++    private int _layer;
++    [JsonIgnore] internal int Layer => _layer != 0 ? _layer : _layer = EffectHooks.LayerOf(Node);
++}
+ 
+ /// <summary>One active replacement effect (CR 614-616; hook slice carries the
+ /// permanent-based replacements). Lives in GameState.ReplacementEffects, which
+--- a/src/MtgEngine/PlayerApi.cs
++++ b/src/MtgEngine/PlayerApi.cs
+@@ -392,8 +392,14 @@
+ 
+     /// <summary>The definitions seat <paramref name="seat"/> may know: its own decklist and commanders, everything in its current view,
+     /// and everything its pending request names (with each named card's Adventure and an Adventure's card, 716.2c: one card).</summary>
++    private (GameState, DecisionRequest?, int, HashSet<string>)? _knownMemo;
+     private HashSet<string> KnownDefinitions(int seat)
+     {
++        if (_knownMemo is { } k && ReferenceEquals(k.Item1, State) && ReferenceEquals(k.Item2, Pending) && k.Item3 == seat) return k.Item4;
++        var made = KnownDefinitionsNow(seat); _knownMemo = (State, Pending, seat, made); return made;
++    }
++    private HashSet<string> KnownDefinitionsNow(int seat)
++    {
+         var known = new HashSet<string>(StringComparer.Ordinal);
+         if (_log.Count > 0 && _log[0] is GameCreatedEvent gc)
+         {
