@@ -39,18 +39,17 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 48 `40c1889` (merge `1b68318`), small cards A, 0.3.71, **DSL v0.46 (open; v0.45 frozen as in `0.3.70/`)**, PlayerApi 1.26.0 (`ENGINE-2026-12-25-40c1889-review.md`). **The next compiler slice pins `0.3.71/`, v0.46 (freezes it), not 0.3.70: Helm, Cadric, Dáin Ironfoot, Vigilantes, Glóin. Play before any deck with Glóin: `notes/play-goad.md` (today a goaded creature ends the game); `notes/play-ordering-names.md`** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.71/`; `engine-player-` `0.3.52/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.71/` (no 0.3.68) | `ENGINE-2026-12-24-small-shapes.md` (order: "Next 3 slices"). Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords), O-69 (slow big boards; Play seed 9757 never finishes); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (destroy/exile target artifact or enchantment, 28 cards). |
+| Engine | PR 49 `0df87b6` (merge `2c2bfd6`), small cards B, 0.3.72, **DSL v0.46 (open; v0.45 frozen)**, PlayerApi 1.27.0 (`ENGINE-2026-12-25-0df87b6-review.md`). **The next compiler slice pins `0.3.72/`, v0.46 (freezes it): Helm, Cadric, Dáin Ironfoot, Vigilantes, Glóin, Mauler, Rhythm, Sensei. Play before any deck with Glóin: `notes/play-goad.md` (today a goaded creature ends the game); `notes/play-ordering-names.md`** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.72/`; `engine-player-` `0.3.52/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.72/` (no 0.3.68) | `ENGINE-2026-12-24-planeswalkers.md` (order: "Next 3 slices"). Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords), O-69 (slow big boards; Play seed 9757 never finishes); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (destroy/exile target artifact or enchantment, 28 cards). |
 | Compiler | PR 28 `8bfadfb` (merge `4a70f08`), C13 (`COMPILER-2026-12-25-8bfadfb-review.md`) | engine 0.3.69, DSL 0.45; relay `compiler-decks-8bfadfb/` (needs engine 0.3.69+), `compiler-card-status-8bfadfb/` | none; next after the Play test build: pin 0.3.70, Helm, Cadric, the two C13 test gaps |
 | Play | PR 21 `7d5cb80` (merge `cb52f4f`), play 0.6.0 (`PLAY-2026-12-25-7d5cb80-review.md`); bot-v1 1.4.0, **finish line met: 919/1,000** (seeds 9000-9999) | engine 0.3.69, decks `72270b2` | `PLAY-2026-12-24-test-build.md` |
 
 ## Next 3 slices <!-- budget 2050 -->
 **Duet's engine order (user, 12-24 23:07 UTC),** Opus/Opus; (deck lines); reasons: `notes/engine-order.md`:
-3. **Small shapes B** (3-4): Taurean Mauler, Rhythm of the Wild, Sensei Golden-Tail; Druid of Purification if room. `ENGINE-2026-12-24-small-shapes.md`.
 4. **Planeswalkers, the rule** (0). `ENGINE-2026-12-24-planeswalkers.md`.
-5. **Wandering Emperor, Eternal Wanderer, Banishing Slash** (3), same ruling.
+5. **Wandering Emperor, Eternal Wanderer, Banishing Slash, Druid of Purification** (4), same ruling.
 6. Barbarian Class, Underdark Rift, Summon: Yojimbo (3).
 7. Mosswort Bridge, **Mystic Forge**, Lorehold Archivist (3).
-8. Crown of Gondor, Leonardo (2), and what 3 or 6 drop.
+8. Crown of Gondor, Leonardo (2), and what 5 or 6 drop.
 Limits (user): one engine slice at a time; no supported card lost; no slowdown; none started that the remaining credit can't finish (lately $26-35 each).
 In no slice, **not approved**: Strionic Resonator, Wyll's Reversal, Chaos Dragon, two banding lands.
 Ready: Play test build (PR 21 and C13 merged). The next compiler slice waits for it.

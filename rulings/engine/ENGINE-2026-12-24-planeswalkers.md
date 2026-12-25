@@ -1,9 +1,9 @@
 # Engine ruling: planeswalkers, in two slices (The Wandering Emperor, The Eternal Wanderer)
 
 Date: 2026-12-24 · **Builder model: Opus. Reviewer model: Opus** (combat, replacement, costs, copies, the DSL schema). **This page is also the walkthrough:** "Design" below; no second one and no stop before code. Where the code contradicts it, stop and say so.
-Advances: ROADMAP milestone 3. Read and probed at engine `344d179` (0.3.68, DSL v0.44); the slices before this one (`REVIEWER_STATUS.md`, "Next 3 slices") will have moved it, so look names up again. Tests, random games, process and report: `notes/engine-slice-checklist.md`. Order by the user (12-24): the general rule, these two cards first, two slices if one is too big.
+Advances: ROADMAP milestone 3. Read and probed at engine `344d179` (0.3.68, DSL v0.44); the slices before this one (`REVIEWER_STATUS.md`, "Next 3 slices") will have moved it, so look names up again. **Read again at 0.3.72 (PR 49, DSL v0.46 open): it still fits; what changed is marked 0.3.72.** Tests, random games, process and report: `notes/engine-slice-checklist.md`. Order by the user (12-24): the general rule, these two cards first, two slices if one is too big.
 
-**In plain terms:** the engine learns planeswalkers. They come in with loyalty, use one ability a turn, can be attacked and damaged, and go to the graveyard at 0. The first slice builds the rule, the second the two Slow Samurai cards and Banishing Slash (three deck lines). What could go wrong: damage or an attack that lands on the player instead of the planeswalker, or older cards that treat the two as the same.
+**In plain terms:** the engine learns planeswalkers. They come in with loyalty, use one ability a turn, can be attacked and damaged, and go to the graveyard at 0. The first slice builds the rule, the second the two Slow Samurai cards, Banishing Slash and Druid of Purification (four deck lines). What could go wrong: damage or an attack that lands on the player instead of the planeswalker, or older cards that treat the two as the same.
 
 **Why two slices:** the rule touches loading, costs, damage, combat, the player API and the preview; the cards need five shapes no ability has yet. Each slice can merge alone: after the first the rule is complete, and a planeswalker whose abilities the engine already knows simply works. **A half rule never merges:** no planeswalker card loads as supported while it can't be attacked and damaged.
 **Why it is general:** 320 legal planeswalkers, and about 290 other cards that say "creature or planeswalker".
@@ -30,7 +30,7 @@ Test cards: a made-up planeswalker with "+1: You gain 3 life", "0: Draw a card",
 - Slice 2, "no more than one creature can attack": the first limit that creatures share. With two goaded creatures and only the Wanderer free, one must attack her and the other stays home. The best is then found over all creatures together; the comment at `MustAttack` marks the place.
 - `UnblockedBy` and "assigns no combat damage" need nothing: an unblocked attacker at a planeswalker triggers as usual.
 
-## Slice 2: the cards (three deck lines, all Slow Samurai)
+## Slice 2: the cards (four deck lines: three Slow Samurai, one Vrondiss)
 Texts: `relay/engine-card-data-20261127/cards.jsonl`. Rulings: `python3 tools/card_rulings.py "<card>"` (1, 6 and 2, all Wizards').
 
 | # | Card | Passes today in an activated ability | To build |
@@ -38,9 +38,10 @@ Texts: `relay/engine-card-data-20261127/cards.jsonl`. Rulings: `python3 tools/ca
 | 1 | **The Wandering Emperor**, loyalty 3 | the Samurai token; a +1/+1 counter on a target; first strike on a target | "up to one target"; counter and first strike on the same target; exile a target, here a **tapped** creature, then gain 2 life; loyalty abilities at instant speed in the turn she entered |
 | 2 | **The Eternal Wanderer**, loyalty 5 | the Samurai token | "no more than one creature can attack"; exile up to one target artifact or creature and return it at **that player's** next end step; one creature kept for each player, the rest sacrificed |
 | 3 | **Banishing Slash** (`ENGINE-2026-12-23-e10-mana-dice-counts.md` row 10) | | up to one target artifact, enchantment or tapped creature; then a token if you control an artifact and an enchantment |
-| 4 | Myriad may send a token at a planeswalker (Blade of Selves, Hammers of Moradin; 702.116a) | the tokens attack the player | the choice, asked only when that opponent controls a planeswalker |
+| 4 | **Druid of Purification** (Vrondiss; 0.3.72: left over from the small shapes) | destroying a group together | each player in turn may choose an artifact or enchantment; it asks, waits and leaves as the Wanderer's [−4] does |
+| 5 | Myriad may send a token at a planeswalker (Blade of Selves, Hammers of Moradin; 702.116a) | the tokens attack the player | the choice, asked only when that opponent controls a planeswalker |
 
-**Why together:** all three cards need "up to one target" and two need "tapped creature" as a target; neither exists in abilities or spells. Banishing Slash is then nearly free. **Drop first:** row 4, then row 3. If one planeswalker must go, the Wanderer goes whole.
+**Why together:** rows 1 to 3 need "up to one target" and two of them "tapped creature" as a target; neither exists in abilities or spells. Banishing Slash is then nearly free. The Druid shares its questions with the Wanderer: one player after the other, kept until the last answer, then one group. **Drop first:** row 5, then row 4 (to the slice with Crown of Gondor and Leonardo), then row 3. If one planeswalker must go, the Wanderer goes whole, and the Druid with her.
 
 ## Magic rules (exact)
 **Loyalty**
@@ -74,10 +75,13 @@ Texts: `relay/engine-card-data-20261127/cards.jsonl`. Rulings: `python3 tools/ca
 **Banishing Slash**
 19. Without a target you still get the token if you control both. With a target that has become illegal, nothing happens, no token either. One permanent that is both types is enough (Wizards 2022-02-18). "Then" looks after the destruction.
 
+**Druid of Purification**
+20. In turn order from you, each player **may** choose an artifact or enchantment that **you**, the Druid's controller, don't control. The choices are open, and two players may choose the same (101.4b; Wizards 2021-07-23). Not targets: hexproof, shroud and ward say nothing; indestructible does. Then all of them are destroyed together.
+
 ## Design, slice 1
 **The type.** `CardTypeNames` feeds many tables (filters, tokens, `addTypes`, `except`), and some of them already add "Planeswalker" by hand. Give the card type its own version gate, and refuse it by name where nothing is built for it: tokens with the type, type-changing effects, "becomes". Older schema versions must read as before. A card needs `loyalty`, a whole number of at least 1; X or a counted number is refused by name.
 
-**Entering.** Make 306.5b a self entry of the definition, added at load, not written in the card file and not shown in its text. Then casting, returning, `TokenEntering` and a copy's definition all find it by themselves. `enterWithCounters` knows only +1/+1 counters; Banner of Kinship (left-over slice 3) needs named ones too, so look there first. Loyalty is a named counter (`NamedCounters`, where it is in the list `Ruled`); keep refusing it in ordinary "put a counter" words.
+**Entering.** Make 306.5b a self entry of the definition, added at load, not written in the card file and not shown in its text. Then casting, returning, `TokenEntering` and a copy's definition all find it by themselves. `enterWithCounters` knows only +1/+1 counters; Banner of Kinship (left-over slice 3) needs named ones too, so look there first (0.3.72: built, `ReplacementDef.InsteadCount` and the manifest's `counted`; fixed amounts are still +1/+1 only). Loyalty is a named counter (`NamedCounters`, where it is in the list `Ruled`); keep refusing it in ordinary "put a counter" words.
 
 **The cost.** A cost kind `loyalty` with one signed number, always the ability's only cost. It implies the timing and the once a turn, so the card file may not say either. `WhyCannotActivate` checks, cheapest first; `RunActivationPay` pays with `NamedCounters.Changed`, one event for + and −. The count is one `ActivationUse` for the permanent with its own index (as `OfTrigger` has), written when any loyalty ability is activated, taken back by a cancel. `IsManaAbility` is false, and `PlanSources` never plans one.
 
@@ -96,15 +100,17 @@ Then read each reader of "a damaged permanent" as if it could be a planeswalker:
 
 **Copies.** A token copy of a planeswalker enters with the printed loyalty, never the original's counters (707.2). Test it with the token copies of the slice before (Cadric copies "another legendary permanent").
 
-**Player API** (minor, additive): the loyalty of a permanent and of a card's facts; the loyalty change of an offered ability; for each attacker, which planeswalkers it may attack, with controller and cost, beside `CanAttackPlayerIndices`, **which keeps only players**; for each attacking creature, the planeswalker it attacks, in `PermanentView` and `AttackerInfo`; whether a permanent is legendary now (a token of Helm of the Host isn't, though its card text says so: review of PR 47, R2); in the preview, what each planeswalker loses and whether it dies. A program that ignores all this still plays legal games. An answer that names a planeswalker with the wrong player is refused (I15).
+**Player API** (minor, additive): the loyalty of a permanent and of a card's facts; the loyalty change of an offered ability; for each attacker, which planeswalkers it may attack, with controller and cost, beside `CanAttackPlayerIndices`, **which keeps only players**; for each attacking creature, the planeswalker it attacks, in `PermanentView` and `AttackerInfo`; **the card text of Helm of the Host's token (review of PR 47, R2; do it in this slice):** the rules treat the token as not legendary, but the text shown is the copied card's and still says "Legendary". Add to `PermanentView` an optional `Text`, set only when the permanent's copy drops a supertype (`CopyEntryFor` with `ExceptSupertypes`) and made by `Describe.Card` from its effective definition; left out otherwise, and not computed. Test: Helm on Dáin, the token's text without "Legendary", Dáin's with it, both seats; in the preview, what each planeswalker loses and whether it dies. A program that ignores all this still plays legal games. An answer that names a planeswalker with the wrong player is refused (I15).
 
 ## Design, slice 2
+- **Several effects on one target (0.3.72):** Sensei Golden-Tail brought a listed ability whose effects share one target (`EngineLastingGrants.cs`, shape `markGrantBecome`), also longer than two effects. The Emperor's [+1] is the same thing until end of turn. `TryActivated` lets it through by that shape's **name**: make it a property of the shape ("all effects are about one target") and use it for both, instead of a second name.
 - **Targets:** `quantity` {upTo, 1} and `state: tapped` in chosen targets of activated abilities and spells, for the selectors above ("artifact, enchantment, or tapped creature" is an `anyOf`). Zero targets is a legal activation (115.6). Tapped is checked again on resolution.
 - **Exile in an activated ability** is refused today altogether ("moveZone not implemented"). Build it for a chosen target, alone, with "you gain N life", and with the return.
 - **The return:** `ExiledByPreviousEffect` and the exile link exist. `DelayedTrigger.YourStep` waits for its **controller's** step; the player whose step it is must become its own field, because the trigger is still the ability controller's (603.7d-g). An end step that is skipped isn't it.
 - **The limit:** a rule static, "no more than N creatures can attack [this / you]", with a number and whom it covers; checked once in the declaration. Eight cards say it (Silent Arbiter, Crawlspace); refuse the forms you don't build. `DeclareAttackersRequest` lists the limits, so that a program needn't guess.
 - **Instant speed:** a rule static beside `equipAtInstantSpeed`, with a condition "entered this turn" read from `EnteredTurnNumber`.
 - **[−4]:** ask with `ChooseObjectsRequest`, one player's creatures at a time in turn order from the controller, before anything moves; then one group (`OpenGroup("sacrifice")`), as "sacrifice five Treasures" does. A player who leaves while it is asked: ask again from the living (`RecheckEffectChoiceAfterLeave`).
+- **Druid:** `ChooseObjectsRequest` for each player in turn, none allowed, kept in the staged state until the last answer; then one destroyed group. A player who leaves is skipped; what they chose stays chosen, unless it left with them.
 
 ## Cases to test, beyond the checklist
 | Case (slice 1) | Expected |
@@ -134,13 +140,14 @@ Then read each reader of "a damaged permanent" as if it could be a planeswalker:
 | Two creatures at the Wanderer; one at her and one at you; a second combat | refused; allowed; one more allowed |
 | [+1] on your own permanent, an opponent's, a stolen one, a token, a commander; the Wanderer gone; the owner gone | rule 17, each |
 | [−4] with players on 0, 1 and 3 creatures, a hexproof one, an indestructible one, a stolen one, a commander | rule 18, each; one event |
+| Druid: two players choose the same; one declines; a hexproof and an indestructible one; a player leaves while asked; nothing to choose | rule 20, each; one event; nobody asked |
 | Banishing Slash: no target; own artifact destroyed; target untapped in response | rule 19, each |
 
 **Ablations:** the player is hit instead; damage marked instead of loyalty; the count kept for each ability; `you` read as covering planeswalkers; the return at the controller's end step; each fails, named.
 **Random games** (counted, never 0 over the 1,000): planeswalkers cast; +, 0 and − used; attacks declared at one; combat and other damage to one; one gone by damage and one by its own cost. Slice 2: a return, a [−4] with a choice. The test player must attack planeswalkers sometimes and respect the limit.
 
 ## No card lost, no slowdown
-- **No supported card is lost:** the reviewer compares all 4,383 (`notes/left-over-1-review-probes.cs.txt`, part 3), once as stamped and once with the new version. A different answer is a fault unless the ruling says so.
+- **No supported card is lost:** the reviewer compares all 4,458 that compiler C13 can compile (0.3.72; more once a newer compiler slice is in), verdicts and texts (`notes/left-over-1-review-probes.cs.txt`, part 3), once as stamped and once with the new version. A different answer is a fault unless the ruling says so.
 - **Old games stay the same:** 25 random games without planeswalker cards, on the build before and on this one: same decisions, same log. If a control change in combat (506.4) makes one differ, name it.
 - **Speed:** those 25 games on one machine, both builds, three times in turns: at most 5% more time. In CI, `FUZZ-TIME` of the 1,000 games: 0.68 ms per action at 0.3.68 (machines vary by some hundredths). Above 0.75, find the cause before the merge.
 - **Where it could slow down:** the state-based check, the offers at every priority, and `LegalAttackers`, which builds a list for each creature: make the planeswalker list once for all of them, and none when there is no planeswalker.
