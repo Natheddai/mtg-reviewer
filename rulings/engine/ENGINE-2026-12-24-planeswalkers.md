@@ -22,7 +22,13 @@ Advances: ROADMAP milestone 3. Read and probed at engine `344d179` (0.3.68, DSL 
 **Drop first:** row 7. Rows 1 to 6 never drop. Out of room before row 6 is done: push, leave the type refused by name, write the hand-off and finish in the second session.
 Test cards: a made-up planeswalker with "+1: You gain 3 life", "0: Draw a card", "−1: Add {R}{R}" and "−2: 2 damage to any target" (all four effects pass `check-card` in an activated ability today), and one real, whole planeswalker the engine can already play, if you find one. Its text comes from `relay/oracle/`, never from memory.
 
-If goad is built by then (Glóin, `ENGINE-2026-12-24-small-shapes.md`): "attacks a player other than you" is not obeyed by attacking a planeswalker (701.15b); add that case.
+**Goad is built (0.3.71, D105, `EngineGoad.cs`), and row 5 must take planeswalkers into it** (701.15b; Wizards 2023-06-16):
+- `RequirementsObeyed` is asked about a player. Ask it about what is attacked: any planeswalker obeys "attacks if able" only, never "a player other than the one who goaded", whoever controls it, also the goading player's.
+- `MustAttack` finds the most over the players that cost nothing. Planeswalkers join there, each with its own cost: with Ghostly Prison at every opponent a goaded creature stays home today; if one of them has a planeswalker, attacking it is free, so the creature must attack something. With Norn's Annex it still stays home.
+- `CheckAttackRequirements` looks only at `DefenderPlayerIndex`, the planeswalker's controller: unchanged, it would take an attack on a planeswalker for one on that player.
+- `AttackerOption.MustAttack` keeps only players. Add an optional list of planeswalkers beside it. Its first player is then no longer always free: `Suggested` stays one legal, free declaration and names the planeswalker when that is the free one (Play is told to use `Suggested`, `notes/play-goad.md`).
+- Slice 2, "no more than one creature can attack": the first limit that creatures share. With two goaded creatures and only the Wanderer free, one must attack her and the other stays home. The best is then found over all creatures together; the comment at `MustAttack` marks the place.
+- `UnblockedBy` and "assigns no combat damage" need nothing: an unblocked attacker at a planeswalker triggers as usual.
 
 ## Slice 2: the cards (three deck lines, all Slow Samurai)
 Texts: `relay/engine-card-data-20261127/cards.jsonl`. Rulings: `python3 tools/card_rulings.py "<card>"` (1, 6 and 2, all Wizards').
@@ -90,7 +96,7 @@ Then read each reader of "a damaged permanent" as if it could be a planeswalker:
 
 **Copies.** A token copy of a planeswalker enters with the printed loyalty, never the original's counters (707.2). Test it with the token copies of the slice before (Cadric copies "another legendary permanent").
 
-**Player API** (minor, additive): the loyalty of a permanent and of a card's facts; the loyalty change of an offered ability; for each attacker, which planeswalkers it may attack, with controller and cost, beside `CanAttackPlayerIndices`, **which keeps only players**; for each attacking creature, the planeswalker it attacks, in `PermanentView` and `AttackerInfo`; in the preview, what each planeswalker loses and whether it dies. A program that ignores all this still plays legal games. An answer that names a planeswalker with the wrong player is refused (I15).
+**Player API** (minor, additive): the loyalty of a permanent and of a card's facts; the loyalty change of an offered ability; for each attacker, which planeswalkers it may attack, with controller and cost, beside `CanAttackPlayerIndices`, **which keeps only players**; for each attacking creature, the planeswalker it attacks, in `PermanentView` and `AttackerInfo`; whether a permanent is legendary now (a token of Helm of the Host isn't, though its card text says so: review of PR 47, R2); in the preview, what each planeswalker loses and whether it dies. A program that ignores all this still plays legal games. An answer that names a planeswalker with the wrong player is refused (I15).
 
 ## Design, slice 2
 - **Targets:** `quantity` {upTo, 1} and `state: tapped` in chosen targets of activated abilities and spells, for the selectors above ("artifact, enchantment, or tapped creature" is an `anyOf`). Zero targets is a legal activation (115.6). Tapped is checked again on resolution.
@@ -116,6 +122,7 @@ Then read each reader of "a damaged permanent" as if it could be a planeswalker:
 | Attackers at you and at your planeswalker, one of each unblocked; first strike removes the planeswalker, then a double striker | each hits its own; no second damage |
 | Ghostly Prison; Norn's Annex; both; Sphere of Safety; one attacker at each | only the attack on you costs; both cost; sums right |
 | Three players: B's planeswalker attacked; B leaves; C has an untapped creature | only B blocks; no exception; C never blocks |
+| Goaded by B: C has a planeswalker; the same with C at a cost; every opponent at a cost and B has a planeswalker | must attack C, not the planeswalker; C if you pay, else anything free; anything free, or a player if you pay |
 | Attacker, blocker and planeswalker change controller in combat | out of combat, each |
 | Trailblazer's Boots, Auron and Blade of Selves attacking a planeswalker | its controller is the defending player |
 | Preview of such an attack, and of blocks against a declared one | legal, same result as played |
