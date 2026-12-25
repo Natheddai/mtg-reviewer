@@ -72,6 +72,7 @@ The cards travel in an `ExileLink` with source -1, as Eerie Interlude's do; the 
 - `Describe`: the card shows both lines; the permanent's view shows the word, as it shows a chosen type.
 
 ## 7. Mystic Forge (row 4, only if it can be finished)
+**Replaced by `rulings/engine/ENGINE-2026-12-25-hidden-cards.md`.**
 - **Seeing:** `SelfView` gets the top card, filled only while that player controls a permanent with the static. Three places must agree: `ViewFor`, `VisibleTo` (or the refusal text gives the card away, or refuses a legal cast) and `Redact` (previews keep that one card). The non-interference test must treat it as visible to its owner and still hidden to everyone else; add an ablation that shows it to all.
 - **401.5** needs no code: the engine moves the card to the stack only when the cast commits, so the top card stays the one being cast until then. Test it.
 - **Casting:** a rule static beside `castAsThoughFlash`, with a spell filter "artifact, or no colours". Neither "colourless" nor `colors` inside `anyOf` exists for spells today: add one word for it. The helper of §3 asks it for the top card, for each half of an Adventure by that half's own characteristics. Never for a land.

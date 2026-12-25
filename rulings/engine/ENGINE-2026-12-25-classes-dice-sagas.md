@@ -3,6 +3,8 @@
 Date: 2026-12-25 · **Builder model: Opus. Reviewer model: Opus** (replacement, combat costs, the DSL schema, a new state-based action). **This page is also the walkthrough:** no second one and no stop before code. Where the code contradicts it, stop and say so.
 Advances: ROADMAP milestone 3, slice 6 of `notes/engine-order.md`. Read and probed at engine 0.3.74 (PR 51, DSL v0.46). Tests, random games, process and report: `notes/engine-slice-checklist.md`.
 
+**Rows 0 to 3 are built and merged, 0.3.75 (`ENGINE-2026-12-25-7bafb22-review.md`). Open: row 4, Sagas with Summon: Yojimbo, as slice 9 by this page; where each part fits in the code: the last section of the engine's `reports/2026-12-25-b8fd9c6.md`.**
+
 **In plain terms:** three deck cards (Vrondiss two, Slow Samurai one). Barbarian Class gains levels and lets you roll one more die and ignore the lowest; Underdark Rift puts a permanent some cards deep into its owner's library; Summon: Yojimbo is a Saga that is also a creature. What could go wrong: an ignored die that still counts for something, a Saga that is sacrificed too early, or a tax on attacks that never ends.
 
 **One build session, a full one.** Each step below can merge without the next. **General:** 34 legal Classes, 237 Sagas (64 of them creatures), three cards that ignore the lowest roll.
