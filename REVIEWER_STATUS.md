@@ -11,7 +11,7 @@ Layout and budgets: START §10.3; CI `state-budget` checks them. Older text: `no
 ## This week <!-- budget 1000 -->
 **Order (user, 2026-12-25 18:48 UTC; replaces the 12-24 order and its "start nothing else" limit, now lifted):** 69% of the week was left; **keep 20% for fixing what the user finds**. **Bugs the user reports from play 0.7.0 come before all of this.** Don't stop between steps to ask.
 1. Compiler: all 16 waiting deck cards on engine 0.3.76, C14a then C14b.
-2. Play: re-pin with the `notes/play-*.md` those cards need; also the reload after New game, the unlogged empty search, the badly worded choices.
+2. Play (`PLAY-2026-12-25-sixteen-cards.md`, Sonnet/Sonnet, after C14b): re-pin with the `notes/play-*.md` those cards need; also the reload after New game, the unlogged empty search, the badly worded choices.
 3. In that Play slice: Play CI under 40 minutes (O-30), no test or check dropped or run less often. Ends in a new Windows build for the user.
 
 ## Until milestone 3 is done or January 3 <!-- budget 1750 -->
@@ -36,7 +36,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 |---|---|---|---|
 | Engine | PR 53 `ca3858f` (merge `6a98e2c`), 0.3.76, **DSL v0.46 (open)**, PlayerApi 1.31.0 (`ENGINE-2026-12-25-ca3858f-review.md`). **C14 pins `0.3.76/`, which freezes v0.46: new engine vocabulary goes to v0.47.** Play, in `notes/`: `play-goad.md` before Glóin, `play-hidden-cards.md` before the Bridge (or games end), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.76/`; `engine-player-` the same without `0.3.56/`, `0.3.58/` | `ENGINE-2026-12-25-monarch-sneak.md`. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords), O-69 (slow big boards; Play seed 9757 hangs); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (destroy/exile artifact or enchantment, 28 cards). |
 | Compiler | PR 28 `8bfadfb` (merge `4a70f08`), C13 (`COMPILER-2026-12-25-8bfadfb-review.md`) | engine 0.3.69, DSL 0.45; relay `compiler-decks-8bfadfb/` (needs engine 0.3.69+), `compiler-card-status-8bfadfb/` | `COMPILER-2026-12-25-sixteen-cards.md` (C14a: 8 cards, 288/305; C14b: 8 cards, 296/305) |
-| Play | PR 22 `93ca41d` (merge `f078d3c`), play 0.7.0, the test build (`PLAY-2026-12-25-93ca41d-review.md`); bot-v1 1.4.1, finish line met: 940/1,000 (seeds 11000-11999) | engine 0.3.70, decks `8bfadfb` (279/305) | none yet; next: the user's findings first, then the re-pin after C14, with O-30 (suite 2 h) |
+| Play | PR 22 `93ca41d` (merge `f078d3c`), play 0.7.0, the test build (`PLAY-2026-12-25-93ca41d-review.md`); bot-v1 1.4.1, finish line met: 940/1,000 (seeds 11000-11999) | engine 0.3.70, decks `8bfadfb` (279/305) | `PLAY-2026-12-25-sixteen-cards.md` (after C14b; the user's findings come first) |
 
 ## Next 3 slices <!-- budget 2050 -->
 **Duet's engine order (user, 12-24 23:07 UTC),** Opus/Opus; (deck lines); reasons: `notes/engine-order.md`:
@@ -52,7 +52,7 @@ Reviewer IDs R-n; builders O-n in `HANDOFF.md`. Closed and older: archive.
 - R-6, doc fixes (parked): with the next edit of each file (`notes/parked-r6-r7-r8.md`).
 - R-7: mana abilities during casting, still open: other costs mid-payment, delve, "spend as though" (`notes/parked-r6-r7-r8.md`).
 - R-8 (parked): scenario files in card names (`notes/parked-r6-r7-r8.md`).
-- R-9 (parked): prompts say what the choice does in plain words; after the card-text base.
+- R-9: prompts say what the choice does in plain words; in `PLAY-2026-12-25-sixteen-cards.md`.
 - R-11 (parked): no upper limit on card-file numbers; reopen before loading card files not from the compiler.
 CR readings: engine `docs/cr/INTERPRETATIONS.md`. Tooling: `notes/reviewer-tooling.md`.
 
