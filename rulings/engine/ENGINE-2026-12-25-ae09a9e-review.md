@@ -1,6 +1,6 @@
 # Review: engine PR 54, what a leaving player controls, the monarch, finality counters, sneak (head `ae09a9e`)
 
-**Verdict: the cards are right; one thing before the merge (F1).** Date: 2026-12-25. Reviewer: Opus, one fresh session (Duet), which did not build it. Ruling: `ENGINE-2026-12-25-monarch-sneak.md`, rows 0 to 4; row 5 (myriad at a planeswalker) left out first, as the ruling says (O-81). Engine 0.3.77, D111 to D114, PlayerApi **1.32.0**.
+**Verdict: the cards are right; two things before the merge (F1, F3).** Date: 2026-12-25. Reviewer: Opus, one fresh session (Duet), which did not build it. Ruling: `ENGINE-2026-12-25-monarch-sneak.md`, rows 0 to 4; row 5 (myriad at a planeswalker) left out first, as the ruling says (O-81). Engine 0.3.77, D111 to D114, PlayerApi **1.32.0**.
 
 **In plain terms:** Crown of Gondor and Leonardo, Sewer Samurai (Slow Samurai) work whole. A card that a leaving player had stolen is now exiled.
 
@@ -13,3 +13,7 @@
 5. All supported cards once more against 0.3.76, stamped 0.45, 0.46 and 0.47.
 
 **F2 (same round, one case):** rule 15, a planeswalker that has gone over to **the attacking player** by the time the creature enters: it enters tapped and doesn't attack. The code does it (`player == State.ActivePlayer` in `JoinAttack`); I took that out and all eleven sneak tests still passed.
+
+**F3. The `suite` job is red: 4 of 1,930 tests fail,** and the reason is in a new test, not in the engine. `MonarchTests.cs` line 111 sets `TestHelpers.AutoOptionalUse` to false and "restores" it to `null`; its value is `true`. Every later test that relies on "yes, use it" then stops at `OptionalEffectRequest`: `OptionalEffectTests.Test_YM_Loader_VersionsConstraintOracleAndCheckCard`, `PayXTests.Test_PayX_Depala_LoadsPassesAndSaysItsText`, `RuleTests_Keywords.Test_702_21_Ward_TriggersAndIsPaidOrCounters`, `UnblockedTests.Test_Vigilantes_LoadsAndSaysItsText`. Shown both ways: alone each passes; with the starting value set to `null` each fails the same way. Fix: keep the old value and put that back, as `Batch6bTests` does. It didn't show in the builder's run because the tests were run in parts: run `MonarchTests` and these four in **one** process before the push.
+
+All other jobs are green, the 1,000 games included: https://github.com/Natheddai/mtg-engine/pull/54/checks.
