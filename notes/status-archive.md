@@ -181,3 +181,9 @@ Week lines:
 | Compiler | PR 28 `8bfadfb` (merge `4a70f08`), C13 (`COMPILER-2026-12-25-8bfadfb-review.md`) | engine 0.3.69, DSL 0.45; relay `compiler-decks-8bfadfb/` (needs engine 0.3.69+), `compiler-card-status-8bfadfb/` | none; next: Helm, Cadric, the two C13 test gaps |
 | Play | PR 22 `93ca41d` (merge `f078d3c`), play 0.7.0, the test build (`PLAY-2026-12-25-93ca41d-review.md`); bot-v1 1.4.1, finish line met: 940/1,000 (seeds 11000-11999) | engine 0.3.70, decks `8bfadfb` (279/305) | none; next: the user's findings; O-30 (suite 2 h) |
 Play test build merged (PR 22, 2026-12-25); the next compiler slice is unblocked.
+
+## 2026-12-25 sixteen-cards Play ruling
+
+2. Play: re-pin with the `notes/play-*.md` those cards need; also the reload after New game, the unlogged empty search, the badly worded choices.
+| Play | PR 22 `93ca41d` (merge `f078d3c`), play 0.7.0, the test build (`PLAY-2026-12-25-93ca41d-review.md`); bot-v1 1.4.1, finish line met: 940/1,000 (seeds 11000-11999) | engine 0.3.70, decks `8bfadfb` (279/305) | none yet; next: the user's findings first, then the re-pin after C14, with O-30 (suite 2 h) |
+- R-9 (parked): prompts say what the choice does in plain words; after the card-text base.
