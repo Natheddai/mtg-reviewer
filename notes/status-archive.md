@@ -163,3 +163,21 @@ User agreed: "first equip each turn" counts earlier equips; Kíli with Bifur dra
 - R-3: closed 2026-12-24 (Auras, D98).
 - R-4: closed 2026-12-12 (D71, engine 0.3.38).
 - R-12: closed 2026-12-24 by the user (the code map stays; the token comparison stops).
+
+## 2026-12-25 sixteen-cards trim
+
+## This week <!-- budget 1000 -->
+Credit: START §10. Week 2026-12-16 (Wednesday evening reset) to 12-23. Target, in order (drop from the bottom if more than half the credit is gone with less than half done):
+1. Card batch 3, compiler half: merged 2026-12-17 (PR 13).
+2. Engine combat preview, 1.5.0: merged 2026-12-17 (PR 16).
+3. Play bot v1 (PRs 13–15): **784/1000, seeds 5000–5999. Milestone 2 passed** (user's audit, 2026-12-17).
+4. Batch 4: engine `af50d1e`, compiler `1f40293` (14 of 17), 2026-12-18.
+5. Batch 5: compiler PR 15 `20000a5`; E6a parts 1–4, engine PRs 22–25 (last `4d54f60`, 0.3.50). 6a done; E6b PR 27 (0.3.51).
+Week lines:
+- to 2026-12-19: 16 builder PRs merged (engine 8, compiler 4, Play 4); usage not reported yet; milestone 3: about 18 slices left (12–24).
+- to 2026-12-16: 31 builder PRs merged (engine 12, compiler 9, Play 10); credit all gone in under three days (about $22 per slice); Dain 16→32, Frodo 14→32, Samurai 15→25, Vrondiss 17→26.
+
+**Next compiler slice: pin `0.3.76/` (freezes v0.46): Helm, Cadric, Ironfoot, Vigilantes, Glóin, Mauler, Rhythm, Sensei, 2 planeswalkers, Slash, Druid, Barbarian, Rift, Forge, Bridge. 
+| Compiler | PR 28 `8bfadfb` (merge `4a70f08`), C13 (`COMPILER-2026-12-25-8bfadfb-review.md`) | engine 0.3.69, DSL 0.45; relay `compiler-decks-8bfadfb/` (needs engine 0.3.69+), `compiler-card-status-8bfadfb/` | none; next: Helm, Cadric, the two C13 test gaps |
+| Play | PR 22 `93ca41d` (merge `f078d3c`), play 0.7.0, the test build (`PLAY-2026-12-25-93ca41d-review.md`); bot-v1 1.4.1, finish line met: 940/1,000 (seeds 11000-11999) | engine 0.3.70, decks `8bfadfb` (279/305) | none; next: the user's findings; O-30 (suite 2 h) |
+Play test build merged (PR 22, 2026-12-25); the next compiler slice is unblocked.

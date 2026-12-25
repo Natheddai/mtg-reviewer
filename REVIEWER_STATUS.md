@@ -9,15 +9,10 @@ Layout and budgets: START §10.3; CI `state-budget` checks them. Older text: `no
 **Engine is Duet's (user, 12-24; over START §7.8):** from E10 it builds, reviews, merges. After each merge its review thread puts review record, new `relay/` version, engine row and cost line in one PR. Duet writes new or changed engine rulings; this project picks cards, order. No thread reviews its own slice. Duet edits only engine parts here.
 
 ## This week <!-- budget 1000 -->
-Credit: START §10. Week 2026-12-16 (Wednesday evening reset) to 12-23. Target, in order (drop from the bottom if more than half the credit is gone with less than half done):
-1. Card batch 3, compiler half: merged 2026-12-17 (PR 13).
-2. Engine combat preview, 1.5.0: merged 2026-12-17 (PR 16).
-3. Play bot v1 (PRs 13–15): **784/1000, seeds 5000–5999. Milestone 2 passed** (user's audit, 2026-12-17).
-4. Batch 4: engine `af50d1e`, compiler `1f40293` (14 of 17), 2026-12-18.
-5. Batch 5: compiler PR 15 `20000a5`; E6a parts 1–4, engine PRs 22–25 (last `4d54f60`, 0.3.50). 6a done; E6b PR 27 (0.3.51).
-Week lines:
-- to 2026-12-19: 16 builder PRs merged (engine 8, compiler 4, Play 4); usage not reported yet; milestone 3: about 18 slices left (12–24).
-- to 2026-12-16: 31 builder PRs merged (engine 12, compiler 9, Play 10); credit all gone in under three days (about $22 per slice); Dain 16→32, Frodo 14→32, Samurai 15→25, Vrondiss 17→26.
+**Order (user, 2026-12-25 18:48 UTC; replaces the 12-24 order and its "start nothing else" limit, now lifted):** 69% of the week was left; **keep 20% for fixing what the user finds**. **Bugs the user reports from play 0.7.0 come before all of this.** Don't stop between steps to ask.
+1. Compiler: all 16 waiting deck cards on engine 0.3.76, C14a then C14b.
+2. Play: re-pin with the `notes/play-*.md` those cards need; also the reload after New game, the unlogged empty search, the badly worded choices.
+3. In that Play slice: Play CI under 40 minutes (O-30), no test or check dropped or run less often. Ends in a new Windows build for the user.
 
 ## Until milestone 3 is done or January 3 <!-- budget 1750 -->
 User, 2026-12-23 22:06 UTC; replaces the fast run and wins over START (§7.7 cap, §7.8 paused).
@@ -39,9 +34,9 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 53 `ca3858f` (merge `6a98e2c`), 0.3.76, **DSL v0.46 (open)**, PlayerApi 1.31.0 (`ENGINE-2026-12-25-ca3858f-review.md`). **Next compiler slice: pin `0.3.76/` (freezes v0.46): Helm, Cadric, Ironfoot, Vigilantes, Glóin, Mauler, Rhythm, Sensei, 2 planeswalkers, Slash, Druid, Barbarian, Rift, Forge, Bridge. Play, in `notes/`: `play-goad.md` before Glóin, `play-hidden-cards.md` before the Bridge (or games end), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.76/`; `engine-player-` the same without `0.3.56/`, `0.3.58/` | `ENGINE-2026-12-25-monarch-sneak.md`. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords), O-69 (slow big boards; Play seed 9757 hangs); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (destroy/exile artifact or enchantment, 28 cards). |
-| Compiler | PR 28 `8bfadfb` (merge `4a70f08`), C13 (`COMPILER-2026-12-25-8bfadfb-review.md`) | engine 0.3.69, DSL 0.45; relay `compiler-decks-8bfadfb/` (needs engine 0.3.69+), `compiler-card-status-8bfadfb/` | none; next: Helm, Cadric, the two C13 test gaps |
-| Play | PR 22 `93ca41d` (merge `f078d3c`), play 0.7.0, the test build (`PLAY-2026-12-25-93ca41d-review.md`); bot-v1 1.4.1, finish line met: 940/1,000 (seeds 11000-11999) | engine 0.3.70, decks `8bfadfb` (279/305) | none; next: the user's findings; O-30 (suite 2 h) |
+| Engine | PR 53 `ca3858f` (merge `6a98e2c`), 0.3.76, **DSL v0.46 (open)**, PlayerApi 1.31.0 (`ENGINE-2026-12-25-ca3858f-review.md`). **C14 pins `0.3.76/`, which freezes v0.46: new engine vocabulary goes to v0.47.** Play, in `notes/`: `play-goad.md` before Glóin, `play-hidden-cards.md` before the Bridge (or games end), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.76/`; `engine-player-` the same without `0.3.56/`, `0.3.58/` | `ENGINE-2026-12-25-monarch-sneak.md`. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords), O-69 (slow big boards; Play seed 9757 hangs); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (destroy/exile artifact or enchantment, 28 cards). |
+| Compiler | PR 28 `8bfadfb` (merge `4a70f08`), C13 (`COMPILER-2026-12-25-8bfadfb-review.md`) | engine 0.3.69, DSL 0.45; relay `compiler-decks-8bfadfb/` (needs engine 0.3.69+), `compiler-card-status-8bfadfb/` | `COMPILER-2026-12-25-sixteen-cards.md` (C14a: 8 cards, 288/305; C14b: 8 cards, 296/305) |
+| Play | PR 22 `93ca41d` (merge `f078d3c`), play 0.7.0, the test build (`PLAY-2026-12-25-93ca41d-review.md`); bot-v1 1.4.1, finish line met: 940/1,000 (seeds 11000-11999) | engine 0.3.70, decks `8bfadfb` (279/305) | none yet; next: the user's findings first, then the re-pin after C14, with O-30 (suite 2 h) |
 
 ## Next 3 slices <!-- budget 2050 -->
 **Duet's engine order (user, 12-24 23:07 UTC),** Opus/Opus; (deck lines); reasons: `notes/engine-order.md`:
@@ -50,7 +45,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 10. Lorehold Archivist (1).
 Limits (user): one engine slice at a time; no supported card lost; no slowdown; none started that the remaining credit can't finish (lately $26-35 each).
 In no slice, **not approved**: Strionic Resonator, Wyll's Reversal, Chaos Dragon, two banding lands.
-Play test build merged (PR 22, 2026-12-25); the next compiler slice is unblocked.
+Play test build merged (PR 22, 2026-12-25). Compiler C14 and the Play slice: "This week".
 
 Reviewer IDs R-n; builders O-n in `HANDOFF.md`. Closed and older: archive.
 - R-5: engine checks compiler verdicts: (a) done; (b) four decks done, rest at milestone 5.
