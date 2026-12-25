@@ -39,8 +39,8 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 45 `fa3fc83` (merge `344d179`), names in ordering questions, Klauth, Crucible, 0.3.68, **DSL v0.44 (open; v0.43 frozen, last in `0.3.65/`; pin `0.3.68/`: it freezes v0.44)**, PlayerApi 1.24.0 (`ENGINE-2026-12-24-fa3fc83-review.md`). **Waiting for v0.44: 7 cards (Expertise, Buster Sword, Winds of Abandon, Kentaro, Prismatic Strands, Klauth, Crucible); no `72270b2` card changes verdict. For Play: `notes/play-ordering-names.md`** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.68/`; `engine-player-` `0.3.52/`, `0.3.60/` to `0.3.68/` | `ENGINE-2026-12-24-left-over-cards.md` (order: "Next 3 slices"). Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords), O-69 (slow big boards); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (new: destroy/exile target artifact or enchantment, 28 cards, Disenchant). |
-| Compiler | PR 26 `72270b2` (merge `8834aa6`), C11 (`COMPILER-2026-12-24-72270b2-review.md`) | engine 0.3.65, DSL 0.43; relay `compiler-decks-72270b2/` (needs engine 0.3.65+), `compiler-card-status-72270b2/` | `COMPILER-2026-12-24-c12-v044.md` (pin 0.3.67, 5 deck cards, memory limit trial) |
+| Engine | PR 45 `fa3fc83` (merge `344d179`), names in ordering questions, Klauth, Crucible, 0.3.68, **DSL v0.44 (open; v0.43 frozen, last in `0.3.65/`; pin `0.3.68/`: it freezes v0.44)**, PlayerApi 1.24.0 (`ENGINE-2026-12-24-fa3fc83-review.md`). **Waiting for the next compiler slice: Klauth, Crucible. For Play: `notes/play-ordering-names.md`** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.68/`; `engine-player-` `0.3.52/`, `0.3.60/` to `0.3.68/` | `ENGINE-2026-12-24-left-over-cards.md` (order: "Next 3 slices"). Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords), O-69 (slow big boards); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (new: destroy/exile target artifact or enchantment, 28 cards, Disenchant). |
+| Compiler | PR 27 `db5c6b1` (approved, merge pending), C12 (`COMPILER-2026-12-24-db5c6b1-review.md`) | engine 0.3.67, DSL 0.44; relay `compiler-decks-db5c6b1/` (needs engine 0.3.67+), `compiler-card-status-db5c6b1/` | `COMPILER-2026-12-24-c13-leftover-and-token-copies.md` (waits for left-over 3; memory limit trial) |
 | Play | PR 20 `261292d` (merge `dc7f4d7`), play 0.5.0, the early Windows build (`PLAY-2026-12-24-261292d-review.md`); bot-v1 1.3.0, **no win rate yet** (finish line stopped by O-28) | engine 0.3.60, decks `7a002ab` | none. Re-pin and finish line now; then `PLAY-2026-12-24-test-build.md` |
 
 ## Next 3 slices <!-- budget 2050 -->
@@ -56,7 +56,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 Limits (user): one engine slice at a time; no supported card lost; no slowdown; none started that the remaining credit can't finish (lately $28-35 each).
 In no slice, **not approved**: Strionic Resonator, Wyll's Reversal, Chaos Dragon, two banding lands.
 Play now (O-28): re-pin to 0.3.67, finish line; trim routine.
-Written ahead: compiler `COMPILER-2026-12-24-c13-leftover-and-token-copies.md` (after C12, left-over 2 and 3); Play test build (after C12 and Play now, not C13).
+Written ahead: compiler C13 (after left-over 3); Play test build (after Play now, not C13; C12 merge pending).
 
 Reviewer IDs R-n; builders O-n in `HANDOFF.md`. Closed and older: archive.
 - R-5: engine checks compiler verdicts: (a) done; (b) four decks done, rest at milestone 5.
@@ -68,7 +68,7 @@ Reviewer IDs R-n; builders O-n in `HANDOFF.md`. Closed and older: archive.
 CR readings: engine `docs/cr/INTERPRETATIONS.md`. Tooling: `notes/reviewer-tooling.md`.
 
 ## Coverage <!-- budget 350 -->
-Compiler `72270b2`, engine pin 0.3.65: **Dain 70/79, Frodo 70/76, Slow Samurai 61/73, Vrondiss 66/77**. Corpus: all Commander-legal **4383/32502**, precon 163/652, own 245/280. Detail: archive.
+Compiler `db5c6b1`, engine pin 0.3.67: **Dain 70/79, Frodo 73/76, Slow Samurai 64/73, Vrondiss 67/77**. Corpus: all Commander-legal **4443/32502**, precon 165/652, own 250/280. Detail: archive.
 
 ## Slice log <!-- budget 400 -->
 From 2026-12-23: one line per slice in `notes/slice-costs.md`. Before that:

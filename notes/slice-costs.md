@@ -33,9 +33,10 @@ One line per merged slice, written in the same commit as its review. The user su
 | C11 (2x) | compiler 26 | Sonnet/Sonnet | 1+1+0 (small fixes by the builder during review), plus 1 ruling | 2026-12-24 19:32 (first commit) – 20:43 | 17 (Dain +1, Frodo +5, Samurai +2, Vrondiss +9); sessions: 1 build, 1 review; mistakes found: 1 misread wording (no card today), 1 card check that could not fail, 3 missing checks and 1 report line in review, 0 after merge so far | |
 | Left-over cards 1 (2x) | engine 44 | Opus/Opus | 1+1+1 (fix: one line and its test) | 2026-12-24 19:22 – 21:15 | 0 yet; 3 cards ready (Winds of Abandon, Kentaro, Prismatic Strands: Frodo 2, Samurai 2), counted when a compiler slice on DSL v0.44 lands; Konda's Banner and Banner of Kinship left; Norn's Annex: the suggested payment takes the least life; mistakes found: 1 blocking in review (four supported cards refused, none in the decks; CI was green), 1 fault no printed card has, 0 after merge so far | |
 | Left-over cards 2 (2x) | engine 45 | Opus/Opus | 1+1+0 | 2026-12-24 21:17 – 22:40 | 0 yet; 2 cards ready (Klauth, Crucible of the Spirit Dragon: Vrondiss 2), counted when a compiler slice on DSL v0.44 lands; names in the ordering questions (user's request); Konda's Banner left; mistakes found: 2 wrong or vague labels in review (Path of Ancestry, Duergar Hedge-Mage; words only), 0 after merge so far | |
+| C12 (2x) | compiler 27 | Sonnet/Sonnet | 1+1+1 (fix: 14 test values), plus 1 ruling | 2026-12-24 21:33 (first commit) – merge pending | 7 (Frodo +3, Samurai +3, Vrondiss +1); sessions: 1 build, 1 review; mistakes found: 14 tests red on the first head (stale version values) and 2 card checks that miss one detail, 0 after merge so far | |
 
 ## Memory limit trial (user, 2026-12-24)
-CLAUDE_CODE_AUTO_COMPACT_WINDOW=250000 (was 500000) is tried on C12, in a new thread; check there that it is active. Compare with C11's build session ("Add 17 waiting deck cards"):
+CLAUDE_CODE_AUTO_COMPACT_WINDOW=250000 (was 500000) is tried on C13 (moved from C12, which ran with the old value), in a new thread; check there that it is active. Compare with C11's build session ("Add 17 waiting deck cards"):
 
 | figure | C11 build |
 |---|---|
