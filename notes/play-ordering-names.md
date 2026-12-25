@@ -1,6 +1,6 @@
 # For Play: names in the ordering questions, and new answers (engine 0.3.69, PlayerApi 1.25.0)
 
-From the reviews of engine PRs 45 and 46. The user met this in his first test game: a question to order triggers that showed only numbers. Relay: `relay/engine-player-0.3.69/`, `PLAYER_API.md` §4s and §4t. When Play takes it is the Builder project's choice.
+From the reviews of engine PRs 45 and 46. The user met this in his first test game: a question to order triggers that showed only numbers. Relay: `relay/engine-player-0.3.69/`, `PLAYER_API.md` §4s and §4t. When Play takes it is the Builder project's choice. `relay/engine-player-0.3.70/` (Helm of the Host, Cadric) asks nothing new; until the player interface says whether a token is legendary, Helm's token shows a card text that says "Legendary" though it isn't.
 
 ## Show what is being ordered
 `TriggerOrderRequest.Items` and `ReplacementOrderRequest.Items` hold one item for each id, in the same order as the ids.

@@ -8,8 +8,8 @@
 | # | Slice | Deck cards | Why here |
 |---|---|---|---|
 | 1 | Left-over 3: Depala (D), Konda's Banner (S), Banner of Kinship (S) | 3 | **merged** (engine PR 46, 0.3.69) |
-| 2 | Token copies: Helm of the Host (D, F), Cadric (D) | 3 | set before; **next** |
-| 3a | Small shapes, combat: Dáin Ironfoot, Dwarven Vigilantes, Glóin (D) | 3 | set before as one slice of seven; split, because slices have finished two to four cards each. First to drop: Glóin, to slice 8 |
+| 2 | Token copies: Helm of the Host (D, F), Cadric (D) | 3 | **merged** (engine PR 47, 0.3.70) |
+| 3a | Small shapes, combat: Dáin Ironfoot, Dwarven Vigilantes, Glóin (D) | 3 | **next**; set before as one slice of seven; split, because slices have finished two to four cards each. First to drop: Glóin, to slice 8 |
 | 3b | Small shapes, types and entering: Taurean Mauler, Rhythm of the Wild (V), Sensei Golden-Tail (S); Druid of Purification (V) if there is room | 3 (4) | the same. The Druid otherwise goes to slice 8 |
 | 4 | Planeswalkers, the rule | 0 (1 if there is room) | the user's second point; everything later that attacks or targets a planeswalker builds on it |
 | 5 | The Wandering Emperor, The Eternal Wanderer, **Banishing Slash** (S) | 3 | the Slash needs the same two things as the planeswalkers, "up to one target" and "tapped creature" as a target, and makes nearly the Emperor's token |
