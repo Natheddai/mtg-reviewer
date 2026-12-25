@@ -4,7 +4,8 @@
 
 **The user's order:** the three slices already set; planeswalkers as the general rule; the other cards marked "last", most deck cards per slice first; Banishing Slash, Underdark Rift and Mosswort Bridge approved, where they fit best.
 **Added 2026-12-25 19:04 UTC:** milestone 3 is complete at 303 of 305. After slice 8 come the slow big boards, then the five other cards, most deck cards per slice first. Mountain Stronghold and Cathedral of Serra are left as basic lands. Each ruling is written before the slice ahead of it merges.
-**Limits:** one engine slice at a time; no supported card lost; no slowdown; no slice started that the remaining credit can't finish. A build and its review have lately cost $28 to $35 together. Before each start, compare that with what is left.
+**Added 2026-12-25 23:46 UTC:** while Duet is paused, this project (MtG Builder) builds and reviews the engine slices, beside the compiler and Play work. The "keep 20%" limit is lifted. The 0.8.0 test build comes first if they compete. Each slice is marked taken in `REVIEWER_STATUS.md` before it starts.
+**Limits:** one engine slice at a time; no supported card lost; no slowdown; no slice started that a limit would cut off midway. A build and its review have lately cost $28 to $35 together.
 
 | # | Slice | Deck cards | Why here |
 |---|---|---|---|
@@ -17,7 +18,7 @@
 | 6 | Barbarian Class, **Underdark Rift** (V); Summon: Yojimbo (S) not built | 2 | **merged** (engine PR 52, 0.3.75). Yojimbo was left out whole for size, as planned; now slice 11 |
 | 7 | **Mystic Forge** (F), **Mosswort Bridge** (V) | 2 | **merged** (engine PR 53, 0.3.76), both. Both show one hidden card to one player and let that player play it from there, in the same places of the code and with the same test. Lorehold Archivist left this slice: it needs a card layout of its own |
 | 8 | **Crown of Gondor**, **Leonardo** (S) | 2 | **merged** (engine PR 54, 0.3.77), both; myriad at a planeswalker (702.116a, no deck line) left out, O-81; both turn on combat: the monarch changes hands by combat damage; sneak puts a creature in attacking the same player or planeswalker (702.190b), so it needs slice 4, and myriad's token asks the same choice. First to drop: myriad, then Leonardo whole. Step 0: what a leaving player still controls is exiled (review of slice 7) |
-| 9 | The slow big boards (O-69), Mask of Memory (O-52) | 0 | **next**, the user's order; Play seed 9757 never ended. The cause is found; smaller than a normal slice |
+| 9 | The slow big boards (O-69), Mask of Memory (O-52) | 0 | **taken by this project (MtG Builder), 2026-12-25**, the user's order; Play seed 9757 never ended. The cause is found; smaller than a normal slice |
 | 10 | Strionic Resonator (F), Wyll's Reversal (V): copies and new targets on the stack. Chaos Dragon (V) if it has room | 2 or 3 | the most deck cards of what is left. Chaos Dragon needs the beginning of combat (slice 2), attacks on planeswalkers (4) and dice (6), all merged; if left out, it is its own slice after 12 |
 | 11 | Summon: Yojimbo (S), with the rule for Sagas | 1 | alone, because Sagas are a full build session (237 legal cards use them). Rules and design: row 4 of `ENGINE-2026-12-25-classes-dice-sagas.md` |
 | 12 | Lorehold Archivist (D) | 1 | a new card layout (prepared creatures); joins slice 11 only if that has room |

@@ -6,10 +6,10 @@ Layout and budgets: START §10.3; CI `state-budget` checks them. Older text: `no
 
 **Goal (user, 2026-11-27): a universal Commander rules engine that plays any card, because nothing is hard-coded.** The four decks order the work, never the scope; every mechanic is built as the general rule. Work order: `notes/universal-build-order.md`; the engine's block map is its `docs/BLOCK_MAP.md`. Special cases to generalise when next touched: `eachCreatureOpponentsControl`, `targetArtifactOrCreatureYouControl`, `targetArtifactOrCreature` (E6b), `firstMainPhase` (detail: archive).
 
-**Engine is Duet's (user, 12-24; over START §7.8):** from E10 it builds, reviews, merges. After each merge its review thread puts review record, new `relay/` version, engine row and cost line in one PR. Duet writes new or changed engine rulings; this project picks cards, order. No thread reviews its own slice. Duet edits only engine parts here.
+**Engine (user, 2026-12-25 23:46 UTC; over START §7.8): while Duet is paused, this project (MtG Builder) builds and reviews it,** one slice at a time. **Mark a slice taken in "Next 3 slices" before starting; never build one marked taken.** Its review thread merges, then puts review record, `relay/` version, engine row and cost line in one PR.
 
 ## This week <!-- budget 1000 -->
-**Order (user, 2026-12-25 18:48 UTC; replaces the 12-24 order and its "start nothing else" limit, now lifted):** 69% of the week was left; **keep 20% for fixing what the user finds**. **Bugs the user reports from play 0.7.0 come before all of this.** Don't stop between steps to ask.
+**Order (user, 2026-12-25 18:48 UTC; replaces the 12-24 order and its "start nothing else" limit, now lifted):** **no usage is held back (user, 23:46 UTC: the "keep 20%" limit is lifted);** only don't start a slice a limit would cut off midway. **Bugs the user reports from play 0.7.0 come before all of this;** the 0.8.0 test build comes before engine work if they compete. Don't stop between steps to ask.
 1. Compiler: all 16 waiting deck cards on engine 0.3.76: C14a merged, C14b next.
 2. Play (`PLAY-2026-12-25-sixteen-cards.md`, Sonnet/Sonnet, after C14b): re-pin with the `notes/play-*.md` those cards need; also the reload after New game, the unlogged empty search, the badly worded choices.
 3. In that Play slice: Play CI under 40 minutes (O-30), no test or check dropped or run less often. Ends in a new Windows build for the user.
@@ -22,7 +22,7 @@ User, 2026-12-23 22:06 UTC; replaces the fast run and wins over START (§7.7 cap
 - The 21 deck cards once in no plan (blockers: `ENGINE-2026-12-24-cast-while-resolving.md`), the "last" ones too: order in "Next 3 slices".
 - **Tests:** builders run what they changed; CI runs all. Engine CI: random games in four jobs, PlayerSurfaceTests in its own, each test in exactly one job; pull requests and `main` only. Compiler and Play: same triggers with their next slice.
 - **Merge:** approval and a green pull_request run at the head; a red `main` is fixed first. One review at a time does the last step; one cost line per slice, with sessions.
-- Duet's order: "Next 3 slices" (user, 12-24). Duet never waits for a plan.
+- Engine order: "Next 3 slices".
 - At the end: finish check (only the two banding lands replaced, listed under "Known problems" in the game), then one Play slice re-pins and makes a Windows build for the user.
 
 ## Four targets <!-- budget 900 -->
@@ -39,14 +39,14 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 | Play | PR 22 `93ca41d` (merge `f078d3c`), play 0.7.0, the test build (`PLAY-2026-12-25-93ca41d-review.md`); bot-v1 1.4.1, finish line met: 940/1,000 (seeds 11000-11999) | engine 0.3.70, decks `8bfadfb` (279/305) | `PLAY-2026-12-25-sixteen-cards.md` (after C14b; the user's findings come first) |
 
 ## Next 3 slices <!-- budget 2050 -->
-**Duet's engine order (user, 12-25 19:04 UTC),** Opus/Opus; (deck lines); reasons: `notes/engine-order.md`:
+**Engine order (user, 12-25 19:04 and 23:46 UTC),** Opus/Opus; (deck lines); reasons: `notes/engine-order.md`:
 8. **Crown of Gondor**, **Leonardo** (2): merged. They count after a compiler slice on 0.3.77.
-9. **Next:** the slow big boards, O-69, with Mask of Memory (0): `ENGINE-2026-12-25-slow-boards.md`, less than a full session. Starts after a check of the credit.
+9. **TAKEN by this project (MtG Builder), 2026-12-25; Duet doesn't build it:** the slow big boards, O-69, with Mask of Memory (0): `ENGINE-2026-12-25-slow-boards.md`.
 10. Strionic Resonator, Wyll's Reversal, and Chaos Dragon if it has room, else alone after slice 12 (3).
 11. Sagas, Summon: Yojimbo (1): row 4 of `ENGINE-2026-12-25-classes-dice-sagas.md`.
 12. Lorehold Archivist (1).
 Each ruling is written before the slice ahead of it merges.
-Limits (user): one engine slice at a time; no supported card lost; no slowdown; none started that the remaining credit can't finish (lately $26-35 each).
+Limits (user): one engine slice at a time; no supported card lost; no slowdown; none started that a limit would cut off midway (lately $26-35 each).
 **Finish line (user, 12-25):** 303 of 305 (`ROADMAP.md` 3). Mountain Stronghold and Cathedral of Serra stay basic lands; banding is long tail.
 Play test build merged (PR 22, 2026-12-25). Compiler C14 and the Play slice: "This week".
 
