@@ -1,7 +1,7 @@
 # Engine ruling: small separate shapes, in two slices
 
 Date: 2026-12-24 · **Builder model: Opus. Reviewer model: Opus** (attack legality, layers, replacement on entry, a new kind of question). **This page is also the walkthrough:** "Design" below; no second one and no stop before code. Where the code contradicts it, stop and say so.
-Advances: ROADMAP milestone 3. Read at engine 0.3.69, and slice A again at 0.3.70 (PR 47, DSL v0.45): it still fits, with the two additions marked 0.3.70. Tests, random games, process and report: `notes/engine-slice-checklist.md`. Order by the user (12-24): after token copies, before planeswalkers.
+Advances: ROADMAP milestone 3. Read at engine 0.3.69, and slice A again at 0.3.70 (PR 47, DSL v0.45): it still fits, with the two additions marked 0.3.70. **Slice A is merged (PR 48, 0.3.71); slice B read again there: it fits, with the additions marked 0.3.71.** Tests, random games, process and report: `notes/engine-slice-checklist.md`. Order by the user (12-24): after token copies, before planeswalkers.
 
 **In plain terms:** seven cards that each need one or two small new rules. The first slice finishes three Dain cards that act in combat, the second up to four: two or three Vrondiss cards and one Slow Samurai. What could go wrong: an attack that is refused although it is legal, or a creature that is "every creature type" and slows every game down.
 **Why two:** slices have finished two to four cards each. Each card stands alone; one that doesn't fit is dropped whole.
@@ -64,7 +64,7 @@ Texts: `relay/engine-card-data-20261127/cards.jsonl`. Rulings: `python3 tools/ca
 - **Assigns nothing (5):** a mark on the object until end of turn, read where attackers and blockers assign (`Engine.cs`, 510.1). The combat preview must read it too.
 - **Goad (7-9):** the marks live on the permanent (who, until when). One function gives, for a creature, the players it may attack for free and the most requirements it can obey; the check of a declaration and the request read the same function. Creatures don't limit each other today, so the best is found creature by creature; leave one place where "no more than one creature can attack" (The Eternal Wanderer, later) can join in. `DeclareAttackersRequest` says for each creature what it must do (a new optional field; tell Play: a bot that ignores it gets a refusal). The bots' and the tests' default declarations must obey it.
 - **Changeling (10):** a mark on the derived types ("every creature type"), answered where a selector asks for a subtype. **Don't put 300 words in a list:** the derived types are read for every creature in every check. These readers must know the mark: selectors in all zones (search, hand, graveyard, spells), `CreatureTypes` (`EngineBatch7b.cs`, which Konda's Banner uses: a changeling host shares with every creature that has a type), the "shares a type with your commander" check of Path of Ancestry, chosen types, and the names of cards' groups in convoke and in counts. A test names each reader.
-- **Can't be countered (12):** a rule static on spells, asked in the one place each way of countering ends (`CounterStackItem` and the `counter` spell effect).
+- **Can't be countered (12):** a rule static on spells, asked where each way of countering ends. **0.3.71:** those are two places, `RunCounterStackItem` (`EngineWard.cs`: ward; its comment waits for this) and `case CardEffect.CounterTargetSpell` in `Engine.cs` (a counterspell resolves; the counterspell itself still resolves and goes to the graveyard). Both end in `MoveSpellToGraveyardOrCeasePausable(..., "countered")`: one shared question before both. A spell copy can't be countered either (it is a creature spell you control).
 - **Riot (13):** an entry replacement that comes from **another** permanent, like "artifacts enter tapped"; the choice is an `EntryChoiceRequest` with a new kind, staged like the others. As a printed keyword it is the same thing with itself as the source: load that too.
 - **Sensei (15):** two layer entries on the target, `indefinite`, origin `resolution`; bushido given as an ability, so that "for each point of bushido it has" counts it.
 - **Druid (16):** `ChooseObjectsRequest` for each player in turn, none allowed, kept in the staged state until the last answer. A player who leaves is skipped; what they chose already stays chosen.
@@ -80,6 +80,7 @@ Texts: `relay/engine-card-data-20261127/cards.jsonl`. Rulings: `python3 tools/ca
 | **0.3.70:** Helm of the Host on Dáin; on a goaded creature; on Vigilantes that assign no damage this turn | the token makes its own Axe and attaches that one; the token isn't goaded; it deals its combat damage (707.2) |
 | Mauler: Path of Ancestry, Konda's Banner on it, a chosen type, "Dwarf or Dragon card" in a search, all abilities lost | counts everywhere; still every type |
 | Rhythm with a creature that enters as a copy, enters tapped, or comes back from exile; two Rhythms; a token | asked each time; asked twice; not asked |
+| **0.3.71:** riot with haste on a goaded creature, in the turn it came in; a goaded creature becomes a Samurai | it must attack (508.1d); the goad stays |
 | Ablations | the reflexive trigger without a token; the goad marks not read; the mark for every type not read in a library; riot after entering: each fails, named |
 
 **Speed:** 25 random games on one machine, both builds, three times in turns: at most 5% more time (slice B above all).
@@ -89,7 +90,7 @@ Texts: `relay/engine-card-data-20261127/cards.jsonl`. Rulings: `python3 tools/ca
 Goad says "a player": a goaded creature that can attack another player obeys nothing more by attacking a planeswalker (701.15b; Wizards 2023-06-16). If row A3 is built first, the planeswalker slice adds that case.
 
 ## Records
-DSL v0.45 is open unless STATUS says the compiler took it (then v0.46); look again just before the push. DECISIONS, engine and PlayerApi: the next free numbers.
+DSL v0.46 is open (0.3.71 began it) unless STATUS says the compiler took it (then v0.47); look again just before the push. DECISIONS, engine and PlayerApi: the next free numbers.
 
 ## Readings for the user
 None. Each case has a rule number or a Wizards ruling.

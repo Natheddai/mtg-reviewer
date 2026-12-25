@@ -1,0 +1,1 @@
+engine contract/ at 1b68318957fb2454e0f35794bbda1364b0003b5b (the merge of engine PR 48, tree equal to its reviewed head 40c1889; engine 0.3.71, Card DSL 0.46, which stays open until the compiler pins it; v0.45 is frozen and byte-identical to engine-contract-0.3.70), git archive of contract/, capabilities.json renamed capabilities-0.3.71.json; SHA256SUMS written by the reviewer
