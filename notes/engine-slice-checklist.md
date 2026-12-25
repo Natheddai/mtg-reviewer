@@ -16,6 +16,7 @@ Replaces the "Tests" and "Process" lists that engine rulings repeated up to E9b.
 
 ## Random games
 - 1,000 in total, however many cards there are. New cards join the rotation (file prefix in `ShapeFilePrefixes`); no games are added, no floor is lowered.
+- **A slice that gives existing games (`seed % n`) to its new cards** compares what those games reached before and after (`fuzz-games` on those seeds in both builds, about a minute): a floor can rest on one of them. PR 47 lost `activationPaused` that way (seed 135).
 - "Was played" and "ability used" hold for each new card. At 0, give it copies or lands of its colour (`ShapePartners`).
 
 ## Running and finishing
