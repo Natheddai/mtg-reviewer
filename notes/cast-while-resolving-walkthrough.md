@@ -88,6 +88,7 @@ The trigger carries the damage as its amount (E10 step 2); the limit reads `even
 `castFree` reads the hand and asks a question, so a preview stops there: add it to `ReadsHiddenOrRandom`, and don't offer a cast in the sandbox (I24). `Describe` prints the sentence with its filter and limit.
 
 ## 9. Mosswort Bridge (row 3, only if it can be finished)
+**Replaced by `rulings/engine/ENGINE-2026-12-25-hidden-cards.md`.**
 - **Hideaway:** `lookTop` with a new destination, exile face down, exactly one card (all there is if the library is short, 609.3), the rest on the bottom at random, through the one move path (I5, I6).
 - **Face down:** a flag on the exiled object, and the list of players who may look. The list starts with the player who exiled the card and the Bridge's controller (usually the same; 406.3, 702.75a) and grows when its controller changes (logged, so replay needs no guess). It stays when the Bridge leaves (406.3). `ViewFor`, `VisibleTo`, `Redact` and the logged look must all hide the card from everyone else, its owner included; extend the non-interference test, with an ablation that shows it to all.
 - **Link:** an `ExileLink` from the Bridge to the card (607.2a) that isn't a return link. The ability on the stack still reads it when the Bridge has left.
