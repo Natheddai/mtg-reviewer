@@ -39,16 +39,15 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 50 `60116e4` (merge `08bca93`), planeswalkers, 0.3.73, **DSL v0.46 (open; v0.45 frozen)**, PlayerApi 1.28.0 (`ENGINE-2026-12-25-60116e4-review.md`). **The next compiler slice pins `0.3.73/`, v0.46 (freezes it): Helm, Cadric, Dáin Ironfoot, Vigilantes, Glóin, Mauler, Rhythm, Sensei. Play before any deck with Glóin: `notes/play-goad.md` (a goaded creature ends the game); `notes/play-ordering-names.md`. Planeswalkers: review** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.73/`; `engine-player-` `0.3.52/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.73/` (no 0.3.68) | `ENGINE-2026-12-24-planeswalkers.md`, slice 2. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords), O-69 (slow big boards; Play seed 9757 never finishes); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (destroy/exile target artifact or enchantment, 28 cards). |
+| Engine | PR 51 `c1c47e7` (merge `58cec4c`), 0.3.74, **DSL v0.46 (open; v0.45 frozen)**, PlayerApi 1.29.0 (`ENGINE-2026-12-25-c1c47e7-review.md`). **Next compiler slice: pin `0.3.74/`, v0.46 (freezes it): Helm, Cadric, Dáin Ironfoot, Vigilantes, Glóin, Mauler, Rhythm, Sensei, 2 planeswalkers, Slash, Druid. Play before Glóin `notes/play-goad.md` (or games end), before planeswalkers `notes/play-planeswalkers.md`; `notes/play-ordering-names.md`** | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.74/`; `engine-player-` `0.3.52/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.74/` (no 0.3.68) | `ENGINE-2026-12-25-classes-dice-sagas.md`. Carried: O-40, O-21, L2, O-52 (Mask), O-53 (D84), O-56 (named counters, "lose" keywords), O-69 (slow big boards; Play seed 9757 never finishes); asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (destroy/exile target artifact or enchantment, 28 cards). |
 | Compiler | PR 28 `8bfadfb` (merge `4a70f08`), C13 (`COMPILER-2026-12-25-8bfadfb-review.md`) | engine 0.3.69, DSL 0.45; relay `compiler-decks-8bfadfb/` (needs engine 0.3.69+), `compiler-card-status-8bfadfb/` | none; next after the Play test build: pin 0.3.70, Helm, Cadric, the two C13 test gaps |
 | Play | PR 21 `7d5cb80` (merge `cb52f4f`), play 0.6.0 (`PLAY-2026-12-25-7d5cb80-review.md`); bot-v1 1.4.0, **finish line met: 919/1,000** (seeds 9000-9999) | engine 0.3.69, decks `72270b2` | `PLAY-2026-12-24-test-build.md` |
 
 ## Next 3 slices <!-- budget 2050 -->
 **Duet's engine order (user, 12-24 23:07 UTC),** Opus/Opus; (deck lines); reasons: `notes/engine-order.md`:
-5. **Wandering Emperor, Eternal Wanderer, Banishing Slash, Druid of Purification** (4). `ENGINE-2026-12-24-planeswalkers.md`, slice 2.
-6. Barbarian Class, Underdark Rift, Summon: Yojimbo (3): ruling to write in 5's review.
+6. **Barbarian Class, Underdark Rift, Summon: Yojimbo** (3). `ENGINE-2026-12-25-classes-dice-sagas.md`.
 7. Mosswort Bridge, **Mystic Forge**, Lorehold Archivist (3).
-8. Crown of Gondor, Leonardo (2), and what 5 or 6 drop.
+8. Crown of Gondor, Leonardo (2), myriad at a planeswalker, and what 6 drops.
 Limits (user): one engine slice at a time; no supported card lost; no slowdown; none started that the remaining credit can't finish (lately $26-35 each).
 In no slice, **not approved**: Strionic Resonator, Wyll's Reversal, Chaos Dragon, two banding lands.
 Ready: Play test build (PR 21 and C13 merged). The next compiler slice waits for it.
