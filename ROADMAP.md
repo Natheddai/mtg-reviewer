@@ -26,10 +26,20 @@ Goal: a soft release to friends at the end of milestone 3, after the user has te
 Both Windows builds are **self-contained**: unzip, double-click, no .NET install (user, 2026-12-23; replaces the 2026-12-10 note).
 
 ## Candidates after milestone 3 (not planned or built yet)
-1. **Online play with friends** (first candidate; user, 2026-12-24).
+In the user's order (2026-12-25):
+1. **Housework:** workflow and code tidy-up. Already asked for, before the long tail (item 2): split the big files and review the card schema for duplicates (user, 2026-12-23). That schema review also takes the schema version gaps and mutation coverage (`ENGINE-2026-12-23-e10-mana-dice-counts.md` point 5) and the whole-shape patterns engine D93 allows until then.
+2. **More cards, alongside the rest:** Provisional items 5 (opponent pool) and 7 (common half and long tail, banding included), and the follow-ups that engine rulings leave for after milestone 3 (`ENGINE-2026-12-24-modes-cast-choices.md`, `ENGINE-2026-12-24-x-costs.md`).
+3. **Deck Lab:** runs thousands of opening hands and solo games for a deck, and reports things like colors by turn 3 and how fast it wins unopposed.
+4. **Deck building:** upgrades a deck or builds one from a commander, to a chosen strength from flavor to cEDH. It reuses Deck Lab.
+5. **Bot personalities and a precon gauntlet** (the precons: Provisional item 5).
+6. **Online play with friends** (waits until the game is more complete; limits: user, 2026-12-24).
    - **Goal:** the user and up to three friends play one Commander game together over the internet. The user hosts, friends join from a browser with nothing to install, and computer players fill empty seats.
    - **Hard limits:** nobody can see another player's hidden cards; strangers can't join; there is no public server to run or pay for.
    - **Until then** (every Play ruling keeps to this): don't build anything in `mtg-play` that makes a second human seat harder. No extra work for it now.
+7. **Cube or draft.**
+8. **A Commander game in the style of Shandalar.**
+
+No fixed place yet: testing the user's own custom cards.
 
 ## Provisional (re-planned at the milestone-4 review)
 5. **Opponent pool:** the 11 precons in the compiler's `data/decks-precon/` fully supported (current count: `REVIEWER_STATUS.md` Coverage). **Compiler long-tail slices are milestone 5 work** (Second Opinion, 2026-12-19): they run only while the compiler would otherwise be idle (waiting for its next engine batch), never ahead of a milestone 3 slice, ordered by precon cards first, then `notes/` mechanic buckets minus the cards passing in `card-status.tsv`.
