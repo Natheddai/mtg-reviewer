@@ -69,6 +69,7 @@ Measure with `list_events` on the build session (the last result event has the t
 | times it summarized itself | 1 (at 379k) | 3 (at about 180k, to about 75-83k) |
 | files read again after a summary | 30 | about 40 (counts file names in read and shell calls, so it overcounts; C11's method is not recorded) |
 | mistakes found in review | 1 wording, 1 + 3 checks, 1 report line | 0 wording, 2 checks |
+| Play 0.7.0, test build (2x) | play 22 | Sonnet/Sonnet | 1+1+0 (fixes by the builder during review) | 2026-12-25 02:52 (PR opened) – 10:36 | 0 (re-pin; 279 of 305 deck lines in the build); sessions: 1 build, 1 review; mistakes found: 1 check-script fault and 3 suite failures before merge, 0 after merge so far | |
 
 Tokens, steps and cost are measured (session totals); steps and summaries are counted from the whole transcript. **Keep:** cost per step fell 16%, total cost did not rise, and review found no more mistakes. Weak: five cards against 17, so only cost per step compares; per card C13 cost $0.99 against $0.47, which fixed per-slice work could explain. Check again after three slices.
 
