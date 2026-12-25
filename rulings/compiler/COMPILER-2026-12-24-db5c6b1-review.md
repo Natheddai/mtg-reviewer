@@ -1,5 +1,5 @@
 # Review: compiler PR 27, C12 on engine 0.3.67 and DSL v0.44 (head `db5c6b1`)
-Reviewer: Sonnet. Verdict: **approved**. The first head `cf948b1` failed 14 ablation tests on both Python versions (their "later version" value was still 0.44, the new pin); `db5c6b1` moves those values to 0.45 and changes only tests and the report. CI on the head: test 3.10/3.13, corpus-line, lint all success.
+Reviewer: Sonnet. Verdict: **approved**. The first head `cf948b1` failed 14 ablation tests on both Python versions (their "later version" value was still 0.44, the new pin); `db5c6b1` moves those values to 0.45 and changes only tests and the report. CI on the head: test 3.10/3.13, corpus-line, lint all success. Merged `57e3aee`.
 
 Numbers: decks **Dain 70/79, Frodo 70→73/76, Samurai 61→64/73, Vrondiss 66→67/77** (274/305). Corpus **4383→4443**/32502, precon 163→165, own 245→250/280. No supported card lost.
 

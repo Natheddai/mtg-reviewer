@@ -67,6 +67,8 @@ Order by the user (12-24): "as few slices as fit one build session each, most de
 **Mystic Forge is all or nothing** (half of it would leak a hidden card). If it doesn't fit, it goes into the slice after token copies, with the small separate shapes: a slice for one card costs a whole build and review.
 **Drop first:** row 4, then row 3. Step 0 never drops.
 
+**State 2026-12-24:** step 0 and rows 1 to 3 are built (engine PR 46, 0.3.69, DSL v0.45, D103, PlayerApi 1.25.0; review `ENGINE-2026-12-24-3b3e5b5-review.md`). Row 4, Mystic Forge, is not started and goes to the slice with Mosswort Bridge (`notes/engine-order.md`), by its own row and walkthrough here. With that this ruling is done.
+
 F = Frodo, S = Slow Samurai, V = Vrondiss, D = Dain.
 
 ## What casting while resolving left (0.3.66, read in the code)
@@ -94,4 +96,4 @@ DSL v0.44 is open unless STATUS says it was handed off (then v0.45): C12 closes 
 None new. The rulings named above hold their own, each with a rule number or a Wizards ruling.
 
 ## After these
-Token copies (Helm of the Host, Cadric): `ENGINE-2026-12-24-token-copies.md`, which is its own walkthrough. Then the small separate shapes in `ENGINE-2026-12-24-cast-while-resolving.md`, "Deck cards no plan covers yet"; they have no ruling yet, and the reviewer of slice 3 writes it, and Mystic Forge joins them if slice 3 left it.
+Token copies (Helm of the Host, Cadric): `ENGINE-2026-12-24-token-copies.md`. Then the small separate shapes: `ENGINE-2026-12-24-small-shapes.md`. Both are their own walkthrough.
