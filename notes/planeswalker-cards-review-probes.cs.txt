@@ -1,0 +1,10 @@
+// From the review of engine PR 51 (head c1c47e7, 0.3.74), R1. FAILS there; step 0 of ENGINE-2026-12-25-classes-dice-sagas.md makes it pass.
+// Paste into src/MtgEngine.Tests/EachPlayerChoiceTests.cs.
+    /// <summary>800.4a: a creature chosen for player 1 goes back to its owner, player 2, when 1 leaves; it was not chosen for 2, so 2 is still asked about, and both stay (review of PR 51, R1).</summary>
+    [MtgTest]
+    public static void Test_Wanderer_KeptCreatureGoesBackToItsOwner()
+    {
+        var eng = Play(108233, 3, new[] { (0, Wanderer), (1, Bear), (2, "z_wall"), (2, Bear), (2, "z_big") }); int s = One(eng, "z_wall", 2), b = One(eng, Bear, 2); Steal(eng, s, 1); Four(eng); Chooses(eng, s); Settle0(eng);
+        eng.LeavePlayer(1); Assert.True(eng.Pending is ChooseObjectsRequest { ForPlayer: 2 }, "player 2 is still asked about"); Chooses(eng, b); Settle(eng);
+        Assert.Equal(string.Join(",", new[] { s, b }.OrderBy(x => x)), string.Join(",", eng.State.Battlefield.Where(x => Creature(eng, x)).OrderBy(x => x)), "both stay"); Done(eng);
+    }
