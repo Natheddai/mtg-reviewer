@@ -35,6 +35,7 @@ One line per merged slice, written in the same commit as its review. The user su
 | Left-over cards 2 (2x) | engine 45 | Opus/Opus | 1+1+0 | 2026-12-24 21:17 – 22:40 | 0 yet; 2 cards ready (Klauth, Crucible of the Spirit Dragon: Vrondiss 2), counted when a compiler slice on DSL v0.44 lands; names in the ordering questions (user's request); Konda's Banner left; mistakes found: 2 wrong or vague labels in review (Path of Ancestry, Duergar Hedge-Mage; words only), 0 after merge so far | |
 | Left-over cards 3 (2x) | engine 46 | Opus/Opus | 1+1+0 | 2026-12-24 22:42 – 23:58 | 0 yet; 3 cards ready (Depala, Konda's Banner, Banner of Kinship: Dain 1, Samurai 2), counted when a compiler slice on DSL v0.45 lands; Mystic Forge left; two ordering labels and 99 card texts better; mistakes found: 0 in review (the builder caught that v0.44 was about to be frozen and moved its additions to v0.45), 0 after merge so far | |
 | C12 (2x) | compiler 27 | Sonnet/Sonnet | 1+1+1 (fix: 14 test values), plus 1 ruling | 2026-12-24 21:33 (first commit) – 2026-12-25 00:28 | 7 (Frodo +3, Samurai +3, Vrondiss +1); sessions: 1 build, 1 review; mistakes found: 14 tests red on the first head (stale version values) and 2 card checks that miss one detail, 0 after merge so far | |
+| C13 (2x) | compiler 28 | Sonnet/Sonnet | 1+1+0, plus 1 ruling | 2026-12-25 00:29 (build session start) – 02:22 | 5 (Dain +1, Samurai +2, Vrondiss +2); sessions: 1 build, 1 review; mistakes found: 3 failing tests fixed by the builder before push, 2 card checks that miss one detail in review, 0 after merge so far | |
 | Token copies (2x) | engine 47 | Opus/Opus | 1+1+1 (fix: one line of a test) | 2026-12-24 23:59 – 2026-12-25 01:45 | 0 yet; 2 cards ready (Helm of the Host, Cadric: Dain 2, Frodo 1), counted when a compiler slice on DSL v0.45 lands; sessions: 1 build, 1 review, 1 fix; mistakes found: 1 blocking in CI (the random games no longer reached one old situation; no rule was wrong), 0 after merge so far | |
 | Play 0.6.0 (2x) | play 21 | Sonnet/Sonnet | 1+1+0 (fixes by the builder during review) | 2026-12-24 21:43 (PR opened) – 2026-12-25 01:39 | 0 (re-pin); sessions: 1 build, 1 review; mistakes found: 1 stuck page choice and 1 withdrawn engine pin in review, 0 after merge so far | |
 
@@ -52,6 +53,19 @@ CLAUDE_CODE_AUTO_COMPACT_WINDOW=250000 (was 500000) is tried on C13 (moved from 
 
 For scale, review found 1 wording mistake in C9a and 4 in C10. **Keep only if** cost per step falls, total cost does not rise and review finds no more mistakes than usual; otherwise tell the user to remove the variable. One slice is weak evidence: check again after three.
 Measure with `list_events` on the build session (the last result event has the totals).
+
+**Result on C13 (build session "Add five more deck cards", 250000 active):**
+
+| | C11 (500000, 17 cards) | C13 (250000, 5 cards) |
+|---|---|---|
+| tokens read | 36.9M (+0.6M cache write) | 17.1M (+0.5M) |
+| model steps | 172 | 128 |
+| cost | $7.97 ($0.046 a step) | $4.97 ($0.039 a step) |
+| times it summarized itself | 1 (at 379k) | 3 (at about 180k, to about 75-83k) |
+| files read again after a summary | 30 | about 40 (counts file names in read and shell calls, so it overcounts; C11's method is not recorded) |
+| mistakes found in review | 1 wording, 1 + 3 checks, 1 report line | 0 wording, 2 checks |
+
+Tokens, steps and cost are measured (session totals); steps and summaries are counted from the whole transcript. **Keep:** cost per step fell 16%, total cost did not rise, and review found no more mistakes. Weak: five cards against 17, so only cost per step compares; per card C13 cost $0.99 against $0.47, which fixed per-slice work could explain. Check again after three slices.
 
 ## Usage readings (2x)
 - 2026-12-23 01:57 UTC: weekly 2%, 5-hour 8%.
