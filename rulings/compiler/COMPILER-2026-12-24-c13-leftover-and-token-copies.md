@@ -30,6 +30,9 @@ Rules and readings are the engine rulings' (`rulings/engine/`, `ENGINE-2026-12-2
 4. Passing the checker does not show the effect happens: the checklist's card scripts must have a check that can fail for each risk above.
 5. A new target word or selector can change older cards: the checklist's before-and-after comparison covers every card, not only these.
 
+## From the C12 review
+Add two card-script checks that can fail: Buster Sword casts a spell with mana value below the damage dealt; Prismatic Strands' flashback does not offer a white noncreature permanent to tap. Memory limit trial (`notes/slice-costs.md`): moved here from C12.
+
 ## Done when
 Every card above that the relay supports compiles as fully supported, with no card lost, and CI is green.
 
