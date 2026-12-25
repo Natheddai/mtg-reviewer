@@ -1,7 +1,7 @@
 # Engine ruling: small separate shapes, in two slices
 
 Date: 2026-12-24 · **Builder model: Opus. Reviewer model: Opus** (attack legality, layers, replacement on entry, a new kind of question). **This page is also the walkthrough:** "Design" below; no second one and no stop before code. Where the code contradicts it, stop and say so.
-Advances: ROADMAP milestone 3. Read at engine 0.3.69, and slice A again at 0.3.70 (PR 47, DSL v0.45): it still fits, with the two additions marked 0.3.70. **Slice A is merged (PR 48, 0.3.71); slice B read again there: it fits, with the additions marked 0.3.71.** Tests, random games, process and report: `notes/engine-slice-checklist.md`. Order by the user (12-24): after token copies, before planeswalkers.
+Advances: ROADMAP milestone 3. Read at engine 0.3.69, and slice A again at 0.3.70 (PR 47, DSL v0.45): it still fits, with the two additions marked 0.3.70. **Both slices are merged: A (PR 48, 0.3.71), B (PR 49, 0.3.72). Druid of Purification (row 4 of B, rule 16) wasn't built and is now in slice 2 of `ENGINE-2026-12-24-planeswalkers.md`.** Tests, random games, process and report: `notes/engine-slice-checklist.md`. Order by the user (12-24): after token copies, before planeswalkers.
 
 **In plain terms:** seven cards that each need one or two small new rules. The first slice finishes three Dain cards that act in combat, the second up to four: two or three Vrondiss cards and one Slow Samurai. What could go wrong: an attack that is refused although it is legal, or a creature that is "every creature type" and slows every game down.
 **Why two:** slices have finished two to four cards each. Each card stands alone; one that doesn't fit is dropped whole.
