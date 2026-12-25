@@ -10,7 +10,7 @@ Layout and budgets: START §10.3; CI `state-budget` checks them. Older text: `no
 
 ## This week <!-- budget 1000 -->
 **Order (user, 2026-12-25 18:48 UTC; replaces the 12-24 order and its "start nothing else" limit, now lifted):** 69% of the week was left; **keep 20% for fixing what the user finds**. **Bugs the user reports from play 0.7.0 come before all of this.** Don't stop between steps to ask.
-1. Compiler: all 16 waiting deck cards on engine 0.3.76, C14a then C14b.
+1. Compiler: all 16 waiting deck cards on engine 0.3.76: C14a merged, C14b next.
 2. Play (`PLAY-2026-12-25-sixteen-cards.md`, Sonnet/Sonnet, after C14b): re-pin with the `notes/play-*.md` those cards need; also the reload after New game, the unlogged empty search, the badly worded choices.
 3. In that Play slice: Play CI under 40 minutes (O-30), no test or check dropped or run less often. Ends in a new Windows build for the user.
 
@@ -35,7 +35,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
 | Engine | PR 54 `74a779f` (merge `f9898b8`), 0.3.77, **DSL v0.47 (open)**, PlayerApi 1.32.0 (`ENGINE-2026-12-25-ae09a9e-review.md`). **v0.46 is frozen as `0.3.76/` ships it (C14's pin).** Play, in `notes/`: `play-goad.md` before Glóin, `play-hidden-cards.md` before the Bridge (or games end), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md` | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.77/`; `engine-player-` the same without `0.3.56/`, `0.3.58/` | `ENGINE-2026-12-25-slow-boards.md`. Carried: O-40, O-21, L2, O-52 (Mask) and O-69 (slow boards; both in that ruling), O-53 (D84), O-56 (named counters, "lose" keywords), O-81; asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (destroy/exile artifact or enchantment, 28 cards). |
-| Compiler | PR 28 `8bfadfb` (merge `4a70f08`), C13 (`COMPILER-2026-12-25-8bfadfb-review.md`) | engine 0.3.69, DSL 0.45; relay `compiler-decks-8bfadfb/` (needs engine 0.3.69+), `compiler-card-status-8bfadfb/` | `COMPILER-2026-12-25-sixteen-cards.md` (C14a: 8 cards, 288/305; C14b: 8 cards, 296/305) |
+| Compiler | PR 29 `f765dc6` (merge `25468ee`), C14a (`COMPILER-2026-12-25-f765dc6-review.md`) | engine 0.3.76, DSL 0.46; relay `compiler-decks-f765dc6/` (needs engine 0.3.76+), `compiler-card-status-f765dc6/` | `COMPILER-2026-12-25-sixteen-cards.md` (C14b: 8 cards, 296/305) |
 | Play | PR 22 `93ca41d` (merge `f078d3c`), play 0.7.0, the test build (`PLAY-2026-12-25-93ca41d-review.md`); bot-v1 1.4.1, finish line met: 940/1,000 (seeds 11000-11999) | engine 0.3.70, decks `8bfadfb` (279/305) | `PLAY-2026-12-25-sixteen-cards.md` (after C14b; the user's findings come first) |
 
 ## Next 3 slices <!-- budget 2050 -->
@@ -60,7 +60,7 @@ Reviewer IDs R-n; builders O-n in `HANDOFF.md`. Closed and older: archive.
 CR readings: engine `docs/cr/INTERPRETATIONS.md`. Tooling: `notes/reviewer-tooling.md`.
 
 ## Coverage <!-- budget 350 -->
-Compiler `8bfadfb`, engine pin 0.3.69: **Dain 71/79, Frodo 73/76, Slow Samurai 66/73, Vrondiss 69/77**. Corpus: all Commander-legal **4451/32502**, precon 167/652, own 255/280. Detail: archive.
+Compiler `f765dc6`, engine pin 0.3.76: **Dain 76/79, Frodo 74/76, Slow Samurai 67/73, Vrondiss 71/77**. Corpus: all Commander-legal **4478/32502**, precon 169/652, own 263/280. Detail: archive.
 
 ## Slice log <!-- budget 400 -->
 From 2026-12-23: one line per slice in `notes/slice-costs.md`. Before that:
