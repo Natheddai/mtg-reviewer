@@ -23,6 +23,7 @@
 | 10b | Chaos Dragon (V); the wording of 35 cards that still read wrong (the user's card check, point 7) | 1 | **merged** (engine PR 57, 0.3.80), both; 40 texts changed. Before Yojimbo, in the user's order of 2026-12-25 23:46 UTC. The wording must be right before the soft release, and is small enough to ride along |
 | 11 | Summon: Yojimbo (S), with the rule for Sagas | 1 | **merged** (engine PR 58, 0.3.81). Alone, because Sagas are a full build session (237 legal cards use them). Rules and design: row 4 of `ENGINE-2026-12-25-classes-dice-sagas.md` |
 | 12 | Lorehold Archivist (D) | 1 | **merged** (engine PR 59, 0.3.82). A new card layout (prepared creatures), `ENGINE-2026-12-26-prepared.md` |
+| 13 | Klauth's Will froze the game on a board with many mana sources | 0 | **merged** (engine PR 60, 0.3.83). A fault found by the Play 0.9.0 builder; no ruling file |
 
 **Changed 2026-12-24 by the review of slice 1:** Mystic Forge moved from the small shapes to the Bridge (it shares no code with the small shapes). That slice now has the most deck cards of the last two, so by the user's rule it comes before Crown of Gondor and Leonardo.
 
