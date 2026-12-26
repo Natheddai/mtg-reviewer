@@ -33,7 +33,7 @@ Last merges, reviewer PRs up to 64: archive. Standing process: START §2–§3.
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 55 `fc1913a` (merge `b40424f`), 0.3.78, **DSL v0.47 (open)**, PlayerApi 1.32.0 (`ENGINE-2026-12-26-fc1913a-review.md`). **v0.46 is frozen as `0.3.76/` ships it (C14's pin).** Play, in `notes/`: `play-goad.md` before Glóin, `play-hidden-cards.md` before the Bridge (or games end), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md` | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.78/`; `engine-player-` the same without `0.3.56/`, `0.3.58/` | `ENGINE-2026-12-26-stack-copies.md`. Carried: O-40, O-21, L2, O-53 (D84), O-56 (named counters, "lose" keywords), O-81; asks: a search event, and ordering cards that reach a graveyard at once (404.3) (`PLAY-2026-12-26-7dfda3b-review.md`), `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (destroy/exile artifact or enchantment, 28 cards). |
+| Engine | PR 56 `e79fe5b` (merge `f484e0a`), 0.3.79, **DSL v0.48** (v0.47 frozen), PlayerApi 1.33.0 (`ENGINE-2026-12-26-e79fe5b-review.md`, with notes for Play and the compiler). **v0.46 is frozen as `0.3.76/` ships it (C14's pin).** Play, in `notes/`: `play-goad.md` before Glóin, `play-hidden-cards.md` before the Bridge (or games end), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md` | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.79/`; `engine-player-` the same without `0.3.56/`, `0.3.58/` | `ENGINE-2026-12-26-chaos-dragon-wording.md`. Carried: O-40, O-21, L2, O-53 (D84), O-56 (named counters, "lose" keywords), O-81 to O-83; asks: a search event, and ordering cards that reach a graveyard at once (404.3) (`PLAY-2026-12-26-7dfda3b-review.md`), `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (destroy/exile artifact or enchantment, 28 cards). |
 | Compiler | PR 30 `1797c9d` (merge `689a393`), C14b (`COMPILER-2026-12-26-1797c9d-review.md`) | engine 0.3.76, DSL 0.46; relay `compiler-decks-1797c9d/` (needs engine 0.3.76+), `compiler-card-status-1797c9d/` | `COMPILER-2026-12-26-crown-leonardo.md` (C15, pin 0.3.78) |
 | Play | PR 24 `7dfda3b` (merge `9ca8be7`), play 0.8.0, the test build (`PLAY-2026-12-26-7dfda3b-review.md`); bot-v1 1.5.0, finish line met: 954/1,000 (seeds 12000-12999) | engine 0.3.78, decks `1797c9d` (296/305) | none; the user's findings from 0.8.0 come first |
 
@@ -41,7 +41,7 @@ Last merges, reviewer PRs up to 64: archive. Standing process: START §2–§3.
 **Engine order (user, 12-25 19:04 and 23:46 UTC),** Opus/Opus; (deck lines); reasons: `notes/engine-order.md`:
 8. **Crown of Gondor**, **Leonardo** (2): merged. They count after compiler slice C15.
 9. The slow big boards, Mask of Memory (0): merged (engine PR 55, 0.3.78).
-10. **TAKEN by this project (MtG Builder), 2026-12-26; Duet doesn't build it:** Strionic Resonator, Wyll's Reversal (2): `ENGINE-2026-12-26-stack-copies.md`; engine PR 56, in review.
+10. Strionic Resonator, Wyll's Reversal (2): merged (engine PR 56, 0.3.79). They count after a compiler slice after C15.
 10b. **TAKEN by this project, 2026-12-26; Duet doesn't build it:** Chaos Dragon (1), and the wording of 35 cards: `ENGINE-2026-12-26-chaos-dragon-wording.md`.
 11. Sagas, Summon: Yojimbo (1): row 4 of `ENGINE-2026-12-25-classes-dice-sagas.md`.
 12. Lorehold Archivist (1).
