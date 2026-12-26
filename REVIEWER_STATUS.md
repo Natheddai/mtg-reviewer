@@ -44,7 +44,8 @@ Last merges, reviewer PRs up to 64: archive. Standing process: START §2–§3.
 10. Strionic Resonator, Wyll's Reversal (2): merged (engine PR 56, 0.3.79). Counted (C16).
 10b. Chaos Dragon (1), the wording of 40 cards: merged (engine PR 57, 0.3.80). Counted (C17).
 11. Sagas, Summon: Yojimbo (1): merged (engine PR 58, 0.3.81). Counts after C18.
-12. Lorehold Archivist (1): merged (engine PR 59, 0.3.82). Counts after C18. **Last of this order; no engine slice is open.**
+12. Lorehold Archivist (1): merged (engine PR 59, 0.3.82). Counts after C18.
+13. **Taken (12-26, this project):** Klauth's Will: working out the largest X never ends on a big mana board (0).
 Each ruling is written before the slice ahead of it merges.
 Limits (user): one engine slice at a time; no supported card lost; no slowdown; none started that a limit would cut off midway (lately $26-35 each).
 **Finish line (user, 12-25):** 303 of 305 (`ROADMAP.md` 3). Mountain Stronghold and Cathedral of Serra stay basic lands; banding is long tail.
