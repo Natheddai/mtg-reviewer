@@ -42,7 +42,7 @@ Last merges and every reviewer PR up to 64: archive. Standing process (branches,
 **Engine order (user, 12-25 19:04 and 23:46 UTC),** Opus/Opus; (deck lines); reasons: `notes/engine-order.md`:
 8. **Crown of Gondor**, **Leonardo** (2): merged. They count after a compiler slice on 0.3.77.
 9. **TAKEN by this project (MtG Builder), 2026-12-25; Duet doesn't build it:** the slow big boards, O-69, with Mask of Memory (0): `ENGINE-2026-12-25-slow-boards.md`.
-10. Strionic Resonator, Wyll's Reversal, and Chaos Dragon if it has room, else alone after slice 12 (3).
+10. **TAKEN by this project (MtG Builder), 2026-12-26; Duet doesn't build it:** Strionic Resonator, Wyll's Reversal, and Chaos Dragon if it has room, else alone after slice 12 (3): `ENGINE-2026-12-26-stack-copies.md`.
 11. Sagas, Summon: Yojimbo (1): row 4 of `ENGINE-2026-12-25-classes-dice-sagas.md`.
 12. Lorehold Archivist (1).
 Each ruling is written before the slice ahead of it merges.
