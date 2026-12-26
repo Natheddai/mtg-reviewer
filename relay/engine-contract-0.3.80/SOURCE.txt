@@ -1,0 +1,1 @@
+engine contract/ at f1d1ecc254e2f21cf1810e1e45479571465a79b9 (the merge of engine PR 57, tree equal to its reviewed head d9b886c; engine 0.3.80, Card DSL 0.49, new since engine-contract-0.3.79: must attack, can't attack the highest rollers), git archive of contract/, capabilities.json renamed capabilities-0.3.80.json; SHA256SUMS written by the reviewer

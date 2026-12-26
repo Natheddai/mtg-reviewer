@@ -1,7 +1,7 @@
 # Review: engine PR 57, Chaos Dragon and the wording (head `d9b886c`)
 
-**Verdict: approved and merged** (merge `@@M@@`), no fix round. Date: 2026-12-26. Reviewer: Opus, one session (MtG Builder), which did not build it. Ruling: `ENGINE-2026-12-26-chaos-dragon-wording.md`, whole. Engine 0.3.80, DSL v0.49 (v0.48 frozen), D117, PlayerApi 1.34.0; O-84 opened.
-CI, all jobs green on the head, the whole suite and the 1,000 random games included: @@CI@@
+**Verdict: approved and merged** (merge `f1d1ecc`), no fix round. Date: 2026-12-26. Reviewer: Opus, one session (MtG Builder), which did not build it. Ruling: `ENGINE-2026-12-26-chaos-dragon-wording.md`, whole. Engine 0.3.80, DSL v0.49 (v0.48 frozen), D117, PlayerApi 1.34.0; O-84 opened.
+CI, all jobs green on the head, the whole suite and the 1,000 random games included: https://github.com/Natheddai/mtg-engine/actions/runs/51906461439
 
 **In plain terms:** Chaos Dragon works: it must attack, and it can't attack the opponents who rolled highest. Forty cards read better when you choose a target.
 
