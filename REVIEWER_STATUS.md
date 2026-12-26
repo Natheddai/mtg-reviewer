@@ -10,7 +10,7 @@ Layout and budgets: START §10.3; CI `state-budget` checks them. Older text: `no
 
 ## This week <!-- budget 1000 -->
 **Order (user, 2026-12-25 18:48 UTC; replaces the 12-24 order and its "start nothing else" limit, now lifted):** **no usage is held back (user, 23:46 UTC: the "keep 20%" limit is lifted);** only don't start a slice a limit would cut off midway. **Bugs the user reports from the test build come before all of this.** Don't stop between steps to ask.
-1. Compiler: all 16 waiting deck cards on engine 0.3.76: merged (C14a, C14b), C15 (Crown, Leonardo, Mask check) and C16 (Strionic, Wyll's). Next: C17 (Chaos Dragon), then C18 (Yojimbo, Lorehold Archivist).
+1. Compiler: all 16 waiting deck cards on engine 0.3.76: merged (C14a, C14b), C15 (Crown, Leonardo, Mask check) and C16 (Strionic, Wyll's). C17 (Chaos Dragon): merged. Next: C18 (Yojimbo, Lorehold Archivist).
 2. Play 0.8.0 (re-pin, the notes, Play CI under 40 minutes): merged; the user tests it.
 
 ## Until milestone 3 is done or January 3 <!-- budget 1750 -->
@@ -33,16 +33,16 @@ Last merges, reviewer PRs up to 64: archive. Standing process: START §2–§3.
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 59 `04f02ec` (merge `4e67a6b`), 0.3.82, **DSL v0.49** (v0.48 frozen), PlayerApi 1.36.0 (`ENGINE-2026-12-26-04f02ec-review.md`; for Play also `…-e79fe5b-review.md`). **v0.46 is frozen as `0.3.76/` ships it (C14's pin).** Play, in `notes/`: `play-goad.md` before Glóin, `play-hidden-cards.md` before the Bridge (or games end), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md` | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.82/`; `engine-player-` the same without `0.3.56/`, `0.3.58/` | none. Carried: O-40, O-21, L2, O-53 (D84), O-56 (named counters, "lose" keywords), O-81 to O-86; asks: a search event, and ordering cards that reach a graveyard at once (404.3) (`PLAY-2026-12-26-7dfda3b-review.md`), `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (destroy/exile artifact or enchantment, 28 cards). |
-| Compiler | PR 32 `3f43688` (merge `4dacf87`), C16 (`COMPILER-2026-12-26-3f43688-review.md`) | engine 0.3.79, DSL 0.48; relay `compiler-decks-4dacf87/` (needs engine 0.3.79+), `compiler-card-status-4dacf87/` | `COMPILER-2026-12-26-chaos-dragon.md` (C17, being built, pin 0.3.80); then `COMPILER-2026-12-26-yojimbo-lorehold.md` (C18, after C17; pin 0.3.82) |
-| Play | PR 24 `7dfda3b` (merge `9ca8be7`), play 0.8.0, the test build (`PLAY-2026-12-26-7dfda3b-review.md`); bot-v1 1.5.0, finish line met: 954/1,000 (seeds 12000-12999) | engine 0.3.78, decks `1797c9d` (296/305) | `PLAY-2026-12-26-crown-stack-copies.md`, free to start (C16 merged); the user's findings from 0.8.0 come first |
+| Engine | PR 59 `04f02ec` (merge `4e67a6b`), 0.3.82, **DSL v0.49** (v0.48 frozen), PlayerApi 1.36.0 (`ENGINE-2026-12-26-04f02ec-review.md`; for Play also `…-e79fe5b-review.md`). **v0.46 is frozen as `0.3.76/` ships it (C14's pin).** Play, in `notes/`: `play-goad.md` before Glóin, `play-hidden-cards.md` before the Bridge (or games end), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md` | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.82/`; `engine-player-` the same without `0.3.56/`, `0.3.58/` | none. Carried: O-40, O-21, L2, O-53 (D84), O-56 (named counters, "lose" keywords), O-81 to O-86; asks: a search event, and ordering cards that reach a graveyard at once (404.3) (`PLAY-2026-12-26-7dfda3b-review.md`), `notes/engine-asks-batch5.md`, checker fails Battle-Mad Ronin (`…-5225ee1-review.md`), `notes/engine-asks-batch7.md` (destroy/exile artifact or enchantment, 28 cards). |
+| Compiler | PR 33 `5225ee1` (merge `a84f7a0`), C17 (`COMPILER-2026-12-26-5225ee1-review.md`) | engine 0.3.80, DSL 0.49; relay `compiler-decks-a84f7a0/`, `compiler-card-status-a84f7a0/` | `COMPILER-2026-12-26-yojimbo-lorehold.md` (C18, **free to start**; pin 0.3.82) |
+| Play | PR 24 `7dfda3b` (merge `9ca8be7`), play 0.8.0, the test build (`PLAY-2026-12-26-7dfda3b-review.md`); bot-v1 1.5.0, finish line met: 954/1,000 (seeds 12000-12999) | engine 0.3.78, decks `1797c9d` (296/305) | `PLAY-2026-12-26-crown-stack-copies.md`, free to start (C16 merged); the user's findings from 0.8.0 come first. Then `…-finish-303.md` |
 
 ## Next 3 slices <!-- budget 2050 -->
 **Engine order (user, 12-25 19:04 and 23:46 UTC),** Opus/Opus; (deck lines); reasons: `notes/engine-order.md`:
 8. **Crown of Gondor**, **Leonardo** (2): merged and counted (C15).
 9. The slow big boards, Mask of Memory (0): merged (engine PR 55, 0.3.78).
 10. Strionic Resonator, Wyll's Reversal (2): merged (engine PR 56, 0.3.79). Counted (C16).
-10b. Chaos Dragon (1), the wording of 40 cards: merged (engine PR 57, 0.3.80). Counts after C17.
+10b. Chaos Dragon (1), the wording of 40 cards: merged (engine PR 57, 0.3.80). Counted (C17).
 11. Sagas, Summon: Yojimbo (1): merged (engine PR 58, 0.3.81). Counts after C18.
 12. Lorehold Archivist (1): merged (engine PR 59, 0.3.82). Counts after C18. **Last of this order; no engine slice is open.**
 Each ruling is written before the slice ahead of it merges.
@@ -60,7 +60,7 @@ Reviewer IDs R-n; builders O-n in `HANDOFF.md`. Closed and older: archive.
 CR readings: engine `docs/cr/INTERPRETATIONS.md`. Tooling: `notes/reviewer-tooling.md`.
 
 ## Coverage <!-- budget 350 -->
-Compiler `4dacf87`, engine pin 0.3.79: **Dain 76/79, Frodo 76/76, Slow Samurai 72/73, Vrondiss 76/77**. Corpus: all Commander-legal **4501/32502**, precon 174/652, own 275/280. Detail: archive.
+Compiler `a84f7a0`, engine pin 0.3.80: **Dain 76/79, Frodo 76/76, Slow Samurai 72/73, Vrondiss 77/77**. Corpus: all Commander-legal **4522/32502**, precon 175/652, own 276/280. Detail: archive.
 
 ## Slice log <!-- budget 400 -->
 From 2026-12-23: one line per slice in `notes/slice-costs.md`. Before that:
