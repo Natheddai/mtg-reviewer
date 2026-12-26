@@ -1,0 +1,1 @@
+engine contract/ at 6b30ecff1348b68fdc99057fd19e17c96530c377 (the merge of engine PR 58, tree equal to its reviewed head bf1c1c4; engine 0.3.81, Card DSL 0.49, new since engine-contract-0.3.80: Sagas, a tax on attacks until your next turn, a count of opponents), git archive of contract/, capabilities.json renamed capabilities-0.3.81.json; SHA256SUMS written by the reviewer
