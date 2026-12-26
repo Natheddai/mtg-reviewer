@@ -30,13 +30,13 @@ User, 2026-12-23 22:06 UTC; replaces the fast run and wins over START (§7.7 cap
 - New rulings: goal, how we know it's done, hard limits; Magic rules and shared engine/compiler points exact. Existing rulings stand until milestone 3 is done.
 
 ## Heads and open rulings <!-- budget 1850 -->
-Last merges and every reviewer PR up to 64: archive. Standing process (branches, PRs, the review thread merges, one review per batch, no builds to the user's PC until asked, .NET 10): START §2–§3 and archive.
+Last merges, reviewer PRs up to 64: archive. Standing process: START §2–§3.
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
 | Engine | PR 54 `74a779f` (merge `f9898b8`), 0.3.77, **DSL v0.47 (open)**, PlayerApi 1.32.0 (`ENGINE-2026-12-25-ae09a9e-review.md`). **v0.46 is frozen as `0.3.76/` ships it (C14's pin).** Play, in `notes/`: `play-goad.md` before Glóin, `play-hidden-cards.md` before the Bridge (or games end), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md` | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.77/`; `engine-player-` the same without `0.3.56/`, `0.3.58/` | `ENGINE-2026-12-25-slow-boards.md`. Carried: O-40, O-21, L2, O-52 (Mask) and O-69 (slow boards; both in that ruling), O-53 (D84), O-56 (named counters, "lose" keywords), O-81; asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (destroy/exile artifact or enchantment, 28 cards). |
 | Compiler | PR 29 `f765dc6` (merge `25468ee`), C14a (`COMPILER-2026-12-25-f765dc6-review.md`) | engine 0.3.76, DSL 0.46; relay `compiler-decks-f765dc6/` (needs engine 0.3.76+), `compiler-card-status-f765dc6/` | `COMPILER-2026-12-25-sixteen-cards.md` (C14b: 8 cards, 296/305) |
-| Play | PR 22 `93ca41d` (merge `f078d3c`), play 0.7.0, the test build (`PLAY-2026-12-25-93ca41d-review.md`); bot-v1 1.4.1, finish line met: 940/1,000 (seeds 11000-11999). PR 23 (merge `47addf4`): CI 23-33 min, O-30 done (`PLAY-2026-12-26-ad2d6b5-review.md`) | engine 0.3.70, decks `8bfadfb` (279/305) | `PLAY-2026-12-25-sixteen-cards.md` (after C14b; the user's findings come first). 0.8.0 also gates the Windows zip on both `verify-windows` jobs |
+| Play | PR 22 `93ca41d` (merge `f078d3c`), play 0.7.0, the test build (`PLAY-2026-12-25-93ca41d-review.md`); bot-v1 1.4.1, finish line met: 940/1,000 (seeds 11000-11999); PR 23 `47addf4`: O-30 done | engine 0.3.70, decks `8bfadfb` (279/305) | `PLAY-2026-12-25-sixteen-cards.md` (after C14b; the user's findings come first). Also `PLAY-2026-12-26-ad2d6b5-review.md` |
 
 ## Next 3 slices <!-- budget 2050 -->
 **Engine order (user, 12-25 19:04 and 23:46 UTC),** Opus/Opus; (deck lines); reasons: `notes/engine-order.md`:
