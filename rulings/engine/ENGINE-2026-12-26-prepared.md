@@ -1,7 +1,7 @@
 # Engine ruling: prepared creatures (Lorehold Archivist // Restore Relic)
 
 Date: 2026-12-26 · **Builder model: Opus. Reviewer model: Opus** (casting, copy, the DSL schema). **This page is also the walkthrough:** no second one and no stop before code. Where the code contradicts it, stop and say so.
-Advances: ROADMAP milestone 3, slice 12 of `notes/engine-order.md`, the last deck card (Dain 1). Read and probed at engine 0.3.80 (PR 57, DSL v0.49). Starts after slice 11 is merged. Tests, random games, process and report: `notes/engine-slice-checklist.md`.
+Advances: ROADMAP milestone 3, slice 12 of `notes/engine-order.md`, the last deck card (Dain 1). Read and probed at engine 0.3.80; checked again at 0.3.81 (PR 58, Sagas), which it still fits: line numbers updated, one case added. Starts after slice 11 is merged. Tests, random games, process and report: `notes/engine-slice-checklist.md`.
 
 **In plain terms:** Lorehold Archivist carries a spell inside it. When it becomes prepared, a copy of that spell waits in exile, and whoever controls the creature may pay for it and cast it once. The spell exiles an artifact or creature card from your graveyard and makes a token copy of it. What could go wrong: a copy that stays after the creature is gone, one that can be cast twice or for free, or a creature that can't be prepared again.
 
@@ -44,7 +44,7 @@ Text: `relay/engine-card-data-20261127/cards.jsonl`. Rulings (19, all of 2026-03
 - **The second definition: as for Adventures.** `Dsl.cs` parses `adventure` into its own definition `id + "::adventure"`. Do the same with `prepare` (`PrepareId`, `PrepareOf`): an instant or sorcery, any supported spell shape. Unlike an Adventure it gives no offer from the hand and no on-stack mark that changes where the card goes. A card may not have both.
 - **The designation: a field of the permanent**, beside the Class level (`EngineClassLevels.cs`), left out when not set, new with a new object. It holds the id of the copy.
 - **Two events.** "Prepared": the permanent, and the copy as a whole object (I3: the engine states the id, the definition and the creator). "Unprepared": the permanent. The applier makes or removes the copy with the mark (I4). When a prepared permanent leaves the battlefield, the applier of the zone change removes the copy with it, as `DropPermissions` does: one place, so no road off the battlefield can forget it. Casting unprepares in the applier of `SpellCastEvent`, or by its own event straight after it; choose one, and say which in the decision.
-- **The copy is a `GameObject` in exile with `IsCopy`.** Until now `IsCopy` meant "on the stack only" (`Objects.cs`; `Events.cs` near 1119 and 1422; `Engine.cs` 692, 1316, 1864, 4570, 4906). Read each. On the stack it is then what the engine knows already: it ceases to exist when it leaves. `ValidateState` gets the rule: a copy in exile if and only if one prepared permanent names it.
+- **The copy is a `GameObject` in exile with `IsCopy`.** Until now `IsCopy` meant "on the stack only" (`Objects.cs`; `Events.cs` 1127 and 1430; `Engine.cs` 692, 707, 1316, 1865, 4575, 4911; `EngineLeftBehind.cs` 19; `PlayerApi.cs` 270). Read each. On the stack it is then what the engine knows already: it ceases to exist when it leaves. `ValidateState` gets the rule: a copy in exile if and only if one prepared permanent names it.
 - **It isn't a card.** Look at everything that reads `State.Exile`: a count or a choice of exiled cards must not see it, nor "exile the top cards", hideaway or 903.9a.
 - **The offer:** `PlayableOutsideHand` is the one answer behind offer and cast. Answer for a copy from the permanent's **derived** controller (I23), read each time, nothing granted (as `CastableFromTop` does). Then stealing needs no code.
 - **Row 4.** **Probed on 0.3.80:** `controls` with a `card` selector in the graveyard passes the loader and then throws in play ("no behaviour ... loader should have rejected the card"). That is a fault today, though no supported card uses it. Either build it as this condition or refuse it by name and give the condition its own word; both ways every other `card` selector under `controls` must be refused. The words "artifact and/or creature" are `anyOf` or `anyTypes`; a permanent count with `anyOf` and `atLeast` already passes. `graveyardCount` (a cost's `per`) counts the same cards: share the counter. Ask for it at the trigger and on resolution, where `interveningIf` is asked now.
@@ -67,6 +67,7 @@ Text: `relay/engine-card-data-20261127/cards.jsonl`. Rulings (19, all of 2026-03
 | Countered; the target gone in response | nothing made; not prepared |
 | A cost reduction and a tax; a "whenever you cast" trigger; Strionic Resonator on the upkeep trigger | apply; triggers; no second copy |
 | Restore Relic on: an artifact with an "enters" trigger, a creature with X, a legend you control, your commander, a double-faced card, another Archivist | rules 13 and 14, each |
+| Restore Relic on **Summon: Yojimbo** (an enchantment creature card) | the token enters with one lore counter and chapter I triggers (715.3a; D118) |
 | The Archivist's owner leaves while the spell is on the stack | what the engine does for any spell (800.4a) |
 | Preview of the cast | changes nothing (I24) |
 
@@ -80,7 +81,7 @@ All supported cards against the engine before this slice, verdicts and texts. 25
 `condition controls`, `trigger upkeep`, `effect copyPermanent`, `effect createToken`, `effect copySpell`, `effect castFromGraveyard`, `static castFromTop`. By name: `AdventureId`, `CastAdventure`, `PlayableOutsideHand`, `AddExilePlayOffers`, `DropPermissions`, `SpellCastEvent`, `IsCopy`, `MakeTokenCopy`, `DslVocabulary.Layouts`, `CastAffordable`. New code: `EnginePrepared.cs`. `docs/INVARIANTS.md`: whole; most at stake I3, I4, I5, I17, I21, I23, I24.
 
 ## Records
-The open DSL version (STATUS says which). DECISIONS, engine and PlayerApi: the next free numbers. New open items: prepare spells with {X}, "becomes unprepared" as an effect, prepared by an attack or combat damage trigger if not built, choosing a card name (723.5).
+DSL: add to v0.49, still open. Next free after slice 11: engine 0.3.82, D119, O-86, PlayerApi 1.36.0. New open items: prepare spells with {X}, "becomes unprepared" as an effect, prepared by an attack or combat damage trigger if not built, choosing a card name (723.5).
 
 ## For the Builder project
 - **Compiler:** layout `prepare` (its O-5), then the card; forms in `COMPILER_README.md` when merged. This makes 303 of 305, the finish line.
