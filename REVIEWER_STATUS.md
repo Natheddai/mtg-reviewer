@@ -9,10 +9,9 @@ Layout and budgets: START §10.3; CI `state-budget` checks them. Older text: `no
 **Engine (user, 2026-12-25 23:46 UTC; over START §7.8): while Duet is paused, this project (MtG Builder) builds and reviews it,** one slice at a time. **Mark a slice taken in "Next 3 slices" before starting; never build one marked taken.** Its review thread merges, then puts review record, `relay/` version, engine row and cost line in one PR.
 
 ## This week <!-- budget 1000 -->
-**Order (user, 2026-12-25 18:48 UTC; replaces the 12-24 order and its "start nothing else" limit, now lifted):** **no usage is held back (user, 23:46 UTC: the "keep 20%" limit is lifted);** only don't start a slice a limit would cut off midway. **Bugs the user reports from play 0.7.0 come before all of this;** the 0.8.0 test build comes before engine work if they compete. Don't stop between steps to ask.
-1. Compiler: all 16 waiting deck cards on engine 0.3.76: merged (C14a, C14b). Next, after the 0.8.0 build: C15 (Crown, Leonardo, Mask check).
-2. Play (`PLAY-2026-12-25-sixteen-cards.md`, Sonnet/Sonnet, after C14b): re-pin with the `notes/play-*.md` those cards need; also the reload after New game, the unlogged empty search, the badly worded choices.
-3. In that Play slice: Play CI under 40 minutes (O-30), no test or check dropped or run less often. Ends in a new Windows build for the user.
+**Order (user, 2026-12-25 18:48 UTC; replaces the 12-24 order and its "start nothing else" limit, now lifted):** **no usage is held back (user, 23:46 UTC: the "keep 20%" limit is lifted);** only don't start a slice a limit would cut off midway. **Bugs the user reports from the test build come before all of this.** Don't stop between steps to ask.
+1. Compiler: all 16 waiting deck cards on engine 0.3.76: merged (C14a, C14b). Next: C15 (Crown, Leonardo, Mask check).
+2. Play 0.8.0 (re-pin, the notes, Play CI under 40 minutes): merged; the user tests it.
 
 ## Until milestone 3 is done or January 3 <!-- budget 1750 -->
 User, 2026-12-23 22:06 UTC; replaces the fast run and wins over START (§7.7 cap, §7.8 paused).
@@ -34,9 +33,9 @@ Last merges, reviewer PRs up to 64: archive. Standing process: START §2–§3.
 
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
-| Engine | PR 55 `fc1913a` (merge `b40424f`), 0.3.78, **DSL v0.47 (open)**, PlayerApi 1.32.0 (`ENGINE-2026-12-26-fc1913a-review.md`). **v0.46 is frozen as `0.3.76/` ships it (C14's pin).** Play, in `notes/`: `play-goad.md` before Glóin, `play-hidden-cards.md` before the Bridge (or games end), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md` | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.78/`; `engine-player-` the same without `0.3.56/`, `0.3.58/` | `ENGINE-2026-12-26-stack-copies.md`. Carried: O-40, O-21, L2, O-53 (D84), O-56 (named counters, "lose" keywords), O-81; asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (destroy/exile artifact or enchantment, 28 cards). |
-| Compiler | PR 30 `1797c9d` (merge `689a393`), C14b (`COMPILER-2026-12-26-1797c9d-review.md`) | engine 0.3.76, DSL 0.46; relay `compiler-decks-1797c9d/` (needs engine 0.3.76+), `compiler-card-status-1797c9d/` | `COMPILER-2026-12-26-crown-leonardo.md` (C15, pin 0.3.78; after the 0.8.0 build) |
-| Play | PR 22 `93ca41d` (merge `f078d3c`), play 0.7.0, the test build (`PLAY-2026-12-25-93ca41d-review.md`); bot-v1 1.4.1, finish line met: 940/1,000 (seeds 11000-11999); PR 23 `47addf4`: O-30 done | engine 0.3.70, decks `8bfadfb` (279/305) | `PLAY-2026-12-25-sixteen-cards.md` (after C14b; the user's findings come first). Also `PLAY-2026-12-26-ad2d6b5-review.md` |
+| Engine | PR 55 `fc1913a` (merge `b40424f`), 0.3.78, **DSL v0.47 (open)**, PlayerApi 1.32.0 (`ENGINE-2026-12-26-fc1913a-review.md`). **v0.46 is frozen as `0.3.76/` ships it (C14's pin).** Play, in `notes/`: `play-goad.md` before Glóin, `play-hidden-cards.md` before the Bridge (or games end), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md` | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.78/`; `engine-player-` the same without `0.3.56/`, `0.3.58/` | `ENGINE-2026-12-26-stack-copies.md`. Carried: O-40, O-21, L2, O-53 (D84), O-56 (named counters, "lose" keywords), O-81; asks: a search event, and ordering cards that reach a graveyard at once (404.3) (`PLAY-2026-12-26-7dfda3b-review.md`), `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (destroy/exile artifact or enchantment, 28 cards). |
+| Compiler | PR 30 `1797c9d` (merge `689a393`), C14b (`COMPILER-2026-12-26-1797c9d-review.md`) | engine 0.3.76, DSL 0.46; relay `compiler-decks-1797c9d/` (needs engine 0.3.76+), `compiler-card-status-1797c9d/` | `COMPILER-2026-12-26-crown-leonardo.md` (C15, pin 0.3.78) |
+| Play | PR 24 `7dfda3b` (merge `9ca8be7`), play 0.8.0, the test build (`PLAY-2026-12-26-7dfda3b-review.md`); bot-v1 1.5.0, finish line met: 954/1,000 (seeds 12000-12999) | engine 0.3.78, decks `1797c9d` (296/305) | none; the user's findings from 0.8.0 come first |
 
 ## Next 3 slices <!-- budget 2050 -->
 **Engine order (user, 12-25 19:04 and 23:46 UTC),** Opus/Opus; (deck lines); reasons: `notes/engine-order.md`:
@@ -49,7 +48,7 @@ Last merges, reviewer PRs up to 64: archive. Standing process: START §2–§3.
 Each ruling is written before the slice ahead of it merges.
 Limits (user): one engine slice at a time; no supported card lost; no slowdown; none started that a limit would cut off midway (lately $26-35 each).
 **Finish line (user, 12-25):** 303 of 305 (`ROADMAP.md` 3). Mountain Stronghold and Cathedral of Serra stay basic lands; banding is long tail.
-Play test build merged (PR 22, 2026-12-25). Compiler C14 and the Play slice: "This week".
+Play 0.8.0 merged (PR 24, 2026-12-26).
 
 Reviewer IDs R-n; builders O-n in `HANDOFF.md`. Closed and older: archive.
 - R-5: engine checks compiler verdicts: (a) done; (b) four decks done, rest at milestone 5.
