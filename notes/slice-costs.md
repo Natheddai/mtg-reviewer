@@ -83,3 +83,4 @@ Tokens, steps and cost are measured (session totals); steps and summaries are co
 - 2026-12-23 06:02 UTC: weekly 18%, 5-hour 100%.
 - 2026-12-23 22:05 UTC: weekly 66%, 5-hour 27%.
 - 2026-12-23 23:02 UTC: weekly 72%, 5-hour 62%.
+| C14b (2x) | compiler 30 | Sonnet/Sonnet | 1+1+0 (one test fix by the builder during review) | 2026-12-26 00:05 (PR opened) – 2026-12-26 01:26 | 8 (Frodo +1, Samurai +3, Vrondiss +4; 296 of 305); sessions: 1 build, 1 review; mistakes found: 1 stale test failing CI before merge, 0 after merge so far | |
