@@ -1,0 +1,77 @@
+// From the review of engine PR 60 (head 8702aaa): a separately written payer against the engine's answer, and a speed probe. A file of its own in src/MtgEngine.Tests. All pass at 8702aaa.
+using System; using System.Collections.Generic; using System.Collections.Immutable; using System.Linq; using MtgEngine;
+namespace MtgEngine.Tests;
+// Oracle independent of the engine's payment code: assign each symbol to a single mana by backtracking over fully expanded choices.
+public static class ReviewProbeTests
+{
+    static int[] V(ManaPool p) => new[] { p.White, p.Blue, p.Black, p.Red, p.Green, p.Colorless };
+    // symbols: each a list of alternatives (mask, count, life): one coloured mana, or n generic, or life
+    static bool Oracle(int[] pool, List<(int col, int gen, int life)[]> syms, int generic, List<(int? taps, int[][] makes)> src, int life)
+    {
+        // units[c] real mana; tapped units carry a mask (generic only = 0)
+        bool Pay(int[] m, List<int> tap)
+        {
+            var used = new bool[tap.Count];
+            bool Sym(int i, int gen, int lf)
+            {
+                if (i == syms.Count) return m.Sum() + used.Count(u => !u) >= gen;
+                foreach (var (c, g, l) in syms[i])
+                {
+                    if (l > 0) { if (lf >= l && Sym(i + 1, gen, lf - l)) return true; continue; }
+                    if (g > 0) { if (Sym(i + 1, gen + g, lf)) return true; continue; }
+                    if (m[c] > 0) { m[c]--; bool ok = Sym(i + 1, gen, lf); m[c]++; if (ok) return true; }
+                    for (int t = 0; t < tap.Count; t++) if (!used[t] && (tap[t] & (1 << c)) != 0) { used[t] = true; bool ok = Sym(i + 1, gen, lf); used[t] = false; if (ok) return true; }
+                }
+                return false;
+            }
+            return Sym(0, generic, life);
+        }
+        bool Src(int i, int[] m, List<int> tap)
+        {
+            if (i == src.Count) return Pay(m, tap);
+            foreach (var mk in src[i].makes) if (Src(i + 1, m.Zip(mk, (a, b) => a + b).ToArray(), tap)) return true;
+            if (src[i].taps is int t) { tap.Add(t); bool ok = Src(i + 1, m, tap); tap.RemoveAt(tap.Count - 1); if (ok) return true; }
+            return false;
+        }
+        return Src(0, pool, new());
+    }
+    [MtgTest] public static void Test_ReviewProbe_Oracle()
+    {
+        var sy = new (string s, (int, int, int)[] alt, int gen)[] {
+            ("{W}", new[]{(0,0,0)},0),("{U}",new[]{(1,0,0)},0),("{B}",new[]{(2,0,0)},0),("{R}",new[]{(3,0,0)},0),("{G}",new[]{(4,0,0)},0),("{C}",new[]{(5,0,0)},0),
+            ("{1}",null!,1),("{2}",null!,2),("{4}",null!,4),("{R/W}",new[]{(3,0,0),(0,0,0)},0),("{2/U}",new[]{(0,2,0),(1,0,0)},0),("{G/P}",new[]{(4,0,0),(0,0,2)},0),("{R/P}",new[]{(3,0,0),(0,0,2)},0)};
+        int yes = 0, no = 0, gold = 0, bad = 0;
+        for (int seed = 0; seed < 6; seed++) { var rng = new Random(7000 + seed);
+        for (int n = 0; n < 6000; n++)
+        {
+            var pick = Enumerable.Range(0, 1 + rng.Next(8)).Select(_ => sy[rng.Next(sy.Length)]).ToList();
+            var cost = ManaCost.Parse(string.Concat(pick.Select(p => p.s)));
+            ManaPool Rnd(int k) { var p = ManaPool.Empty; for (int i = 0; i < k; i++) p = p.Add((ManaColor)rng.Next(6)); return p; }
+            var pool = Rnd(rng.Next(3));
+            var one = Enumerable.Range(0, 5).Select(c => ManaPool.Empty.Add((ManaColor)c)).ToArray();
+            var two = Enumerable.Range(0, 5).Select(c => ManaPool.Empty.Add((ManaColor)c).Add((ManaColor)c)).ToArray();
+            var src = new List<(int? Taps, ImmutableArray<ManaPool> Makes)>();
+            for (int k = rng.Next(5); k > 0; k--) switch (rng.Next(6))
+            {
+                case 0: case 1: src.Add((null, one.Concat(two).ToImmutableArray())); gold++; break;            // Treasure under Goldspan Dragon
+                case 2: src.Add((null, ImmutableArray.Create(Rnd(1)))); break;                                    // land
+                case 3: src.Add((null, ImmutableArray.Create(Rnd(2), Rnd(3)))); break;                          // Sol Ring-like, bounce land
+                case 4: src.Add((rng.Next(32), ImmutableArray<ManaPool>.Empty)); break;                           // creature for convoke
+                default: src.Add((rng.Next(32), one.Concat(two).ToImmutableArray())); break;                      // both
+            }
+            int life = rng.Next(5);
+            bool now = GameEngine.TestFeasible(pool, cost, src, life);
+            bool want = Oracle(V(pool), pick.Where(p => p.alt != null).Select(p => p.alt.Select(a => (a.Item1, a.Item2, a.Item3)).ToArray()).ToList(), pick.Sum(p => p.gen), src.Select(s => (s.Taps, s.Makes.Select(V).ToArray())).ToList(), life);
+            if (now != want && bad++ < 5) Console.WriteLine($"DIFF {cost} pool {pool} life {life} now {now} want {want} src {string.Join(" / ", src.Select(s => s.Taps + ":" + string.Join(" or ", s.Makes)))}");
+            if (now) yes++; else no++;
+        } }
+        Console.WriteLine($"RESULT probe yes {yes} no {no} goldspan {gold} differences {bad}");
+        Assert.Equal(0, bad);
+    }
+    [MtgTest] public static void Test_ReviewProbe_Speed()
+    {
+        var g = Enumerable.Range(0, 5).SelectMany(c => new[] { ManaPool.Empty.Add((ManaColor)c), ManaPool.Empty.Add((ManaColor)c).Add((ManaColor)c) }).ToImmutableArray();
+        foreach (var (c, n) in new[] { ("{30}{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}", 40), ("{60}{W}{W}{W}{U}{U}{U}{B}{B}{B}{R}{R}{R}{G}{G}{G}", 40), ("{20}{R/W}{R/W}{R/W}{R/W}{G/U}{G/U}{G/U}{G/U}", 40) })
+        { var sw = System.Diagnostics.Stopwatch.StartNew(); bool r = GameEngine.TestFeasible(ManaPool.Empty, ManaCost.Parse(c), Enumerable.Range(0, n).Select(_ => ((int?)null, g)), 40); Console.WriteLine($"RESULT speed {c} x{n}: {r} {sw.ElapsedMilliseconds} ms"); }
+    }
+}

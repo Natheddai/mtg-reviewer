@@ -1,0 +1,1 @@
+engine contract/ at ebf1008e6fd17179866dfa33ee9df39795e96279 (the merge of engine PR 60, tree equal to its reviewed head 8702aaa; engine 0.3.83, Card DSL 0.49, same shapes as engine-contract-0.3.82: only the version number differs), git archive of contract/, capabilities.json renamed capabilities-0.3.83.json; SHA256SUMS written by the reviewer
