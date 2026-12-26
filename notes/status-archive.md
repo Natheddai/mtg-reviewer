@@ -187,3 +187,5 @@ Play test build merged (PR 22, 2026-12-25); the next compiler slice is unblocked
 2. Play: re-pin with the `notes/play-*.md` those cards need; also the reload after New game, the unlogged empty search, the badly worded choices.
 | Play | PR 22 `93ca41d` (merge `f078d3c`), play 0.7.0, the test build (`PLAY-2026-12-25-93ca41d-review.md`); bot-v1 1.4.1, finish line met: 940/1,000 (seeds 11000-11999) | engine 0.3.70, decks `8bfadfb` (279/305) | none yet; next: the user's findings first, then the re-pin after C14, with O-30 (suite 2 h) |
 - R-9 (parked): prompts say what the choice does in plain words; after the card-text base.
+
+2026-12-26 trim, from "Heads and open rulings": Last merges and every reviewer PR up to 64: archive. Standing process (branches, PRs, the review thread merges, one review per batch, no builds to the user's PC until asked, .NET 10): START §2–§3 and archive.
