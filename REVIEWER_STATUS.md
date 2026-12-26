@@ -11,7 +11,7 @@ Layout and budgets: START §10.3; CI `state-budget` checks them. Older text: `no
 ## This week <!-- budget 1000 -->
 **Order (user, 2026-12-25 18:48 UTC; replaces the 12-24 order and its "start nothing else" limit, now lifted):** **no usage is held back (user, 23:46 UTC: the "keep 20%" limit is lifted);** only don't start a slice a limit would cut off midway. **Bugs the user reports from the test build come before all of this.** Don't stop between steps to ask.
 1. Compiler: all 16 waiting deck cards on engine 0.3.76: merged (C14a, C14b), C15 (Crown, Leonardo, Mask check) and C16 (Strionic, Wyll's). C17 (Chaos Dragon) and C18 (Yojimbo, Lorehold Archivist): merged; 303 of 305.
-2. Play 0.9.0 (crown, sneak, new targets): merged. Next: the finished-decks build (`…-finish-303.md`).
+2. Play 0.10.0, the finished-decks build: merged (PR 26). Next: the user's test round, fix what it finds, then friends.
 
 ## Until milestone 3 is done or January 3 <!-- budget 1750 -->
 User, 2026-12-23 22:06 UTC; replaces the fast run and wins over START (§7.7 cap, §7.8 paused).
@@ -35,7 +35,7 @@ Last merges, reviewer PRs up to 64: archive. Standing process: START §2–§3.
 |---|---|---|---|
 | Engine | PR 60 `8702aaa` (merge `ebf1008`), 0.3.83, **DSL v0.49** (v0.48 frozen), PlayerApi 1.36.0 (`ENGINE-2026-12-26-8702aaa-review.md`; for Play also `…-04f02ec-review.md`, `…-e79fe5b-review.md`). **v0.46 is frozen as `0.3.76/` ships it (C14's pin).** Play, in `notes/`: `play-goad.md` before Glóin, `play-hidden-cards.md` before the Bridge (or games end), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md` | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.83/`; `engine-player-` the same without `0.3.56/`, `0.3.58/` | none. Carried: O-40, O-21, L2, O-53 (D84), O-56 (named counters, "lose" keywords), O-81 to O-86; asks: a search event, and ordering cards that reach a graveyard at once (404.3) (`PLAY-2026-12-26-7dfda3b-review.md`), `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (destroy/exile artifact or enchantment, 28 cards). |
 | Compiler | PR 34 `7a132b7` (merge `af253b9`), C18 (`COMPILER-2026-12-26-7a132b7-review.md`) | engine 0.3.82, DSL 0.49; relay `compiler-decks-af253b9/`, `compiler-card-status-af253b9/` | none. The next slice pins 0.3.83 (Battle-Mad Ronin) |
-| Play | PR 25 `971c13c` (merge `25fe3b0`), play 0.9.0 (`PLAY-2026-12-26-971c13c-review.md`); bot-v1 1.6.0: 941/999 (seeds 13000-13999; 13079 never ends) | engine 0.3.79, decks `4dacf87` (300/305) | `PLAY-2026-12-26-finish-303.md`, **free to start** (engine 0.3.83, decks `af253b9`); the user's findings come first |
+| Play | PR 26 `9f3f5ed` (merge `ecb952a`), play 0.10.0 (`PLAY-2026-12-26-9f3f5ed-review.md`); bot-v1 finish line 929/1000 (seeds 14000-14999) | engine 0.3.83, decks `af253b9` (303/305) | none; the user's findings come first. Carried: O-33 (bot can think up to a minute on huge boards) |
 
 ## Next 3 slices <!-- budget 2050 -->
 **Engine order (user, 12-25 19:04 and 23:46 UTC),** Opus/Opus; (deck lines); reasons: `notes/engine-order.md`:
@@ -49,7 +49,7 @@ Last merges, reviewer PRs up to 64: archive. Standing process: START §2–§3.
 Each ruling is written before the slice ahead of it merges.
 Limits (user): one engine slice at a time; no supported card lost; no slowdown; none started that a limit would cut off midway (lately $26-35 each).
 **Finish line (user, 12-25):** 303 of 305 (`ROADMAP.md` 3). Mountain Stronghold and Cathedral of Serra stay basic lands; banding is long tail.
-Play 0.9.0 merged (PR 25, 2026-12-26).
+**Milestone 3 met** (play 0.10.0, 12-26): 303 of 305, 1000 games ended, both lands listed. Left: user's test, fixes, friends.
 
 Reviewer IDs R-n; builders O-n in `HANDOFF.md`. Closed and older: archive.
 - R-5: engine checks compiler verdicts: (a) done; (b) four decks done, rest at milestone 5.
@@ -61,7 +61,7 @@ Reviewer IDs R-n; builders O-n in `HANDOFF.md`. Closed and older: archive.
 CR readings: engine `docs/cr/INTERPRETATIONS.md`. Tooling: `notes/reviewer-tooling.md`.
 
 ## Coverage <!-- budget 350 -->
-Compiler `af253b9`, engine pin 0.3.82: **Dain 77/79, Frodo 76/76, Slow Samurai 73/73, Vrondiss 77/77** (303/305, the finish line). Corpus: all Commander-legal **4527/32502**, precon 175/652, own 278/280. Detail: archive.
+Compiler `af253b9`, engine pin 0.3.82 (Play: 0.3.83): **Dain 77/79, Frodo 76/76, Slow Samurai 73/73, Vrondiss 77/77** (303/305, the finish line). Corpus: all Commander-legal **4527/32502**, precon 175/652, own 278/280. Detail: archive.
 
 ## Slice log <!-- budget 400 -->
 From 2026-12-23: one line per slice in `notes/slice-costs.md`. Before that:
