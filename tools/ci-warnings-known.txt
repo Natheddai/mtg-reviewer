@@ -13,3 +13,8 @@
 tar xz --warning=no-unknown-keyword
 # GitHub's own dependency-graph run (mtg-compiler), inside its container; not our workflow.
 rehash: warning: skipping ca-certificates\.crt
+# Printed from inside actions/download-artifact v8.0.2, the newest release on 2026-12-26; nothing to change here.
+# Check again at the next download-artifact release.
+\[DEP0005\] DeprecationWarning: Buffer\(\) is deprecated
+# Node's follow-on line. The warning it follows is listed on its own line.
+^\(Use `node --trace-deprecation
