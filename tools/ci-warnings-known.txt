@@ -1,0 +1,20 @@
+# CI warnings that are known and harmless. One regular expression per line, with its reason above it.
+# tools/ci_warnings.py drops matching lines; anything else is new. Fix a new warning, or add it here
+# with a reason. Remove a line when the warning is gone.
+
+# actions/checkout runs `git init`, and Git prints a hint about the default branch name "master".
+# Informational; the checkout replaces that branch.
+^hint: to use in all of your new repositories, which will suppress this warning,
+# The .NET build summary when there are none.
+^0 Warning\(s\)$
+# An upload step's own setting echoed in the log, not a warning.
+^if-no-files-found: warn$
+# An action unpacking a download: `--warning=no-unknown-keyword` is a tar option in the command line.
+tar xz --warning=no-unknown-keyword
+# GitHub's own dependency-graph run (mtg-compiler), inside its container; not our workflow.
+rehash: warning: skipping ca-certificates\.crt
+# Printed from inside actions/download-artifact v8.0.2, the newest release on 2026-12-26; nothing to change here.
+# Check again at the next download-artifact release.
+\[DEP0005\] DeprecationWarning: Buffer\(\) is deprecated
+# Node's follow-on line. The warning it follows is listed on its own line.
+^\(Use `node --trace-deprecation
