@@ -10,7 +10,7 @@ Layout and budgets: START §10.3; CI `state-budget` checks them. Older text: `no
 
 ## This week <!-- budget 1000 -->
 **Order (user, 2026-12-25 18:48 UTC; replaces the 12-24 order and its "start nothing else" limit, now lifted):** **no usage is held back (user, 23:46 UTC: the "keep 20%" limit is lifted);** only don't start a slice a limit would cut off midway. **Bugs the user reports from play 0.7.0 come before all of this;** the 0.8.0 test build comes before engine work if they compete. Don't stop between steps to ask.
-1. Compiler: all 16 waiting deck cards on engine 0.3.76: C14a merged, C14b next.
+1. Compiler: all 16 waiting deck cards on engine 0.3.76: merged (C14a, C14b). Next, after the 0.8.0 build: C15 (Crown, Leonardo, Mask check).
 2. Play (`PLAY-2026-12-25-sixteen-cards.md`, Sonnet/Sonnet, after C14b): re-pin with the `notes/play-*.md` those cards need; also the reload after New game, the unlogged empty search, the badly worded choices.
 3. In that Play slice: Play CI under 40 minutes (O-30), no test or check dropped or run less often. Ends in a new Windows build for the user.
 
@@ -35,12 +35,12 @@ Last merges, reviewer PRs up to 64: archive. Standing process: START §2–§3.
 | Repo | Head reviewed (on main) | Pins | Open ruling |
 |---|---|---|---|
 | Engine | PR 55 `fc1913a` (merge `b40424f`), 0.3.78, **DSL v0.47 (open)**, PlayerApi 1.32.0 (`ENGINE-2026-12-26-fc1913a-review.md`). **v0.46 is frozen as `0.3.76/` ships it (C14's pin).** Play, in `notes/`: `play-goad.md` before Glóin, `play-hidden-cards.md` before the Bridge (or games end), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md` | relay `engine-contract-` and `engine-checkcard-` `0.3.52/`, `0.3.56/`, `0.3.58/`, `0.3.60/` to `0.3.67/`, `0.3.69/` to `0.3.78/`; `engine-player-` the same without `0.3.56/`, `0.3.58/` | `ENGINE-2026-12-26-stack-copies.md`. Carried: O-40, O-21, L2, O-53 (D84), O-56 (named counters, "lose" keywords), O-81; asks `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (destroy/exile artifact or enchantment, 28 cards). |
-| Compiler | PR 29 `f765dc6` (merge `25468ee`), C14a (`COMPILER-2026-12-25-f765dc6-review.md`) | engine 0.3.76, DSL 0.46; relay `compiler-decks-f765dc6/` (needs engine 0.3.76+), `compiler-card-status-f765dc6/` | `COMPILER-2026-12-25-sixteen-cards.md` (C14b: 8 cards, 296/305) |
+| Compiler | PR 30 `1797c9d` (merge `689a393`), C14b (`COMPILER-2026-12-26-1797c9d-review.md`) | engine 0.3.76, DSL 0.46; relay `compiler-decks-1797c9d/` (needs engine 0.3.76+), `compiler-card-status-1797c9d/` | `COMPILER-2026-12-26-crown-leonardo.md` (C15, pin 0.3.78; after the 0.8.0 build) |
 | Play | PR 22 `93ca41d` (merge `f078d3c`), play 0.7.0, the test build (`PLAY-2026-12-25-93ca41d-review.md`); bot-v1 1.4.1, finish line met: 940/1,000 (seeds 11000-11999); PR 23 `47addf4`: O-30 done | engine 0.3.70, decks `8bfadfb` (279/305) | `PLAY-2026-12-25-sixteen-cards.md` (after C14b; the user's findings come first). Also `PLAY-2026-12-26-ad2d6b5-review.md` |
 
 ## Next 3 slices <!-- budget 2050 -->
 **Engine order (user, 12-25 19:04 and 23:46 UTC),** Opus/Opus; (deck lines); reasons: `notes/engine-order.md`:
-8. **Crown of Gondor**, **Leonardo** (2): merged. They count after a compiler slice on 0.3.77.
+8. **Crown of Gondor**, **Leonardo** (2): merged. They count after compiler slice C15.
 9. The slow big boards, Mask of Memory (0): merged (engine PR 55, 0.3.78).
 10. **TAKEN by this project (MtG Builder), 2026-12-26; Duet doesn't build it:** Strionic Resonator, Wyll's Reversal, and Chaos Dragon if it has room, else alone after slice 12 (3): `ENGINE-2026-12-26-stack-copies.md`.
 11. Sagas, Summon: Yojimbo (1): row 4 of `ENGINE-2026-12-25-classes-dice-sagas.md`.
@@ -60,7 +60,7 @@ Reviewer IDs R-n; builders O-n in `HANDOFF.md`. Closed and older: archive.
 CR readings: engine `docs/cr/INTERPRETATIONS.md`. Tooling: `notes/reviewer-tooling.md`.
 
 ## Coverage <!-- budget 350 -->
-Compiler `f765dc6`, engine pin 0.3.76: **Dain 76/79, Frodo 74/76, Slow Samurai 67/73, Vrondiss 71/77**. Corpus: all Commander-legal **4478/32502**, precon 169/652, own 263/280. Detail: archive.
+Compiler `1797c9d`, engine pin 0.3.76: **Dain 76/79, Frodo 75/76, Slow Samurai 70/73, Vrondiss 75/77**. Corpus: all Commander-legal **4488/32502**, precon 174/652, own 271/280. Detail: archive.
 
 ## Slice log <!-- budget 400 -->
 From 2026-12-23: one line per slice in `notes/slice-costs.md`. Before that:
