@@ -3,7 +3,13 @@
 Date: 2026-12-25 · **Builder model: Opus. Reviewer model: Opus** (replacement, combat costs, the DSL schema, a new state-based action). **This page is also the walkthrough:** no second one and no stop before code. Where the code contradicts it, stop and say so.
 Advances: ROADMAP milestone 3, slice 6 of `notes/engine-order.md`. Read and probed at engine 0.3.74 (PR 51, DSL v0.46). Tests, random games, process and report: `notes/engine-slice-checklist.md`.
 
-**Rows 0 to 3 are built and merged, 0.3.75 (`ENGINE-2026-12-25-7bafb22-review.md`). Open: row 4, Sagas with Summon: Yojimbo, as slice 9 by this page; where each part fits in the code: the last section of the engine's `reports/2026-12-25-b8fd9c6.md`.**
+**Rows 0 to 3 are built and merged, 0.3.75 (`ENGINE-2026-12-25-7bafb22-review.md`). Open: row 4, Sagas with Summon: Yojimbo, as slice 11 by this page; where each part fits in the code: the last section of the engine's `reports/2026-12-25-b8fd9c6.md`.**
+
+**Row 4 checked again on 2026-12-26 at 0.3.80 (PR 57): it still fits.** The rule numbers and the names in the code are right. What changed since this page was written:
+- Base 0.3.80. DSL v0.49 is open: add to it, unless STATUS says the compiler took it. The next numbers: engine 0.3.81, PlayerApi 1.35.0, D118. Compare cards, texts and memory with 0.3.80, not 0.3.74.
+- `LegalAttackers` now leaves out places a creature may not attack (`BarredFrom`, Chaos Dragon) and lines the prices up again with the places left. Yojimbo's tax goes through it.
+- **One test owed from the review of PR 57,** and this tax is the place for it: a creature that may not attack one opponent, beside an attack tax that differs between opponents. Each place left shows its own price. Ablation: without `price = may.Select(...)` in `LegalAttackers` (`Engine.cs`), it fails; today nothing does.
+- Rule 16, more exactly: a creature that must attack may stay home rather than pay only while there is no other player or planeswalker it could attack for free (Wizards 2025-06-06).
 
 **In plain terms:** three deck cards (Vrondiss two, Slow Samurai one). Barbarian Class gains levels and lets you roll one more die and ignore the lowest; Underdark Rift puts a permanent some cards deep into its owner's library; Summon: Yojimbo is a Saga that is also a creature. What could go wrong: an ignored die that still counts for something, a Saga that is sacrificed too early, or a tax on attacks that never ends.
 
@@ -18,7 +24,7 @@ Advances: ROADMAP milestone 3, slice 6 of `notes/engine-order.md`. Read and prob
 | 3 | **Underdark Rift** whole | 401.7, 903.9b |
 | 4 | Sagas; **Summon: Yojimbo** whole | 715, 505.4, 704.5s |
 
-**Drop first: row 4, whole** (to slice 8, with Crown of Gondor and Leonardo). Never half a Saga: the subtype stays refused by name until rows 505.4, 704.5s and the chapters all work. Then row 3. Rows 0 to 2 never drop. Myriad at a planeswalker is **not** here; it goes with Leonardo in slice 8.
+**Drop first: row 4, whole** (done: now slice 11). Never half a Saga: the subtype stays refused by name until rows 505.4, 704.5s and the chapters all work. Then row 3. Rows 0 to 2 never drop. Myriad at a planeswalker is **not** here; it goes with Leonardo in slice 8.
 Texts: `relay/engine-card-data-20261127/cards.jsonl`. Rulings: `python3 tools/card_rulings.py "<card>"`.
 
 ## Magic rules (exact)
