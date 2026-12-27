@@ -15,6 +15,7 @@
 - A slice that gives existing seeds to new cards compares what those games reached before and after.
 
 ## Finishing
+- No supported card lost and no slowdown (user). Start no card that a limit would cut off midway.
 - Out of room: stop after a complete card, push with a short hand-off note.
 - A card that turns out to need a walkthrough area that has none: drop it and say so.
 - Report also has: CI link, `card | shape | built or why not`, bugs found in your own work, what Play's bots must answer, time per action, 2–3 Magic scenarios to check.

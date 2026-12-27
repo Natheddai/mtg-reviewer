@@ -6,7 +6,7 @@
 - Compare `card-status.tsv` before and after the re-pin alone; name every card lost and why. Regenerate outputs, decks and corpus line.
 
 ## Every new deck card is played by `tools/play_cards.py`, in CI
-- A real game on the pinned engine, every ability and mode used, compared with the card text and Wizards rulings, never with the compiled JSON.
+- A real game on the pinned engine, every ability and mode used, compared with the card text and Wizards rulings, never with the compiled JSON or what the engine did. If they disagree, report it.
 - Numbers other than 1; conditions once true and once false; exact values, never "at least".
 - **Every check can fail:** with the ability or mode removed (`--mutants`), and with one detail of the compiled card changed (duration, "you control", "an opponent controls").
 - Every "can't" or "not yet" has a control in the same script where it does happen, on a turn and with the means where it could.
