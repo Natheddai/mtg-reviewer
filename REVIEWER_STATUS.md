@@ -7,19 +7,18 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 **Current milestone:** 4, housework (`ROADMAP.md`). **Bugs the user or friends report come before everything.**
 
 ## Next <!-- budget 1200 -->
-**Taken 12-27:** housework slice 1 (documents, roadmap, reading size), all four repos, branches `claude/project-thread-ui4y2e`.
-1. Housework slice 2: trim slow or repeated tests only where another test catches the same mistakes; show how that was checked. After slice 1 merges.
+1. Housework slice 2 (faster tests, all three builder repos): builder Sonnet, reviewer Sonnet, `rulings/engine/ENGINE-2026-12-27-housework-tests.md`.
 2. Git history: not to be touched yet. When the rest is merged and nothing is in progress, stop and ask the user, who makes a backup first.
 **Mark an engine slice taken here before starting; never build one marked taken** (the engine is this project's while Duet is paused; START §7).
 
 ## Heads and open rulings <!-- budget 2400 -->
-No ruling is open.
+Open ruling: housework slice 2. Slice 1 review: `rulings/engine/archive/ENGINE-2026-12-27-ba7586f-review.md`.
 
 | Repo | Head on main | Pins and numbers |
 |---|---|---|
-| Engine | `2ad30d9` (PR 61; code `8702aaa`, PR 60) | 0.3.83, DSL v0.49 (v0.48 frozen; v0.46 frozen as `0.3.76/` ships it), PlayerApi 1.36.0. Review: `ENGINE-2026-12-26-8702aaa-review.md` |
-| Compiler | `298f6de` (PR 35; code `7a132b7`, PR 34) | engine 0.3.82, DSL 0.49; next re-pin takes 0.3.83 (Battle-Mad Ronin) |
-| Play | `32d2281` (PR 27; code `9f3f5ed`, PR 26) | 0.10.0, engine 0.3.83, decks `af253b9` (303/305); bot 929/1000 (seeds 14000-14999); O-33 |
+| Engine | `6572d95` (PR 62, documents; code `8702aaa`, PR 60) | 0.3.83, DSL v0.49 (v0.48 frozen; v0.46 frozen as `0.3.76/` ships it), PlayerApi 1.36.0. Review: `ENGINE-2026-12-26-8702aaa-review.md` |
+| Compiler | `9efd63f` (PR 36, documents; code `7a132b7`, PR 34) | engine 0.3.82, DSL 0.49; next re-pin takes 0.3.83 (Battle-Mad Ronin) |
+| Play | `5c27a32` (PR 28, documents; code `9f3f5ed`, PR 26) | 0.10.0, engine 0.3.83, decks `af253b9` (303/305); bot 929/1000 (seeds 14000-14999); O-33 |
 
 Engine carried: O-40, O-21, L2, O-53 (D84), O-56, O-81 to O-86. Asks: a search event; ordering cards that reach a graveyard at once (404.3); `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (28 cards). Play work to do before certain cards: `notes/play-goad.md` (Glóin), `play-hidden-cards.md` (the Bridge), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md`.
 

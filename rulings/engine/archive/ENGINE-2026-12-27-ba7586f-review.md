@@ -3,7 +3,8 @@
 **Verdict: approve.** Heads: reviewer `8d63af5`, engine `ba7586f`, compiler `8c376d3`, play `24fcd38`. Depth T0 plus the docs-restructure check.
 
 **Checked**
-- Diffs of every Start, State, way-of-working and checklist document, old against new, and `tools/removed_lines.py` on all four repos (hits under 0.42 similarity read).
+- Diffs of every Start, State, way-of-working and checklist document, old against new.
+- `tools/removed_lines.py`: finished on engine, compiler and play; on reviewer it ran out of time partway (START hits read, the other documents by diff only).
 - No schema, contract or code change, so the shared format is as before. The one tool line adds `notes/archive/` to history.
 - The CI-warnings step is still in START §1. No live document points at the retired `docs/WORKING.md` or `docs/WORKFLOW.md`.
 - Reading sizes recounted from the files: they match the table in `notes/slice-costs.md`.
