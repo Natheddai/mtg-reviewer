@@ -46,7 +46,7 @@ Last merges, reviewer PRs up to 64: archive. Standing process: START §2–§3.
 11. Sagas, Summon: Yojimbo (1): merged (engine PR 58, 0.3.81). Counted (C18).
 12. Lorehold Archivist (1): merged (engine PR 59, 0.3.82). Counted (C18).
 13. Klauth's Will froze the game on a big mana board (0): merged (engine PR 60, 0.3.83). **No engine slice is open.**
-Each ruling is written before the slice ahead of it merges.
+**Taken 12-27:** housework slice 1 (docs, roadmap), all four repos.
 Limits (user): one engine slice at a time; no supported card lost; no slowdown; none started that a limit would cut off midway (lately $26-35 each).
 **Finish line (user, 12-25):** 303 of 305 (`ROADMAP.md` 3). Mountain Stronghold and Cathedral of Serra stay basic lands; banding is long tail.
 **Milestone 3 met** (play 0.10.0, 12-26): 303 of 305, 1000 games ended, both lands listed. Left: user's test, fixes, friends.
