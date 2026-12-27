@@ -15,7 +15,7 @@ Open ruling: none. Housework reviews: `rulings/engine/archive/ENGINE-2026-12-27-
 
 | Repo | Head on main | Pins and numbers |
 |---|---|---|
-| Engine | `08f876c` (PR 63, CI in Release; code `8702aaa`, PR 60) | 0.3.83, DSL v0.49 (v0.48 frozen; v0.46 frozen as `0.3.76/` ships it), PlayerApi 1.36.0. Review: `ENGINE-2026-12-26-8702aaa-review.md` |
+| Engine | `ad0faed` (PR 64, asks the searcher when nothing can be found; code `afd8b61`) | 0.3.84, DSL v0.49 (v0.48 frozen; v0.46 frozen as `0.3.76/` ships it), PlayerApi 1.36.0. Review: `ENGINE-2026-12-27-ecbfb12-review.md` |
 | Compiler | `ed97cef` (PR 37, faster tests; code `7a132b7`, PR 34) | engine 0.3.82, DSL 0.49; next re-pin takes 0.3.83 (Battle-Mad Ronin) |
 | Play | `c27e431` (PR 29, CI split; code `9f3f5ed`, PR 26) | 0.10.0, engine 0.3.83, decks `af253b9` (303/305); bot 929/1000 (seeds 14000-14999); O-33 |
 
