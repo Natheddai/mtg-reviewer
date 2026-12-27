@@ -2,6 +2,24 @@
 One line per merged slice, written in the same commit as its review. The user supplies the usage readings; add each with its time.
 **Run "2x":** slices from 2026-12-23 count at half usage (until January 3, per the user), so compare them with earlier weeks only after doubling.
 
+## Housework, before and after (milestone 4)
+
+**Reading before work starts**, KB of the files a new thread is told to read (main before → slice 1):
+
+| thread | before | after | of before |
+|---|---:|---:|---:|
+| coordinator | 22.9 | 7.2 | 31% |
+| reviewer | 40.0 | 16.4 | 41% |
+| engine builder | 18.2 | 8.1 | 45% |
+| compiler builder | 18.7 | 7.4 | 40% |
+| play builder | 14.2 | 6.6 | 46% |
+
+The ruling comes on top: engine rulings were 10-16 KB, compiler 2-5, play 3-4; from now 5 KB at most.
+
+**Test times before** (GitHub CI, recent PR runs, wall clock): engine `ci` 19-42 min (suite job 18-41, surface job 4-8, game jobs 4-6); compiler `ci` 26-36 min (pytest on 3.10 and 3.13 20-36 each, corpus line 12-22); play `ci` 11-21 min (`rest` part 13-18), `verify-windows` 15-16. After: slice 2.
+
+**Cost per slice before:** usually 1 build and 1 review session. Dollar figures on record: compiler builds $5 and $8; engine builds $25 and up ($26-35 lately), a fix $6, a review about $15. Older sessions' costs can't be read now. After: fill in from the next slices.
+
 | slice | PR | build model/review model | sessions build+review+fix | start-merge time (UTC) | deck cards gained | usage % if known |
 |---|---|---|---|---|---|---|
 | E7a (2x) | engine 29 | Opus/Opus | 1+1+0 | 2026-12-23 02:06 – 03:33 | 0 yet; 10 cards ready, counted when C8b lands | |

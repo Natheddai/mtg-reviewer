@@ -23,7 +23,7 @@ One review per pull request; findings that don't block go into the next ruling, 
 
 ## 4. Rulings
 - `rulings/<engine|compiler|play>/<BUILDER>-<date>-<slug>.md`. A ruling states the goal, how we know it's done and the hard limits, names its builder and reviewer model, and the `ROADMAP.md` item it advances. It opens with a plain-language paragraph: what the user gets, what it costs, what could go wrong, what is needed from them. Magic rules and engine/compiler shared points are exact.
-- Short: only what this slice needs. Engine and compiler rulings link `notes/engine-slice-checklist.md` or `rulings/compiler/CHECKLIST.md` and don't repeat them.
+- Short: only what this slice needs, 5 KB at most. Engine and compiler rulings link `notes/engine-slice-checklist.md` or `rulings/compiler/CHECKLIST.md` and don't repeat them.
 - Amend in place only before the builder has started on it; afterwards a new file. A builder starts once its ruling is on `main`, and links it at that commit in its report.
 - Files cross between builders only through `relay/`, byte for byte, with `SHA256SUMS` and `SOURCE.txt`. A contract relay is the engine's whole `contract/` tree (`git archive <sha> contract`), `capabilities.json` renamed `capabilities-<version>.json`. Keep only the pinned and next `engine-contract-`, `engine-checkcard-`, `engine-player-` folders and the newest `compiler-decks-` once its readers have re-pinned.
 - A ruling stops being in force when its pull request merges. What should outlive it goes into the builder's docs or a checklist.
