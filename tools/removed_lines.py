@@ -8,7 +8,7 @@ A clause whose only surviving copy is in CHANGELOG is listed with "[changelog]":
 history, a loss for a standing rule."""
 import difflib, re, subprocess, sys
 
-HISTORY = ('reports/', 'rulings/', 'docs/archive/')
+HISTORY = ('reports/', 'rulings/', 'docs/archive/', 'notes/archive/', 'notes/status-archive.md')
 
 def show(rev, p):
     return subprocess.run(['git', 'show', f'{rev}:{p}'], capture_output=True, text=True).stdout
