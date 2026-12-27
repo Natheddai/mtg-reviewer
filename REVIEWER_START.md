@@ -39,7 +39,7 @@ Walkthrough before commit-path code · `versionOk:false` ⇒ a new schema versio
 - A fresh thread per build, per review and per fix round. 300k tokens is a ceiling, not a target. One build session per slice, two at most; if it can't finish, push with a short hand-off note.
 - Read only the sections needed; test output is a summary plus failures in full. Builders run the tests for their change, CI runs all; no CI watching, no "ready for review" messages, one report at the end.
 - The reviewer writes the next ruling inside its review.
-- **Duet** (the user's own system) is paused and this project builds and reviews the engine meanwhile. Never run both systems on one repo at once; `REVIEWER_STATUS.md` marks what is taken.
+- **Duet** (the user's own system) is paused through the housework (user, 2026-12-27) and this project builds and reviews the engine meanwhile. Never run both systems on one repo at once; `REVIEWER_STATUS.md` marks what is taken.
 
 ## 8. Docs
 - One editor of `REVIEWER_STATUS.md` at a time, on top of current `origin/main`. "Next" is the current queue only: replace it, drop what is done. Keep one home for each fact and point to it from elsewhere.
