@@ -16,7 +16,10 @@ One line per merged slice, written in the same commit as its review. The user su
 
 The ruling comes on top: engine rulings were 10-16 KB, compiler 2-5, play 3-4; from now 5 KB at most.
 
-**Test times before** (GitHub CI, recent PR runs, wall clock): engine `ci` 19-42 min (suite job 18-41, surface job 4-8, game jobs 4-6); compiler `ci` 26-36 min (pytest on 3.10 and 3.13 20-36 each, corpus line 12-22); play `ci` 11-21 min (`rest` part 13-18), `verify-windows` 15-16. After: slice 2.
+**Test times before** (GitHub CI, recent PR runs, wall clock): engine `ci` 19-42 min (suite job 18-41, surface job 4-8, game jobs 4-6); compiler `ci` 26-36 min (pytest on 3.10 and 3.13 20-36 each, corpus line 12-22); play `ci` 11-21 min (`rest` part 13-18), `verify-windows` 15-16.
+On the commits before slice 1 (`2ad30d9`/`d6f9070`, `298f6de`/`8331929`, `32d2281`/`31bb105`): engine 28, compiler 28-37, play 14-21 min.
+
+**Test times after** (slice 2, pull-request runs at `25d3f09`/`4c2cb79`, `b4614e9`/`25253af`, `32a6946`): engine `ci` 18-22 min (suite 17-21, surface 3-5, game jobs 2-3); compiler `ci` 18-22 min (test jobs 15-22, corpus line 17); play `ci` 11 min (`rest` 5-9, `games` 4-8). `verify-windows` unchanged.
 
 **Cost per slice before:** usually 1 build and 1 review session. Dollar figures on record: compiler builds $5 and $8; engine builds $25 and up ($26-35 lately), a fix $6, a review about $15. Older sessions' costs can't be read now. After: fill in from the next slices.
 
@@ -116,3 +119,4 @@ Tokens, steps and cost are measured (session totals); steps and summaries are co
 | C18 (2x) | compiler 34 | Sonnet/Sonnet | 1+1+0 | 2026-12-26 13:21 (review start) – 14:00 | 2 (Dain +1: Lorehold Archivist; Samurai +1: Summon: Yojimbo; 303 of 305); sessions: 1 build, 1 review; mistakes found: 3 small ones in review, none blocking, 0 after merge so far | |
 | CI warnings (2x) | engine 61, compiler 35, play 27, reviewer 178 | Sonnet/Sonnet | 1+1+0 | 2026-12-26 (PRs opened) – 18:30 | 0 (no cards); sessions: 1 build, 1 review; mistakes found: 0 in review, 0 after merge so far | |
 | Housework slice 1, documents (2x) | reviewer 180, engine 62, compiler 36, play 28 | Sonnet/Sonnet | 1+1+0 | 2026-12-27 (PRs opened about 03:08) – 03:48 | 0 (no cards); sessions: 1 build, 1 review (the slice 2 ruling included); mistakes found: 5 small losses of rule text in review, restored, 0 after merge so far | |
+| Housework slice 2, faster tests (2x) | engine 63, compiler 37, play 29 | Sonnet/Sonnet | 1+1+0 | 2026-12-27 (PRs opened about 06:40) – 08:20 | 0 (no cards); sessions: 1 build, 1 review; mistakes found: 0 in the code, comparison-page figures to correct; 0 after merge so far | |
