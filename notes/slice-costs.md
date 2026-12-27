@@ -69,6 +69,17 @@ On the commits before slice 1 (`2ad30d9`/`d6f9070`, `298f6de`/`8331929`, `32d228
 | Slow big boards, Mask of Memory (2x) | engine 55 | Opus/Opus | 1+1+1 | 2026-12-25 23:58 (first commit) – 2026-12-26 01:24 | 0 (no new deck card; games on big boards end); sessions: 1 build, 1 fix, 1 review (the slice 10 ruling included); mistakes found: 0 in play in review (1 untested guard, next slice); 1 stopped the merge (seven tests with the old version number), 0 after merge so far | |
 | C14a (2x) | compiler 29 | Sonnet/Sonnet | 1+1+0, plus 1 ruling (shared with C14b) | 2026-12-25 19:04 (first commit) – 22:42 | 9 (Dain +5, Frodo +1, Samurai +1, Vrondiss +2); sessions: 1 build, 1 review; mistakes found: 8 failing tests fixed by the builder before push, 1 card check that misses one detail in review, 0 after merge so far | |
 
+**Engine 64 against earlier engine builds** (session records, list-price estimates; steps are turns):
+
+| Session | Cost | Tokens | Steps | A step | Tokens a step |
+|---|---|---|---|---|---|
+| Engine 64 build, Sonnet | $2.11 | 6.9M | 73 | $0.029 | 95k |
+| Engine 64 review, Sonnet (partial record) | about $2 | about 7M | about 45 | about $0.05 | about 150k |
+| Fix, engine 60, Opus | $4.18 | 5.5M | 71 | $0.059 | 78k |
+| Two larger Opus builds (sessions of 2026-12-26) | $20.56, $22.04 | 22M, 19M | 188, 243 | $0.11, $0.09 | 117k, 78k |
+
+Reading before work: builder 10.9 KB of repo files. First model request: 119k tokens, against 103-104k in the Opus fix and one Opus build, so the shorter files have not shown up as a smaller start. It cannot show that the housework saved money: one small slice, another model, and no earlier Sonnet engine build. The cheaper step mostly reflects the model's price.
+
 ## Memory limit trial (user, 2026-12-24)
 CLAUDE_CODE_AUTO_COMPACT_WINDOW=250000 (was 500000) is tried on C13 (moved from C12, which ran with the old value), in a new thread; check there that it is active. Compare with C11's build session ("Add 17 waiting deck cards"):
 
@@ -120,3 +131,4 @@ Tokens, steps and cost are measured (session totals); steps and summaries are co
 | CI warnings (2x) | engine 61, compiler 35, play 27, reviewer 178 | Sonnet/Sonnet | 1+1+0 | 2026-12-26 (PRs opened) – 18:30 | 0 (no cards); sessions: 1 build, 1 review; mistakes found: 0 in review, 0 after merge so far | |
 | Housework slice 1, documents (2x) | reviewer 180, engine 62, compiler 36, play 28 | Sonnet/Sonnet | 1+1+0 | 2026-12-27 (PRs opened about 03:08) – 03:48 | 0 (no cards); sessions: 1 build, 1 review (the slice 2 ruling included); mistakes found: 5 small losses of rule text in review, restored, 0 after merge so far | |
 | Housework slice 2, faster tests (2x) | engine 63, compiler 37, play 29 | Sonnet/Sonnet | 1+1+0 | 2026-12-27 (PRs opened about 06:40) – 08:20 | 0 (no cards); sessions: 1 build, 1 review; mistakes found: 0 in the code, comparison-page figures to correct; 0 after merge so far | |
+| Small test slice: empty search (2x) | engine 64 | Sonnet/Sonnet | 1+1+0, no ruling | 2026-12-27 09:50 (first commit) – 10:45 | 0 (no cards); mistakes found: 0 in the code, 1 doubled changelog prefix in review, 0 after merge so far | |
