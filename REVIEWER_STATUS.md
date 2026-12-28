@@ -7,13 +7,16 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 **Current milestone:** 5, ready for friends, may start while 4, housework, stays open (user, 2026-12-28; `ROADMAP.md`). **Bugs the user or friends report come before everything.**
 
 ## Next <!-- budget 1200 -->
-1. Milestone 5 may start; no slice is chosen or ruled yet.
-2. Milestone 4's cost goal stays open until three slices per builder (engine, compiler, play) have merged after the housework (engine 1, compiler 0, play 0); then compare with `notes/slice-costs.md`.
-3. **Never touch git history** until the user has made a fresh zip backup and said go. It is the last cleanup step; goal and conditions: `ROADMAP.md`, milestone 4.
+1. Engine, Sonnet, `ENGINE-2026-12-28-restricted-mana-offers.md`: mark castable what restricted mana can pay for.
+2. Play, Sonnet, `PLAY-2026-12-28-friends-build.md` (after 1): re-pin, truthful Known problems, replay a bug report.
+3. Then the user's playtest wishes (none recorded since 0.10.0; asked).
+
+Milestone 4's cost goal stays open until three slices per builder (engine, compiler, play) have merged after the housework (engine 1, compiler 0, play 0); then compare with `notes/slice-costs.md`.
+**Never touch git history** until the user has made a fresh zip backup and said go. It is the last cleanup step; goal and conditions: `ROADMAP.md`, milestone 4.
 **Mark an engine slice taken here before starting; never build one marked taken** (the engine is this project's while Duet is paused; START §7).
 
 ## Heads and open rulings <!-- budget 2400 -->
-Open ruling: none. Housework reviews: `rulings/engine/archive/ENGINE-2026-12-27-{ba7586f,4c2cb79}-review.md`.
+Open rulings: the two in "Next". Housework reviews: `rulings/engine/archive/ENGINE-2026-12-27-{ba7586f,4c2cb79}-review.md`.
 
 | Repo | Head on main | Pins and numbers |
 |---|---|---|
