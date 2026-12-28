@@ -7,7 +7,7 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 **Current milestone:** 5, ready for friends, may start while 4, housework, stays open (user, 2026-12-28; `ROADMAP.md`). **Bugs the user or friends report come before everything.**
 
 ## Next <!-- budget 1200 -->
-1. Engine, Sonnet, `ENGINE-2026-12-28-restricted-mana-offers.md`: mark castable what restricted mana can pay for.
+1. Engine, Sonnet, `ENGINE-2026-12-28-restricted-mana-offers.md`: mark castable what restricted mana can pay for. **Taken** (2026-12-28).
 2. Play, Sonnet, `PLAY-2026-12-28-friends-build.md` (after 1): re-pin, truthful Known problems, replay a bug report.
 3. Then the user's playtest wishes (none recorded since 0.10.0; asked).
 
