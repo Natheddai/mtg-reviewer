@@ -16,9 +16,9 @@ Open ruling: none. Housework reviews: `rulings/engine/archive/ENGINE-2026-12-27-
 
 | Repo | Head on main | Pins and numbers |
 |---|---|---|
-| Engine | `ad0faed` (PR 64, asks the searcher when nothing can be found; code `afd8b61`) | 0.3.84, DSL v0.49 (v0.48 frozen; v0.46 frozen as `0.3.76/` ships it), PlayerApi 1.36.0. Review: `ENGINE-2026-12-27-ecbfb12-review.md` |
-| Compiler | `ed97cef` (PR 37, faster tests; code `7a132b7`, PR 34) | engine 0.3.82, DSL 0.49; next re-pin takes 0.3.83 (Battle-Mad Ronin) |
-| Play | `c27e431` (PR 29, CI split; code `9f3f5ed`, PR 26) | 0.10.0, engine 0.3.83, decks `af253b9` (303/305); bot 929/1000 (seeds 14000-14999); O-33 |
+| Engine | `563cf1b` (PR 65, local test commands; code `afd8b61`, PR 64) | 0.3.84, DSL v0.49 (v0.48 frozen; v0.46 frozen as `0.3.76/` ships it), PlayerApi 1.36.0. Review: `ENGINE-2026-12-27-ecbfb12-review.md` |
+| Compiler | `a150d6c` (PR 38, CLAUDE.md line; code `7a132b7`, PR 34) | engine 0.3.82, DSL 0.49; next re-pin takes 0.3.83 (Battle-Mad Ronin) |
+| Play | `bebff3e` (PR 30, CLAUDE.md line; code `9f3f5ed`, PR 26) | 0.10.0, engine 0.3.83, decks `af253b9` (303/305); bot 929/1000 (seeds 14000-14999); O-33 |
 
 Engine carried: O-40, O-21, L2, O-53 (D84), O-56, O-81 to O-86. Asks: a search event; ordering cards that reach a graveyard at once (404.3); `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (28 cards). Play work to do before certain cards: `notes/play-goad.md` (Glóin), `play-hidden-cards.md` (the Bridge), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md`.
 
