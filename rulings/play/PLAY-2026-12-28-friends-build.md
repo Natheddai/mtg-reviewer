@@ -14,7 +14,7 @@ The newest `relay/engine-player-*` named above; decks stay `relay/compiler-decks
 
 ## 2. What the player sees
 - A search that can find nothing: the page says there is nothing to find, and "Take none" asks for confirmation when something could be taken.
-- "Known problems" holds only faults that are still true for the four decks. The dimmed-spell line goes (no deck card can cause it). The empty-search line is reworded to what is still missing (other players' searches are not logged, O-21). The Dragon line goes if the pinned engine offers the cast.
+- "Known problems" holds only faults that are still true for the four decks. The dimmed-spell line goes (no deck card can cause it). The empty-search line is reworded to what is still missing (other players' searches are not logged, O-21). The Dragon line goes if the pinned engine offers the cast from both lands; if it still skips the Crucible, the line names the Crucible only.
 
 ## 3. Replay a bug report
 - One documented command takes a bug-report file and replays it with the same seed, decks and answers, then shows or writes the report at that point.
