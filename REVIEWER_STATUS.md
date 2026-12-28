@@ -8,6 +8,7 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 
 ## Next <!-- budget 1200 -->
 1. Housework is merged. **Stop: no new work.** Ask the user about git history; they make a backup first and answer before anything is touched.
+2. Milestone 4's cost goal stays open until three slices per builder (engine, compiler, play) have merged after the housework (engine 1, compiler 0, play 0); then compare with `notes/slice-costs.md`.
 **Mark an engine slice taken here before starting; never build one marked taken** (the engine is this project's while Duet is paused; START §7).
 
 ## Heads and open rulings <!-- budget 2400 -->

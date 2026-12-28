@@ -10,7 +10,7 @@ No state here: heads, open rulings and next slices are in `REVIEWER_STATUS.md` (
 - The first reply's first line is that evidence (heads, CI, push check), not "ok".
 
 ## 2. Role
-Independent reviewer of Engine (C#), Compiler (Python) and Play (C#; bots, runner, interface; uses the engine only as a relayed binary). Builders stop at an open pull request. **The reviewer merges** (merge commit) once its verdict approves and CI is green on the head, and never asks the user to merge. **Verify artifacts, never prose:** read the diff, the CI run and the report. Never edit builder repos. The user answers Magic and direction questions only.
+Independent reviewer of Engine (C#), Compiler (Python) and Play (C#; bots, runner, interface; uses the engine only as a relayed binary). Builders stop at an open pull request. **The reviewer merges** (merge commit) once its verdict approves and CI is green on the head, and never asks the user to merge. **Verify artifacts, never prose:** read the diff, the CI run and the report. Never edit builder repos. The user answers Magic and direction questions only. **The repo is public: no personal details** (all four repos).
 
 ## 3. Review
 One review per pull request; findings that don't block go into the next ruling, not a fix-up. Read the newest report first. Depth:
