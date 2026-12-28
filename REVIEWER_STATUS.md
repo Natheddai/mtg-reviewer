@@ -4,11 +4,12 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 
 **For (user, 2026-11-28):** play Commander against AI bots, and have a bot play the user's decks against bots to build data for deck changes.
 **Goal (user, 2026-11-27): one Commander rules engine that plays any card, nothing hard-coded.** Decks only order the work. Work order: `notes/universal-build-order.md`. Special cases to generalise when next touched: `eachCreatureOpponentsControl`, `targetArtifactOrCreatureYouControl`, `targetArtifactOrCreature`, `firstMainPhase`.
-**Current milestone:** 4, housework (`ROADMAP.md`). **Bugs the user or friends report come before everything.**
+**Current milestone:** 5, ready for friends, may start while 4, housework, stays open (user, 2026-12-28; `ROADMAP.md`). **Bugs the user or friends report come before everything.**
 
 ## Next <!-- budget 1200 -->
-1. Housework is merged. **Stop: no new work.** Ask the user about git history; they make a backup first and answer before anything is touched.
+1. Milestone 5 may start; no slice is chosen or ruled yet.
 2. Milestone 4's cost goal stays open until three slices per builder (engine, compiler, play) have merged after the housework (engine 1, compiler 0, play 0); then compare with `notes/slice-costs.md`.
+3. **Never touch git history** until the user has made a fresh zip backup and said go. It is the last cleanup step; goal and conditions: `ROADMAP.md`, milestone 4.
 **Mark an engine slice taken here before starting; never build one marked taken** (the engine is this project's while Duet is paused; START §7).
 
 ## Heads and open rulings <!-- budget 2400 -->
