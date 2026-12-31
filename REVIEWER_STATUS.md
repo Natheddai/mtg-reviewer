@@ -10,7 +10,7 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 1. Together: Engine, Opus, `ENGINE-2026-12-31-numbers-never-flip.md`; Play, Sonnet, `PLAY-2026-12-31-fixes-before-friends.md`.
 2. Then Engine, Sonnet, `ENGINE-2026-12-31-player-facing-facts.md`, then Play, Sonnet, `PLAY-2026-12-28-friends-build.md`.
 
-After these: "Huge numbers" in `ROADMAP.md`. Second Opinion's overflow (0.3.84) is confirmed by reading the code.
+After these: "New game screen" and "Huge numbers" in `ROADMAP.md` (screen A after the friends build). Second Opinion's overflow (0.3.84) is confirmed by reading the code.
 
 Milestone 4's cost goal stays open until three slices per builder (engine, compiler, play) have merged after the housework (engine 1, compiler 0, play 0); then compare with `notes/slice-costs.md`.
 **Never touch git history** until the user has made a fresh zip backup and said go. It is the last cleanup step; goal and conditions: `ROADMAP.md`, milestone 4.

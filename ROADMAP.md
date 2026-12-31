@@ -18,10 +18,23 @@ Order: numbers never flip (`rulings/engine/ENGINE-2026-12-31-numbers-never-flip.
 
 | # | Slice | Who | Done when, in short |
 |---:|---|---|---|
-| 1 | Short numbers on screen | Play, Sonnet | large numbers shortened, exact on hover |
+| 1 | Short numbers on screen | Play, Sonnet; **built in screen A** | large numbers shortened, exact on hover |
 | 2 | Identical tokens as one group inside the engine | Engine, Opus, walkthrough | 1,000 tokens with no noticeable waiting; a token that differs leaves the group |
-| 3 | Identical triggers grouped, "Resolve all" (first re-pin to slice 2) | Play, Sonnet; an engine slice before it only if the view lacks a fact | stops when someone responds or a choice comes up (603.3b order still asked) |
+| 3 | Identical triggers grouped, "Resolve all" (first re-pin to slice 2) | Play, Sonnet; an engine slice before it only if the view lacks a fact | stops when someone responds or a choice comes up (603.3b order still asked); pop-up as in the screen spec, its end result from an engine preview |
 | 4 | Repeat a loop N times | Engine then Play, Opus for the engine, walkthrough | opponents can still interrupt and shorten it (CR 732.2) |
+
+## New game screen (user, 2026-12-31)
+Spec and pictures: mtg-play `docs/SCREEN.md`. It comes after the friends build, which does not wait for it, and before the rest of huge numbers (user, 2026-12-31). Order: screen A, screen B, screen facts, screen C, then huge numbers 2 and 3, card art, then huge numbers 4. One Play slice at a time; never two engine slices.
+
+| # | Slice | Who | Owns |
+|---:|---|---|---|
+| A | `rulings/play/PLAY-2026-12-31-screen-a-table.md` | Play, Sonnet | the new table and plain cards, symbols, Large text, short numbers, the size and overlap targets |
+| B | `rulings/play/PLAY-2026-12-31-screen-b-crowds.md` | Play, Sonnet | token piles, attacking by number, hand sorting, Skip until my turn |
+| E | Screen facts (written when A merges) | Engine, Sonnet; Opus if a walkthrough area is touched | for every player, public facts only: what mana each permanent can make; floating mana; how much mana a player could still make, by colour; whether a spell or ability on the stack would affect all of a player's creatures or permanents |
+| C | Lands and mana (written when E merges) | Play, Sonnet | land piles by mana made, tapped-land piles, mana rocks and Treasures beside lands, the mana displays, the "In effect now" panel, exact stopping for board-wide effects |
+| Art | Card art download (after A) | Play, Sonnet | the P7 exception: button, confirmation, download from Scryfall, art on cards |
+
+Owned once elsewhere: what players chose (the engine facts slice and the friends build give the log and card text; C only adds the panel); token speed (huge numbers 2; B only draws the pile and sends the attack); "Resolve all" and its "always for this card" box (huge numbers 3).
 
 ## Later (not planned; the user's order of 2026-12-25)
 1. **More cards**, alongside the rest: split of big files and a card-schema review for duplicates come first (user, 2026-12-23; the review takes the schema version gaps, mutation coverage and engine D93's whole-shape patterns). Then the 11 precons in `data/decks-precon/`, then the ~60 blocks of `notes/universal-build-order.md`, then everything else, banding (702.22) included. Engine follow-ups held for after milestone 3: modal triggered abilities (603.3c, about 230 cards) and X on a permanent used by its own entry (107.3m, 142 cards; the better one first), in `rulings/engine/archive/ENGINE-2026-12-24-{modes-cast-choices,x-costs}.md`. Compiler long-tail order: precon cards first, then mechanic buckets; never ahead of current work.
