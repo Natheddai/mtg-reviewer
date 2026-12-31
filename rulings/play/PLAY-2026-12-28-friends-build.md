@@ -16,10 +16,16 @@ Advances: ROADMAP milestone 5, its second Play slice.
 | "Soulcleaver triggered: Soulcleaver dies (watcher)" reads as if it died | engine sentence; **this slice** puts it in the log and on screen |
 | No reason when nothing is a legal target (Frodo has shroud) | engine reason; **this slice** shows the ability or card dimmed with that reason |
 | Public choices not shown | first Play slice, then **this slice** for choices made on resolution: log, and on screen while the effect lasts |
-| Auto-pass stops when only mana can be made | first Play slice; **this slice** re-checks it |
+| Auto-pass stops when only mana can be made | **still open** (PR 32 found no fault and changed nothing): this slice, see below |
 | Bots ignore commander damage | first Play slice |
 
 The report answers each of the five with how it was checked.
+
+## From the PR 32 review (2026-12-31)
+- **Auto-pass, still open.** No program fault in two probes; the user's cards and moment are not known. Likeliest: a mana source with a second ability that is not mana (Commander's Sphere draws a card, Component Pouch rolls a die), which rightly stops today. A decision card on skipping such abilities is open with the user: apply the answer here. If there is none, ask once, with the cards named. Not looked at: whether a question other than priority can stop an auto-passing player when nothing but mana is possible. Check it.
+- `tools/verify`: a "request still running after 30 s" fault names the request.
+- Bots always name "Advisor" for as-enters creature types (Herald's Horn, Door of Destinies): name a type the deck has.
+- `tools/session-check.sh` on a fresh branch says the state is stale (`docs/design/` changed after `HANDOFF.md`, PR 31): this slice's new `HANDOFF.md` clears it.
 
 ## 1. Re-pin
 The newest `relay/engine-player-*`; decks stay `relay/compiler-decks-af253b9/`. Read the engine review `ENGINE-2026-12-27-ecbfb12-review.md`, "Not blocking, for the Play re-pin".
