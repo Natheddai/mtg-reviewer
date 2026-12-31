@@ -14,7 +14,7 @@ After these: "New game screen" and "Huge numbers" in `ROADMAP.md` (screen A afte
 
 Milestone 4's cost goal stays open until three slices per builder (engine, compiler, play) have merged after the housework (engine 1, compiler 0, play 0); then compare with `notes/slice-costs.md`.
 **Never touch git history** until the user has made a fresh zip backup and said go. It is the last cleanup step; goal and conditions: `ROADMAP.md`, milestone 4.
-**Mark an engine slice taken here before starting; never build one marked taken** (the engine is this project's while Duet is paused; START §7).
+**Mark an engine slice taken here before starting; never build one marked taken.** **Duet owns the engine again (user, 2026-12-31);** Builder finishes numbers-never-flip. **Taken by Duet, in order:** player-facing facts (after numbers merges), identical tokens, screen facts, the engine half of loops.
 
 ## Heads and open rulings <!-- budget 2400 -->
 Open rulings: those in "Next". Housework reviews: `rulings/engine/archive/ENGINE-2026-12-27-{ba7586f,4c2cb79}-review.md`.
