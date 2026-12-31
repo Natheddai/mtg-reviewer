@@ -14,7 +14,7 @@ Approved by the user 2026-11-29; milestones 4 and 5 set by the user 2026-12-27. 
 | 5 | **Ready for friends** | the user's playtest wishes done, then friends play. Builds are self-contained Windows folders: unzip, double-click, nothing to install (user, 2026-12-23), with a bug report that saves seed and log | May start while milestone 4 stays open (user, 2026-12-28) |
 
 ## Huge numbers (user, 2026-12-31)
-Order: numbers never flip (`rulings/engine/ENGINE-2026-12-31-numbers-never-flip.md`, now, beside milestone 5), the friends build, then these, one slice each, before "Later"; slice 2 is built by Duet beside the Play slices and does not wait for the screen (user, 2026-12-31). No token limit. Rulings are written when each comes up.
+Order: numbers never flip (done, engine 0.3.86), the friends build, then these, one slice each, before "Later"; slice 2 is built by Duet beside the Play slices and does not wait for the screen (user, 2026-12-31). No token limit. Rulings are written when each comes up.
 
 | # | Slice | Who | Done when, in short |
 |---:|---|---|---|

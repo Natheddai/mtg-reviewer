@@ -17,6 +17,14 @@ Advances: ROADMAP "Huge numbers", slice 2.
 - Each for six boards: plain creatures; the same after one "creatures you control get +1/+1 until end of turn"; creatures with a "+1/+1 to your others" permanent; tokens whose own constant ability changes only themselves (a Construct); Treasures; a mix (a third with counters, some tapped).
 - 1,000 attackers against 1,000 blockers, all blocking: at most 1 s a step. One "deals 1 damage to each creature" on 3,000: at most 2 s.
 - Measured and reported, no target: 10,000 and 100,000 plain tokens; 3,000 against 3,000, all blocking; 1,000 and 3,000 that each trigger on attacking; 1,000 that each pump the others. The report says where it stops being usable.
+- Starting point on 0.3.86 (numbers builder, two players, Release with debug checks; four players: walkthrough §1). There is no limit on tokens made at once; a billion runs out of memory.
+
+| Tokens | Make them | One pass | A round | An attack |
+|---:|---|---|---|---|
+| 100 | 0.06 s | 0.007 s | 0.3 s | 0.08 s |
+| 1,000 | 0.1 s | 0.1 s | 7.3 s | 2.4 s |
+| 10,000 | 14 to 16 s | about 14 s | not measured | not measured |
+
 - CI checks work, not seconds: a test counts how many times layer answers are worked out in one pass with 1,000 and with 3,000 tokens, and the two are the same; permanents looked at in that pass grow no faster than the tokens (the main cause today is a search inside each answer).
 
 ## Done when
