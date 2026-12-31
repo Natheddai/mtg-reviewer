@@ -1,6 +1,6 @@
 # Play ruling: newest engine, your findings, search messages and replaying a bug report
 
-Date: 2026-12-31 · **Builder model: Sonnet. Reviewer model: Sonnet.** One build session and one review session. No walkthrough.
+Date: 2026-12-31 · **Builder model: Sonnet. Reviewer model: Sonnet.** One build session and one review session. No walkthrough. Counts as a Play slice for milestone 4's cost comparison.
 Advances: ROADMAP milestone 5 (the user's playtest findings). The first half of the old friends-build ruling; the second is `PLAY-2026-12-31-friends-release.md`.
 
 **In plain terms:** a Windows build with the newest game engine, your findings fixed, clearer search questions, and a way for us to re-play a bug report exactly. Cost: one build and one review. What could go wrong: a new question reads badly on the page. Nothing is needed from you until the link arrives.
