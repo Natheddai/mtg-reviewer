@@ -19,5 +19,5 @@ The "can this be cast or activated" check counts mana sources that carry a spend
 - No per-card code (I9); a preview never changes the game (I24).
 - The card format (DSL) does not change. If it must, stop and report.
 - **Haven and Fíli and Kíli first. The Crucible is optional:** its mana needs X storage counters and a colour mix, which the planner skips today. Count it only if paying needs no new question, no change to pause/resume staging and no option per colour mix; otherwise leave it as it is and say so.
-- **If even Haven and Fíli and Kíli do not fit one session, stop with the report and no half change.** Play then ships without it (`PLAY-2026-12-28-friends-build.md`).
+- **If even Haven and Fíli and Kíli do not fit one session, stop with the report and no half change.** Play then ships without it (`PLAY-2026-12-31-fixes-engine-and-replay.md`).
 - Checklist: `notes/engine-slice-checklist.md`.

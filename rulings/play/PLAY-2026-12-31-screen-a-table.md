@@ -6,7 +6,7 @@ Advances: ROADMAP "New game screen", slice A.
 **In plain terms:** the game looks like your first picture: opponents on top, you below, whole cards in their colours with symbols. You get a Windows build to try. Cost: one or two builds and one review. What could go wrong: something fits badly on your screen. Nothing is needed from you until the link arrives.
 
 ## Start when
-`PLAY-2026-12-28-friends-build.md` has merged. Ask the coordinator for newer bug reports first.
+Now (user, 2026-12-31: it waits for neither the friends release nor Duet). Ask the coordinator for newer bug reports first.
 
 ## Read
 mtg-play `docs/SCREEN.md` and both pictures (words win over pictures). Use the Frontend Design skill. Hand-written HTML, CSS and JavaScript, no packages (P7). No rules logic in the page: it shows what the view gives (P2).

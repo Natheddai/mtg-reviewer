@@ -6,7 +6,7 @@ Advances: ROADMAP "New game screen", slice B.
 **In plain terms:** many identical tokens become one pile you can attack with by typing a number, you can sort your hand, and you can skip to your next turn. Cost: one build and one review. Nothing is needed from you until the link arrives.
 
 ## Start when
-Screen A has merged.
+`PLAY-2026-12-31-fixes-engine-and-replay.md` has merged. Ask the coordinator for newer bug reports first.
 
 ## Build (mtg-play `docs/SCREEN.md`, "Layout" and "Controls")
 1. **Token piles.** Tokens stack with a count only when everything the view says about them is equal (tapped, counters, attachments, just arrived, damage, keywords, attacking, blocking and the rest). A pile of 100 or more stands out as in picture 2. Clicking a pile lets the player choose how many of it a question takes (attack, block, sacrifice, target).
