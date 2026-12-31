@@ -1,6 +1,6 @@
 # Engine ruling: tell the player what happened, why not, and what was chosen
 
-Date: 2026-12-31 · **Builder model: Sonnet. Reviewer model: Sonnet.** One build session and one review session. No walkthrough: no new decision type, no change to how replacement, layers, copy or casting work; if one turns out to be needed, stop and report.
+Date: 2026-12-31 · **Built, reviewed and merged by Duet. Builder model: Sonnet. Reviewer model: Sonnet.** One build session and one review session. No walkthrough: no new decision type, no change to how replacement, layers, copy or casting work; if one turns out to be needed, stop and report.
 Advances: ROADMAP milestone 5 (Sir's findings from Play 0.10.0).
 **Starts after the numbers slice has merged** (two engine slices never run at once). The friends build waits for it.
 
