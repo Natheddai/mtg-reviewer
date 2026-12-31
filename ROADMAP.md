@@ -11,10 +11,10 @@ Approved by the user 2026-11-29; milestones 4 and 5 set by the user 2026-12-27. 
 | 2 | Bot v1 and headless runner | 1,000 seeded 4-player games with no stall, every replay matching; bot wins ≥ 70% of 1,000 against three random-2; ≤ 5% of games past 25 turns per player | Done (929/1000) |
 | 3 | The user's decks play, against bots in a browser page | deck lines 303/305; four-deck games run to the end; a full game against three bots; Mountain Stronghold and Cathedral of Serra play as basic lands and are listed as known problems | Done 2026-12-27 (user) |
 | 4 | **Housework** (open) | a new thread reads at most half as much before starting; slices cost less with no loss of accuracy; CI warnings fixed or written down (done 12-26); reading size, test times and slice cost recorded before and after (`notes/slice-costs.md`) | Slice 1: documents, merged. Slice 2: tests, merged. **Cost goal open** (user, 2026-12-28) until three slices per builder (engine, compiler, play) have merged after the housework; then compare with `notes/slice-costs.md`. **Git history** (user, 2026-12-28): the goal is no email, name, address or other identifying detail in any repo's files or commits. It is the last cleanup step: leave history alone until the user has made a fresh zip backup and said go. They expect to delete the repos and create new ones |
-| 5 | **Ready for friends** | the user's playtest wishes done, then friends play. Builds are self-contained Windows folders: unzip, double-click, nothing to install (user, 2026-12-23), with a bug report that saves seed and log | May start while milestone 4 stays open (user, 2026-12-28) |
+| 5 | **Ready for friends** | the planned work is in (playtest findings, new game screen, huge numbers, card art), the user has tested it, then friends get **one version**, none earlier (user, 2026-12-31). The user gets a Windows build to try after each Play slice. Builds are self-contained Windows folders: unzip, double-click, nothing to install (user, 2026-12-23), with a bug report that saves seed and log | May start while milestone 4 stays open (user, 2026-12-28) |
 
 ## Huge numbers (user, 2026-12-31)
-Order: numbers never flip (done, engine 0.3.86), the friends build, then these, one slice each, before "Later"; slice 2 is built by Duet beside the Play slices and does not wait for the screen (user, 2026-12-31). No token limit. Rulings are written when each comes up.
+Numbers never flip is done (engine 0.3.86). Then these, one slice each, before "Later", in the order under "New game screen"; slice 2 is built by Duet beside the Play slices and does not wait for the screen (user, 2026-12-31). No token limit. Rulings are written when each comes up.
 
 | # | Slice | Who | Done when, in short |
 |---:|---|---|---|
@@ -24,7 +24,7 @@ Order: numbers never flip (done, engine 0.3.86), the friends build, then these, 
 | 4 | Repeat a loop N times | Duet then Play, Opus for the engine, walkthrough | opponents can still interrupt and shorten it (CR 733.2) |
 
 ## New game screen (user, 2026-12-31)
-Spec and pictures: mtg-play `docs/SCREEN.md`. It comes after the friends build, which does not wait for it, and before the rest of huge numbers (user, 2026-12-31). Order: screen A, screen B, screen facts (Duet), screen C, then huge numbers 3, card art, then huge numbers 4; huge numbers 2 runs at Duet meanwhile. One Play slice at a time; never two engine slices.
+Spec and pictures: mtg-play `docs/SCREEN.md`. Play order (user, 2026-12-31): screen A; the fixes slice (`rulings/play/PLAY-2026-12-31-fixes-engine-and-replay.md`, after Duet's player-facing facts merge); screen B; screen C (after Duet's screen facts); huge numbers 3; card art; huge numbers 4; last, the release (`rulings/play/PLAY-2026-12-31-friends-release.md`). Huge numbers 2 and the screen facts run at Duet meanwhile. Bugs the user reports still come first. One Play slice at a time; never two engine slices.
 
 | # | Slice | Who | Owns |
 |---:|---|---|---|
@@ -34,7 +34,7 @@ Spec and pictures: mtg-play `docs/SCREEN.md`. It comes after the friends build, 
 | C | Lands and mana (written when E merges) | Play, Sonnet | land piles by mana made, tapped-land piles, mana rocks and Treasures beside lands, the mana displays, the "In effect now" panel, exact stopping for board-wide effects |
 | Art | Card art download (after A) | Play, Sonnet | the P7 exception: button, confirmation, download from Scryfall, art on cards |
 
-Owned once elsewhere: what players chose (the engine facts slice and the friends build give the log and card text; C only adds the panel); token speed (huge numbers 2; B only draws the pile and sends the attack); "Resolve all" and its "always for this card" box (huge numbers 3).
+Owned once elsewhere: what players chose (the engine facts slice and the fixes slice give the log and card text; C only adds the panel); token speed (huge numbers 2; B only draws the pile and sends the attack); "Resolve all" and its "always for this card" box (huge numbers 3).
 
 ## Later (not planned; the user's order of 2026-12-25)
 1. **More cards**, alongside the rest: split of big files and a card-schema review for duplicates come first (user, 2026-12-23; the review takes the schema version gaps, mutation coverage and engine D93's whole-shape patterns). Then the 11 precons in `data/decks-precon/`, then the ~60 blocks of `notes/universal-build-order.md`, then everything else, banding (702.22) included. Engine follow-ups held for after milestone 3: modal triggered abilities (603.3c, about 230 cards) and X on a permanent used by its own entry (107.3m, 142 cards; the better one first), in `rulings/engine/archive/ENGINE-2026-12-24-{modes-cast-choices,x-costs}.md`. Compiler long-tail order: precon cards first, then mechanic buckets; never ahead of current work.

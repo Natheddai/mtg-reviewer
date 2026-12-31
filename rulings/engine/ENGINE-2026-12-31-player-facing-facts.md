@@ -2,7 +2,7 @@
 
 Date: 2026-12-31 · **Built, reviewed and merged by Duet. Builder model: Sonnet. Reviewer model: Sonnet.** One build session and one review session. No walkthrough: no new decision type, no change to how replacement, layers, copy or casting work; if one turns out to be needed, stop and report.
 Advances: ROADMAP milestone 5 (Sir's findings from Play 0.10.0).
-**Starts after the numbers slice has merged** (two engine slices never run at once). The friends build waits for it.
+**Starts after the numbers slice has merged** (two engine slices never run at once). The Play fixes slice waits for it.
 
 **In plain terms:** the engine gives the page the facts for three of your findings. Cost: one build and one review. What could go wrong: a sentence reads badly for some card. Nothing is needed from you.
 
