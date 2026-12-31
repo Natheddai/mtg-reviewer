@@ -7,10 +7,11 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 **Current milestone:** 5, ready for friends, may start while 4, housework, stays open (user, 2026-12-28; `ROADMAP.md`). **Bugs the user or friends report come before everything.**
 
 ## Next <!-- budget 1200 -->
-**Duet owns `mtg-engine`** since the numbers slice merged (user, 2026-12-31): it builds, reviews, merges and copies each version into `relay/`. No engine slice here.
+**Duet owns `mtg-engine` and, until Jan 8, `mtg-compiler`** (user, 2026-12-31) (START §7): one slice in each at once. This project keeps Play, the screen and the roadmap.
 
 - **This project, now:** screen A (`PLAY-2026-12-31-screen-a-table.md`), in building.
-- **Duet, one at a time:** (1) **now:** Sonnet, `ENGINE-2026-12-31-player-facing-facts.md`; (2) Opus, `ENGINE-2026-12-31-identical-tokens.md`; (3) screen facts (after screen A); (4) O-87, Opus, walkthrough: `ENGINE-2026-12-31-c4d4f30-review.md`; sooner if a card needs it.
+- **Duet, engine:** (1) **now:** `ENGINE-2026-12-31-player-facing-facts.md`; (2) Opus, `ENGINE-2026-12-31-identical-tokens.md`; (3) screen facts (after screen A); (4) O-87, Opus: `ENGINE-2026-12-31-c4d4f30-review.md`.
+- **Duet, compiler ("More cards"):** groundwork, then mechanic buckets, most cards finished first, not precons first (user).
 - **This project's Play** (order: `ROADMAP.md`): screen A, `PLAY-2026-12-31-fixes-engine-and-replay.md` (after Duet's 1). Friends get one version, at the end; the user gets a build per slice (user, 2026-12-31).
 
 Milestone 4's cost goal stays open until three slices per builder (engine, compiler, play) have merged after the housework (engine 2, compiler 0, play 0); then compare with `notes/slice-costs.md`.
