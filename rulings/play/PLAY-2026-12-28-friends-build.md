@@ -1,16 +1,28 @@
 # Play ruling: a build your friends can play, with bug reports that can be replayed
 
-Date: 2026-12-28 · **Builder model: Sonnet. Reviewer model: Sonnet.** One build session and one review session. No walkthrough. Counts as a Play slice for milestone 4's cost comparison.
-Advances: ROADMAP milestone 5, its first Play slice.
+Date: 2026-12-28, amended 2026-12-31 (before building) · **Builder model: Sonnet. Reviewer model: Sonnet.** One build session and one review session. No walkthrough. Counts as a Play slice for milestone 4's cost comparison.
+Advances: ROADMAP milestone 5, its second Play slice.
 
 **In plain terms:** a new Windows zip with the latest game fixes, a truthful "Known problems" list, and a way for us to re-play a friend's bug report exactly. Cost: one build and one review. What could go wrong: a new question reads badly on the page. Nothing is needed from you until the link arrives.
 
 ## Start when
-1. The engine slice `ENGINE-2026-12-28-restricted-mana-offers.md` is merged and its player folder is in `relay/`; or it stopped without a change, and then pin `relay/engine-player-0.3.84/`.
-2. **Bugs or wishes the user has reported since 0.10.0 come first:** ask the coordinator. Faults are fixed in this slice; a large wish gets its own ruling.
+1. `PLAY-2026-12-31-fixes-before-friends.md` and `ENGINE-2026-12-31-numbers-never-flip.md` are merged.
+2. `ENGINE-2026-12-31-player-facing-facts.md` is merged and its player folder is in `relay/`.
+3. **Bugs or wishes the user has reported since 0.10.0 come first:** ask the coordinator. Faults are fixed in this slice; a large wish gets its own ruling.
+
+## Sir's findings from 0.10.0 (all fixed in the build friends get)
+| Finding | Where it is fixed |
+|---|---|
+| "Soulcleaver triggered: Soulcleaver dies (watcher)" reads as if it died | engine sentence; **this slice** puts it in the log and on screen |
+| No reason when nothing is a legal target (Frodo has shroud) | engine reason; **this slice** shows the ability or card dimmed with that reason |
+| Public choices not shown | first Play slice, then **this slice** for choices made on resolution: log, and on screen while the effect lasts |
+| Auto-pass stops when only mana can be made | first Play slice; **this slice** re-checks it |
+| Bots ignore commander damage | first Play slice |
+
+The report answers each of the five with how it was checked.
 
 ## 1. Re-pin
-The newest `relay/engine-player-*` named above; decks stay `relay/compiler-decks-af253b9/`. Read the engine review `ENGINE-2026-12-27-ecbfb12-review.md`, "Not blocking, for the Play re-pin".
+The newest `relay/engine-player-*`; decks stay `relay/compiler-decks-af253b9/`. Read the engine review `ENGINE-2026-12-27-ecbfb12-review.md`, "Not blocking, for the Play re-pin".
 
 ## 2. What the player sees
 - A search that can find nothing: the page says there is nothing to find, and "Take none" asks for confirmation when something could be taken.
@@ -27,6 +39,7 @@ The newest `relay/engine-player-*` named above; decks stay `relay/compiler-decks
 
 ## Done when
 - CI green on Windows and Linux; games with the four decks end and replay.
+- Bot and page sums of the engine's numbers cannot overflow at its ceiling (1,000,000,000).
 - Each agent answers any new request without a refusal; changed agents get a new version.
 - The `verify` skill on real Windows ends with 0 faults.
 - The report gives the `mtg-play-<version>-windows` download link, the known problems, and the replay command.
