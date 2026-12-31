@@ -32,6 +32,7 @@ Engine carried: O-40, O-21, L2 (only Crucible's stored mana left), O-53 (D84), O
 - R-6, R-7, R-8 (parked): `notes/parked-r6-r7-r8.md`. R-7 is mana abilities during casting.
 - R-9: prompts say what the choice does in plain words.
 - R-11 (parked): no upper limit on card-file numbers; reopen before loading files not from the compiler.
+- R-13 (low; the user, 2026-12-31): with the next engine slice that touches attacking, never its own slice: a forced attacker must take a free attack left on The Eternal Wanderer (engine O-84). Rule and both tests: `rulings/engine/archive/ENGINE-2026-12-26-d9b886c-review.md`.
 - CR readings: engine `docs/cr/INTERPRETATIONS.md`.
 
 ## Coverage <!-- budget 300 -->
