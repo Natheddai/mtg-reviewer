@@ -30,7 +30,7 @@ Spec and pictures: mtg-play `docs/SCREEN.md`. Play order (user, 2026-12-31): scr
 |---:|---|---|---|
 | A | `rulings/play/PLAY-2026-12-31-screen-a-table.md` | Play, Sonnet | the new table and plain cards, symbols, Large text, short numbers, the size and overlap targets |
 | B | `rulings/play/PLAY-2026-12-31-screen-b-crowds.md` | Play, Sonnet | token piles, attacking by number, hand sorting, Skip until my turn |
-| E | Screen facts (written when A merges) | Duet, Sonnet; Opus if a walkthrough area is touched | for every player, public facts only: what mana each permanent can make; floating mana; how much mana a player could still make, by colour; whether a spell or ability on the stack would affect all of a player's creatures or permanents |
+| E | `rulings/engine/ENGINE-2026-12-31-screen-facts.md` | Duet, Sonnet; Opus if a walkthrough area is touched | for every player, public facts only: what mana each permanent can make; floating mana; how much mana a player could still make, by colour; whether a spell or ability on the stack would affect all of a player's creatures or permanents |
 | C | Lands and mana (written when E merges) | Play, Sonnet | land piles by mana made, tapped-land piles, mana rocks and Treasures beside lands, the mana displays, the "In effect now" panel, exact stopping for board-wide effects |
 | Art | Card art download (after A) | Play, Sonnet | the P7 exception: button, confirmation, download from Scryfall, art on cards |
 
