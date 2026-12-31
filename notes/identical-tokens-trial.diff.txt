@@ -1,0 +1,464 @@
+--- a/src/MtgEngine/Amounts.cs
++++ b/src/MtgEngine/Amounts.cs
+@@ -153,7 +153,7 @@
+         if (EffectHooks.TryEffectiveDef(o, state, cards, out var od) && od != null) { leg = od.IsLegendary; basic = od.IsBasicLand; }
+         var supers = leg && basic ? new[] { "Basic", "Legendary" } : leg ? new[] { "Legendary" } : basic ? new[] { "Basic" } : Array.Empty<string>();
+         var c = state.Combat;
+-        bool attacking = c != null && c.Attackers.Any(a => a.AttackerId == o.Id && c.InCombat(a));
++        bool attacking = c != null && CrowdIndex.Attacker(c, o.Id) is { } atk && c.InCombat(atk);
+         bool blocking = c != null && c.Blockers.Any(b => b.BlockerId == o.Id) && !c.RemovedFromCombat.Contains(o.Id); // 0.3.42 (§7; 509.1)
+         return new Candidate(CandidateKind.Permanent, o.Id, new CharView(EffectHooks.DerivedController(o, state, cards), types,
+             subs.Select(SubtypeTable.Normalize).ToList(), supers, o.IsToken, Colors: colors ? EffectHooks.EffectiveColors(o, state, cards) : null, IsAttacking: attacking,
+@@ -168,7 +168,7 @@
+         var c = PermanentCandidate(o, state, cards);
+         bool creature = c.View.Types.Contains("Creature");
+         var att = new List<CharView>();
+-        foreach (var id in state.Battlefield)
++        foreach (var id in CrowdIndex.AttachedOn(o.Id, state))
+             if (id != o.Id && state.Objects.TryGetValue(id, out var a) && EffectHooks.HostOf(a, state)?.Id == o.Id)
+             {
+                 var (at, asubs) = EffectHooks.DerivedTypes(a, state, cards);
+--- a/src/MtgEngine/Costs.cs
++++ b/src/MtgEngine/Costs.cs
+@@ -37,7 +37,7 @@
+         var inc = new List<ManaCost>();
+         var red = new List<ManaCost>();
+         var view = SpellView(def, caster);
+-        foreach (var id in state.Battlefield)
++        foreach (var id in CrowdIndex.Costers(state, cards))
+         {
+             if (!state.Objects.TryGetValue(id, out var src)) continue;
+             var mods = EffectHooks.EffectiveCostModifiers(src, state, cards);
+@@ -82,7 +82,7 @@
+     {
+         if (def.SelfCostModifier is { Increases: false, Targets: not null } self && TurnHolds(self, caster, state)) return true;
+         var view = SpellView(def, caster);
+-        foreach (var id in state.Battlefield)
++        foreach (var id in CrowdIndex.Costers(state, cards))
+         {
+             if (!state.Objects.TryGetValue(id, out var src)) continue;
+             var mods = EffectHooks.EffectiveCostModifiers(src, state, cards);
+@@ -130,7 +130,7 @@
+             ? (so.Zone == Zone.Battlefield ? Amounts.PermanentCandidate(so, state, cards)
+                : new Candidate(CandidateKind.Card, so.Id, PrintedView(so, state, cards)))
+             : null;
+-        foreach (var id in state.Battlefield)
++        foreach (var id in CrowdIndex.Costers(state, cards))
+         {
+             if (!state.Objects.TryGetValue(id, out var src)) continue;
+             var mods = EffectHooks.EffectiveCostModifiers(src, state, cards);
+--- a/src/MtgEngine/Crowds.cs
++++ b/src/MtgEngine/Crowds.cs
+@@ -0,0 +1,87 @@
++using System.Collections.Generic;
++using System.Collections.Immutable;
++using System.Linq;
++using System.Runtime.CompilerServices;
++namespace MtgEngine;
++/// TRIAL
++internal sealed class CrowdIndex
++{
++    public ImmutableDictionary<GameObject, ImmutableSortedSet<int>> Classes = ImmutableDictionary<GameObject, ImmutableSortedSet<int>>.Empty;
++    public ImmutableSortedSet<int> Singles = ImmutableSortedSet<int>.Empty;
++    private List<(GameObject Rep, IReadOnlyList<int> Members)>? _each; private HashSet<int>? _named;
++    public static bool Off = System.Environment.GetEnvironmentVariable("CROWDS_OFF") == "1";
++    private static readonly ConditionalWeakTable<GameState, CrowdIndex> Table = new();
++    private static GameObject Key(GameObject o) => o with { Id = 0 };
++    private static bool Fits(GameObject o) => o.IsToken && o.AttachedTo == null && o.Counters == null;
++    public static CrowdIndex Of(GameState s)
++    {
++        if (Table.TryGetValue(s, out var x)) return x;
++        var c = ImmutableDictionary.CreateBuilder<GameObject, ImmutableSortedSet<int>.Builder>(); var singles = ImmutableSortedSet.CreateBuilder<int>();
++        foreach (var id in s.Battlefield) { if (!s.Objects.TryGetValue(id, out var o)) continue; if (!Off && Fits(o)) { var k = Key(o); if (!c.TryGetValue(k, out var l)) c[k] = l = ImmutableSortedSet.CreateBuilder<int>(); l.Add(id); } else singles.Add(id); }
++        x = new CrowdIndex { Classes = c.ToImmutableDictionary(k => k.Key, k => k.Value.ToImmutable()), Singles = singles.ToImmutable() };
++        Table.AddOrUpdate(s, x); return x;
++    }
++    public static void Carry(GameState before, GameState after, GameEvent e)
++    {
++        if (!Table.TryGetValue(before, out var x)) return;
++        if (ReferenceEquals(before.Objects, after.Objects) && before.Battlefield == after.Battlefield) { Table.AddOrUpdate(after, new CrowdIndex { Classes = x.Classes, Singles = x.Singles }); return; }
++        int id = e switch { ObjectTappedEvent t => t.ObjectId, TokenCreatedEvent t => t.Token.Id, DamageDealtEvent { RecipientObjectId: int r } => r, DamageMarkedEvent d => d.ObjectId, _ => -1 };
++        if (id < 0) return;
++        var n = new CrowdIndex { Classes = x.Classes, Singles = x.Singles };
++        if (before.Objects.TryGetValue(id, out var o) && o.Zone == Zone.Battlefield) n.Drop(o);
++        if (after.Objects.TryGetValue(id, out o) && o.Zone == Zone.Battlefield) n.Put(o);
++        Table.AddOrUpdate(after, n);
++    }
++    private void Drop(GameObject o)
++    {
++        if (Off || !Fits(o)) { Singles = Singles.Remove(o.Id); return; }
++        var k = Key(o); var l = Classes[k].Remove(o.Id); Classes = l.IsEmpty ? Classes.Remove(k) : Classes.SetItem(k, l);
++    }
++    private void Put(GameObject o)
++    {
++        if (Off || !Fits(o)) { Singles = Singles.Add(o.Id); return; }
++        var k = Key(o); Classes = Classes.SetItem(k, (Classes.TryGetValue(k, out var l) ? l : ImmutableSortedSet<int>.Empty).Add(o.Id));
++    }
++    private Dictionary<int, List<int>>? _att;
++    public static IReadOnlyList<int> AttachedOn(int host, GameState s)
++    {
++        var x = Of(s); if (x._att == null) { var d = new Dictionary<int, List<int>>(); foreach (var i in x.Singles) if (s.Objects[i].AttachedTo is { Type: TargetType.Permanent } t) { if (!d.TryGetValue(t.Id, out var l)) d[t.Id] = l = new(); l.Add(i); } x._att = d; }
++        return x._att.TryGetValue(host, out var r) ? r : System.Array.Empty<int>();
++    }
++    private static readonly ConditionalWeakTable<CombatState, Dictionary<int, AttackerDecl>> Atk = new();
++    public static AttackerDecl? Attacker(CombatState? c, int id) => c == null ? null : Atk.GetValue(c, k => { var d = new Dictionary<int, AttackerDecl>(); foreach (var a in k.Attackers) d.TryAdd(a.AttackerId, a); return d; }).GetValueOrDefault(id);
++    private int[]? _cost; public static int[] Costers(GameState s, CardDatabase cards) { var x = Of(s); return x._cost ??= Each(s).Where(g => EffectHooks.EffectiveCostModifiers(g.Rep, s, cards).Count > 0).SelectMany(g => g.Members).Order().ToArray(); }
++    private int[]? _honed; public static int[] Honed(GameState s) { var x = Of(s); return x._honed ??= x.Singles.Where(i => s.Objects[i].HoneCounters > 0).Concat(x.Classes.Where(k => k.Key.HoneCounters > 0).SelectMany(k => k.Value)).Order().ToArray(); }
++    private HashSet<int> Named(GameState s)
++    {
++        if (_named != null) return _named; var h = new HashSet<int>();
++        foreach (var e in s.ContinuousEffects) { h.Add(e.SourceObjectId); if (e.AffectedIds is { } a) foreach (var i in a) h.Add(i); }
++        foreach (var e in s.ReplacementEffects) h.Add(e.SourceObjectId);
++        foreach (var e in s.CopyEffects) h.Add(e.ObjectId);
++        foreach (var i in Singles) if (s.Objects[i].AttachedTo is { } t) h.Add(t.Id);
++        foreach (var it in s.Stack) foreach (var t in it.Targets) if (t.Type == TargetType.Permanent) h.Add(t.Id);
++        return _named = h;
++    }
++    /// each group once, first members ascending
++    public static List<(GameObject Rep, IReadOnlyList<int> Members)> Each(GameState s)
++    {
++        var x = Of(s); if (x._each != null) return x._each;
++        var named = x.Named(s); var r = new List<(GameObject, IReadOnlyList<int>)>();
++        foreach (var i in x.Singles) r.Add((s.Objects[i], new[] { i }));
++        foreach (var (_, l) in x.Classes)
++        {
++            int hit = 0; foreach (var i in named) if (l.Contains(i)) hit++;
++            if (hit == 0) { r.Add((s.Objects[l.Min], l)); continue; }
++            foreach (var i in named) if (l.Contains(i)) r.Add((s.Objects[i], new[] { i }));
++            if (hit < l.Count) { var rest = l.Except(named); r.Add((s.Objects[rest.Min], rest)); }
++        }
++        r.Sort((a, b) => a.Item1.Id.CompareTo(b.Item1.Id)); return x._each = r;
++    }
++    public static int RepOf(GameObject o, GameState s)
++    {
++        if (Off || !Fits(o) || o.Zone != Zone.Battlefield) return o.Id; var x = Of(s);
++        if (!x.Classes.TryGetValue(Key(o), out var l) || l.Count < 2) return o.Id;
++        var n = x.Named(s); if (n.Contains(o.Id)) return o.Id;
++        foreach (var i in l) if (!n.Contains(i)) return i; return o.Id;
++    }
++}
+--- a/src/MtgEngine/Effects.cs
++++ b/src/MtgEngine/Effects.cs
+@@ -343,16 +343,24 @@
+     {
+         if (layer is 2 or 4) throw new ArgumentException("layers 2 and 4 are ordered by LayerPass only (613.8, I11)", nameof(layer));
+         var memo = ReadMemoFor(obj, state, cards);
+-        if (memo?.Of(obj.Id).Entries(layer) is { } known) return known;
++        if (memo?.Of(CrowdIndex.RepOf(obj, state)).Entries(layer) is { } known) return known;
+         var ops = LayerEntriesNow(obj, layer, controller, types, state, cards);
+-        memo?.Of(obj.Id).Keep(layer, ops);
++        memo?.Of(CrowdIndex.RepOf(obj, state)).Keep(layer, ops);
+         return ops;
+     }
+ 
++    private sealed class Reach { public List<ContinuousEffectEntry> Shared = new(); public Dictionary<int, List<ContinuousEffectEntry>> Own = new(); }
++    private static readonly ConditionalWeakTable<ContinuousEffectEntry[], Reach> _reach = new();
++    private static IEnumerable<ContinuousEffectEntry> Reaching(GameObject obj, GameState state)
++    {
++        var arr = System.Runtime.InteropServices.ImmutableCollectionsMarshal.AsArray(state.ContinuousEffects)!;
++        var r = _reach.GetValue(arr, es => { var x = new Reach(); foreach (var e in es) { bool self = e.Origin != "resolution" && (e.Target.StartsWith("{", StringComparison.Ordinal) ? _teamSels.GetOrAdd(e.Target, j => { using var d = System.Text.Json.JsonDocument.Parse(j); return Selectors.Parse(d.RootElement); }) : Selectors.Shorthand("staticAffected", e.Target)) is { Self: true }; if (!self) x.Shared.Add(e); else { if (!x.Own.TryGetValue(e.SourceObjectId, out var l)) x.Own[e.SourceObjectId] = l = new(); l.Add(e); } } return x; });
++        return r.Own.TryGetValue(obj.Id, out var own) ? own.Concat(r.Shared).OrderBy(e => e.Id) : r.Shared;
++    }
+     private static ContinuousEffectEntry[] LayerEntriesNow(GameObject obj, int layer, int controller, List<string> types, GameState state, CardDatabase cards)
+     {
+         List<ContinuousEffectEntry>? ops = null;
+-        foreach (var e in state.ContinuousEffects)
++        foreach (var e in Reaching(obj, state))
+         {
+             // Layer 7 groups 7a/7b/7c (71/72/73) so define/set/modify order together.
+             if (layer == 7 ? e.Layer is not (71 or 72 or 73) : e.Layer != layer) continue;
+@@ -666,9 +674,9 @@
+     public static IReadOnlySet<string> EffectiveKeywords(GameObject obj, GameState state, CardDatabase cards)
+     {
+         var memo = ReadMemoFor(obj, state, cards);
+-        if (memo?.Of(obj.Id).Keywords is { } known) return known; // read-only for every caller: it is the memo's own
++        if (memo?.Of(CrowdIndex.RepOf(obj, state)).Keywords is { } known) return known; // read-only for every caller: it is the memo's own
+         var now = WalkKeywords(obj, state, cards, null);
+-        if (memo != null) memo.Of(obj.Id).Keywords = now;
++        if (memo != null) memo.Of(CrowdIndex.RepOf(obj, state)).Keywords = now;
+         return now;
+     }
+ 
+@@ -957,12 +965,15 @@
+     public static (int power, int toughness) LayeredPT(GameObject obj, GameState state, CardDatabase cards)
+     {
+         var memo = ReadMemoFor(obj, state, cards);
+-        if (memo?.Of(obj.Id).PT is { } known) return known;
++        if (memo?.Of(CrowdIndex.RepOf(obj, state)).PT is { } known) return known;
+         var now = LayeredPTNow(obj, state, cards);
+-        if (memo != null) memo.Of(obj.Id).PT = now;
++        if (memo != null) memo.Of(CrowdIndex.RepOf(obj, state)).PT = now;
+         return now;
+     }
+ 
++    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ImmutableDictionary<int, GameObject>, int[]> _honed = new();
++    private static int[] HonedIn(GameState s) => CrowdIndex.Honed(s);
++
+     private static (int power, int toughness) LayeredPTNow(GameObject obj, GameState state, CardDatabase cards)
+     {
+         int p = 0, t = 0;
+@@ -984,7 +995,7 @@
+         // 0.3.37 (v0.26, 122.1j, 613.4c, INT-25): +1/+0 per hone counter on each Equipment attached to it. Read from the counters, not from
+         // an ability (losing all abilities doesn't stop it); derived, never cached (I10): unattach, leaving, removal change it at once.
+         if (!TestHoneIgnored)
+-            foreach (var id in state.Battlefield)
++            foreach (var id in HonedIn(state))
+                 if (state.Objects.TryGetValue(id, out var eq) && eq.HoneCounters > 0 && HostOf(eq, state)?.Id == obj.Id
+                     && DerivedTypes(eq, state, cards).subtypes.Contains("Equipment"))
+                     p += eq.HoneCounters;
+--- a/src/MtgEngine/Engine.cs
++++ b/src/MtgEngine/Engine.cs
+@@ -201,7 +201,7 @@
+     {
+         if (e is ObjectMovedZoneEvent) _preMove = (e.Seq, State);
+         _log.Add(e);
+-        State = EventApplier.Apply(State, e);
++        var was = State; State = EventApplier.Apply(State, e); CrowdIndex.Carry(was, State, e);
+     }
+     private (int Seq, GameState S0) _preMove;
+ 
+@@ -3170,21 +3170,26 @@
+         if (attackers.Count == 0) return list;
+         // 0.3.41 (O-48, 702.111b, 509.1b): an attacker that needs N blockers lists its blockers only when at least N of this defender's
+         // creatures can block it (only the defending player's own creatures block it, 802.4a-b); one function, CanBlock.
+-        var able = new Dictionary<int, List<int>>();
++        var able = new Dictionary<int, HashSet<int>>(); var one = new Dictionary<int, HashSet<int>?>(); var bg = CrowdIndex.Each(State);
+         foreach (var a in attackers)
+         {
+             if (!State.Objects.TryGetValue(a.AttackerId, out var ao)) continue;
+-            var who = new List<int>();
+-            foreach (var id in State.Battlefield)
+-                if (State.Objects.TryGetValue(id, out var o) && CanBlock(o, ao, defender) == null) who.Add(id);
+-            if (who.Count >= MinimumBlockers(ao) || (TestBlockAblation & BlockAblation.ListShortMenace) != 0) able[a.AttackerId] = who;
++            int rep = CrowdIndex.RepOf(ao, State);
++            if (!one.TryGetValue(rep, out var who))
++            {
++                who = new HashSet<int>();
++                foreach (var (o, ms) in bg) if (CanBlock(o, ao, defender) == null) who.UnionWith(ms);
++                if (!(who.Count >= MinimumBlockers(ao) || (TestBlockAblation & BlockAblation.ListShortMenace) != 0)) who = null;
++                one[rep] = who;
++            }
++            if (who != null) able[a.AttackerId] = who;
+         }
+-        foreach (var id in State.Battlefield)
++        foreach (var (o, ms) in bg)
+         {
+-            if (!State.Objects.TryGetValue(id, out var o)) continue;
+-            var can = attackers.Where(a => able.TryGetValue(a.AttackerId, out var w) && w.Contains(id)).Select(a => a.AttackerId).ToImmutableArray();
+-            if (can.Length > 0) list.Add(new BlockerOption(id, $"{Cards.Get(o.DefinitionId).Name} #{id}", can));
++            int id0 = o.Id; var can = attackers.Where(a => able.TryGetValue(a.AttackerId, out var w) && w.Contains(id0)).Select(a => a.AttackerId).ToImmutableArray();
++            if (can.Length > 0) foreach (var id in ms) list.Add(new BlockerOption(id, $"{Cards.Get(o.DefinitionId).Name} #{id}", can));
+         }
++        list.Sort((x, y) => x.CreatureId.CompareTo(y.CreatureId));
+         return list;
+     }
+ 
+@@ -3233,7 +3238,7 @@
+             return $"Permanent {blockerId} is not a creature.";
+         var c = State.Combat;
+         if (c == null) return "There is no combat.";
+-        var atk = c.Attackers.FirstOrDefault(a => a.AttackerId == attackerId);
++        var atk = CrowdIndex.Attacker(c, attackerId);
+         if (atk == null) return $"Attacker {attackerId} is not in combat.";
+         if (atk.DefenderPlayerIndex != defender) return $"Attacker {attackerId} is not attacking you.";
+         if (!c.InCombat(atk)) return $"Attacker {attackerId} was removed from combat.";
+@@ -3609,7 +3614,7 @@
+         for (int ai = startAi; ai < attackerIds.Length; ai++)
+         {
+             int atkId = attackerIds[ai];
+-            var atk = c.Attackers.FirstOrDefault(a => a.AttackerId == atkId);
++            var atk = CrowdIndex.Attacker(c, atkId);
+             if (atk == null) continue;
+             if (!c.InCombat(atk)) continue;
+             if (!State.Objects.TryGetValue(atkId, out var ao) || ao.Zone != Zone.Battlefield) continue;
+@@ -3688,7 +3693,7 @@
+             if (c.RemovedFromCombat.Contains(blk.BlockerId)) continue;
+             if (!State.Objects.TryGetValue(blk.AttackerId, out var ao) || ao.Zone != Zone.Battlefield) continue;
+             if (c.RemovedFromCombat.Contains(blk.AttackerId)) continue;
+-            var atkDecl = c.Attackers.FirstOrDefault(a => a.AttackerId == blk.AttackerId);
++            var atkDecl = CrowdIndex.Attacker(c, blk.AttackerId);
+             if (atkDecl != null && !c.InCombat(atkDecl)) continue;
+             if (!DealsThisStep(bo, fss)) continue;
+             int power = Pow(bo);
+@@ -4296,32 +4301,30 @@
+         void Gather(int id, string reason) { if (moveRule.TryAdd(id, reason)) ruleOrder.Add(id); }
+         // 704.5f: toughness 0 or less (indestructible does not prevent this).
+         bool walkers = Cards.AnyPlaneswalker, sagas = Cards.AnySaga; // D108, D118
+-        foreach (var id in s0.Battlefield)
++        void GatherAll(IReadOnlyList<int> ms, string reason) { foreach (var m in ms) Gather(m, reason); }
++        foreach (var (o, ms) in CrowdIndex.Each(s0))
+         {
+-            if (!s0.Objects.TryGetValue(id, out var o)) continue;
+-            if (walkers && IsPlaneswalker(o) && Planeswalkers.LoyaltyOf(o) == 0) Gather(id, "704.5i: loyalty 0"); // D107: not destroyed, so indestructible doesn't help
+-            if (sagas && o.Counters != null && SagaIsOver(o)) Gather(id, "704.5s: sacrificed after its last chapter"); // D118
++            if (walkers && IsPlaneswalker(o) && Planeswalkers.LoyaltyOf(o) == 0) GatherAll(ms, "704.5i: loyalty 0"); // D107: not destroyed, so indestructible doesn't help
++            if (sagas && o.Counters != null && SagaIsOver(o)) GatherAll(ms, "704.5s: sacrificed after its last chapter"); // D118
+             if (!Cards.TryGet(o.DefinitionId, out var def) || def == null || !IsCreature(o)) continue;
+-            if (Tou(o) <= 0) Gather(id, "704.5f: toughness 0 or less");
++            if (Tou(o) <= 0) GatherAll(ms, "704.5f: toughness 0 or less");
+         }
+         // 704.5g: lethal damage; 704.5h: deathtouch (indestructible is not destroyed either way, 702.12).
+-        foreach (var id in s0.Battlefield)
++        foreach (var (o, ms) in CrowdIndex.Each(s0))
+         {
+-            if (!s0.Objects.TryGetValue(id, out var o)) continue;
+             if (!Cards.TryGet(o.DefinitionId, out var def) || def == null || !IsCreature(o)) continue;
+             if (HasKeyword(o, Keywords.Indestructible)) continue;
+             int tough = Tou(o);
+-            if (tough > 0 && o.Damage >= tough) Gather(id, "704.5g: lethal damage");
+-            else if (o.Damage > 0 && o.DeathtouchDamage) Gather(id, "704.5g: deathtouch"); // logged reason text: kept for log bytes (the rule is 704.5h; O-34)
++            if (tough > 0 && o.Damage >= tough) GatherAll(ms, "704.5g: lethal damage");
++            else if (o.Damage > 0 && o.DeathtouchDamage) GatherAll(ms, "704.5g: deathtouch"); // logged reason text: kept for log bytes (the rule is 704.5h; O-34)
+         }
+         // 704.5j: legend rule. Every duplicate but the kept one (lowest id: the existing approximation of the player's choice).
+         foreach (var pl in s0.Players)
+         {
+             if (!pl.IsAlive) continue;
+             var groups = new Dictionary<string, List<int>>();
+-            foreach (var id in s0.Battlefield)
++            foreach (var (o, ms) in CrowdIndex.Each(s0))
+             {
+-                if (!s0.Objects.TryGetValue(id, out var o)) continue;
+                 // 704.5j: "a player controls two or more legendary permanents": the controller after layer 2 (DerivedController;
+                 // a control-changing static brings legends together). TestSbaAblation.StoredControllerLegend is the ablation.
+                 int ctl = (TestSbaAblation & SbaAblation.StoredControllerLegend) != 0 ? EffectHooks.StoredForAblation(o) : EffectHooks.DerivedController(o, s0, Cards);
+@@ -4330,7 +4333,7 @@
+                 // name: a Clone of a legend collides with the legend itself.
+                 if (!EffectHooks.TryEffectiveDef(o, s0, Cards, out var def) || def == null || !def.IsLegendary) continue;
+                 if (!groups.TryGetValue(def.Name, out var l)) groups[def.Name] = l = new List<int>();
+-                l.Add(id);
++                l.AddRange(ms);
+             }
+             foreach (var kv in groups)
+             {
+--- a/src/MtgEngine/EngineE8a.cs
++++ b/src/MtgEngine/EngineE8a.cs
+@@ -36,7 +36,7 @@
+         if (TestStoryNoShortcut) return true;
+         foreach (var e in State.ContinuousEffects) if (string.Equals(e.Keyword, Keywords.Storied, StringComparison.OrdinalIgnoreCase)) return true;
+         if (!Cards.AnyStoried) return false;
+-        foreach (var id in State.Battlefield) if (State.Objects.TryGetValue(id, out var o) && PrintsStoried(o)) return true;
++        foreach (var (o, _) in CrowdIndex.Each(State)) if (PrintsStoried(o)) return true;
+         return false;
+     }
+     private bool PrintsStoried(GameObject o)
+--- a/src/MtgEngine/EngineWatchers.cs
++++ b/src/MtgEngine/EngineWatchers.cs
+@@ -529,6 +529,7 @@
+ 
+     /// <summary>becomesTapped (603.2e, 701.26a): a permanent that was untapped on the battlefield became tapped (an object entering
+     /// tapped never was untapped there; a tap of a tapped permanent logs nothing). Self abilities and watchers, read live.</summary>
++    private int[] MayWatch() => CrowdIndex.Each(State).Where(g => EffectHooks.EffectiveTriggers(g.Rep, State, Cards).Any()).SelectMany(g => g.Members).Order().ToArray();
+     private void DetectTapTriggers(int seq, int objectId)
+     {
+         if (!State.Objects.TryGetValue(objectId, out var o) || o.Zone != Zone.Battlefield) return;
+@@ -537,7 +538,7 @@
+                 if (tr.Source == null && tr.On(TriggerEvent.BecomesTapped))
+                     QueueOne(tr, def, objectId, Ctl(o, StoredCtl.Triggers), seq, EffectHooks.LastKnownOf(o, State, Cards), "becomes tapped", objectId, null);
+         var cand = Amounts.FullCandidate(o, State, Cards);
+-        foreach (var wid in State.Battlefield.ToArray())
++        foreach (var wid in MayWatch())
+         {
+             if (!State.Objects.TryGetValue(wid, out var w)) continue;
+             if (!EffectHooks.TryEffectiveDef(w, State, Cards, out var wdef) || wdef == null) continue;
+--- a/src/MtgEngine/PlayerApi.cs
++++ b/src/MtgEngine/PlayerApi.cs
+@@ -360,12 +360,12 @@
+         if (creature) { var pt = EffectHooks.LayeredPT(o, s, Cards); p = pt.power; t = pt.toughness; }
+         var host = EffectHooks.HostOf(o, s);
+         int? hostPlayer = null; // the engine attaches only to permanents (AttachObject); I20: AttachedTo is read only by HostOf
+-        var here = s.Battlefield.Where(id => id != o.Id && s.Objects.TryGetValue(id, out var a) && EffectHooks.HostOf(a, s)?.Id == o.Id).ToImmutableArray();
++        var here = CrowdIndex.AttachedOn(o.Id, s).Where(id => id != o.Id && s.Objects.TryGetValue(id, out var a) && EffectHooks.HostOf(a, s)?.Id == o.Id).ToImmutableArray();
+         int? attacking = null, attackedWalker = null;
+         var blocking = ImmutableArray<int>.Empty;
+         if (s.Combat is { } c && !c.RemovedFromCombat.Contains(o.Id))
+         {
+-            var atk = c.Attackers.FirstOrDefault(a => a.AttackerId == o.Id && !a.RemovedFromCombat);
++            var atk = CrowdIndex.Attacker(c, o.Id) is { RemovedFromCombat: false } at0 ? at0 : null;
+             if (atk != null) (attacking, attackedWalker) = (atk.DefenderPlayerIndex, atk.PlaneswalkerId != null ? AttackedNow(atk).Planeswalker : null);
+             blocking = c.Blockers.Where(b => b.BlockerId == o.Id).Select(b => b.AttackerId).ToImmutableArray();
+         }
+--- /dev/null
++++ b/src/MtgEngine.Tests/TokenBench.cs
+@@ -0,0 +1,81 @@
++using System;
++using System.Collections.Generic;
++using System.Collections.Immutable;
++using System.Diagnostics;
++using System.Linq;
++using MtgEngine;
++using static MtgEngine.Tests.WardTests;
++namespace MtgEngine.Tests;
++public static class TokenBench
++{
++    private const string Each = "\"mode\":\"each\",\"of\":\"permanent\"", Gone = ",\"duration\":\"whileSourceRemains\"}";
++    private static string With(string a) => ",\"abilities\":[" + a + "]";
++    private static readonly string[] Cards = {
++        ModesTests.Cr("tb_soldier", 1, 1), ModesTests.Cr("tb_wall", 0, 9), ModesTests.Cr("tb_vig", 1, 1, ",\"keywords\":[\"vigilance\"]"),
++        ModesTests.Cr("tb_lord", 1, 1, With("{\"kind\":\"static\",\"static\":\"modifyPT\",\"power\":1,\"toughness\":1,\"affected\":{" + Each + ",\"controller\":\"you\",\"types\":[\"Creature\"],\"other\":true}" + Gone)),
++        ModesTests.Cr("tb_self", 1, 1, With("{\"kind\":\"static\",\"static\":\"modifyPT\",\"power\":1,\"toughness\":1,\"affected\":{\"self\":true}" + Gone)),
++        ModesTests.Cr("tb_att", 1, 1, With("{\"kind\":\"triggered\",\"trigger\":{\"on\":\"attacks\",\"source\":{\"self\":true}},\"effects\":[{\"node\":\"gainLife\",\"amount\":1,\"target\":{\"of\":\"player\",\"controller\":\"you\"}}]}")),
++        ModesTests.C("tb_mint","Instant",ModesTests.Sp("\"effects\":[{\"node\":\"createToken\",\"predefined\":\"Treasure\",\"count\":1,\"target\":{\"of\":\"player\",\"controller\":\"you\"}}]")),
++        ModesTests.C("tb_sweep", "Instant", ModesTests.Sp("\"effects\":[{\"node\":\"damage\",\"amount\":1,\"target\":{" + Each + ",\"types\":[\"Creature\"]}}]")),
++    };
++    private static CardDatabase Build()
++    {
++        var all = ModesTests.DbM().All.ToDictionary(d => d.Id, StringComparer.OrdinalIgnoreCase);
++        foreach (var d in DslLoader.LoadFromJson("{\"schemaVersion\":\"0.43\",\"cards\":[" + string.Join(",", Cards) + "]}").All) { if (!d.Supported) throw new Exception(d.Id + d.UnsupportedReason); all[d.Id] = d; }
++        return new CardDatabase(all.Values);
++    }
++    private static bool Blocks, Both;
++    public static int Run(string[] a)
++    {
++        
++        int n = int.Parse(a[0]); string sc = a[1]; bool views = a.Contains("views"); int rounds = a.Contains("two") ? 2 : 1; bool preview = a.Contains("preview");
++        double limit = 1000 * double.Parse(Environment.GetEnvironmentVariable("LIMIT") ?? "100000");
++        var db = Build(); string tok = sc switch { "treasure" => "treasure", "att" => "tb_att", "self" => "tb_self", "manylord" => "tb_lord", "vig" => "tb_vig", _ => "tb_soldier" };
++        if (sc == "treasure") tok = db.All.First(d => d.Name == "Treasure").Id;
++        var perms = new List<(int, string)> { (0, "tb_wall"), (1, "tb_wall"), (2, "tb_wall"), (3, "tb_wall") };
++        if (sc is "lord" or "lord2") perms.Add((0, "tb_lord")); if (sc == "lord2") perms.Add((1, "tb_lord"));
++        Blocks = a.Contains("blocks"); Both = a.Contains("both"); var warm = BoardOn(db, 5, new[] { 4, 4, 4, 4 }, perms.ToArray(), new[] { "tb_sweep" }); Make(warm, tok, 20); Round(warm, new(), 1e9, false, false);
++        var eng = BoardOn(db, 6, new[] { 4, 4, 4, 4 }, perms.ToArray(), new[] { "tb_sweep" });
++        for (int p = 0; p < 4; p++) eng.TestSetLife(p, 1000000); var sw = Stopwatch.StartNew(); Make(eng, tok, n); if (a.Contains("both")) Make(eng, tok, n, 1); Console.WriteLine($"N={n} {sc}{(views ? " views" : "")}: create {sw.ElapsedMilliseconds} ms");
++        if (a.Contains("mixed")) { var ids = eng.State.Battlefield.Where(i => eng.State.Objects[i].IsToken).ToList(); for (int i = 0; i < ids.Count; i++) { if (i % 10 < 3) eng.TestSetCounters(ids[i], 1 + i % 4); else if (i % 10 == 4) eng.TestMarkDamage(ids[i], 0); } sw.Restart(); Make(eng, tok, 1); }
++        if (a.Contains("sweep")) { sw.Restart(); int c0 = eng.Log.Count; var h = Put(eng, 0, "tb_sweep", Zone.Hand); PassTo(eng, 0); TestHelpers.Cast(eng, 0, h, null, PriorityActionType.CastSpell); double cast = sw.Elapsed.TotalMilliseconds; sw.Restart(); while (!eng.State.Stack.IsEmpty || eng.Pending is not PriorityActionRequest) { if (eng.Pending is PriorityActionRequest q) Ok(eng.SubmitDecision(new PriorityActionResponse(q.RequestId, q.PlayerIndex, PriorityActionType.Pass))); else TestHelpers.AutoHandleNonPriority(eng); } Console.WriteLine($"  sweep: cast {cast:F0} ms, resolve {sw.ElapsedMilliseconds} ms, {eng.Log.Count - c0} events, tokens left {eng.State.Battlefield.Count(i => eng.State.Objects[i].IsToken)}"); return 0; }
++        for (int r = 0; r < rounds; r++) { var t = new Dictionary<string, List<double>>(); int log0 = eng.Log.Count; bool done = Round(eng, t, limit, views, preview); Print(t, eng.Log.Count - log0, done); }
++        if (a.Contains("json")) { sw.Restart(); foreach (var g in eng.Log.GroupBy(e => e is DecisionLoggedEvent d ? d.Request.GetType().Name : e.GetType().Name).Select(g => (g.Key, N: g.Count(), L: (long)GameSerialization.LogToJson(new List<GameEvent>(g)).Length)).OrderByDescending(g => g.L).Take(5)) { Console.WriteLine($"    json {g.Key} x{g.N} {g.L / 1024} KB"); } sw.Restart(); GameEngine.RebuildFromLog(eng.Log.ToList()); Console.WriteLine($"    replay {sw.ElapsedMilliseconds} ms"); }
++        return 0;
++    }
++    private static void Make(GameEngine eng, string tok, int n, int p = 0)
++    {
++        var m = typeof(GameEngine).GetMethod("CreateTokens", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
++        m.Invoke(eng, new object?[] { tok, p, n, null, "bench", false });
++        typeof(GameEngine).GetProperty("Pending")!.SetValue(eng, null);
++        typeof(GameEngine).GetMethod("EmitPriorityRequest", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance, Type.EmptyTypes)!.Invoke(eng, null);
++    }
++    private static bool Round(GameEngine eng, Dictionary<string, List<double>> t, double limit, bool views, bool preview)
++    {
++        int turn = eng.State.TurnNumber, cnt = 0; var all = Stopwatch.StartNew(); bool attackedOnce = false;
++        while (!eng.State.IsGameOver && eng.State.TurnNumber <= turn + 4 && !(eng.State.TurnNumber == turn + 4 && eng.State.Step == TurnStep.End))
++        {
++            if (all.Elapsed.TotalMilliseconds > limit) return false;
++            var q = eng.Pending!; string key; DecisionResponse resp;
++            if (views) { var s0 = Stopwatch.StartNew(); eng.ViewFor(q.PlayerIndex); T(t, "view", s0); }
++            switch (q)
++            {
++                case PriorityActionRequest: key = $"pass {eng.State.Step}{(eng.State.Stack.IsEmpty ? "" : " (stack)")}"; resp = new PriorityActionResponse(q.RequestId, q.PlayerIndex, PriorityActionType.Pass); break;
++                case DeclareAttackersRequest d:
++                    var asg = q.PlayerIndex != 0 ? ImmutableArray<AttackAssignment>.Empty : d.LegalAttackers.Where(o => eng.State.Objects[o.CreatureId].IsToken).Select((o, i) => new AttackAssignment(o.CreatureId, Both ? 1 : 1 + i % 3)).ToImmutableArray();
++                    if (preview && asg.Length > 0) { var s1 = Stopwatch.StartNew(); eng.PreviewCombatFor(0, new CombatProposal(0, asg, ImmutableArray<BlockAssignment>.Empty, ImmutableArray<BlockerOrderProposal>.Empty)); T(t, "preview", s1); }
++                    key = $"attack with {asg.Length}"; attackedOnce |= asg.Length > 0; resp = new DeclareAttackersResponse(q.RequestId, q.PlayerIndex, asg); break;
++                case DeclareBlockersRequest b: var bl = Blocks ? b.LegalBlockers.Where(x => eng.State.Objects[x.CreatureId].IsToken).Select((x, i) => new BlockAssignment(x.CreatureId, x.CanBlockAttackerIds[i % x.CanBlockAttackerIds.Length])).ToImmutableArray() : ImmutableArray<BlockAssignment>.Empty; key = $"block with {bl.Length}"; resp = new DeclareBlockersResponse(q.RequestId, q.PlayerIndex, bl); break;
++                default: var s2 = Stopwatch.StartNew(); TestHelpers.AutoHandleNonPriority(eng); T(t, q.GetType().Name, s2); if (ReferenceEquals(q, eng.Pending)) throw new Exception("stuck " + q); continue;
++            }
++            var sw = Stopwatch.StartNew(); var r = eng.SubmitDecision(resp); T(t, key, sw); if (!r.Ok) throw new Exception(r.Rejection!.ToString()); cnt++;
++        }
++        return true;
++    }
++    private static void T(Dictionary<string, List<double>> t, string k, Stopwatch s) { if (!t.TryGetValue(k, out var l)) t[k] = l = new(); l.Add(s.Elapsed.TotalMilliseconds); }
++    private static void Print(Dictionary<string, List<double>> t, int events, bool done)
++    {
++        double sum = t.Values.Sum(v => v.Sum()); Console.WriteLine($"  round {(done ? "" : "NOT DONE ")}{sum:F0} ms, {events} events, slowest {t.Values.Max(v => v.Max()):F0} ms");
++        foreach (var kv in t.OrderByDescending(k => k.Value.Sum()).Take(9)) Console.WriteLine($"    {kv.Key,-34} x{kv.Value.Count,-4} total {kv.Value.Sum(),8:F0}  max {kv.Value.Max(),8:F0}");
++    }
++}
