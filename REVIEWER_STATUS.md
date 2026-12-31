@@ -7,7 +7,7 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 **Current milestone:** 5, ready for friends, may start while 4, housework, stays open (user, 2026-12-28; `ROADMAP.md`). **Bugs the user or friends report come before everything.**
 
 ## Next <!-- budget 1200 -->
-1. Together: Engine, Opus, `ENGINE-2026-12-31-numbers-never-flip.md`; Play, Sonnet, `PLAY-2026-12-31-fixes-before-friends.md`.
+1. Together: Engine, Opus, `ENGINE-2026-12-31-numbers-never-flip.md` (**taken 12-31**, branch `claude/project-thread-atko17`); Play, Sonnet, `PLAY-2026-12-31-fixes-before-friends.md`.
 2. Then Engine, Sonnet, `ENGINE-2026-12-31-player-facing-facts.md`, then Play, Sonnet, `PLAY-2026-12-28-friends-build.md`.
 
 After these: "New game screen" and "Huge numbers" in `ROADMAP.md` (screen A after the friends build). Second Opinion's overflow (0.3.84) is confirmed by reading the code.
