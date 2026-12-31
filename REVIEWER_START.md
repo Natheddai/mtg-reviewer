@@ -39,7 +39,7 @@ Walkthrough before commit-path code · `versionOk:false` ⇒ a new schema versio
 - A fresh thread per build, per review and per fix round. 300k tokens is a ceiling, not a target. One build session per slice, two at most; if it can't finish, push with a short hand-off note.
 - Read only the sections needed; test output is a summary plus failures in full. Builders run the tests for their change, CI runs all; no CI watching, no "ready for review" messages, one report at the end.
 - The reviewer writes the next ruling inside its review.
-- **Duet** (the user's own system) owns `mtg-engine` (user, 2026-12-31): it builds, reviews and merges all engine work and copies each version into `relay/`. This project keeps Play, the compiler, the roadmap, the order of work and the goal rulings (`REVIEWER_STATUS.md` "Next"). Never run both systems on one repo at once.
+- **Duet** (the user's own system) owns `mtg-engine` (user, 2026-12-31): it builds, reviews and merges all engine work and copies each version into `relay/`. Until 2027-01-08 Duet also owns `mtg-compiler` the same way (user, 2026-12-31): no compiler slice here. This project keeps Play, the screen, the roadmap, the order of work and the goal rulings (`REVIEWER_STATUS.md` "Next"). Never run both systems on one repo at once.
 
 ## 8. Docs
 - One editor of `REVIEWER_STATUS.md` at a time, on top of current `origin/main`. "Next" is the current queue only: replace it, drop what is done. Keep one home for each fact and point to it from elsewhere.
