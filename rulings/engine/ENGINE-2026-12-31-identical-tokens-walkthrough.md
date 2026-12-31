@@ -99,7 +99,7 @@ Ablations: leave tapped, damage, the copy, the attacked player, "is a target", "
 
 ## 7. What it leans on
 - **Numbers never flip:** the module for sums, and the cap on how many tokens one effect makes. It caps at a billion; memory ends far earlier (making 100,000 took 7 s). There is no limit in the engine, only a board that gets too slow, and the report says where.
-- **Player-facing facts** adds public choices to the state. If one of them names a permanent, that token is alone.
+- **Player-facing facts** (merged, 0.3.87) keeps public choices in the log, not the state. New in the state: `Chosen` and `ChosenBy` on a continuous effect, read by no rule, so they split nothing. New in the view: `NoTargetsFor` (once per priority request, over every permanent), `ChosenEffects` (over each such effect's list of permanents) and `StackLines` (back through the log).
 - (R) **Recheck before the first line of code,** since both merge first: §2 against the records as they are then (the test of §2 lists them); the line numbers and the baseline logs and times, taken from the version just before this slice; and the facts slice's new part of the view, which lists each permanent's abilities without a legal target: it is one more loop over every token, so it goes by group too.
 
 ## 8. Order of work, and what to cut
