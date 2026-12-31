@@ -1,0 +1,1 @@
+engine dist/engine-player-0.3.86/ at cbcba44ca5f3d1576010a56821e6c07d3fa3febf (engine 0.3.86, Card DSL 0.49, PlayerApi 1.36.0; new since 0.3.85: numbers stop at 1,000,000,000 and never flip sign), copied byte-for-byte; reviewer checked SHA256SUMS (every file)
