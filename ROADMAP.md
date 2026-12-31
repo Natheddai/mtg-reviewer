@@ -14,23 +14,23 @@ Approved by the user 2026-11-29; milestones 4 and 5 set by the user 2026-12-27. 
 | 5 | **Ready for friends** | the user's playtest wishes done, then friends play. Builds are self-contained Windows folders: unzip, double-click, nothing to install (user, 2026-12-23), with a bug report that saves seed and log | May start while milestone 4 stays open (user, 2026-12-28) |
 
 ## Huge numbers (user, 2026-12-31)
-Order: numbers never flip (`rulings/engine/ENGINE-2026-12-31-numbers-never-flip.md`, now, beside milestone 5), the friends build, then these, one slice each, before "Later". No token limit. Rulings are written when each comes up.
+Order: numbers never flip (`rulings/engine/ENGINE-2026-12-31-numbers-never-flip.md`, now, beside milestone 5), the friends build, then these, one slice each, before "Later"; slice 2 is built by Duet beside the Play slices and does not wait for the screen (user, 2026-12-31). No token limit. Rulings are written when each comes up.
 
 | # | Slice | Who | Done when, in short |
 |---:|---|---|---|
 | 1 | Short numbers on screen | Play, Sonnet; **built in screen A** | large numbers shortened, exact on hover |
-| 2 | Identical tokens as one group inside the engine | Engine, Opus, walkthrough | 1,000 tokens with no noticeable waiting; a token that differs leaves the group |
+| 2 | Identical tokens as one group inside the engine | Duet, Opus, walkthrough (`rulings/engine/ENGINE-2026-12-31-identical-tokens.md`) | 1,000 tokens with no noticeable waiting; a token that differs leaves the group |
 | 3 | Identical triggers grouped, "Resolve all" (first re-pin to slice 2) | Play, Sonnet; an engine slice before it only if the view lacks a fact | stops when someone responds or a choice comes up (603.3b order still asked); pop-up as in the screen spec, its end result from an engine preview |
-| 4 | Repeat a loop N times | Engine then Play, Opus for the engine, walkthrough | opponents can still interrupt and shorten it (CR 732.2) |
+| 4 | Repeat a loop N times | Duet then Play, Opus for the engine, walkthrough | opponents can still interrupt and shorten it (CR 733.2) |
 
 ## New game screen (user, 2026-12-31)
-Spec and pictures: mtg-play `docs/SCREEN.md`. It comes after the friends build, which does not wait for it, and before the rest of huge numbers (user, 2026-12-31). Order: screen A, screen B, screen facts, screen C, then huge numbers 2 and 3, card art, then huge numbers 4. One Play slice at a time; never two engine slices.
+Spec and pictures: mtg-play `docs/SCREEN.md`. It comes after the friends build, which does not wait for it, and before the rest of huge numbers (user, 2026-12-31). Order: screen A, screen B, screen facts (Duet), screen C, then huge numbers 3, card art, then huge numbers 4; huge numbers 2 runs at Duet meanwhile. One Play slice at a time; never two engine slices.
 
 | # | Slice | Who | Owns |
 |---:|---|---|---|
 | A | `rulings/play/PLAY-2026-12-31-screen-a-table.md` | Play, Sonnet | the new table and plain cards, symbols, Large text, short numbers, the size and overlap targets |
 | B | `rulings/play/PLAY-2026-12-31-screen-b-crowds.md` | Play, Sonnet | token piles, attacking by number, hand sorting, Skip until my turn |
-| E | Screen facts (written when A merges) | Engine, Sonnet; Opus if a walkthrough area is touched | for every player, public facts only: what mana each permanent can make; floating mana; how much mana a player could still make, by colour; whether a spell or ability on the stack would affect all of a player's creatures or permanents |
+| E | Screen facts (written when A merges) | Duet, Sonnet; Opus if a walkthrough area is touched | for every player, public facts only: what mana each permanent can make; floating mana; how much mana a player could still make, by colour; whether a spell or ability on the stack would affect all of a player's creatures or permanents |
 | C | Lands and mana (written when E merges) | Play, Sonnet | land piles by mana made, tapped-land piles, mana rocks and Treasures beside lands, the mana displays, the "In effect now" panel, exact stopping for board-wide effects |
 | Art | Card art download (after A) | Play, Sonnet | the P7 exception: button, confirmation, download from Scryfall, art on cards |
 
