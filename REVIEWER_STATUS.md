@@ -7,9 +7,8 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 **Current milestone:** 5, ready for friends, may start while 4, housework, stays open (user, 2026-12-28; `ROADMAP.md`). **Bugs the user or friends report come before everything.**
 
 ## Next <!-- budget 1200 -->
-1. Engine, Sonnet, `ENGINE-2026-12-28-restricted-mana-offers.md`: mark castable what restricted mana can pay for.
-2. After 1, together: Engine, Opus, `ENGINE-2026-12-31-numbers-never-flip.md`; Play, Sonnet, `PLAY-2026-12-31-fixes-before-friends.md`.
-3. Then Engine, Sonnet, `ENGINE-2026-12-31-player-facing-facts.md`, then Play, Sonnet, `PLAY-2026-12-28-friends-build.md`.
+1. Together: Engine, Opus, `ENGINE-2026-12-31-numbers-never-flip.md`; Play, Sonnet, `PLAY-2026-12-31-fixes-before-friends.md`.
+2. Then Engine, Sonnet, `ENGINE-2026-12-31-player-facing-facts.md`, then Play, Sonnet, `PLAY-2026-12-28-friends-build.md`.
 
 After these: "Huge numbers" in `ROADMAP.md`. Second Opinion's overflow (0.3.84) is confirmed by reading the code.
 
@@ -22,11 +21,11 @@ Open rulings: those in "Next". Housework reviews: `rulings/engine/archive/ENGINE
 
 | Repo | Head on main | Pins and numbers |
 |---|---|---|
-| Engine | `563cf1b` (PR 65, local test commands; code `afd8b61`, PR 64) | 0.3.84, DSL v0.49 (v0.48 frozen; v0.46 frozen as `0.3.76/` ships it), PlayerApi 1.36.0. Review: `ENGINE-2026-12-27-ecbfb12-review.md` |
+| Engine | `4b4405e` (PR 66) | 0.3.85, DSL v0.49 (v0.48 frozen; v0.46 frozen as `0.3.76/` ships it), PlayerApi 1.36.0. Review: `ENGINE-2026-12-31-10d02c8-review.md` |
 | Compiler | `a150d6c` (PR 38, CLAUDE.md line; code `7a132b7`, PR 34) | engine 0.3.82, DSL 0.49; next re-pin takes 0.3.83 (Battle-Mad Ronin) |
 | Play | `bebff3e` (PR 30, CLAUDE.md line; code `9f3f5ed`, PR 26) | 0.10.0, engine 0.3.83, decks `af253b9` (303/305); bot 929/1000 (seeds 14000-14999); O-33 |
 
-Engine carried: O-40, O-21, L2, O-53 (D84), O-56, O-81 to O-86. Asks: a search event; ordering cards that reach a graveyard at once (404.3); `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (28 cards). Play work to do before certain cards: `notes/play-goad.md` (Glóin), `play-hidden-cards.md` (the Bridge), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md`.
+Engine carried: O-40, O-21, L2 (only Crucible's stored mana left), O-53 (D84), O-56, O-81 to O-86. Asks: a search event; ordering cards that reach a graveyard at once (404.3); `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (28 cards). Play work to do before certain cards: `notes/play-goad.md` (Glóin), `play-hidden-cards.md` (the Bridge), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md`.
 
 ## Open reviewer items <!-- budget 800 -->
 - R-5: engine checks compiler verdicts: four decks done, the rest (precons, corpus) later.
