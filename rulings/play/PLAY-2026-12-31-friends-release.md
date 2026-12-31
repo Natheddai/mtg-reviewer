@@ -16,6 +16,7 @@ Everything else planned for milestone 5 is merged: screen A, the fixes slice, sc
 ## Done when
 - CI green on Windows and Linux; games with the four decks end and replay; the `verify` skill on real Windows ends with 0 faults.
 - The report gives the `mtg-play-<version>-windows` download link, the known problems and the hand-check list.
+- After a re-pin, each agent answers any new request without a refusal; changed agents get a new version.
 - The user tests it before any friend gets it. Not copied to the user's PC unless asked.
 
 ## Readings for the user
