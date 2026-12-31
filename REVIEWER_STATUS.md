@@ -7,11 +7,11 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 **Current milestone:** 5, ready for friends, may start while 4, housework, stays open (user, 2026-12-28; `ROADMAP.md`). **Bugs the user or friends report come before everything.**
 
 ## Next <!-- budget 1200 -->
-**Duet owns `mtg-engine`** and, until 2027-01-08, `mtg-compiler` (user, 2026-12-31; START §7). One slice in each at once, none here.
+**Duet owns `mtg-engine`** and, until 2027-01-08, `mtg-compiler` (START §7).
 
 - **This project, now:** screen A (`PLAY-2026-12-31-screen-a-table.md`), in building.
-- **Duet, engine:** (1) **now:** `ENGINE-2026-12-31-player-facing-facts.md`; (2) Opus, `ENGINE-2026-12-31-identical-tokens.md`; (3) screen facts (after A); (4) O-87, Opus: `ENGINE-2026-12-31-c4d4f30-review.md`.
-- **Duet, compiler ("More cards"):** groundwork, mechanic buckets by cards finished, not precons first.
+- **Duet, engine:** (1) `ENGINE-2026-12-31-player-facing-facts.md`; (2) Opus, `ENGINE-2026-12-31-identical-tokens.md`; (3) screen facts (after A); (4) O-87 (`…-c4d4f30-review.md`).
+- **Duet, compiler** (Sonnet), `COMPILER-2026-12-31-`: (1) `groundwork.md`; (2) `combine-known-parts.md`; (3) `auras-cycling-groups.md`. Why: `notes/more-cards-ranking-2026-12-31.md`.
 - **This project's Play** (order: `ROADMAP.md`): screen A, `PLAY-2026-12-31-fixes-engine-and-replay.md` (after Duet's 1). Friends get one version, at the end; the user gets a build per slice (user, 2026-12-31).
 
 Milestone 4's cost goal stays open until three slices per builder (engine, compiler, play) have merged after the housework (engine 2, compiler 0, play 0); then compare with `notes/slice-costs.md`.
@@ -24,7 +24,7 @@ Open rulings: those in "Next" and screen B (`ROADMAP.md`). Housework reviews: `r
 | Repo | Head on main | Pins and numbers |
 |---|---|---|
 | Engine | `cbcba44` (PR 67) | 0.3.86, DSL v0.49 (v0.48 frozen; v0.46 frozen as `0.3.76/` ships it), PlayerApi 1.36.0. Review: `ENGINE-2026-12-31-c4d4f30-review.md` |
-| Compiler | `a150d6c` (PR 38, CLAUDE.md line; code `7a132b7`, PR 34) | engine 0.3.82, DSL 0.49; next re-pin takes 0.3.83 (Battle-Mad Ronin) |
+| Compiler | `a150d6c` (PR 38, CLAUDE.md line; code `7a132b7`, PR 34) | engine 0.3.82, DSL 0.49; next re-pin 0.3.86 (Battle-Mad Ronin) |
 | Play | `b56540e` (PR 32; code `79f3445`) | 0.11.0, engine 0.3.85, decks `af253b9` (303/305); bot 945/1000 (seeds 15000-15999); O-33 |
 
 Engine carried: O-40, O-21, L2 (only Crucible's stored mana left), O-53 (D84), O-56, O-81 to O-87. Asks: a search event; ordering cards that reach a graveyard at once (404.3); `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (28 cards). Play work to do before certain cards: `notes/play-goad.md` (Glóin), `play-hidden-cards.md` (the Bridge), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md`.
