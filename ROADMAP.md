@@ -24,7 +24,7 @@ Order: numbers never flip (`rulings/engine/ENGINE-2026-12-31-numbers-never-flip.
 | 4 | Repeat a loop N times | Engine then Play, Opus for the engine, walkthrough | opponents can still interrupt and shorten it (CR 732.2) |
 
 ## New game screen (user, 2026-12-31)
-Spec and pictures: mtg-play `docs/SCREEN.md`. It comes after the friends build, which does not wait for it. Proposed order (the user can change it): screen A, screen B, screen facts, screen C, then huge numbers 2 and 3, card art, then huge numbers 4. One Play slice at a time; never two engine slices.
+Spec and pictures: mtg-play `docs/SCREEN.md`. It comes after the friends build, which does not wait for it, and before the rest of huge numbers (user, 2026-12-31). Order: screen A, screen B, screen facts, screen C, then huge numbers 2 and 3, card art, then huge numbers 4. One Play slice at a time; never two engine slices.
 
 | # | Slice | Who | Owns |
 |---:|---|---|---|
