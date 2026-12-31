@@ -13,6 +13,16 @@ Approved by the user 2026-11-29; milestones 4 and 5 set by the user 2026-12-27. 
 | 4 | **Housework** (open) | a new thread reads at most half as much before starting; slices cost less with no loss of accuracy; CI warnings fixed or written down (done 12-26); reading size, test times and slice cost recorded before and after (`notes/slice-costs.md`) | Slice 1: documents, merged. Slice 2: tests, merged. **Cost goal open** (user, 2026-12-28) until three slices per builder (engine, compiler, play) have merged after the housework; then compare with `notes/slice-costs.md`. **Git history** (user, 2026-12-28): the goal is no email, name, address or other identifying detail in any repo's files or commits. It is the last cleanup step: leave history alone until the user has made a fresh zip backup and said go. They expect to delete the repos and create new ones |
 | 5 | **Ready for friends** | the user's playtest wishes done, then friends play. Builds are self-contained Windows folders: unzip, double-click, nothing to install (user, 2026-12-23), with a bug report that saves seed and log | May start while milestone 4 stays open (user, 2026-12-28) |
 
+## Huge numbers (user, 2026-12-31)
+Order: numbers never flip (`rulings/engine/ENGINE-2026-12-31-numbers-never-flip.md`, now, beside milestone 5), the friends build, then these, one slice each, before "Later". No token limit. Rulings are written when each comes up.
+
+| # | Slice | Who | Done when, in short |
+|---:|---|---|---|
+| 1 | Short numbers on screen | Play, Sonnet | large numbers shortened, exact on hover |
+| 2 | Identical tokens as one group inside the engine | Engine, Opus, walkthrough | 1,000 tokens with no noticeable waiting; a token that differs leaves the group |
+| 3 | Identical triggers grouped, "Resolve all" (first re-pin to slice 2) | Play, Sonnet; an engine slice before it only if the view lacks a fact | stops when someone responds or a choice comes up (603.3b order still asked) |
+| 4 | Repeat a loop N times | Engine then Play, Opus for the engine, walkthrough | opponents can still interrupt and shorten it (CR 732.2) |
+
 ## Later (not planned; the user's order of 2026-12-25)
 1. **More cards**, alongside the rest: split of big files and a card-schema review for duplicates come first (user, 2026-12-23; the review takes the schema version gaps, mutation coverage and engine D93's whole-shape patterns). Then the 11 precons in `data/decks-precon/`, then the ~60 blocks of `notes/universal-build-order.md`, then everything else, banding (702.22) included. Engine follow-ups held for after milestone 3: modal triggered abilities (603.3c, about 230 cards) and X on a permanent used by its own entry (107.3m, 142 cards; the better one first), in `rulings/engine/archive/ENGINE-2026-12-24-{modes-cast-choices,x-costs}.md`. Compiler long-tail order: precon cards first, then mechanic buckets; never ahead of current work.
 2. **Deck Lab:** thousands of opening hands and solo games for a deck (colours by turn 3, how fast it wins unopposed).
