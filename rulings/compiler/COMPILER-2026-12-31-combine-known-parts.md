@@ -8,14 +8,15 @@ Advances: ROADMAP "Later" 1, group 1 of `notes/more-cards-ranking-2026-12-31.md`
 **Hard limits (user, 2026-12-31):** no supported card is lost, games get no slower, bugs the user reports come first. **A wrong card is worse than a missing one** (C4).
 
 ## Goal
-About 500 more cards from today's 4527, none lost. Expected names: `notes/more-cards-candidates-2026-12-31.tsv`, slice `combine`. The list comes from a crude reader: it is a way to find what was missed, not a target to force. Report how many of the 504 are supported and group the others by reason.
+About 500 more cards from today's 4528, none lost. Expected names: `notes/more-cards-candidates-2026-12-31.tsv`, slice `combine`. The list comes from a crude reader: it is a way to find what was missed, not a target to force. Report how many of the 504 are supported and group the others by reason.
 
 ## How
 - One reader takes an ability apart: trigger and "if" clause, or cost and activation limits, or a spell; then its effects in order. Each part goes to the reader that already knows it, whatever place it was written for.
 - The joined ability is offered to `ManifestOracle`. What the manifest lacks is refused by its missing shape, never bent to fit (C2, C3). Count those per shape: they are the next engine slice's asks.
-- It runs only where today's readers fail, so no supported card's data changes. The all-card comparison shows zero changed cards among the supported.
+- It runs only where today's readers fail, so no supported card's data changes. `tools/compare_cards.py` (save a run on `main` first) shows no changed card among the supported.
 - Effects keep the printed order (608.2c).
-- The text check must read every new card as `match`. Teach it the joined forms from the printed rules text, not from the compiler's code. The reviewed list doesn't grow by more than five cards.
+- Since the groundwork: open modules by `docs/CODE_MAP.md`. The reader is a new module with its line in that map (a test asks for it; the map may hold 4 KB). `pattern_table.py` is nearly at its 60 KB limit: put no rows there, a second table if any are needed.
+- The text check must read every new card as `match`. Teach it the joined forms (`tools/render_*.py`) from the printed rules text, not from the compiler's code. The reviewed list doesn't grow by more than five cards.
 
 ## Refuse by name, or read exactly
 | Text | Reading |

@@ -1,0 +1,1 @@
+compiler output/v06/card-status.tsv and card-status.header.md at 646e25b (mtg-compiler PR 39, groundwork; engine pin 0.3.86): 32502 rows, corpus 4528 fully supported. Newer than compiler-card-status-af253b9.
