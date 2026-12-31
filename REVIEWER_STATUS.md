@@ -9,7 +9,7 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 ## Next <!-- budget 1200 -->
 **Duet owns `mtg-engine`** since the numbers slice merged (user, 2026-12-31): it builds, reviews, merges and copies each version into `relay/`. No engine slice here.
 
-- **This project, now:** Play, Sonnet, `PLAY-2026-12-31-fixes-before-friends.md`.
+- **This project, now:** nothing to start; the friends build waits for Duet's (1).
 - **Duet, one at a time:** (1) **now:** Sonnet, `ENGINE-2026-12-31-player-facing-facts.md`; (2) Opus, `ENGINE-2026-12-31-identical-tokens.md`; (3) screen facts (after screen A); (4) O-87, Opus, walkthrough: `ENGINE-2026-12-31-c4d4f30-review.md`; sooner if a card needs it.
 - **This project's Play:** `PLAY-2026-12-28-friends-build.md` (after Duet's 1), then "New game screen" in `ROADMAP.md`, then the rest of "Huge numbers".
 
@@ -24,7 +24,7 @@ Open rulings: those in "Next" and the two screen rulings in `ROADMAP.md`. Housew
 |---|---|---|
 | Engine | `cbcba44` (PR 67) | 0.3.86, DSL v0.49 (v0.48 frozen; v0.46 frozen as `0.3.76/` ships it), PlayerApi 1.36.0. Review: `ENGINE-2026-12-31-c4d4f30-review.md` |
 | Compiler | `a150d6c` (PR 38, CLAUDE.md line; code `7a132b7`, PR 34) | engine 0.3.82, DSL 0.49; next re-pin takes 0.3.83 (Battle-Mad Ronin) |
-| Play | `bebff3e` (PR 30, CLAUDE.md line; code `9f3f5ed`, PR 26) | 0.10.0, engine 0.3.83, decks `af253b9` (303/305); bot 929/1000 (seeds 14000-14999); O-33 |
+| Play | `b56540e` (PR 32; code `79f3445`) | 0.11.0, engine 0.3.85, decks `af253b9` (303/305); bot 945/1000 (seeds 15000-15999); O-33 |
 
 Engine carried: O-40, O-21, L2 (only Crucible's stored mana left), O-53 (D84), O-56, O-81 to O-87. Asks: a search event; ordering cards that reach a graveyard at once (404.3); `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (28 cards). Play work to do before certain cards: `notes/play-goad.md` (Glóin), `play-hidden-cards.md` (the Bridge), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md`.
 
