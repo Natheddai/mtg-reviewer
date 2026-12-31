@@ -1,6 +1,6 @@
 # Engine ruling: identical tokens as one group (huge numbers 2)
 
-Date: 2026-12-31 · **Built, reviewed and merged by Duet. Builder model: Opus. Reviewer model: Opus.** Walkthrough: `ENGINE-2026-12-31-identical-tokens-walkthrough.md`. Walkthrough approved with changes (`ENGINE-2026-12-31-b73c36d-review.md`). **The builder starts once `ENGINE-2026-12-31-player-facing-facts.md` has merged**, and first does walkthrough §7's recheck.
+Date: 2026-12-31 · **Built, reviewed and merged by Duet. Builder model: Opus. Reviewer model: Opus.** Walkthrough: `ENGINE-2026-12-31-identical-tokens-walkthrough.md`, approved (`ENGINE-2026-12-31-b73c36d-review.md`). **The builder can start** (player-facing facts merged, 0.3.87), first with walkthrough §7's recheck.
 Advances: ROADMAP "Huge numbers", slice 2.
 
 **In plain terms:** a board with a thousand copies of one token plays without noticeable waiting, and three thousand stays playable. Every token is still its own token: you can tap, target or sacrifice any one of them, and games play out exactly as before. The engine only stops working out the same answer a thousand times. Cost: one build and one review. What could go wrong: a token that has become different is still treated like the rest; the tests below look for exactly that. What stays slow: a thousand tokens that each pump all the others (3 to 5 s a pass in the trial). Nothing is needed from you.
@@ -17,7 +17,7 @@ Advances: ROADMAP "Huge numbers", slice 2.
 - Each for six boards: plain creatures; the same after one "creatures you control get +1/+1 until end of turn"; creatures with a "+1/+1 to your others" permanent; tokens whose own constant ability changes only themselves (a Construct); Treasures; a mix (a third with counters, some tapped).
 - 1,000 attackers against 1,000 blockers, all blocking: at most 1 s a step. One "deals 1 damage to each creature" on 3,000: at most 2 s.
 - Measured and reported, no target: 10,000 and 100,000 plain tokens; 3,000 against 3,000, all blocking; 1,000 and 3,000 that each trigger on attacking; 1,000 that each pump the others. The report says where it stops being usable.
-- Starting point on 0.3.86 (numbers builder, two players, Release with debug checks; four players: walkthrough §1). There is no limit on tokens made at once; a billion runs out of memory.
+- Starting point on 0.3.86 (numbers builder, two players, Release with debug checks; four players: walkthrough §1).
 
 | Tokens | Make them | One pass | A round | An attack |
 |---:|---|---|---|---|
@@ -38,6 +38,9 @@ Advances: ROADMAP "Huge numbers", slice 2.
 
 ## R-13 comes with this slice
 It is the next slice that touches attacking. Make it the **last commit**, after the "same games" proof, because it changes a result on purpose. Rule and both tests: `archive/ENGINE-2026-12-26-d9b886c-review.md` (engine O-84).
+
+## Text fixes, before R-13
+`ENGINE-2026-12-31-7a3d5bd-review.md` "To fix", one commit after "same games"; cut first.
 
 ## Hard limits
 - Checklist: `notes/engine-slice-checklist.md`. No new cards, no per-card code, no schema change.

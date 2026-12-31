@@ -10,11 +10,11 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 **Duet owns `mtg-engine`** and, until 2027-01-08, `mtg-compiler` (START §7).
 
 - **This project, now:** screen A (`PLAY-2026-12-31-screen-a-table.md`), in building.
-- **Duet, engine:** (1) `ENGINE-2026-12-31-player-facing-facts.md`; (2) Opus, `ENGINE-2026-12-31-identical-tokens.md`; (3) screen facts (after A); (4) O-87 (`…-c4d4f30-review.md`).
+- **Duet, engine:** (1) Opus, `ENGINE-2026-12-31-identical-tokens.md`; (2) screen facts (after A); (3) O-87 (`…-c4d4f30-review.md`).
 - **Duet, compiler** (Sonnet), `COMPILER-2026-12-31-`: (1) `groundwork.md`; (2) `combine-known-parts.md`; (3) `auras-cycling-groups.md`. Why: `notes/more-cards-ranking-2026-12-31.md`.
-- **This project's Play** (order: `ROADMAP.md`): screen A, `PLAY-2026-12-31-fixes-engine-and-replay.md` (after Duet's 1). Friends get one version, at the end; the user gets a build per slice (user, 2026-12-31).
+- **This project's Play** (order: `ROADMAP.md`): screen A, `PLAY-2026-12-31-fixes-engine-and-replay.md` (can start: `relay/engine-player-0.3.87/`). Friends get one version, at the end; the user gets a build per slice (user, 2026-12-31).
 
-Milestone 4's cost goal stays open until three slices per builder (engine, compiler, play) have merged after the housework (engine 2, compiler 0, play 0); then compare with `notes/slice-costs.md`.
+Milestone 4's cost goal stays open until three slices per builder (engine, compiler, play) have merged after the housework (engine 3, compiler 0, play 0); then compare with `notes/slice-costs.md`.
 **Never touch git history** until the user has made a fresh zip backup and said go. It is the last cleanup step; goal and conditions: `ROADMAP.md`, milestone 4.
 **Never run both systems on one repo at once** (START §7).
 
@@ -23,7 +23,7 @@ Open rulings: those in "Next" and screen B (`ROADMAP.md`). Housework reviews: `r
 
 | Repo | Head on main | Pins and numbers |
 |---|---|---|
-| Engine | `cbcba44` (PR 67) | 0.3.86, DSL v0.49 (v0.48 frozen; v0.46 frozen as `0.3.76/` ships it), PlayerApi 1.36.0. Review: `ENGINE-2026-12-31-c4d4f30-review.md` |
+| Engine | `6c84afd` (PR 68) | 0.3.87, DSL v0.49 (v0.48 frozen; v0.46 frozen as `0.3.76/` ships it), PlayerApi 1.37.0. Review: `ENGINE-2026-12-31-7a3d5bd-review.md` |
 | Compiler | `a150d6c` (PR 38, CLAUDE.md line; code `7a132b7`, PR 34) | engine 0.3.82, DSL 0.49; next re-pin 0.3.86 (Battle-Mad Ronin) |
 | Play | `b56540e` (PR 32; code `79f3445`) | 0.11.0, engine 0.3.85, decks `af253b9` (303/305); bot 945/1000 (seeds 15000-15999); O-33 |
 
