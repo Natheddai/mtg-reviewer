@@ -1,0 +1,79 @@
+diff --git a/src/MtgEngine/Engine.cs b/src/MtgEngine/Engine.cs
+index 9c8a92a..27aa770 100644
+--- a/src/MtgEngine/Engine.cs
++++ b/src/MtgEngine/Engine.cs
+@@ -864,7 +864,7 @@ public sealed partial class GameEngine
+                     ? b.Add(pmv.NewObject.Id) : mlr.Batch);
+                 break;
+             case DrawListRemainder dlr:
+-                ContinueDraws(dlr.DrawPlayer, dlr.DrawsLeft, dlr.Tail);
++                ContinueDraws(dlr.DrawPlayer, dlr.DrawsLeft, dlr.Tail, dlr.ExcludedIds, dlr.Depth);
+                 break;
+             case MassDestroyRemainder mdr:
+                 ContinueMassDestroy(mdr.StackId, mdr.SpellObjectId);
+@@ -884,12 +884,14 @@ public sealed partial class GameEngine
+             case ActivationRemainder ar:
+                 RunActivationSteps(ar.StackId, ar.Steps, ar.Tail, resume: true);
+                 break;
++            case BothRemainders both:
++                ContinueRemainderInner(both.First, main);
++                if (Paused()) { _pendingReplacement!.SetRemainder(both.Then); return; }
++                ContinueRemainderInner(both.Then);
++                break;
+             case InsteadEmissionRemainder ier:
+                 // The emission runs tail-less; the wrapped tail/remainder runs after it.
+-                RunEmission(ier.Emission, NoTail.Instance);
+-                if (Paused()) return;
+-                if (ier.After is ReplacementRemainder after) ContinueRemainderInner(after);
+-                else if (!RunTail(ier.Tail, null)) return;
++                RunEmission(ier.Emission, ier.After is { } after ? new RemainderTail(after) : ier.Tail);
+                 break;
+             default: throw new InvalidOperationException($"bad remainder {rem.GetType().Name}");
+         }
+@@ -906,6 +908,7 @@ public sealed partial class GameEngine
+         switch (tail)
+         {
+             case NoTail: return true;
++            case RemainderTail rt: ContinueRemainderInner(rt.After); return !Paused();
+             case PlayLandTail pl:
+                 if (main is ObjectMovedZoneEvent mv && mv.NewObject.Zone == Zone.Battlefield && AliveCheck(pl.PlayerIndex) && !(mv.FromZone == Zone.Exile && Pfe(PlayFromExileAblation.FreeLand)))
+                     Append(new LandPlayedEvent(0, pl.PlayerIndex, State.Players[pl.PlayerIndex].LandsPlayedThisTurn + 1));
+@@ -1051,7 +1054,7 @@ public sealed partial class GameEngine
+             {
+                 if (Paused())
+                 {
+-                    _pendingReplacement!.SetRemainder(new DrawListRemainder(playerIndex, n - i - 1, tail));
++                    _pendingReplacement!.SetRemainder(new DrawListRemainder(playerIndex, n - i - 1, tail, excluded, depth));
+                     return;
+                 }
+                 continue; // fast-path skip: this draw vanished, keep drawing
+diff --git a/src/MtgEngine/ReplacementOrder.cs b/src/MtgEngine/ReplacementOrder.cs
+index b78a0d6..d5b3c47 100644
+--- a/src/MtgEngine/ReplacementOrder.cs
++++ b/src/MtgEngine/ReplacementOrder.cs
+@@ -24,6 +24,7 @@ internal abstract record ReplacementTail
+     /// announcement needs the move to have actually landed on the stack).</summary>
+     public virtual bool AppliesTo(GameEvent? main) => true;
+ }
++internal sealed record RemainderTail(ReplacementRemainder After) : ReplacementTail;
+ internal sealed record NoTail : ReplacementTail
+ {
+     public static readonly NoTail Instance = new();
+@@ -71,7 +72,8 @@ internal abstract record ReplacementRemainder;
+ /// (read from their committed events), excluded from every later move's replacement view (GameEngine.BeforeBatch).</summary>
+ internal sealed record MoveListRemainder(ImmutableArray<MoveIntent> RemainingMoves, ReplacementTail Tail, ImmutableArray<int>? Batch = null) : ReplacementRemainder;
+ /// <summary>DrawN: run this many more draws for this player, then Tail.</summary>
+-internal sealed record DrawListRemainder(int DrawPlayer, int DrawsLeft, ReplacementTail Tail) : ReplacementRemainder;
++internal sealed record BothRemainders(ReplacementRemainder First, ReplacementRemainder Then) : ReplacementRemainder;
++internal sealed record DrawListRemainder(int DrawPlayer, int DrawsLeft, ReplacementTail Tail, ImmutableArray<int>? ExcludedIds = null, int Depth = 0) : ReplacementRemainder;
+ /// <summary>Wrath-style mass destroy: recompute victims live and continue, then the fixed tail.</summary>
+ internal sealed record MassDestroyRemainder(int StackId, int SpellObjectId) : ReplacementRemainder;
+ /// <summary>Fixed player-set damage: damage each remaining player, then Tail.</summary>
+@@ -178,6 +180,7 @@ internal sealed class PendingReplacementSlot
+     /// (base staging was already set by the pausing primitive).</summary>
+     public void SetRemainder(ReplacementRemainder r)
+     {
++        if (Resume.Remainder is { } first) r = new BothRemainders(first, r);
+         Resume = Resume switch
+         {
+             MoveResume m => m with { Remainder = r },

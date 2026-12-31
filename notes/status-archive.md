@@ -258,3 +258,7 @@ From 2026-12-23: one line per slice in `notes/slice-costs.md`. Before that:
 - C7 batch 7 (compiler PR 18): Sonnet/Sonnet; 1+1+0; 2 planning/status (ruling, report+HANDOFF) vs 2 code.
 - E6c (engine PR 28): Sonnet/Opus; 2+1+0; 4 planning/status vs 2 code. Usage %: user adds.
 
+
+## 2026-12-31: R-13 closed (engine 0.3.88, D123, PR 69)
+
+- R-13 (low; the user, 2026-12-31): with the next engine slice that touches attacking, never its own slice: a forced attacker must take a free attack left on The Eternal Wanderer (engine O-84). Rule and both tests: `rulings/engine/archive/ENGINE-2026-12-26-d9b886c-review.md`.
