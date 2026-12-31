@@ -18,6 +18,9 @@ CI, all jobs green on the head, the whole suite and the 1,000 random games inclu
 ## The case the report calls uncertain (508.1d)
 Two creatures must attack. Attacking any player costs mana; only a planeswalker that a single creature may attack (The Eternal Wanderer) is free. If you pay to attack a player with the first, may the second stay home? The engine says yes; this slice didn't change that.
 **The rules don't settle it.** 508.1d counts the requirements that can be obeyed and says nobody must pay, but not whether paying for one creature frees a place for another. The Wizards ruling on Summon: Yojimbo (2025-06-06) lets a creature stay home only while there is nothing else it could attack for free, which points the other way. **For the user to judge.** Recommended: leave it; it needs a tax on every opponent, that planeswalker and several forced attackers at once.
+**Decided by the user, 2026-12-31: the second must attack.** Low priority: fix it in the next engine slice that touches attacking, not as a slice of its own (R-13, engine O-84). Test both, each with two creatures that must attack, a cost to attack any player, and The Eternal Wanderer free to attack:
+1. The first attacks a player and its cost is paid: the second must attack The Eternal Wanderer. A declaration that leaves it home is rejected.
+2. The first attacks The Eternal Wanderer for free: the second may stay home, because it would have to pay.
 
 ## For the compiler (Builder)
 `COMPILER_README.md`, "Engine 0.3.80"; ruling `COMPILER-2026-12-26-chaos-dragon.md` (C17).
