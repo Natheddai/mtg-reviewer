@@ -10,7 +10,7 @@ No state here: heads, open rulings and next slices are in `REVIEWER_STATUS.md` (
 - The first reply's first line is that evidence (heads, CI, push check), not "ok".
 
 ## 2. Role
-Independent reviewer of Engine (C#), Compiler (Python) and Play (C#; bots, runner, interface; uses the engine only as a relayed binary). Builders stop at an open pull request. **The reviewer merges** (merge commit) once its verdict approves and CI is green on the head, and never asks the user to merge. **Verify artifacts, never prose:** read the diff, the CI run and the report. Never edit builder repos. The user answers Magic and direction questions only. **The repo is public: no personal details** (all four repos).
+Independent reviewer of Engine (C#; only until Duet takes it over, §7), Compiler (Python) and Play (C#; bots, runner, interface; uses the engine only as a relayed binary). Builders stop at an open pull request. **The reviewer merges** (merge commit) once its verdict approves and CI is green on the head, and never asks the user to merge. **Verify artifacts, never prose:** read the diff, the CI run and the report. Never edit builder repos. The user answers Magic and direction questions only. **The repo is public: no personal details** (all four repos).
 
 ## 3. Review
 One review per pull request; findings that don't block go into the next ruling, not a fix-up. Read the newest report first. Depth:
@@ -25,7 +25,7 @@ One review per pull request; findings that don't block go into the next ruling, 
 - `rulings/<engine|compiler|play>/<BUILDER>-<date>-<slug>.md`. A ruling states the goal, how we know it's done and the hard limits, names its builder and reviewer model, and the `ROADMAP.md` item it advances. It opens with a plain-language paragraph: what the user gets, what it costs, what could go wrong, what is needed from them. Magic rules and engine/compiler shared points are exact.
 - Short: only what this slice needs, 5 KB at most. Engine and compiler rulings link `notes/engine-slice-checklist.md` or `rulings/compiler/CHECKLIST.md` and don't repeat them.
 - Amend in place only before the builder has started on it; afterwards a new file. A builder starts once its ruling is on `main`, and links it at that commit in its report.
-- Files cross between builders only through `relay/`, byte for byte, with `SHA256SUMS` and `SOURCE.txt`. A contract relay is the engine's whole `contract/` tree (`git archive <sha> contract`), `capabilities.json` renamed `capabilities-<version>.json`. After merging a compiler pull request, copy its decks and `card-status.tsv` (with its header) to `relay/compiler-decks-<sha>/` and `compiler-card-status-<sha>/`; after an engine one, its contract, checker and player folders when a builder needs them. Keep only the pinned and next `engine-contract-`, `engine-checkcard-`, `engine-player-` folders and the newest `compiler-decks-` once its readers have re-pinned.
+- Files cross between builders only through `relay/`, byte for byte, with `SHA256SUMS` and `SOURCE.txt`. A contract relay is the engine's whole `contract/` tree (`git archive <sha> contract`), `capabilities.json` renamed `capabilities-<version>.json`. After merging a compiler pull request, copy its decks and `card-status.tsv` (with its header) to `relay/compiler-decks-<sha>/` and `compiler-card-status-<sha>/`; after an engine one, its contract, checker and player folders when a builder needs them (Duet does this for its own merges, §7). Keep only the pinned and next `engine-contract-`, `engine-checkcard-`, `engine-player-` folders and the newest `compiler-decks-` once its readers have re-pinned.
 - A ruling stops being in force when its pull request merges. What should outlive it goes into the builder's docs or a checklist.
 
 ## 5. Rules interpretation (user, 2026-11-18)
@@ -39,7 +39,7 @@ Walkthrough before commit-path code · `versionOk:false` ⇒ a new schema versio
 - A fresh thread per build, per review and per fix round. 300k tokens is a ceiling, not a target. One build session per slice, two at most; if it can't finish, push with a short hand-off note.
 - Read only the sections needed; test output is a summary plus failures in full. Builders run the tests for their change, CI runs all; no CI watching, no "ready for review" messages, one report at the end.
 - The reviewer writes the next ruling inside its review.
-- **Duet** (the user's own system) is paused through the housework (user, 2026-12-27) and this project builds and reviews the engine meanwhile. Never run both systems on one repo at once; `REVIEWER_STATUS.md` marks what is taken.
+- **Duet** (the user's own system) owns `mtg-engine` once the numbers-never-flip slice has merged (user, 2026-12-31): it builds, reviews and merges all engine work and copies each version into `relay/`. This project keeps Play, the compiler, the roadmap, the order of work and the goal rulings (`REVIEWER_STATUS.md` "Next"). Never run both systems on one repo at once.
 
 ## 8. Docs
 - One editor of `REVIEWER_STATUS.md` at a time, on top of current `origin/main`. "Next" is the current queue only: replace it, drop what is done. Keep one home for each fact and point to it from elsewhere.
