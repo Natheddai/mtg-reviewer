@@ -31,3 +31,10 @@ Checklist: `notes/engine-slice-checklist.md`. No new cards, no per-card code.
 
 ## Readings for the user
 None.
+
+## Added by Duet at the merge of 0.3.88 (before the builder started)
+- **The slice before has merged**, so this can start. Read invariant I25 first: part 1 adds facts to each permanent's view, so they go through the token groups (`BattlefieldView`, one view per group) and part 3 walks groups, not permanents.
+- **Speed:** with 3,000 Treasures (`token-bench treasure:3000`) no view over 0.5 s and a round of turns at most 6 s, as today; the report gives before and after.
+- **First commit, two findings of the 0.3.88 review:** (1) `TestAnswersOf`, "may block": ask only about attackers someone else controls; today untapped attackers of one group raise a false alarm (`token-groups 303 304 tokens=60`). Then add the new facts to that list. (2) `TokenGroups.Key`: add the attacker's `WasBlocked`, as the walkthrough said; no answer of a group reads it today. The test that lists the state's members looks at numbers only; let it name the yes/no facts of `AttackerDecl` too.
+- **Last commit:** `ENGINE-2026-12-31-instead-chains.md` (O-87), after the "same games" check. Cut first if room runs out.
+- **Its reviewer writes the next ruling:** the engine half of "repeat a loop N times" (733.2, walkthrough), then group 3 of `notes/more-cards-ranking-2026-12-31.md`, unless the count of cards is behind by then; in that case group 3 first.
