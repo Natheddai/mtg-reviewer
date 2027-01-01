@@ -1,0 +1,89 @@
+using System; using System.Collections.Generic; using System.Collections.Immutable; using System.Linq; using System.Text.Json; using System.Text.Json.Nodes; using System.IO; using MtgEngine;
+namespace MtgEngine.Tests;
+/// Review of engine PR 79 (0.3.98, D134), beside Probe78 (notes/probes-groups). Env P78_DIR: p78_sup.jsonl, p78_all.jsonl (the compiler's cards with nothing unread: supported, waiting).
+public static class Probe79Tests
+{
+    static string Dir => Environment.GetEnvironmentVariable("P78_DIR") ?? "/tmp"; static int Part => int.Parse(Environment.GetEnvironmentVariable("P78_PART") ?? "0"); static int Of => int.Parse(Environment.GetEnvironmentVariable("P78_OF") ?? "1");
+    static List<string> Read(string f) => File.ReadLines(Path.Combine(Dir, f + ".jsonl")).ToList();
+    static CardDefinition? One(string card, string v = "0.53") { try { return DslLoader.LoadFromJson("{\"schemaVersion\":\"" + v + "\",\"cards\":[" + card + "]}").All.First(); } catch (Exception e) when (e is not OutOfMemoryException) { return null; } }
+    static bool Ok(string c, string v = "0.53") => One(c, v)?.Supported == true;
+    /// A. Which waiting cards load at 0.53, and which at 0.52; what throws.
+    [MtgTest] public static void Test_Probe79A_Split()
+    {
+        List<string> n = new(), o = new(); int old = 0; foreach (var c in Read("p78_all")) { if (One(c) == null) Console.WriteLine("  THROWS " + c[..200]); bool now = Ok(c); if (Ok(c, "0.52")) { old++; if (!now) Console.WriteLine("  LOST " + c[..100]); } (now ? n : o).Add(c); }
+        n.RemoveAll(c => Ok(c, "0.52")); File.WriteAllLines(Path.Combine(Dir, "p78_new.jsonl"), n); File.WriteAllLines(Path.Combine(Dir, "p78_other.jsonl"), o); Console.WriteLine($"  {n.Count} load at 0.53, {old} at 0.52, {o.Count} don't");
+    }
+    const string Gain = "{\"targets\":\"none\",\"effects\":[{\"node\":\"gainLife\",\"target\":{\"controller\":\"you\",\"of\":\"player\"},\"amount\":7}]}";
+    static string Head(string type) => "{\"id\":\"own_card\",\"oracleId\":\"own_card\",\"name\":\"Card\",\"manaCost\":\"{0}\",\"types\":[\"" + type + "\"],\"spell\":";
+    static string Plain(string m) => Head("Instant") + m + "}";
+    static string Modal(int most, params string[] ms) => Head("Instant") + "{\"modes\":{\"least\":1,\"most\":" + most + ",\"list\":[" + string.Join(",", ms) + "]}}}";
+    static (string Opt, string End, GameEngine Eng) Play(string card, JsonNode? sel, int[]? modes, int lifeOff, bool gone, int firstTargeted = 0)
+    {
+        var w0 = new CardDatabase(TestHelpers.Cards().All.Prepend(CheckModes.FuzzPlateau).Append(One(card)!).GroupBy(c => c.Id, StringComparer.OrdinalIgnoreCase).Select(g => g.Last())); var looks = new List<DescribedBoard.Look>(); bool chosen = (string?)sel?["mode"] == "target", perm = (string?)sel?["of"] == "permanent";
+        if (perm) { var (fit, miss) = DescribedBoard.Find(JsonSerializer.SerializeToElement(sel)); looks.Add(fit); looks.AddRange(miss.Select(m => m.Look)); }
+        var w = DescribedBoard.With(w0, looks, w0.Get("own_card")); var (eng, me, ids) = DescribedBoard.Set(w, looks, "own_card", Zone.Hand, spare: true);
+        if ((string?)sel?["of"] == "spell") { DescribedBoard.Start(eng, "spell", WardTests.Put(eng, 0, "dt_mob", Zone.Hand), 0, out string? n0); if (n0 != null) throw new Exception(n0); DescribedBoard.Pay(eng); }
+        WardTests.PassTo(eng, 0); var r = ModesTests.Start(eng, 0, me, -1); if (!r.Ok) return ("refused", "", eng);
+        if (eng.Pending is ChooseModesRequest m) { var a = eng.SubmitDecision(new ChooseModesResponse(m.RequestId, 0, modes!.ToImmutableArray())); if (!a.Ok) return ("refused", "", eng); }
+        string opt = "none"; int? victim = null;
+        for (int k = 0; k < 2 && eng.Pending is TargetSelectionRequest s; k++)
+        {
+            opt = string.Join(" ", s.Options.Select(x => x.Type + ":" + x.Id).OrderBy(x => x, StringComparer.Ordinal)); var t = perm ? s.Options.First(x => x.Id == ids[0]) : s.Options.FirstOrDefault(x => x.Type == TargetType.Player && x.Id == 1) ?? s.Options[0]; victim = t.Id;
+            WardTests.Ok(eng.SubmitDecision(new TargetSelectionResponse(s.RequestId, 0, ImmutableArray.Create(new Target(t.Type, t.Id)))));
+        }
+        DescribedBoard.Pay(eng); if (gone && victim != null) eng.TestMoveObject(victim.Value, Zone.Graveyard); DescribedBoard.Resolve(eng); FuzzTests.ValidateState(eng); if (!GameSerialization.StatesEqual(eng.State, GameEngine.RebuildFromLog(eng.Log.ToList()))) throw new Exception("replay");
+        return (opt, Probe78Tests.SigOf(eng, lifeOff), eng);
+    }
+    /// B. Every different spell body of every card (and every mode), as a mode beside "you gain 7 life": taken only if taken as a plain spell, and it plays as that spell does, on the same targets; with the target gone, nothing; with the second mode, 7 life more.
+    [MtgTest] public static void Test_Probe79B_ModeIsTheSpell()
+    {
+        var set = new SortedDictionary<string, string>(StringComparer.Ordinal); foreach (var f in new[] { "p78_sup", "p78_new", "p78_other" }) foreach (var raw in Read(f))
+        {
+            var c = JsonNode.Parse(raw)!; string name = (string)c["name"]!; if (c["spell"] is not JsonObject sp) continue; var bodies = sp["modes"]?["list"] is JsonArray l ? l.Select(x => x!.AsObject()) : new[] { sp };
+            foreach (var b in bodies) if (b["effects"] is JsonArray e) set.TryAdd("{\"effects\":" + e.ToJsonString() + ",\"targets\":\"" + ((string?)b["targets"] ?? "none") + "\"}", name);
+        }
+        int n = 0, plain = 0, mode = 0, oldm = 0, played = 0, gone = 0, both = 0, fresh = 0, notshown = 0, i = -1; var bad = new List<string>(); var missing = new SortedDictionary<string, List<string>>(StringComparer.Ordinal);
+        foreach (var (b, name) in set)
+        {
+            if (++i % Of != Part) continue; n++; bool p = Ok(Plain(b)), m = Ok(Modal(2, b, Gain)), o = Ok(Modal(2, b, Gain), "0.52"); if (p) plain++; if (m) mode++; if (o) oldm++;
+            if (o && !m) bad.Add($"LOST {name} {b}"); if (m && !p) { bad.Add($"MODE, NOT SPELL {name} {b}"); continue; }
+            if (p && !m) { string why = One(Modal(2, b, Gain))?.UnsupportedReason ?? "throws"; why = why[..Math.Min(150, why.Length)]; if (!missing.TryGetValue(why, out var q)) missing[why] = q = new(); q.Add(name); }
+            if (!m || o) continue; fresh++;
+            try
+            {
+                var e = JsonNode.Parse(b)!["effects"]!.AsArray(); var sel = e.Select(x => x!["target"] ?? x["to"]).FirstOrDefault(t => (string?)t?["mode"] == "target") ?? e.Select(x => x!["target"]).FirstOrDefault(t => (string?)t?["mode"] == "each" && (string?)t?["of"] == "permanent"); bool chosen = (string?)sel?["mode"] == "target" && (string?)sel?["of"] is "permanent" or "spell";
+                var a = Play(Plain(b), sel, null, 0, false); var x = Play(Modal(2, b, Gain), sel, new[] { 0 }, 0, false); var y = Play(Modal(2, Gain, b), sel, new[] { 0, 1 }, 7, false); played++;
+                if (a.Opt != x.Opt || a.Opt != y.Opt) bad.Add($"TARGETS {name} {b}: {a.Opt} / {x.Opt} / {y.Opt}"); if (a.End != x.End) bad.Add($"END {name} {b}: {Diff(a.End, x.End)}"); if (a.End != y.End) bad.Add($"END BOTH {name} {b}: {Diff(a.End, y.End)}"); both++;
+                if (chosen && (string?)sel!["of"] == "permanent")
+                {
+                    gone++; var g = Play(Modal(2, b, Gain), sel, new[] { 0, 1 }, 0, true); if (g.Eng.Log.OfType<SpellResolvedEvent>().Last().Outcome != SpellOutcome.Fizzle) bad.Add($"GONE, RESOLVED {name} {b}");
+                }
+            }
+            catch (DescribedBoard.NotShown) { notshown++; }
+            catch (Exception ex) { bad.Add($"THREW {name} {b}: {ex.Message.Split('\n')[0]} {ex.StackTrace?.Split('\n').FirstOrDefault(z => z.Contains("MtgEngine") && !z.Contains("Assert"))}"); }
+        }
+        Console.WriteLine($"  PROBE B {Part}/{Of}: {n} bodies, {plain} plain spells, {mode} as a mode ({oldm} at 0.52, {fresh} new), {played} played, {gone} with the target gone, {notshown} not shown, {bad.Count} BAD"); foreach (var z in bad.Take(14)) Console.WriteLine("   " + z[..Math.Min(1000, z.Length)]);
+        foreach (var (w, q) in missing.OrderByDescending(z => z.Value.Count).Take(12)) Console.WriteLine($"     spell, not mode, {q.Count}: {w} ({string.Join("; ", q.Take(2))})");
+    }
+    static string Diff(string a, string b) => string.Join(" | ", a.Split('\n').Except(b.Split('\n'))) + " // " + string.Join(" | ", b.Split('\n').Except(a.Split('\n')));
+    static string Body(string id) => "{\"id\":\"" + id + "\",\"oracleId\":\"" + id + "\",\"name\":\"" + id + "\",\"manaCost\":\"{1}\",\"types\":[\"Creature\"],\"power\":2,\"toughness\":2}";
+    /// C. 608.2b, 701.23: "destroy target creature, search for a basic land": target there, gone, and gone beside another mode whose target is there (then the search still happens); an imagined game; the log replays.
+    [MtgTest] public static void Test_Probe79C_SearchBesideTarget()
+    {
+        const string T = "{\"mode\":\"target\",\"of\":\"permanent\",\"types\":[\"Creature\"],\"stats\":[{\"op\":\"<=\",\"stat\":\"power\",\"value\":3}]}", S = "{\"node\":\"search\",\"filter\":{\"of\":\"card\",\"types\":[\"Land\"],\"supertypes\":[\"Basic\"]},\"destination\":\"battlefield\",\"shuffle\":\"after\"}", D = "{\"node\":\"destroy\",\"target\":" + T + "}", Tap = "{\"targets\":\"targetCreature\",\"effects\":[{\"node\":\"tap\",\"target\":{\"mode\":\"target\",\"of\":\"permanent\",\"types\":[\"Creature\"]}}]}";
+        foreach (string list in new[] { D + "," + S, S + "," + D }) foreach (int c in new[] { 0, 1, 2, 3 }) // there; gone; modal with the other target there; modal, both gone
+        {
+            string b = "{\"targets\":\"targetCreature\",\"effects\":[" + list + "]}"; var d = One(c < 2 ? Plain(b) : Modal(2, b, Tap)); Assert.True(d?.Supported == true, d?.UnsupportedReason ?? "throws");
+            var db = new CardDatabase(TestHelpers.Cards().All.Prepend(CheckModes.FuzzPlateau).Append(d!).Append(One(Body("zz_bear"))!).Append(One(Body("zz_ape"))!).GroupBy(x => x.Id, StringComparer.OrdinalIgnoreCase).Select(g => g.Last())); var eng = WardTests.BoardOn(db, 7, new[] { 2, 2 }, new[] { (1, "zz_bear"), (1, "zz_ape") }, new[] { "own_card", "forest", "forest" }); WardTests.PassTo(eng, 0);
+            var cr = eng.State.Battlefield.Where(x => eng.Cards.Get(eng.State.Objects[x].DefinitionId).IsCreature).ToArray(); Assert.True(cr.Length == 2, "two creatures: " + string.Join(",", cr));
+            int had = eng.State.Battlefield.Length; for (int k = 0; k < 2; k++) if (!eng.State.Players[0].Library.Any(x => eng.State.Objects[x].DefinitionId == "forest")) throw new Exception("no forest"); int me = eng.State.Players[0].Hand.Concat(eng.State.Players[0].Library).First(x => eng.State.Objects[x].DefinitionId == "own_card"); me = eng.State.Players[0].Hand.Contains(me) ? me : WardTests.Put(eng, 0, "own_card", Zone.Hand);
+            ModesTests.Say(eng, ModesTests.Start(eng, 0, me, -1), new[] { 0, 1 }, null, c < 2 ? new[] { cr[0] } : new[] { cr[0], cr[1] }); if (c is 1 or 2 or 3) eng.TestMoveObject(cr[0], Zone.Exile); if (c == 3) eng.TestMoveObject(cr[1], Zone.Exile);
+            int from = eng.Log.Count; DescribedBoard.Resolve(eng); var after = eng.Log.Skip(from).ToList(); bool searched = after.OfType<LibraryShuffledEvent>().Any(), land = after.OfType<ObjectMovedZoneEvent>().Any(m => m.FromZone == Zone.Library && m.NewObject.Zone == Zone.Battlefield), died = after.OfType<ObjectMovedZoneEvent>().Any(m => m.OldObjectId == cr[0] && m.NewObject.Zone == Zone.Graveyard);
+            Assert.Equal((c is 0 or 2, c is 0 or 2, c == 0), (searched, land, died), $"case {c} {list[..20]}"); if (c == 2) Assert.True(eng.State.Objects[cr[1]].Tapped, "the other mode"); FuzzTests.ValidateState(eng); Assert.True(GameSerialization.StatesEqual(eng.State, GameEngine.RebuildFromLog(eng.Log.ToList())), "replay");
+        }
+        Console.WriteLine("  PROBE C: 8 cases");
+    }
+    /// D. What the player reads for each new card.
+    [MtgTest] public static void Test_Probe79D_Text()
+    { foreach (var c in Read("p78_new")) { var all = DslLoader.LoadFromJson("{\"schemaVersion\":\"0.53\",\"cards\":[" + c + "]}").All; var d = all.First(); var db = new CardDatabase(TestHelpers.Cards().All.Concat(all).GroupBy(x => x.Id, StringComparer.OrdinalIgnoreCase).Select(g => g.Last())); Console.WriteLine("   " + d.Name + ": " + (d.Modal is { } m ? string.Join(" | ", m.Modes.Select(x => Describe.ModeText(d, x, db))) : Describe.Card(d, db).Replace("\n", " "))); } }
+}
