@@ -1,0 +1,52 @@
+import json,collections
+W=[json.loads(l) for l in open('/tmp/p77/waiting.jsonl')]
+def fam(p,x):
+    e=x['e']; n=e.get('node'); t=e.get('target'); why=x['why'] or ''
+    if n in('scry','proliferate'): return 'S'
+    if n in('grantKeyword','pump','destroy','destroyAll','tap','untap','addCounters','damage','moveZone') and isinstance(t,dict) and t.get('mode')=='each' and t.get('of')=='permanent':
+        bad=set(e)-{'node','target','amount','count','kind','keyword','keywords','power','toughness','duration','destination'}
+        if bad or n=='moveZone': return 'G-odd'
+        return 'G'
+    if isinstance(t,dict) and t.get('of')=='player' and n in('draw','discard','gainLife','loseLife','damage'): return 'P' if not(set(e)-{'node','target','amount','count'}) else 'P-odd:'+','.join(sorted(set(e)-{'node','target','amount','count'}))
+    if isinstance(t,dict) and t.get('of')=='any' and n=='damage': return 'P' if not(set(e)-{'node','target','amount'}) else 'P-odd:dmg '+','.join(sorted(set(e)))
+    if isinstance(t,dict) and t.get('of')=='card' and t.get('zone')=='graveyard' and n=='moveZone': return 'Y' if t.get('mode')=='target' else 'Y-odd'
+    if n=='addMana': return 'A'
+    if n=='counter': return 'C'
+    return 'z:'+str(n)
+need={}; 
+for w in W:
+    ks=set()
+    for p in w['parts']:
+        if p['frame']: ks.add('F:colors' if "'colors' not legal at position triggerSource" in p['frame'] else 'F:'+p['frame'][-60:])
+        else:
+            for x in p['effects']:
+                if not x['ok']: ks.add(fam(p,x))
+            if len(p['effects'])>1 and p.get('whole') is not True: ks.add('L')
+            if p['place']=='mode': ks.add('M')
+    if w['modal']: ks.add('M')
+    if not ks: ks.add('?')
+    need[w['name']]=ks
+def fin(s): return sum(k<=s|{'L'} for k in need.values())
+fams=['G','P','Y','S','M','F:colors','A','C']
+print('alone',{f:fin({f}) for f in fams}, 'all', fin(set(fams)), 'total', len(W))
+have=set(); 
+while True:
+    b=max((f for f in fams if f not in have),key=lambda f:fin(have|{f}),default=None)
+    if not b: break
+    print('+',b,fin(have|{b})-fin(have),fin(have|{b})); have.add(b)
+c=collections.Counter(); ex={}
+for k,v in need.items():
+    r=v-have-{'L'}
+    for q in r: c[q]+=1; ex.setdefault(q,k)
+for k,v in c.most_common(22): print('  left',v,k,ex[k])
+# shape detail for G and P
+d=collections.Counter()
+for w in W:
+    for p in w['parts']:
+        for x in p['effects']:
+            if not x['ok'] and fam(p,x) in('G','P','Y','S'): 
+                t=x['e'].get('target') or {}; d[(fam(p,x),p['kind'],x['e']['node'],t.get('mode','')+' '+str(t.get('of'))+' '+str(t.get('controller')) if fam(p,x)=='P' else t.get('controller',''))]+=1
+for k,v in sorted(d.items()): print(v,k)
+f=collections.Counter(q for w in W for p in w['parts'] for x in p['effects'] if not x['ok'] and fam(p,x)=='G' for q in x['e']['target']); print(f)
+a=collections.Counter((x['why'] or '')[:110] for w in W for p in w['parts'] for x in p['effects'] if not x['ok'] and fam(p,x)=='G'); print(a.most_common(12))
+json.dump({k:sorted(v) for k,v in need.items()},open('/tmp/p77/need.json','w'))

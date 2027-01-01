@@ -1,0 +1,269 @@
+using System; using System.Collections.Generic; using System.Collections.Immutable; using System.Linq; using System.Reflection; using System.Text.Json; using System.Text.Json.Nodes; using System.IO; using MtgEngine;
+namespace MtgEngine.Tests;
+/// Review of engine PR 77 (0.3.96, D132). Env: P77_DIR with p77_sup, p77_new, p77_other.jsonl (cards of the compiler's corpus-cards.jsonl with no residue).
+public static class Probe77Tests
+{
+    static string Dir => Environment.GetEnvironmentVariable("P77_DIR") ?? "/tmp"; 
+    static List<string> Read(string f) => File.ReadLines(Path.Combine(Dir, f + ".jsonl")).ToList();
+    static List<CardDefinition> Load(IEnumerable<string> cards, string v) => cards.Chunk(400).SelectMany(c => DslLoader.LoadFromJson("{\"schemaVersion\":\"" + v + "\",\"cards\":[" + string.Join(",", c) + "]}").All).ToList();
+    static CardDefinition One(string card, string v = "0.51") { try { return DslLoader.LoadFromJson("{\"schemaVersion\":\"" + v + "\",\"cards\":[" + card + "]}").All.First(); } catch (Exception) { return null!; } }
+    /// A. What loads at v0.51 and not at v0.50, beyond the list; and every effect of a composed list loads alone, by the loader and not only by the checker.
+    [MtgTest] public static void Test_Probe77A_Loads()
+    {
+        foreach (string f in new[] { "p77_sup", "p77_new", "p77_other" })
+        {
+            var cards = Read(f); int a = Load(cards, "0.50").Count(d => d.Supported); var at = Load(cards, "0.51"); Console.WriteLine($"  {f}: {cards.Count} cards, {a} at 0.50, {at.Count(d => d.Supported)} of {at.Count} at 0.51");
+            if (f == "p77_other") foreach (var d in at.Where(d => d.Supported).Take(20)) Console.WriteLine("    beyond the list: " + d.Name);
+            if (f == "p77_new") foreach (var d in at.Where(d => !d.Supported)) Console.WriteLine("    refused: " + d.Name + " " + d.UnsupportedReason);
+        }
+        int lists = 0, effects = 0; var no = new List<string>();
+        foreach (var raw in Read("p77_new"))
+        {
+            var o = JsonNode.Parse(raw)!.AsObject(); var red = V06Checker.Reduce(JsonSerializer.SerializeToElement(o), null, false, 51);
+            void Each(JsonObject owner, Action<JsonObject> put, string kind, JsonNode? reduced)
+            {
+                if (owner["effects"] is not JsonArray ef || ef.Count < 2 || reduced?["effects"] is not JsonArray re || !ComposedEffects.Marked(JsonSerializer.SerializeToElement(re))) return; lists++;
+                foreach (var e in ef)
+                {
+                    effects++; var own = owner.DeepClone().AsObject(); own["effects"] = new JsonArray(e!.DeepClone()); string t = e!["target"]?.ToJsonString() ?? ""; if (kind == "spell" && !t.Contains("\"target\"")) own["targets"] = "none";
+                    put(own); var d = One(o.ToJsonString()); if (d?.Supported != true && !(kind == "activated" && (string?)e["node"] == "discard")) no.Add($"{o["name"]} {kind} {e.ToJsonString()}: {d?.UnsupportedReason}"); put(owner.DeepClone().AsObject());
+                }
+            }
+            if (o["spell"] is JsonObject sp) Each((JsonObject)sp.DeepClone(), x => o["spell"] = x, "spell", red["spell"]);
+            if (o["abilities"] is JsonArray ab) for (int i = 0; i < ab.Count; i++) { int k = i; if (ab[i] is JsonObject x0 && red["abilities"] is JsonArray ra) { var mate = ra.Count == ab.Count ? ra[i] : ra.FirstOrDefault(r => (string?)r?["kind"] == (string?)x0["kind"] && r?["effects"] is JsonArray q && q.Count > 1); Each((JsonObject)x0.DeepClone(), x => ab[k] = x, (string)x0["kind"]!, mate); } }
+        }
+        Console.WriteLine($"  composed lists {lists}, effects {effects}, refused alone {no.Count}"); foreach (var x in no.Take(15)) Console.WriteLine("    " + x);
+    }
+    static IEnumerable<(string Kind, JsonObject Owner)> Owners(JsonObject o)
+    {
+        if (o["spell"] is JsonObject sp && sp["effects"] is JsonArray) yield return ("spell", sp);
+        if (o["abilities"] is JsonArray ab) foreach (var a in ab.OfType<JsonObject>()) if ((string?)a["kind"] is "activated" or "triggered" && a["effects"] is JsonArray) yield return ((string)a["kind"]!, a);
+    }
+    static string Canon(JsonNode n) => n switch { JsonObject o => "{" + string.Join(",", o.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => "\"" + p.Key + "\":" + (p.Value == null ? "null" : Canon(p.Value)))) + "}", JsonArray a => "[" + string.Join(",", a.Select(x => Canon(x!))) + "]", _ => n.ToJsonString() };
+    static readonly string You = "{\"controller\":\"you\",\"of\":\"player\"}";
+    static string Gain => "{\"node\":\"gainLife\",\"target\":" + You + ",\"amount\":7}";
+    static string Card(string kind, string effects, string targets, string? trigger) => "{\"id\":\"own_card\",\"oracleId\":\"own_card\",\"name\":\"Card\",\"manaCost\":\"{0}\"," + (kind == "spell" ? "\"types\":[\"Instant\"],\"spell\":{\"targets\":\"" + targets + "\",\"effects\":[" + effects + "]}}"
+        : "\"types\":[\"Artifact\",\"Creature\"],\"subtypes\":[\"Golem\"],\"power\":2,\"toughness\":9,\"abilities\":[{\"kind\":\"" + kind + "\"," + (kind == "activated" ? "\"costs\":[{\"cost\":\"mana\",\"amount\":\"{0}\"}]" : "\"trigger\":" + (trigger ?? "{\"on\":\"entersBattlefield\",\"source\":{\"self\":true}}")) + ",\"effects\":[" + effects + "]}]}");
+    static string Sig(GameEngine eng, int lifeOff, int me)
+    {
+        var s = eng.State; string P(int i) => $"p{i} life {s.Players[i].Life - (i == 0 ? lifeOff : 0)} hand {s.Players[i].Hand.Length} lib {s.Players[i].Library.Length} gy {string.Join(" ", s.Players[i].Graveyard.Select(x => s.Objects[x].DefinitionId).OrderBy(x => x, StringComparer.Ordinal))} alive {s.Players[i].IsAlive}";
+        string O(int id) { var o = s.Objects[id]; bool c = EffectHooks.FullPower(o, s, eng.Cards) + EffectHooks.FullToughness(o, s, eng.Cards) != 0; return $"{o.DefinitionId}/{o.ControllerIndex} t{o.Tapped} d{o.Damage} +{o.PlusOneCounters} {JsonSerializer.Serialize(o.Counters)} att{(o.AttachedTo == null ? "" : "yes")} {(c ? EffectHooks.FullPower(o, s, eng.Cards) + "/" + EffectHooks.FullToughness(o, s, eng.Cards) : "")} {string.Join(",", new[] { "flying", "first_strike", "double_strike", "trample", "haste", "vigilance", "reach", "lifelink", "deathtouch", "hexproof", "indestructible", "menace", "shroud", "defender" }.Where(k => EffectHooks.HasKeyword(o, k, s, eng.Cards)))}"; }
+        return P(0) + "\n" + P(1) + "\n" + string.Join("\n", s.Battlefield.Select(O).OrderBy(x => x, StringComparer.Ordinal)) + "\nexile " + string.Join(" ", s.Objects.Values.Where(o => o.Zone == Zone.Exile).Select(o => o.DefinitionId).OrderBy(x => x, StringComparer.Ordinal)) + " stack " + s.Stack.Length;
+    }
+    static CardDatabase With(string card) { var d = One(card); return new CardDatabase(TestHelpers.Cards().All.Prepend(CheckModes.FuzzPlateau).Append(d).GroupBy(c => c.Id, StringComparer.OrdinalIgnoreCase).Select(g => g.Last())); }
+    static (string Opt, string End) Play(string card, string kind, JsonNode? sel, int lifeOff, bool gone, bool trigObj)
+    {
+        var db = With(card); var looks = new List<DescribedBoard.Look>(); bool perm = (string?)sel?["of"] == "permanent";
+        if (perm) { var el = JsonSerializer.SerializeToElement(sel); var (fit, miss) = DescribedBoard.Find(el); looks.Add(fit); looks.AddRange(miss.Select(m => m.Look)); }
+        var w = DescribedBoard.With(db, looks, db.Get("own_card")); var (eng, me, ids) = DescribedBoard.Set(w, looks, "own_card", kind == "activated" || trigObj ? Zone.Battlefield : kind == "triggered" ? Zone.Library : Zone.Hand, spare: true);
+        int came = trigObj ? WardTests.Put(eng, 0, "dt_mob", Zone.Hand) : me;
+        if ((string?)sel?["of"] == "spell") { DescribedBoard.Start(eng, "spell", WardTests.Put(eng, 0, "dt_mob", Zone.Hand), 0, out string? n0); if (n0 != null) throw new Exception(n0); DescribedBoard.Pay(eng); }
+        var opts = DescribedBoard.Start(eng, kind, came, 0, out string? no); if (no != null) return ("refused " + no, "");
+        string o = opts == null ? "none" : string.Join(" ", opts.Value.Select(x => x.Type + ":" + x.Id).OrderBy(x => x, StringComparer.Ordinal)); int? victim = null;
+        if (opts is { Length: > 0 } ol) { var t = perm ? ol.First(x => x.Id == ids[0]) : ol.FirstOrDefault(x => x.Type == TargetType.Player && x.Id == 1) ?? ol[0]; victim = t.Id; int q = eng.Pending!.RequestId; var ta = ImmutableArray.Create(new Target(t.Type, t.Id)); WardTests.Ok(eng.SubmitDecision(eng.Pending is TargetSelectionRequest ? new TargetSelectionResponse(q, 0, ta) : new AbilityTargetsResponse(q, 0, ta))); }
+        DescribedBoard.Pay(eng);
+        if (gone && perm) eng.TestMoveObject(victim ?? ids[0], Zone.Graveyard);
+        DescribedBoard.Resolve(eng); FuzzTests.ValidateState(eng); return (o, Sig(eng, lifeOff, me));
+    }
+    /// B. Every distinct effect of the whole corpus, in its place: with "you gain 7 life" before or after it. Taken together only if taken alone (by the loader); same targets offered; the board ends as the effect alone left it; target gone: nothing at all.
+    [MtgTest] public static void Test_Probe77B_SameAsAlone()
+    {
+        int part = int.Parse(Environment.GetEnvironmentVariable("P77_PART") ?? "0"), of = int.Parse(Environment.GetEnvironmentVariable("P77_OF") ?? "1");
+        var set = new SortedDictionary<string, (string Kind, string E, string Word, string? Trig, string Name)>(StringComparer.Ordinal);
+        foreach (string f in new[] { "p77_sup", "p77_new", "p77_other" }) foreach (var raw in Read(f))
+        {
+            var o = JsonNode.Parse(raw)!.AsObject();
+            foreach (var (k, ow) in Owners(o)) foreach (var e in ow["effects"]!.AsArray())
+            {
+                string c = Canon(e!); bool to = c.Contains("triggerObject"); string tr = k == "triggered" && to && ow["trigger"] != null ? Canon(ow["trigger"]!) : ""; string word = k == "spell" && (e!["target"] ?? e["to"])?["mode"]?.ToString() == "target" ? (string?)ow["targets"] ?? "none" : "none";
+                set.TryAdd(k + "|" + c + "|" + word + "|" + tr, (k, e!.ToJsonString(), word, tr == "" ? null : ow["trigger"]!.ToJsonString(), (string)o["name"]!));
+            }
+        }
+        int n = 0, took = 0, older = 0, played = 0, goneN = 0, notshown = 0; var bad = new List<string>(); var skip = new SortedDictionary<string, int>(StringComparer.Ordinal); int i = -1; var nodes = new SortedDictionary<string, int>(StringComparer.Ordinal); var clock = System.Diagnostics.Stopwatch.StartNew();
+        foreach (var (key, x) in set)
+        {
+            if (++i % of != part) continue; n++;
+            string alone = Card(x.Kind, x.E, x.Word, x.Trig); bool one = One(alone)?.Supported == true; var sel = JsonNode.Parse(x.E)!["target"] ?? JsonNode.Parse(x.E)!["to"]; bool chosen = (string?)sel?["mode"] == "target";
+            foreach (bool after in new[] { true, false })
+            {
+                string both = Card(x.Kind, after ? x.E + "," + Gain : Gain + "," + x.E, x.Word, x.Trig); var d = One(both); if (d?.Supported != true) continue;
+                if (One(both, "0.50")?.Supported == true) { older++; continue; } took++; string node = x.Kind + " " + JsonNode.Parse(x.E)!["node"]; nodes[node] = nodes.GetValueOrDefault(node) + 1;
+                if (!one && !(x.Kind == "activated" && x.E.Contains("\"discard\""))) { bad.Add($"TAKEN, NOT ALONE {x.Kind} {x.E} ({x.Name}): {One(alone)?.UnsupportedReason}"); continue; }
+                if (!one) continue;
+                try
+                {
+                    bool trigObj = x.Trig != null; if (trigObj && !x.Trig!.Contains("entersBattlefield")) { skip["watcher of another event"] = skip.GetValueOrDefault("watcher of another event") + 1; continue; }
+                    var a = Play(alone, x.Kind, chosen ? sel : null, 0, false, trigObj); var b = Play(both, x.Kind, chosen ? sel : null, 7, false, trigObj); played++;
+                    if (a.Opt != b.Opt) bad.Add($"TARGETS {x.Kind} {x.E} ({x.Name}): {a.Opt} / {b.Opt}"); else if (a.End != b.End) { var (l, m) = (a.End.Split('\n'), b.End.Split('\n')); bad.Add($"END {(after ? "then gain" : "gain then")} {x.Kind} {x.E} ({x.Name}): {string.Join(" | ", l.Except(m))} // {string.Join(" | ", m.Except(l))}"); }
+                    if (after && chosen && (string?)sel?["of"] == "permanent") { var g = Play(both, x.Kind, sel, 0, true, trigObj); var h = Play(alone, x.Kind, sel, 0, true, trigObj); goneN++; if (g.End != h.End) bad.Add($"GONE {x.Kind} {x.E} ({x.Name}): {string.Join(" | ", h.End.Split('\n').Except(g.End.Split('\n')))} // {string.Join(" | ", g.End.Split('\n').Except(h.End.Split('\n')))}"); }
+                }
+                catch (DescribedBoard.NotShown s) { notshown++; skip["not shown " + s.Message] = skip.GetValueOrDefault("not shown " + s.Message) + 1; }
+                catch (Exception ex) { bad.Add($"THREW {x.Kind} {x.E} ({x.Name}): {ex.Message.Split('\n')[0]}"); }
+            }
+        }
+        Console.WriteLine($"  PROBE B {part}/{of}: {n} effects, {took} new lists taken, {older} older, {played} played against the effect alone, {goneN} with the target gone, {bad.Count} BAD, {clock.Elapsed.TotalSeconds:F0} s");
+        foreach (var b in bad.GroupBy(b => b.Split(' ')[0] + b.Split('{')[1].Split(',')[0]).SelectMany(g => g.Take(3)).Take(30)) Console.WriteLine("   " + b[..Math.Min(900, b.Length)]);
+        foreach (var (k, v) in skip) Console.WriteLine($"     skipped {v}: {k}"); Console.WriteLine("     " + string.Join(", ", nodes.Select(q => q.Key + " " + q.Value)));
+    }
+    /// D. A digest of every supported card as the loader makes it, at a stamp: compared between two engine versions.
+    [MtgTest] public static void Test_Probe77D_Digest()
+    {
+        foreach (string v in (Environment.GetEnvironmentVariable("P77_V") ?? "0.50").Split(','))
+        {
+            var outp = new List<string>(); foreach (var d in Load(Read("p77_sup"), v)) outp.Add(d.Id + "\t" + d.Supported + "\t" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(JsonSerializer.Serialize(d)))));
+            string path = Path.Combine(Dir, $"p77_digest_{EngineVersion.Current}_{v}.tsv"); File.WriteAllLines(path, outp.OrderBy(x => x, StringComparer.Ordinal)); Console.WriteLine($"  {outp.Count} faces -> {path}");
+        }
+    }
+
+    static string Raw(string name) => Read("p77_new").Concat(Read("p77_sup")).First(l => (string?)JsonNode.Parse(l)!["name"] == name);
+    static string Id(string name) => (string)JsonNode.Parse(Raw(name))!["id"]!;
+    static string Away(string id, string dest) => "{\"id\":\"" + id + "\",\"oracleId\":\"" + id + "\",\"name\":\"" + id + "\",\"manaCost\":\"{0}\",\"types\":[\"Enchantment\"],\"abilities\":[{\"kind\":\"replacement\",\"replaces\":{\"event\":\"zoneChange\",\"scope\":\"each\",\"fromZone\":\"stack\",\"toZone\":\"graveyard\"},\"instead\":{\"node\":\"moveZone\",\"destination\":\"" + dest + "\"},\"duration\":\"whileSourceRemains\"}]}";
+    static CardDatabase DbOf(params string[] cards) => new(TestHelpers.Cards().All.Prepend(CheckModes.FuzzPlateau).Concat(Load(cards, "0.51").Select(d => d.Supported ? d : throw new Exception(d.Id + " " + d.UnsupportedReason))).Concat(Load(new[] { Away("z_exile", "exile"), Away("z_hand", "hand") }, "0.5").Select(d => d.Supported ? d : throw new Exception(d.Id + " " + d.UnsupportedReason))).GroupBy(c => c.Id, StringComparer.OrdinalIgnoreCase).Select(g => g.Last()));
+    static void Mana(GameEngine eng, int p) { foreach (var c in new[] { ManaColor.White, ManaColor.Blue, ManaColor.Black, ManaColor.Red, ManaColor.Green, ManaColor.Colorless }) eng.TestFact(new ManaAddedEvent(0, p, c, 9)); }
+    static string Line(GameEngine e, GameEvent x) => x switch { LifeChangedEvent l => $"life p{l.PlayerIndex}", ObjectMovedZoneEvent m => $"{m.NewObject.DefinitionId} {m.FromZone}->{m.NewObject.Zone}", SpellResolvedEvent r => $"{r.Outcome} #{r.StackId}", CardDrawnEvent d => $"draw p{d.PlayerIndex}", _ => x.GetType().Name.Replace("Event", "") };
+    static void Cast(GameEngine eng, int p, int card, Target? t, PriorityActionType how = PriorityActionType.CastSpell)
+    {
+        WardTests.PassTo(eng, p); WardTests.Ok(eng.SubmitDecision(new PriorityActionResponse(eng.Pending!.RequestId, p, how, card)));
+        for (int i = 0; i < 9 && eng.Pending is not (PriorityActionRequest or null); i++)
+            WardTests.Ok(eng.SubmitDecision(eng.Pending switch { TargetSelectionRequest q => new TargetSelectionResponse(q.RequestId, p, ImmutableArray.Create(t ?? throw new Exception("target asked"))), ManaPaymentRequest q => new ManaPaymentResponse(q.RequestId, p, null), ManaSourcesRequest q => new ManaSourcesResponse(q.RequestId, p, q.Suggested), _ => throw new Exception(eng.Pending!.GetType().Name) }));
+    }
+    /// C. Absorb (real card) on a commander, a copy, a flashback spell, with one and two replacements for the graveyard, and an opponent's spell.
+    [MtgTest] public static void Test_Probe77C_Counter()
+    {
+        string absorb = Id("Absorb"), think = Id("Think Twice"); var db = DbOf(Raw("Absorb"), Raw("Think Twice"), new DescribedBoard.Look().Json("mob"));
+        foreach (string how in new[] { "plain", "commander yes", "commander no", "copy", "flashback", "exile", "two: exile first", "two: hand first", "commander, two: hand first" })
+        {
+            var perms = how == "exile" ? new[] { (0, "z_exile") } : how.Contains("two") ? new[] { (0, "z_exile"), (0, "z_hand") } : Array.Empty<(int, string)>();
+            var eng = WardTests.BoardOn(db, 7700, new[] { 2, 2 }, perms, new[] { absorb, think, "mob" }); ActivatedAbilityTests.NextMain(eng, 1); Mana(eng, 1); WardTests.PassTo(eng, 1);
+            int spell; if (how == "flashback") { spell = WardTests.Put(eng, 1, think, Zone.Graveyard); var acts = ((PriorityActionRequest)eng.Pending!).Available.Where(a => a.CardObjectId == spell).ToList(); if (acts.Count == 0) { Console.WriteLine("   flashback isn't offered"); continue; } Cast(eng, 1, spell, null, acts[0].Type); } else Cast(eng, 1, WardTests.Put(eng, 1, "mob", Zone.Hand), null);
+            var item = eng.State.Stack.Last();
+            if (how.StartsWith("commander")) eng = eng.TestFork(eng.State with { CommandZoneMode = true, Objects = eng.State.Objects.SetItem(item.SourceObjectId, eng.State.Objects[item.SourceObjectId] with { CommanderKey = 77 }) });
+            if (how == "copy") eng = eng.TestFork(eng.State with { Objects = eng.State.Objects.SetItem(item.SourceObjectId, eng.State.Objects[item.SourceObjectId] with { IsCopy = true }) });
+            WardTests.PassTo(eng, 0); Mana(eng, 0); Cast(eng, 0, WardTests.Put(eng, 0, absorb, Zone.Hand), new Target(TargetType.StackItem, item.StackId)); int from = eng.Log.Count, top = eng.State.Stack.Last().StackId, life = eng.State.Players[0].Life; var asked = new List<string>();
+            for (int i = 0; i < 30 && !eng.State.Stack.IsEmpty || eng.Pending is not (PriorityActionRequest or null); i++)
+                switch (eng.Pending) { case PriorityActionRequest p: WardTests.Ok(eng.SubmitDecision(new PriorityActionResponse(p.RequestId, p.PlayerIndex, PriorityActionType.Pass))); break;
+                    case ReplacementOrderRequest r: asked.Add($"order p{r.PlayerIndex} stack {eng.State.Stack.Length} life {eng.State.Players[0].Life - life}"); var ord = r.CandidateReplacementIds.ToList(); if (how.Contains("hand first")) ord.Reverse(); WardTests.Ok(eng.SubmitDecision(new ReplacementOrderResponse(r.RequestId, r.PlayerIndex, ord.ToImmutableArray()))); break;
+                    case CommanderZoneChoiceRequest c: asked.Add($"commander {c.Rule} p{c.PlayerIndex} stack {eng.State.Stack.Length} life {eng.State.Players[0].Life - life}"); WardTests.Ok(eng.SubmitDecision(new CommanderZoneChoiceResponse(c.RequestId, c.PlayerIndex, how == "commander yes"))); break; default: throw new Exception(eng.Pending!.GetType().Name); }
+            FuzzTests.ValidateState(eng);
+            Console.WriteLine($"   {how}: life +{eng.State.Players[0].Life - life}, asked [{string.Join("; ", asked)}], spell #{item.StackId}, Absorb #{top}: {string.Join(", ", eng.Log.Skip(from).Where(x => x is LifeChangedEvent or ObjectMovedZoneEvent or SpellResolvedEvent || x.GetType().Name.Contains("Cease")).Select(x => Line(eng, x)))}");
+        }
+    }
+    /// F. Draw then discard with an empty library or hand; a list whose middle raises triggers; a commander returned to hand and a card drawn.
+    [MtgTest] public static void Test_Probe77F_Partway()
+    {
+        string loot = Id("Merfolk Looter"), mate = Id("Ajani's Pridemate"); string bounce = Card("spell", "{\"node\":\"moveZone\",\"target\":{\"mode\":\"target\",\"of\":\"permanent\",\"types\":[\"Creature\"]},\"destination\":\"hand\"},{\"node\":\"draw\",\"target\":" + You + ",\"count\":1}", "targetCreature", null);
+        string shot = Card("spell", "{\"node\":\"gainLife\",\"target\":" + You + ",\"amount\":3},{\"node\":\"damage\",\"target\":{\"mode\":\"target\",\"of\":\"permanent\",\"types\":[\"Creature\"]},\"amount\":2},{\"node\":\"draw\",\"target\":" + You + ",\"count\":1}", "targetCreature", null).Replace("own_card", "own_shot");
+        var db = DbOf(Raw("Merfolk Looter"), Raw("Ajani's Pridemate"), bounce, shot);
+        foreach (string how in new[] { "empty hand", "empty library", "both empty" })
+        {
+            var eng = WardTests.BoardOn(db, 7701, new[] { 1, 0 }, new[] { (0, loot) }, Array.Empty<string>()); ActivatedAbilityTests.NextMain(eng, 0); ActivatedAbilityTests.NextMain(eng, 1); WardTests.PassTo(eng, 0); int me = WardTests.One(eng, loot, 0);
+            if (how != "empty library") foreach (int c in eng.State.Players[0].Hand) eng.TestMoveObject(c, Zone.Exile); if (how != "empty hand") foreach (int c in eng.State.Players[0].Library) eng.TestMoveObject(c, Zone.Exile);
+            WardTests.Ok(eng.SubmitDecision(new PriorityActionResponse(eng.Pending!.RequestId, 0, PriorityActionType.ActivateAbility, me, 0))); DescribedBoard.Pay(eng); int from = eng.Log.Count, hand = eng.State.Players[0].Hand.Length, pass = 0;
+            for (int i = 0; i < 20 && !eng.State.IsGameOver && !eng.State.Stack.IsEmpty; i++) { if (eng.Pending is PriorityActionRequest p) { WardTests.Ok(eng.SubmitDecision(new PriorityActionResponse(p.RequestId, p.PlayerIndex, PriorityActionType.Pass))); pass++; } else { Console.WriteLine("     asks " + eng.Pending!.GetType().Name + " p" + eng.Pending.PlayerIndex); TestHelpers.AutoHandleNonPriority(eng); } }
+            Console.WriteLine($"   looter, {how}: hand {hand}->{eng.State.Players[0].Hand.Length}, alive {eng.State.Players[0].IsAlive}, passes {pass}: {string.Join(", ", eng.Log.Skip(from).Select(x => Line(eng, x)).Where(x => x is not ("PriorityPassed")))}");
+        }
+        {
+            var eng = WardTests.BoardOn(db, 7702, new[] { 1, 0 }, new[] { (0, mate) }, new[] { "own_shot" }); ActivatedAbilityTests.NextMain(eng, 0); int me = WardTests.One(eng, mate, 0); WardTests.PassTo(eng, 0);
+            Cast(eng, 0, WardTests.Put(eng, 0, "own_shot", Zone.Hand), new Target(TargetType.Permanent, me)); int from = eng.Log.Count; for (int i = 0; i < 9 && !eng.State.Stack.IsEmpty; i++) if (eng.Pending is PriorityActionRequest p) WardTests.Ok(eng.SubmitDecision(new PriorityActionResponse(p.RequestId, p.PlayerIndex, PriorityActionType.Pass))); else TestHelpers.AutoHandleNonPriority(eng);
+            Console.WriteLine($"   gain 3, 2 damage to the Pridemate (2/2), draw: {string.Join(", ", eng.Log.Skip(from).Select(x => Line(eng, x)).Where(x => x != "PriorityPassed"))}"); FuzzTests.ValidateState(eng);
+        }
+        foreach (bool yes in new[] { true, false })
+        {
+            var eng = WardTests.BoardOn(db, 7703, new[] { 1, 0 }, new[] { (1, mate) }, new[] { "own_card" }); ActivatedAbilityTests.NextMain(eng, 0); int me = WardTests.One(eng, mate, 1); WardTests.PassTo(eng, 0);
+            eng = eng.TestFork(eng.State with { CommandZoneMode = true, Objects = eng.State.Objects.SetItem(me, eng.State.Objects[me] with { CommanderKey = 77 }) }); Cast(eng, 0, WardTests.Put(eng, 0, "own_card", Zone.Hand), new Target(TargetType.Permanent, me)); int from = eng.Log.Count; string asked = "";
+            for (int i = 0; i < 9 && !eng.State.Stack.IsEmpty; i++) if (eng.Pending is PriorityActionRequest p) WardTests.Ok(eng.SubmitDecision(new PriorityActionResponse(p.RequestId, p.PlayerIndex, PriorityActionType.Pass))); else { var c = (CommanderZoneChoiceRequest)eng.Pending!; asked += c.Rule + " p" + c.PlayerIndex; WardTests.Ok(eng.SubmitDecision(new CommanderZoneChoiceResponse(c.RequestId, c.PlayerIndex, yes))); }
+            Console.WriteLine($"   commander returned to hand, then a card, {yes}: asked [{asked}]: {string.Join(", ", eng.Log.Skip(from).Select(x => Line(eng, x)).Where(x => x != "PriorityPassed"))}"); FuzzTests.ValidateState(eng);
+        }
+    }
+    /// E. Random games of two to four seats whose decks hold mostly the new real cards; every state is checked and the log replayed.
+    [MtgTest] public static void Test_Probe77E_Games()
+    {
+        int from = int.Parse(Environment.GetEnvironmentVariable("P77_FROM") ?? "0"), secs = int.Parse(Environment.GetEnvironmentVariable("P77_SECS") ?? "50"); var fresh = Load(Read("p77_new"), "0.51").Where(d => d.Supported).ToList(); var old = Load(Read("p77_sup"), "0.51");
+        var all = TestHelpers.Cards().All.Concat(old).Concat(fresh).GroupBy(d => d.Id, StringComparer.OrdinalIgnoreCase).Select(g => g.Last()); var db = new CardDatabase(all); string[] basics = { "plains", "island", "swamp", "mountain", "forest" }; HashSet<string> Names(string f) => Read(f).Select(l => (string)JsonNode.Parse(l)!["id"]!).ToHashSet(); var (nf, no) = (Names("p77_new"), Names("p77_sup")); var fr = fresh.Where(d => nf.Contains(d.Id)).ToList(); var ol = old.Where(d => no.Contains(d.Id)).ToList();
+        int games = 0, steps = 0; var used = new HashSet<string>(); var bad = new List<string>(); var clock = System.Diagnostics.Stopwatch.StartNew(); var ids = fresh.Select(d => d.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        for (int seed = from; clock.Elapsed.TotalSeconds < secs; seed++)
+        {
+            var rng = new Random(seed); int n = 2 + rng.Next(3); var decks = Enumerable.Range(0, n).Select(p => basics.SelectMany(b => Enumerable.Repeat(b, 6)).Concat(Enumerable.Range(0, 30).Select(_ => fr[rng.Next(fr.Count)].Id)).Concat(Enumerable.Range(0, 8).Select(_ => ol[rng.Next(ol.Count)].Id)).ToList()).ToList(); GameEngine eng = null!; int k = 0;
+            try
+            {
+                eng = TestHelpers.NewGame(decks, (ulong)seed, db); TestHelpers.KeepAllMulligans(eng); TestHelpers.GoToMain1(eng); var seen = new FuzzTests.LoopSeen();
+                for (int p = 0; p < n; p++) eng.TestMoveTogetherTo(Zone.Battlefield, basics.SelectMany(b => eng.State.Players[p].Library.Where(i => eng.State.Objects[i].DefinitionId == b).Take(2)).ToArray());
+                for (k = 0; k < 900 && !eng.State.IsGameOver && eng.Pending != null && eng.Log.Count < 6000 && clock.Elapsed.TotalSeconds < secs; k++) { FuzzTests.RandomDecision(eng, eng.Pending, rng, (ulong)seed, seen); if (k % 5 == 0) FuzzTests.ValidateState(eng); steps++; }
+                games++; foreach (var e in eng.Log.OfType<SpellResolvedEvent>()) { } foreach (var e in eng.Log.OfType<SpellCastEvent>()) used.Add(JsonSerializer.Serialize(e)); 
+            }
+            catch (Exception x) { bad.Add($"seed {seed} step {k} top {(eng?.State.Stack.IsEmpty == false ? eng.Cards.Get(eng.State.Stack[^1].DefinitionId).Name : "-")}: {x.GetType().Name} {x.Message.Split('\n')[0]} {x.StackTrace?.Split('\n').FirstOrDefault(l => !l.Contains("Assert"))}"); }
+        }
+        Console.WriteLine($"  PROBE E from {from}: {games} games, {steps} answers, {used.Count} casts, {bad.Count} BAD"); foreach (var b in bad.Take(8)) Console.WriteLine("   " + b);
+    }
+
+    /// G. Why each card the compiler reads is refused still: each effect alone, each ability with a plain draw in place of its effects, each mode.
+    [MtgTest] public static void Test_Probe77G_Waiting()
+    {
+        var outp = new List<string>();
+        foreach (var raw in Read("p77_other").Concat(Read("p77_new")))
+        {
+            var o = JsonNode.Parse(raw)!.AsObject(); var d = One(o.ToJsonString()); if (d?.Supported == true) continue; var parts = new JsonArray();
+            bool Try(JsonObject x) => One(x.ToJsonString())?.Supported == true; string Why(JsonObject x) => One(x.ToJsonString())?.UnsupportedReason ?? "throws";
+            var bare = o.DeepClone().AsObject(); bare.Remove("abilities"); bare.Remove("spell");
+            void Look(string kind, JsonObject ow, string place)
+            {
+                JsonObject With(JsonNode? eff, string? word) { var c = bare.DeepClone().AsObject(); var w = ow.DeepClone().AsObject(); w.Remove("modes"); w.Remove("modal"); if (eff != null) w["effects"] = new JsonArray(eff); if (word != null) w["targets"] = word; if (kind == "spell") c["spell"] = w; else c["abilities"] = new JsonArray(w); return c; }
+                if (ow["effects"] is not JsonArray ef) return; var frame = With(JsonNode.Parse("{\"node\":\"draw\",\"target\":" + You + ",\"count\":1}"), kind == "spell" ? "none" : null);
+                var es = new JsonArray(); foreach (var e in ef) { string? word = kind == "spell" ? (e!.ToJsonString().Contains("\"mode\":\"target\"") ? (string?)ow["targets"] ?? "none" : "none") : null; var a = With(e!.DeepClone(), word); bool ok = Try(a); es.Add(new JsonObject { ["e"] = e.DeepClone(), ["word"] = word, ["ok"] = ok, ["why"] = ok ? null : Why(a) }); }
+                var whole = With(null, null); whole[kind == "spell" ? "spell" : "abilities"] = kind == "spell" ? ow.DeepClone() : new JsonArray(ow.DeepClone());
+                parts.Add(new JsonObject { ["place"] = place, ["kind"] = kind, ["frame"] = Try(frame) ? null : Why(frame), ["whole"] = place == "mode" ? null : Try(whole), ["effects"] = es });
+            }
+            foreach (var (host, kind) in new[] { (o["spell"] as JsonObject, "spell") }.Concat((o["abilities"] as JsonArray ?? new()).OfType<JsonObject>().Select(a => ((JsonObject?)a, (string?)a["kind"] ?? ""))))
+            {
+                if (host == null) continue; if (kind is "spell" or "activated" or "triggered") Look(kind, host, kind); else { var c = bare.DeepClone().AsObject(); c["abilities"] = new JsonArray(host.DeepClone()); if (!Try(c)) parts.Add(new JsonObject { ["place"] = kind, ["kind"] = kind, ["frame"] = Why(c), ["effects"] = new JsonArray() }); }
+                var modes = (host["modes"] as JsonObject)?["list"] as JsonArray; if (modes != null) foreach (var m in modes.OfType<JsonObject>()) { var w = host.DeepClone().AsObject(); w.Remove("modes"); w.Remove("modal"); foreach (var q in m) w[q.Key] = q.Value?.DeepClone(); w["effects"] = m["effects"]?.DeepClone(); Look(kind, w, "mode"); }
+            }
+            outp.Add(new JsonObject { ["name"] = (string)o["name"]!, ["why"] = d?.UnsupportedReason, ["modal"] = raw.Contains("\"modes\""), ["parts"] = parts }.ToJsonString());
+        }
+        File.WriteAllLines("/tmp/p77/waiting.jsonl", outp); Console.WriteLine($"  {outp.Count} wait");
+    }
+
+    /// H. 611.2c: "creatures your opponents control can't block this turn" and a creature that comes later in the turn.
+    [MtgTest] public static void Test_Probe77H_Later()
+    {
+        foreach (string name in new[] { "Cosmotronic Wave", "Hazardous Blast", "Pyrophobia" })
+        {
+            string id = Id(name); var db = DbOf(Raw(name), new DescribedBoard.Look(Subs: "Coward", Toughness: 5).Json("mob"), new DescribedBoard.Look(Subs: "Coward", Toughness: 5).Json("late"));
+            var eng = WardTests.BoardOn(db, 7710, new[] { 2, 2 }, new[] { (1, "mob"), (0, "mob") }, new[] { id, "late" }); ActivatedAbilityTests.NextMain(eng, 0); Mana(eng, 0); WardTests.PassTo(eng, 0);
+            Cast(eng, 0, WardTests.Put(eng, 0, id, Zone.Hand), new Target(TargetType.Permanent, WardTests.One(eng, "mob", 1))); DescribedBoard.Resolve(eng); WardTests.PassTo(eng, 0); int late = WardTests.Put(eng, 1, "late"); WardTests.PassTo(eng, 0);
+            bool B(int x) => EffectHooks.HasKeyword(eng.State.Objects[x], "cant_block", eng.State, eng.Cards); int early = WardTests.One(eng, "mob", 1);
+            Console.Write($"   {name}: there as it resolved: can't block {B(early)}; came later: can't block {B(late)}");
+            var atk = WardTests.One(eng, "mob", 0); var dar = TestHelpers.PassToDeclare(eng, 0); WardTests.Ok(eng.SubmitDecision(new DeclareAttackersResponse(dar.RequestId, 0, ImmutableArray.Create(new AttackAssignment(atk, 1))))); for (int i = 0; i < 9 && eng.Pending is PriorityActionRequest p && eng.State.Battlefield.Contains(atk); i++) WardTests.Ok(eng.SubmitDecision(new PriorityActionResponse(p.RequestId, p.PlayerIndex, PriorityActionType.Pass)));
+            if (eng.Pending is DeclareBlockersRequest q) { var r = eng.SubmitDecision(new DeclareBlockersResponse(q.RequestId, q.PlayerIndex, ImmutableArray.Create(new BlockAssignment(late, atk)))); Console.WriteLine($"; the late one blocks: {r.Ok}"); } else Console.WriteLine($"; no blocks asked ({eng.Pending?.GetType().Name})");
+        }
+    }
+
+    /// I. 608.2c: "creatures you control with power 2 or less get +2/+2 and gain flying": one set of creatures, asked once.
+    [MtgTest] public static void Test_Probe77I_OneGroup()
+    {
+        string g = "{\"of\":\"permanent\",\"mode\":\"each\",\"controller\":\"you\",\"types\":[\"Creature\"],\"stats\":[{\"stat\":\"power\",\"op\":\"<=\",\"value\":2}]}";
+        foreach (string kind in new[] { "spell", "activated", "triggered" })
+        {
+            string c = Card(kind, "{\"node\":\"pump\",\"target\":" + g + ",\"power\":2,\"toughness\":2,\"duration\":\"untilEndOfTurn\"},{\"node\":\"grantKeyword\",\"target\":" + g + ",\"keyword\":\"flying\",\"duration\":\"untilEndOfTurn\"}", "none", null); var d = One(c);
+            Console.Write($"   {kind}: 0.50 {One(c, "0.50")?.Supported}, 0.51 {d?.Supported} {d?.UnsupportedReason}"); if (d?.Supported != true) { Console.WriteLine(); continue; }
+            var db = DbOf(c, new DescribedBoard.Look().Json("mob")); var eng = WardTests.BoardOn(db, 7711, new[] { 2, 0 }, kind == "activated" ? new[] { (0, "mob"), (0, "own_card") } : new[] { (0, "mob") }, new[] { "own_card" }); ActivatedAbilityTests.NextMain(eng, 0); WardTests.PassTo(eng, 0);
+            int me = kind == "activated" ? WardTests.One(eng, "own_card", 0) : WardTests.Put(eng, 0, "own_card", Zone.Hand); DescribedBoard.Start(eng, kind, me, 0, out _); DescribedBoard.Pay(eng); DescribedBoard.Resolve(eng); int m = WardTests.One(eng, "mob", 0);
+            Console.WriteLine($"; the 2/2 has power {EffectHooks.FullPower(eng.State.Objects[m], eng.State, eng.Cards)}, flying {EffectHooks.HasKeyword(eng.State.Objects[m], "flying", eng.State, eng.Cards)}");
+        }
+    }
+
+    /// J. Which places take a rule word ("can't block") on a group by an older rule, alone and in a list.
+    [MtgTest] public static void Test_Probe77J_OlderRules()
+    {
+        string E(string t, string k) => "{\"node\":\"grantKeyword\",\"target\":" + t + "," + k + ",\"duration\":\"untilEndOfTurn\"}"; string draw = "{\"node\":\"draw\",\"target\":" + You + ",\"count\":1}";
+        var groups = new[] { "\"controller\":\"opponent\",", "\"controller\":\"you\",", "" }.Select(c => (c, "{\"of\":\"permanent\",\"mode\":\"each\"," + c + "\"types\":[\"Creature\"]}")).ToArray();
+        foreach (string place in new[] { "spell", "activated", "triggered" }) foreach (var (c, g) in groups) foreach (string w in new[] { "cant_block", "cant_attack", "cant_be_blocked" }) foreach (var (n, k) in new[] { ("one word", "\"keyword\":\"" + w + "\""), ("two words", "\"keywords\":[\"trample\",\"" + w + "\"]") })
+        {
+            string e = E(g, k); var said = new List<string>(); foreach (var (l, x) in new[] { ("alone", e), ("+draw", e + "," + draw), ("draw+", draw + "," + e), ("pump+", "{\"node\":\"pump\",\"target\":" + g + ",\"power\":1,\"toughness\":1,\"duration\":\"untilEndOfTurn\"}," + e) }) { var d = One(Card(place, x, "none", null), "0.51"); if (d?.Supported == true) said.Add(l); }
+            if (said.Count > 0) Console.WriteLine($"   {place} [{c}] {w} {n}: {string.Join(" ", said)}");
+        }
+    }
+
+    [MtgTest] public static void Test_Probe77K_Throws()
+    { foreach (var c in Read("p77_other")) foreach (string v in new[] { "0.50", "0.49" }) try { DslLoader.LoadFromJson("{\"schemaVersion\":\"" + v + "\",\"cards\":[" + c + "]}"); } catch (Exception x) { Console.WriteLine($"   {v} {(string?)JsonNode.Parse(c)!["name"]}: {x.GetType().Name} {x.StackTrace!.Split('\n')[0].Trim()}"); } }
+}
