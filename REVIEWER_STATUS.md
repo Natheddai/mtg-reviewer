@@ -11,7 +11,7 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 
 - **This project, now:** card art (to build; ruling ready).
 - **Duet, engine** (Opus): (1) `ENGINE-2027-01-01-play-ahead-threads.md` (part three: threads, the speed; before new mechanics, user); (2) `…-stack-preview.md` (for "Resolve all"); (3) the rest of group 3 (ruling to write); (4) `notes/engine-ask-price-facts.md`.
-- **Duet, compiler** (Sonnet): `COMPILER-2027-01-01-engine-0.3.91.md` (next: re-pin to 0.3.91, about 460 new, three misread ones mended first); then a re-pin per engine card slice.
+- **Duet, compiler** (Sonnet): PR 43 (6,211 cards) waits on a test repair (`…-07271f5-review.md`); then `…-return-exile-clue.md` (188 more); then a re-pin per engine card slice.
 - **This project's Play** (order: `ROADMAP.md`): `…-card-art.md`; then `…-resolve-all.md` (needs the stack preview). A build per slice.
 
 Milestone 4's cost goal stays open until three slices per builder (engine, compiler, play) have merged after the housework (engine 6, compiler 3, play 0); then compare with `notes/slice-costs.md`.

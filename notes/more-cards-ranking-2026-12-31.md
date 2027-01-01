@@ -54,6 +54,12 @@ So each engine slice pays at the next re-pin, before any compiler work. Examples
 - "Sacrifice another ..." 173 cards, 59 wait on nothing else; "Exile this card from your graveyard" 82 / 22; "Discard a creature card" and the like 38 / 22. For the first and third the manifest's position lists already name `other` and `types`; only the cost's `objectScope` says the source alone.
 - A colour in "whenever a player casts a red spell" 16; sacrifice for mana 8 (Ashnod's Altar, Phyrexian Altar).
 
+**Counts after the move to engine 0.3.91** (compiler PR 43, 6211 cards, `tools/bucket_rank.py` on 0.3.92):
+- **Compiler only, next:** 188, tried on the checker: `COMPILER-2027-01-01-return-exile-clue.md`. The tool showed 128 of them, 20 wrong (Exhaust, Boast, Power-up, two colours read as both).
+- **Waiting on the engine alone:** 892, by the builder's rough count: a described target among two or more effects 222, other lists of effects 168, one effect of another shape 388, modes 85, a sacrifice cost 27. So group 4 (two or three effects in one ability) now opens the most, about 390, then the rest of group 3.
+- **Needs both, upper bounds:** discard by others 378, mill 266 and surveil 127, infect and -1/-1 counters 223, regenerate 216, kicker 159, morph 120, crew 71.
+- **Small asks, new:** a colour inside a member of a described target ("target white or black creature", "black or red permanent") about 15 cards; three or more `addMana` in one ability (Crystal Quarry, the Attendants) about 10; living weapon 11, its expansion is in the manifest but refused; the checker stops at an Aura that returns itself to hand, 12.
+
 **Repair ruled into the loop slice (`ENGINE-2026-12-31-repeat-a-loop.md`), one argument, 23 cards:** an activated ability that targets by power, toughness or mana value is never offered (`QualityMatches` in `Engine.cs` needs `full: true`; cause and proof: `rulings/compiler/COMPILER-2026-12-31-3a82d78-review.md`). With it, the checker should use a creature's and a land's own activated abilities, as it does for artifacts: that gap hid the fault.
 
 **Group 3, first part merged (0.3.91, engine PR 72):** 346 of the 347 load; 343 are read right, and Broken Wings, Return to the Earth and Make Your Move need the compiler's mend in `rulings/engine/ENGINE-2027-01-01-8293f6c-review.md`. With the next part: `stats` inside a member of a described target, the supertype Snow, "up to one".
