@@ -23,6 +23,16 @@ On the commits before slice 1 (`2ad30d9`/`d6f9070`, `298f6de`/`8331929`, `32d228
 
 **Cost per slice before:** usually 1 build and 1 review session. Dollar figures on record: compiler builds $5 and $8; engine builds $25 and up ($26-35 lately), a fix $6, a review about $15. Older sessions' costs can't be read now. After: open until three slices per builder (engine, compiler, play) have merged after the housework (user, 2026-12-28), then compare. Engine PR 64 is the first.
 
+**Compared so far (2027-01-01), dollars per merged slice, build, review and repairs; many are the sessions' estimates.**
+
+| builder | before | after | slices after with a cost |
+|---|---|---|---|
+| engine (Opus) | about $40-50 (build $25-35, review about $15) | about $23 on average, $13-41 | 11 (PRs 68-76, 78, 79) |
+| compiler | builds $5 and $8 on record (Sonnet); no dependable total | about $20 on average, $14-26 (Opus) | 8 (PRs 40-47) |
+| play (Sonnet) | not measured | open | 0 of 3 |
+
+Engine slices cost about half. Compiler shows no saving that can be proved: the model changed and few earlier figures exist. Slices differ in size. Play has no dollar figure from before, so its comparison can only be sessions per slice (before: usually 1 build, 1 review) beside the new dollars.
+
 | slice | PR | build model/review model | sessions build+review+fix | start-merge time (UTC) | deck cards gained | usage % if known |
 |---|---|---|---|---|---|---|
 | E7a (2x) | engine 29 | Opus/Opus | 1+1+0 | 2026-12-23 02:06 – 03:33 | 0 yet; 10 cards ready, counted when C8b lands | |

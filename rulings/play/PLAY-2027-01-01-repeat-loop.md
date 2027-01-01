@@ -37,5 +37,8 @@ Bots never propose a loop and keep their versions and choices.
 ## Known limits
 Loops over several steps or turns, and loops shared by two players, are not in the engine.
 
+## Cost
+The merged row in `notes/slice-costs.md` carries dollars: the reviewer reads both sessions' totals before merging (milestone 4).
+
 ## Readings for the user
 None.
