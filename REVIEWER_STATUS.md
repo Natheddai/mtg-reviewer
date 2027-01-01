@@ -11,7 +11,7 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 
 - **This project, now:** card picker (being built).
 - **Duet, engine** (Opus): (1) `ENGINE-2027-01-01-play-ahead.md` (before new mechanics, user); (2) `…-stack-preview.md` (for "Resolve all"); (3) `…-one-effect-any-permanent.md`, then the rest of group 3; (4) `notes/engine-ask-price-facts.md`.
-- **Duet, compiler** (Sonnet): `COMPILER-2027-01-01-costs-and-triggers.md` (starts now: re-pin to 0.3.90, 21 cards back, about 185 new); then a re-pin after each engine card slice.
+- **Duet, compiler** (Sonnet): `COMPILER-2027-01-01-costs-and-triggers.md` (now: re-pin to 0.3.90, 21 cards back, about 185 new); then a re-pin per engine card slice.
 - **This project's Play** (order: `ROADMAP.md`): the card picker (the user's message is its ruling); `…-play-speed.md`; `…-resolve-all.md`. A build per slice; carry in the fix from PR 37's review.
 
 Milestone 4's cost goal stays open until three slices per builder (engine, compiler, play) have merged after the housework (engine 6, compiler 3, play 0); then compare with `notes/slice-costs.md`.
