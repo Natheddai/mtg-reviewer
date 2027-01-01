@@ -1,0 +1,10 @@
+import json,collections
+names={l.split('\t')[0]:l.strip().split('\t')[1] for l in open('/home/user/mtg-reviewer/notes/effect-list-cards-2027-01-01.tsv')}
+sup=open('/tmp/p77_sup.jsonl','w'); new=open('/tmp/p77_new.jsonl','w'); oth=open('/tmp/p77_other.jsonl','w'); n=collections.Counter(); seen=set()
+for l in open('/tmp/comp/output/v06/corpus-cards.jsonl'):
+    r=json.loads(l)
+    if r.get('residue') or not r.get('card'): continue
+    p=names.get(r['name'])
+    f,k=(sup,'sup') if r['fullySupported'] else (new,'new:'+p) if p and p!='modes' else (oth,'other'+(':modes' if p else ''))
+    n[k]+=1; seen.add(r['name']); c=r['card']; f.write(json.dumps(c,ensure_ascii=False)+'\n')
+print(n, [x for x in names if x not in seen][:10])

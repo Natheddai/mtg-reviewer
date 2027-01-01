@@ -1,0 +1,584 @@
+name	part
+Abrade	1 modes
+Abstract Paintmage	2 small
+Abyssal Horror	2 players
+Acid Rain	1 groups, proliferate, scry
+Aether Flash	left: z:damage
+Aid the Fallen	2 graveyard
+Akki Coalflinger	1 groups, proliferate, scry
+Akroma's Vengeance	1 groups, proliferate, scry
+Ambush	1 groups, proliferate, scry
+Anarchist	2 graveyard
+Anarchy	1 groups, proliferate, scry
+Angel of the Dawn	1 groups, proliferate, scry
+Ankle Shanker	1 groups, proliferate, scry
+Appa, the Vigilant	1 groups, proliferate, scry
+Aragorn, the Uniter	2 small
+Archon of Falling Stars	2 graveyard
+Arcum's Astrolabe	left: F:mana symbol {S} not implemented
+Argivian Find	2 graveyard
+Argivian Restoration	2 graveyard
+Armageddon	1 groups, proliferate, scry
+Armistice	2 players
+Armus, Skin of Evil	2 players
+Army of Allah	1 groups, proliferate, scry
+Artful Takedown	1 modes
+Artistic Refusal	2 players
+Ashnod's Altar	2 small
+Aspect of Lamprey	left: F:an Aura needs an enchant ability (303.4a)
+Atomize	1 groups, proliferate, scry
+Atraxa, Praetors' Voice	1 groups, proliferate, scry
+Auramancer	2 graveyard
+Auron's Inspiration	1 groups, proliferate, scry
+Auroral Procession	2 graveyard
+Awakening	1 groups, proliferate, scry
+Back to Nature	1 groups, proliferate, scry
+Bad Deal	2 players
+Ballynock Trapper	2 small
+Balmor, Battlemage Captain	1 groups, proliferate, scry
+Bargain	2 players
+Basilica Bell-Haunt	2 players
+Basri's Solidarity	1 groups, proliferate, scry
+Battle Frenzy	1 groups, proliferate, scry
+Battle Menu	left: F:unknown field 'name'
+Beledros Witherbloom	1 groups, proliferate, scry
+Benevolent Bodyguard	left: z:choose, z:grantKeyword
+Beregond of the Guard	1 groups, proliferate, scry
+Bishop of the Bloodstained	2 players
+Bitterblossom	left: F:type 'Kindred' unknown
+Bleak Coven Vampires	2 players
+Blech, Loafing Pest	1 groups, proliferate, scry
+Blinding Light	1 groups, proliferate, scry
+Blood Age General	1 groups, proliferate, scry
+Blood-Chin Rager	1 groups, proliferate, scry
+Bloodhunter Bat	2 players
+Bloodline Culling	1 modes
+Bloodline Necromancer	2 graveyard
+Bloodrage Brawler	2 players
+Bloom Hulk	1 groups, proliferate, scry
+Bog Gnarr	2 small
+Boggart Birth Rite	left: F:type 'Kindred' unknown
+Boil	1 groups, proliferate, scry
+Boiling Seas	1 groups, proliferate, scry
+Bond of Discipline	1 groups, proliferate, scry
+Bone Flute	1 groups, proliferate, scry
+Boros Charm	2 players
+Bound in Silence	left: F:type 'Kindred' unknown
+Bovine Intervention	left: z:createToken
+Brainstorm	left: z:moveZone
+Brainsurge	left: z:moveZone
+Branching Bolt	1 modes
+Breath of Life	2 graveyard
+Broadside Barrage	2 players
+Buccaneer's Bravado	1 modes
+Burglar Rat	2 players
+Burning Fields	2 players
+Cackling Fiend	2 players
+Cadaver Imp	2 graveyard
+Calamity of Cinders	1 groups, proliferate, scry
+Caltrops	left: z:damage
+Captain America, Unbowed	1 groups, proliferate, scry
+Cartographer	2 graveyard
+Castle Vantress	1 groups, proliferate, scry
+Cat Burglar	2 players
+Cavalry Pegasus	1 groups, proliferate, scry
+Centaur Peacemaker	2 players
+Chaos Charm	1 modes
+Charnelhoard Wurm	2 graveyard
+Chasm Guide	1 groups, proliferate, scry
+Chieftain en-Dal	1 groups, proliferate, scry
+Cinder Hellion	2 players
+Citywide Bust	1 groups, proliferate, scry
+Clachan Festival	left: F:type 'Kindred' unknown
+Cleanfall	1 groups, proliferate, scry
+Cleansing Nova	1 modes
+Cleansing Ray	1 modes
+Clockwork Fox	2 players
+Command Decision	1 modes
+Concordant Crossroads	left: F:supertype 'World' unknown
+Consult the Necrosages	2 players
+Contentious Plan	1 groups, proliferate, scry
+Copperhorn Scout	1 groups, proliferate, scry
+Corrupt Court Official	2 players
+Cosmic Spider-Man	1 groups, proliferate, scry
+Courage in Crisis	1 groups, proliferate, scry
+Crash and Burn	1 modes
+Creeping Corrosion	1 groups, proliferate, scry
+Crumbling Vestige	2 small
+Crush Contraband	1 modes
+Crushing Canopy	1 modes
+Crushing Vines	1 modes
+Crystal Ball	1 groups, proliferate, scry
+Cunning Lethemancer	2 players
+Dakmor Ghoul	2 players
+Dal R'El, Augment Orphan	2 small
+Darigaaz's Charm	2 graveyard
+Daring Apprentice	2 small
+Daring Archaeologist	2 graveyard
+Darksteel Pendant	1 groups, proliferate, scry
+Dawn to Dusk	2 graveyard
+Dawnfeather Eagle	1 groups, proliferate, scry
+Deadbridge Shaman	2 players
+Deception	2 players
+Decoy Ploy	2 graveyard
+Deface	1 modes
+Defend the Campus	1 modes
+Delirium Skeins	2 players
+Deluge	1 groups, proliferate, scry
+Dementia Bat	2 players
+Destroy Evil	1 modes
+Destructive Tampering	1 modes
+Devastation	1 groups, proliferate, scry
+Dimir Guildmage	2 players
+Dinosaur Stampede	1 groups, proliferate, scry
+Diregraf Captain	2 players
+Disentomb	2 graveyard
+Drainpipe Vermin	left: P-odd:ifYouDid, z:pay
+Dramatic Reversal	1 groups, proliferate, scry
+Drana, Liberator of Malakir	1 groups, proliferate, scry
+Drey Keeper	1 groups, proliferate, scry
+Dromar's Charm	1 modes
+Drown in Ichor	1 groups, proliferate, scry
+Druid of the Spade	left: F:selector field 'token' not legal at position conditionObject
+Durable Handicraft	left: z:addCounters, z:pay
+Dying Wail	left: F:an Aura needs an enchant ability (303.4a)
+Déjà Vu	2 graveyard
+Eagles of the North	1 groups, proliferate, scry
+Earthshaker Giant	1 groups, proliferate, scry
+Elderfang Disciple	2 players
+Elven Cache	2 graveyard
+Elvish Doomsayer	2 players
+Elvish Promenade	left: F:type 'Kindred' unknown
+Ember Weaver	left: F:elector field 'colors' not legal at position conditionObject
+Emberstrike Duo	2 small
+Emerge from the Cocoon	2 graveyard
+Emeria, the Sky Ruin	2 graveyard
+End-Raze Forerunners	1 groups, proliferate, scry
+Equilibrium	left: z:moveZone, z:pay
+Ertai, Wizard Adept	2 small
+Esper Charm	2 players
+Estwald Shieldbasher	left: z:grantKeyword, z:pay
+Eternal Taskmaster	left: z:pay
+Eternal Witness	2 graveyard
+Evolution Charm	2 graveyard
+Evolution Sage	1 groups, proliferate, scry
+Exhilarating Elocution	1 groups, proliferate, scry
+Exiled Boggart	2 players
+Extinguish All Hope	1 groups, proliferate, scry
+Fable of Wolf and Owl	2 small
+Faerie Noble	1 groups, proliferate, scry
+Failed Inspection	2 players
+Fall to Earth	2 players
+False Defeat	2 graveyard
+Falter	1 groups, proliferate, scry
+Fangren Firstborn	1 groups, proliferate, scry
+Fangren Pathcutter	1 groups, proliferate, scry
+Feast of Succession	left: z:becomeMonarch
+Festergloom	1 groups, proliferate, scry
+Fever Charm	1 modes
+Fiery Intervention	1 modes
+Fill with Fright	2 players
+Fire of Orthanc	1 groups, proliferate, scry
+Firemantle Mage	1 groups, proliferate, scry
+Flame Jet	2 players
+Flame-Kin Zealot	1 groups, proliferate, scry
+Flux Channeler	1 groups, proliferate, scry
+Font of Ire	2 players
+Fortuitous Find	2 graveyard
+Friendly Teddy	2 players
+Frilled Deathspitter	2 players
+Frilled Mystic	2 small
+Fuel for the Cause	1 groups, proliferate, scry
+Fugitive Listener	2 players
+Fugue	2 players
+Fulminous Forte	1 modes
+Ghost Lantern	left: F:one of a graveyard card to 'hand' not implemented in a spell
+Glade Gnarr	2 small
+Glissa, the Traitor	2 graveyard
+Go Forth	1 modes
+Goblin Battle Jester	2 small
+Goblin Locksmith	1 groups, proliferate, scry
+Goblin Lookout	1 groups, proliferate, scry
+Goblin Pyromancer	1 groups, proliferate, scry
+Goblin Soothsayer	1 groups, proliferate, scry
+Goblin Warrens	left: F:nent you control, and above 1 only as the ability's one cost
+Goring Ceratops	1 groups, proliferate, scry
+Grateful Apparition	1 groups, proliferate, scry
+Gravedigger	2 graveyard
+Graveshifter	2 graveyard
+Grim Discovery	2 graveyard
+Grove of the Burnwillows	2 players
+Guan Yu's 1,000-Li March	1 groups, proliferate, scry
+Guildpact Informant	1 groups, proliferate, scry
+Gulping Scraptrap	1 groups, proliferate, scry
+HYDRA Infiltration	2 players
+Hajar, Loyal Bodyguard	1 groups, proliferate, scry
+Harsh Annotation	left: z:createToken
+Headlong Rush	1 groups, proliferate, scry
+Healing Hands	2 players
+Hearth Charm	1 modes
+Hecteyes	2 players
+Herald of Anguish	2 players
+Hero of Goma Fada	1 groups, proliferate, scry
+Heroes' Reunion	2 players
+Heron's Grace Champion	1 groups, proliferate, scry
+Hierophant's Chalice	2 players
+Highway Robber	2 players
+Hold the Line	1 groups, proliferate, scry
+Holy Light	1 groups, proliferate, scry
+Honored Crop-Captain	1 groups, proliferate, scry
+Hope Charm	2 players
+Hopeful Vigil	left: z:sacrifice
+Hour of Reckoning	1 groups, proliferate, scry
+Howling Golem	2 players
+Huatli's Raptor	1 groups, proliferate, scry
+Hulk, Always Angry	1 groups, proliferate, scry
+Humbler of Mortals	1 groups, proliferate, scry
+Hush	1 groups, proliferate, scry
+Hydrolash	1 groups, proliferate, scry
+Icehide Golem	left: ?
+Iizuka the Ruthless	1 groups, proliferate, scry
+Imodane's Recruiter	1 groups, proliferate, scry
+Implement of Combustion	2 players
+Implement of Malice	2 players
+Impossible Choice	left: F:unknown field 'name'
+In Oketra's Name	1 groups, proliferate, scry
+Incandescent Aria	1 groups, proliferate, scry
+Inexorable Tide	1 groups, proliferate, scry
+Infectious Host	2 players
+Inferno Jet	2 players
+Insight	2 small
+Inspiration	2 players
+Inspiring Roar	1 groups, proliferate, scry
+Invasion of Belenon	left: ?
+Invasion of Dominaria	left: ?
+Invasion of Moag	left: ?
+Iroh's Demonstration	1 modes
+Iroh, Firebending Instructor	1 groups, proliferate, scry
+Ironclad Slayer	2 graveyard
+Jelenn Sphinx	1 groups, proliferate, scry
+Kaito's Pursuit	2 players
+Kangee, Sky Warden	1 groups, proliferate, scry
+Keep Out	1 modes
+Keldon Arsonist	left: F:nent you control, and above 1 only as the ability's one cost
+Kilo, Apogee Mind	1 groups, proliferate, scry
+Kiora's Dambreaker	1 groups, proliferate, scry
+Kiss of Death	2 players
+Kor Bladewhirl	1 groups, proliferate, scry
+Krark-Clan Engineers	left: F:nent you control, and above 1 only as the ability's one cost
+Krark-Clan Ironworks	2 small
+Krark-Clan Stoker	2 small
+Kruge, Genesis Seeker	1 groups, proliferate, scry
+Kykar, Wind's Fury	2 small
+Lantern Scout	1 groups, proliferate, scry
+Lathliss, Dragon Queen	1 groups, proliferate, scry
+Lava Axe	2 players
+Lava Spike	2 players
+Leonin Bladetrap	1 groups, proliferate, scry
+Liliana's Specter	2 players
+Liliana's Steward	2 players
+Limestone Golem	2 players
+Live or Die	2 graveyard
+Llanowar Druid	1 groups, proliferate, scry
+Lord of the Accursed	1 groups, proliferate, scry
+Lorehold Campus	1 groups, proliferate, scry
+Lotus Cobra	2 small
+Loxodon Sergeant	1 groups, proliferate, scry
+Magmatic Chasm	1 groups, proliferate, scry
+Magus of the Disk	1 groups, proliferate, scry
+Makindi Patrol	1 groups, proliferate, scry
+Manhole Cover	2 players
+Marrow Shards	1 groups, proliferate, scry
+Martyr for the Cause	1 groups, proliferate, scry
+Mass Calcify	1 groups, proliferate, scry
+Master of the Feast	2 players
+Merrow Commerce	left: F:type 'Kindred' unknown
+Merrow Levitator	2 small
+Metal Fatigue	1 groups, proliferate, scry
+Metastatic Evangel	1 groups, proliferate, scry
+Miasmic Mummy	2 players
+Midnight Charm	1 modes
+Mikokoro, Center of the Sea	2 players
+Mind Rot	2 players
+Mindculling	2 players
+Mirror of Galadriel	1 groups, proliferate, scry
+Misery Charm	2 graveyard
+Molten Blast	1 modes
+Molten Rebuke	1 modes
+Moment of Valor	1 modes
+Morale	1 groups, proliferate, scry
+Moriok Scavenger	2 graveyard
+Mother of Runes	left: z:choose, z:grantKeyword
+Mournful Zombie	2 players
+Mudflat Village	2 graveyard
+Murasa Ranger	left: z:addCounters, z:pay
+Myr Galvanizer	1 groups, proliferate, scry
+Mystic Snake	2 small
+Natural Spring	2 players
+Nature's Ruin	1 groups, proliferate, scry
+Nature's Spiral	2 graveyard
+Necrogen Spellbomb	2 players
+Necromantic Thirst	left: F:an Aura needs an enchant ability (303.4a)
+Nemata, Grove Guardian	1 groups, proliferate, scry
+Nevinyrral's Disk	1 groups, proliferate, scry
+Nezumi Bone-Reader	2 players
+Nezumi Informant	2 players
+Nova Cleric	1 groups, proliferate, scry
+Novablast Wurm	1 groups, proliferate, scry
+Noxious Toad	2 players
+Obzedat's Aid	2 graveyard
+Oggyar Battle-Seer	1 groups, proliferate, scry
+Omen of the Dead	1 groups, proliferate, scry
+Omen of the Forge	1 groups, proliferate, scry
+Omen of the Hunt	1 groups, proliferate, scry
+Omen of the Sea	1 groups, proliferate, scry
+Omen of the Sun	1 groups, proliferate, scry
+Ondu Champion	1 groups, proliferate, scry
+Opportunity	2 players
+Oracle's Insight	left: F:effect node 'scry' not legal in a activated
+Order of Midnight	left: ?
+Order of the Golden Cricket	left: z:grantKeyword, z:pay
+Oreplate Pangolin	left: z:addCounters, z:pay
+Organic Avulsion Unit	1 groups, proliferate, scry
+Organic Extinction	1 groups, proliferate, scry
+Origin of Metalbending	1 modes
+Oros, the Avenger	left: G-odd, z:pay
+Orzhov Guildmage	2 players
+Overflowing Insight	2 players
+Overwhelming Surge	1 modes
+Paleoloth	2 graveyard
+Parch	1 modes
+Pest Control	1 groups, proliferate, scry
+Pharika's Mender	2 graveyard
+Phyrexian Altar	2 small
+Phyrexian Tower	2 small
+Pianna, Nomad Captain	1 groups, proliferate, scry
+Pierce Strider	2 players
+Piety	1 groups, proliferate, scry
+Piranha Marsh	2 players
+Planar Cleansing	1 groups, proliferate, scry
+Pledge of Unity	1 groups, proliferate, scry
+Prismari Campus	1 groups, proliferate, scry
+Psychic Symbiont	2 players
+Purge the Profane	2 players
+Purify	1 groups, proliferate, scry
+Pursue Glory	1 groups, proliferate, scry
+Quandrix Campus	1 groups, proliferate, scry
+Quarry Beetle	2 graveyard
+Queza, Augur of Agonies	2 players
+Quirion Sentinel	2 small
+Rain of Blades	1 groups, proliferate, scry
+Raise Dead	2 graveyard
+Rally	1 groups, proliferate, scry
+Rally the Forces	1 groups, proliferate, scry
+Rank Rat	2 players
+Rank and File	1 groups, proliferate, scry
+Ravages of War	1 groups, proliferate, scry
+Ravenous Rats	2 players
+Raze the Effigy	1 modes
+Ready to Rumble	1 modes
+Reckless Air Strike	1 modes
+Recollect	2 graveyard
+Reconstruction	2 graveyard
+Recover	2 graveyard
+Refurbish	2 graveyard
+Refute	2 players
+Regrowth	2 graveyard
+Remember the Fallen	2 graveyard
+Renegade Warlord	1 groups, proliferate, scry
+Reroute Systems	1 modes
+Resculpt	left: z:createToken
+Resolute Blademaster	1 groups, proliferate, scry
+Restore with Empathy	2 graveyard
+Resurrection	2 graveyard
+Return of the Wildspeaker	1 modes
+Return to Battle	2 graveyard
+Reviving Melody	2 graveyard
+Reya Dawnbringer	2 graveyard
+Rip Apart	1 modes
+Riptide	1 groups, proliferate, scry
+Rise Again	2 graveyard
+Rise to Glory	2 graveyard
+Ritual of Restoration	2 graveyard
+Ritual of Soot	1 groups, proliferate, scry
+Rivendell	1 groups, proliferate, scry
+Riverwise Augur	left: z:moveZone
+Rix Maadi, Dungeon Palace	2 players
+Roaring Slagwurm	1 groups, proliferate, scry
+Rosethorn Acolyte	left: F:effect node 'addMana' not legal in a spell
+Rottenheart Ghoul	2 players
+Rotting Regisaur	2 players
+Ruinous Ultimatum	1 groups, proliferate, scry
+Rumbleweed	1 groups, proliferate, scry
+Runed Servitor	2 players
+Ruthless Invasion	1 groups, proliferate, scry
+Sadistic Hypnotist	2 players
+Safehold Duo	2 small
+Sage of the Inward Eye	1 groups, proliferate, scry
+Sage's Knowledge	2 graveyard
+Saltwater Stalwart	2 players
+Sanctum Gargoyle	2 graveyard
+Sandstorm	1 groups, proliferate, scry
+Sapling Nursery	1 groups, proliferate, scry
+Sarkhan's Catharsis	2 players
+Sarkhan's Resolve	1 modes
+Scampering Scorcher	1 groups, proliferate, scry
+School Daze	left: F:unknown field 'name'
+Scour for Scrap	2 graveyard
+Screeching Buzzard	2 players
+Scrivener	2 graveyard
+Searing Flesh	2 players
+Season of Renewal	2 graveyard
+Seeker's Folly	2 players
+Seer's Lantern	1 groups, proliferate, scry
+Seismic Elemental	1 groups, proliferate, scry
+Seismic Spike	2 small
+Seismic Stomp	1 groups, proliferate, scry
+Serene Heart	1 groups, proliferate, scry
+Serum Raker	2 players
+Serum Sovereign	1 groups, proliferate, scry
+Sethron, Hurloon General	1 groups, proliferate, scry
+Shaman of the Pack	2 players
+Sharuum the Hegemon	2 graveyard
+Shredded Sails	1 modes
+Shrieking Mogg	1 groups, proliferate, scry
+Sibsig Icebreakers	2 players
+Sigiled Starfish	1 groups, proliferate, scry
+Silent Sentinel	2 graveyard
+Silt Crawler	1 groups, proliferate, scry
+Silverquill Campus	1 groups, proliferate, scry
+Skirk Prospector	2 small
+Skyline Scout	left: z:grantKeyword, z:pay
+Skymarch Bloodletter	2 players
+Slagstorm	1 modes
+Smash to Dust	1 modes
+Smoldering Tar	2 players
+Soaring Show-Off	2 players
+Sol'kanar the Swamp King	2 small
+Sonic Screwdriver	1 groups, proliferate, scry
+Soothing Balm	2 players
+Sorin's Vengeance	2 players
+Soulscour	1 groups, proliferate, scry
+Spectacular Spider-Man	1 groups, proliferate, scry
+Spectacular Tactics	1 modes
+Sphinx of Enlightenment	2 players
+Split Up	1 modes
+Spread the Sickness	1 groups, proliferate, scry
+Sprouting Renewal	1 modes
+Squirrel Wrangler	1 groups, proliferate, scry
+Stampede	1 groups, proliferate, scry
+Steady Progress	1 groups, proliferate, scry
+Stench of Decay	1 groups, proliferate, scry
+Stoic Builder	2 graveyard
+Stolen Grain	2 players
+Stony-Voiced Goblins	2 players
+Stormcaller of Keranos	1 groups, proliferate, scry
+Strength of the Pack	1 groups, proliferate, scry
+Stromkirk Condemned	1 groups, proliferate, scry
+Strongarm Thug	2 graveyard
+Subjugator Angel	1 groups, proliferate, scry
+Suki, Kyoshi Captain	1 groups, proliferate, scry
+Sun-Crowned Hunters	2 players
+Sunblast Angel	1 groups, proliferate, scry
+Super-Skrull	2 players
+Surge Conductor	1 groups, proliferate, scry
+Surgical Precision	1 modes
+Sylvan Bounty	2 players
+Syr Vondam, the Lucent	1 groups, proliferate, scry
+Take Down	1 modes
+Tangletrap	1 modes
+Tarfire	left: F:type 'Kindred' unknown
+Taste of Blood	2 players
+Tectonic Rift	1 groups, proliferate, scry
+Tempest of Light	1 groups, proliferate, scry
+Temple Bell	2 players
+Terror of Mount Velus	1 groups, proliferate, scry
+Test of Conviction	left: F:unknown field 'name'
+Tezzeret's Gambit	1 groups, proliferate, scry
+The Echoverse Fulcrum	2 players
+The Howling Commandos	1 groups, proliferate, scry
+The Unspeakable	2 graveyard
+Their Name Is Death	1 groups, proliferate, scry
+Thirsting Roots	1 modes
+Thistledown Duo	2 small
+Thorin's Last Stand	1 modes
+Thoughtrender Lamia	2 players
+Thoughtweft Gambit	1 groups, proliferate, scry
+Three Tragedies	2 players
+Throne of the High City	left: z:becomeMonarch
+Thrummingbird	1 groups, proliferate, scry
+Thunderbolt	2 players
+Thundering Ceratok	1 groups, proliferate, scry
+Thundermare	1 groups, proliferate, scry
+Tibor and Lumia	2 small
+Tidepool Turtle	1 groups, proliferate, scry
+Time Wipe	left: z:moveZone
+Titania's Boon	1 groups, proliferate, scry
+Titania's Chosen	2 small
+Tivadar's Crusade	1 groups, proliferate, scry
+Tonic Peddler	2 players
+Tori D'Avenant, Fury Rider	1 groups, proliferate, scry
+Tranquil Grove	1 groups, proliferate, scry
+Tranquil Path	1 groups, proliferate, scry
+Tranquility	1 groups, proliferate, scry
+Treasure Hunter	2 graveyard
+Troublesome Spirit	1 groups, proliferate, scry
+Trumpet Blast	1 groups, proliferate, scry
+Tsunami	1 groups, proliferate, scry
+Turn to Dust	2 small
+Tyrant's Scorn	1 modes
+Ultimecia, Temporal Threat	1 groups, proliferate, scry
+Unburden	2 players
+Unforgiving Aim	1 modes
+Unhinge	2 players
+Unnatural Restoration	2 graveyard
+Unnerve	2 players
+Unstoppable Plan	1 groups, proliferate, scry
+Urban Daggertooth	1 groups, proliferate, scry
+Utopia Mycon	2 small
+Valiant Knight	1 groups, proliferate, scry
+Valorous Stance	1 modes
+Vampire Sovereign	2 players
+Vampiric Touch	2 players
+Vandalize	1 modes
+Vault of the Archangel	1 groups, proliferate, scry
+Veinwitch Coven	left: z:pay
+Vengeful Bloodwitch	2 players
+Veteran Beastrider	1 groups, proliferate, scry
+Victory's Herald	1 groups, proliferate, scry
+Village Bell-Ringer	1 groups, proliferate, scry
+Violet Pall	left: F:type 'Kindred' unknown
+Virtue's Ruin	1 groups, proliferate, scry
+Virus Beetle	2 players
+Viscera Seer	1 groups, proliferate, scry
+Vision Skeins	2 players
+Vivisurgeon's Insight	1 groups, proliferate, scry
+Vodalian Hypnotist	2 players
+Volcanic Rush	1 groups, proliferate, scry
+Volt Charge	1 groups, proliferate, scry
+Vorosh, the Hunter	left: z:addCounters, z:pay
+Vulshok Replica	2 players
+Vulture, Scheming Scavenger	1 groups, proliferate, scry
+Waking Nightmare	2 players
+Wall of Distortion	2 players
+Wanderer's Strike	1 groups, proliferate, scry
+War Screecher	1 groups, proliferate, scry
+Warg Tactics	1 modes
+Warmth	2 small
+Watchful Automaton	1 groups, proliferate, scry
+Whirlwind	1 groups, proliferate, scry
+Whisper of the Dross	1 groups, proliferate, scry
+Whisper, Blood Liturgist	left: F:nent you control, and above 1 only as the ability's one cost
+Wilderness Reclamation	1 groups, proliferate, scry
+Wildwood Rebirth	2 graveyard
+Winterflame	1 modes
+Witches' Eye	left: F:effect node 'scry' not legal in a activated
+Witherbloom Campus	1 groups, proliferate, scry
+Witness of Tomorrows	1 groups, proliferate, scry
+Xira Arien	2 players
+You Find the Villains' Lair	left: F:unknown field 'name'
+You Happen On a Glade	left: F:unknown field 'name'
+You Hear Something on Watch	left: F:unknown field 'name'
+You See a Guard Approach	left: F:unknown field 'name'
+Zombify	2 graveyard
+Zuko, Avatar Hunter	2 small
