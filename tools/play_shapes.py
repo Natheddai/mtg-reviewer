@@ -93,7 +93,7 @@ for name, c in CARDS.items():
         for e in effects if place in ("activated", "triggered", "spell") else []:
             t = e.get("target"); t = WORDS.get(t, t) if isinstance(t, str) else t
             if not isinstance(t, dict) or t.get("of") != "permanent" or t.get("mode") not in ("target", "each"): continue
-            if set(t) - KNOWN or e["node"] not in ("pump", "grantKeyword", "damage", "addCounters", "tap", "destroy"): skipped[f"{place} {e['node']} {sorted(t)}"] += 1; continue
+            if any(set(x) - KNOWN for x in (t, *t.get("anyOf", []))) or e["node"] not in ("pump", "grantKeyword", "damage", "addCounters", "tap", "destroy"): skipped[f"{place} {e['node']} {sorted(t)}"] += 1; continue
             key = place, e["node"], json.dumps({k: [x["stat"] + x["op"] for x in v] if k == "stats" else 1 if "ubtypes" in k else v for k, v in t.items()}, sort_keys=True)
             shapes[key].append(name)
             if len(shapes[key]) == 1: probe(name, place, e, t)

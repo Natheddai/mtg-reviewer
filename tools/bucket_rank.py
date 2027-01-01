@@ -98,6 +98,90 @@ def sel(t):
         if ' or ' in t: s['anyTypes']=ty
         else: s['types']=ty
     return s
+
+def _tag(a,t): CRUDE.add(t); return a
+CRUDE=set()
+_cost0,_trig0=cost,trigger
+def obj(t):
+    t=t.strip(); o={"of":"permanent","controller":"you"}
+    m=re.match(r'^(an?|another|two|three|four|five) (.*)$',t)
+    if not m: return None
+    if m[1]=='another': o["other"]=True
+    n=num(m[1]) if m[1]!='another' else 1
+    w=m[2]; w=w[:-1] if n>1 and w.endswith('s') else w
+    for p in w.split():
+        if p in TYPES: o.setdefault("types",[]).append(TYPES[p])
+        elif p=='legendary': o["supertypes"]=["Legendary"]
+        elif p.title() in M['v06']['subtypes']: o.setdefault("subtypes",[]).append(p.title())
+        elif p=='permanent': pass
+        else: return None
+    return n,o
+def cost(t):
+    a=_cost0(t)
+    if a: return a
+    cs=[]
+    for p in re.split(r', (?:and )?',t):
+        p=p.strip(); l=p.lower()
+        m=re.match(r'^((?:\{[^}T]+\})+)$',p)
+        if m: cs.append({"cost":"mana","amount":p}); continue
+        if p=='{T}': cs.append({"cost":"tap"}); continue
+        if p=='{Q}': cs.append({"cost":"untap"}); continue
+        m=re.match(r'^pay (\d+) life$',l)
+        if m: cs.append({"cost":"payLife","amount":int(m[1])}); continue
+        if l in('sacrifice zzyx probe',): cs.append({"cost":"sacrifice","selector":{"self":True}}); continue
+        if l in('exile zzyx probe',): cs.append({"cost":"exile","selector":{"self":True}}); continue
+        m=re.match(r'^sacrifice (.*)$',l)
+        if m:
+            o=obj(m[1])
+            if not o: return None
+            c={"cost":"sacrifice","selector":o[1]}
+            if o[0]>1: c["count"]=o[0]
+            cs.append(c); continue
+        m=re.match(r'^discard (a|two|three) cards?$',l)
+        if m:
+            c={"cost":"discard","count":num(m[1])}; cs.append(c); continue
+        m=re.match(r'^discard an? (creature|land|artifact|enchantment) card$',l)
+        if m: cs.append({"cost":"discard","selector":{"of":"card","types":[TYPES[m[1]]]}}); continue
+        return None
+    return {"kind":"activated","costs":cs}
+def trigger(t,cond):
+    a=_trig0(t,cond)
+    if a or cond: return a
+    l=t.lower(); P={"of":"any","controller":"you"}
+    T=None
+    if l=='at the beginning of combat on your turn': T={"on":"beginningOfCombat","source":P}
+    elif l in("at the beginning of each player's upkeep","at the beginning of each upkeep"): T={"on":"upkeep","source":{"of":"any"}}
+    elif l in('at the beginning of your first main phase','at the beginning of your precombat main phase'): T={"on":"firstMainPhase","source":P}
+    elif l in('at the beginning of the end step','at the beginning of each end step'): T={"on":"endStep","source":{"of":"any"}}
+    elif l=="whenever zzyx probe attacks and isn't blocked": T={"on":"attacksUnblocked","source":{"self":True}}
+    elif l=='whenever zzyx probe deals damage to an opponent': T={"on":"dealsDamage","source":{"self":True},"recipient":{"of":"player","controller":"opponent"}}
+    elif l=='whenever zzyx probe deals damage to a player': T={"on":"dealsDamage","source":{"self":True},"recipient":{"of":"player"}}
+    elif l=='whenever zzyx probe deals damage': T={"on":"dealsDamage","source":{"self":True}}
+    elif l=='whenever zzyx probe deals combat damage to a creature': T={"on":"dealsDamage","source":{"self":True},"combat":True,"recipient":{"of":"permanent","types":["Creature"]}}
+    else:
+        m=re.match(r'^whenever (you cast|a player casts|an opponent casts) an? (.*?) ?spell$',l)
+        if m:
+            s={"of":"spell"}
+            if 'you' in m[1]: s["controller"]="you"
+            elif 'opponent' in m[1]: s["controller"]="opponent"
+            w=m[2]
+            if w in COL: s["colors"]=[COL[w]]
+            elif w=='historic': s["historic"]=True
+            elif w=='': pass
+            elif w in TYPES: s["types"]=[TYPES[w]]
+            elif w.startswith('non') and w[3:] in TYPES: s["notTypes"]=[TYPES[w[3:]]]
+            elif w.title() in M['v06']['subtypes']: s["subtypes"]=[w.title()]
+            else: return None
+            T={"on":"castSpell","source":s}
+        else:
+            m=re.match(r'^whenever (another |an? )(.*?) (enters|dies|attacks|blocks)( under your control)?$',l)
+            if m:
+                s=sel('target '+m[2])
+                if not s: return None
+                s.pop("mode"); 
+                if 'another' in m[1]: s["other"]=True
+                T={"on":{"enters":"entersBattlefield","dies":"dies","attacks":"attacks","blocks":"blocks"}[m[3]],"source":s}
+    return T and {"kind":"triggered","trigger":T}
 @functools.lru_cache(None)
 def eff_compiled(e):
     E=e[0].upper()+e[1:]
