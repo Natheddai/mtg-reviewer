@@ -1,0 +1,1 @@
+engine dist/engine-checkcard-0.3.97/ at a67b6dcd2f4b81f5ec13d11c9f5eb7e9f18aaa5a (the merge of engine PR 78; engine 0.3.97, Card DSL 0.52; built per BUILD.txt; new: effects on a described group, rules on a group, proliferate and scry in every kind of ability), copied byte-for-byte; reviewer checked SHA256SUMS (every file)
