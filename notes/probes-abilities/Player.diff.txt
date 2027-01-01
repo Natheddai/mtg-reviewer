@@ -1,0 +1,22 @@
+--- a/Player.cs
++++ b/Player.cs
+@@ -50,6 +50,7 @@
+     private List<string> costOffered = [];
+     private List<JsonElement> targets = [];
+     private int step;
++    private int Mark;
+ 
+     public ulong Run()
+     {
+@@ -230,6 +231,11 @@
+                 Priority(s[1].GetInt32());
+                 if (engine.ViewFor(s[1].GetInt32()).Self.LibraryTop?.DefinitionId != s[2].GetString()) throw new Retry();
+                 break;
++            case "fired":   // ["fired", card, n]: how often that card triggered so far
++                Same(engine.Log.OfType<TriggerQueuedEvent>().Count(e => e.Trigger.DefinitionId == s[1].GetString()), s[2], $"{s[1]} triggered"); break;
++            case "mark": Mark = engine.Log.Count(); break;
++            case "did":   // kinds of events since the mark
++                Console.WriteLine("DID " + script.GetProperty("name").GetString() + " | " + string.Join(" ", engine.Log.Skip(Mark).Select(e => e.GetType().Name.Replace("Event", "")).Where(x => x is not ("PriorityPassed" or "Decision" or "DecisionMade" or "PriorityGained")).Distinct())); break;
+             case "resolve": Resolve(); break;
+             case "resolveOne": ResolveOne(); break;
+             case "to": To(s[1].GetInt32(), Enum.Parse<TurnStep>(s[2].GetString()!)); break;

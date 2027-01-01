@@ -50,6 +50,10 @@ So each engine slice pays at the next re-pin, before any compiler work. Examples
 4. **A colour in "whenever a player casts a red spell"** (31 cards).
 5. The checker: 16 cards stop because it looks for a hand or graveyard ability of a noncreature permanent after casting it (the compiler's `reports/2027-01-01-7231faa.md`).
 
+**Counts after costs and triggers** (compiler PR 42, tried on engine 0.3.91): 461 cards come in with the next compiler slice (`COMPILER-2027-01-01-engine-0.3.91.md`). Up to 883 more are read by the compiler and wait on the engine alone. New or changed asks, all refused by the 0.3.91 checker:
+- "Sacrifice another ..." 173 cards, 59 wait on nothing else; "Exile this card from your graveyard" 82 / 22; "Discard a creature card" and the like 38 / 22. For the first and third the manifest's position lists already name `other` and `types`; only the cost's `objectScope` says the source alone.
+- A colour in "whenever a player casts a red spell" 16; sacrifice for mana 8 (Ashnod's Altar, Phyrexian Altar).
+
 **Repair ruled into the loop slice (`ENGINE-2026-12-31-repeat-a-loop.md`), one argument, 23 cards:** an activated ability that targets by power, toughness or mana value is never offered (`QualityMatches` in `Engine.cs` needs `full: true`; cause and proof: `rulings/compiler/COMPILER-2026-12-31-3a82d78-review.md`). With it, the checker should use a creature's and a land's own activated abilities, as it does for artifacts: that gap hid the fault.
 
 **Group 3, first part merged (0.3.91, engine PR 72):** 346 of the 347 load; 343 are read right, and Broken Wings, Return to the Earth and Make Your Move need the compiler's mend in `rulings/engine/ENGINE-2027-01-01-8293f6c-review.md`. With the next part: `stats` inside a member of a described target, the supertype Snow, "up to one".
