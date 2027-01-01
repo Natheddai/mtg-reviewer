@@ -1,0 +1,1 @@
+engine contract/ at efb8a2695925cd8820589190a9469340621c1067 (the merge of engine PR 74; engine 0.3.93, Card DSL 0.50: no schema change, the shapes of 0.3.92), git archive of contract/, capabilities.json renamed capabilities-0.3.93.json; SHA256SUMS written by the reviewer

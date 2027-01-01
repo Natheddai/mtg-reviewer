@@ -1,0 +1,101 @@
+using System; using System.Collections; using System.Collections.Generic; using System.Collections.Immutable; using System.Linq; using System.Reflection; using System.Runtime.CompilerServices; using System.Text.Json; using MtgEngine;
+namespace MtgEngine.Tests;
+/// Review of engine PR 74 (0.3.93): what two copies share, and whether a tree of copies played in turns goes as games that were never copied.
+public static class Probe74Tests
+{
+    const BindingFlags All = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+    static readonly Dictionary<Type, FieldInfo[]> FieldsOf = new();
+    static FieldInfo[] F(Type t) { if (FieldsOf.TryGetValue(t, out var f)) return f; var l = new List<FieldInfo>(); for (var b = t; b != null && b != typeof(object) && b != typeof(ValueType); b = b.BaseType) l.AddRange(b.GetFields(All | BindingFlags.DeclaredOnly)); return FieldsOf[t] = l.ToArray(); }
+    static bool Immut(Type t) => t.Namespace == "System.Collections.Immutable" || t.Namespace == "System.Collections.Frozen";
+    static string? CanChange(object x, Type t)
+    {
+        if (x is Delegate) return "delegate"; if (x is GameEngine) return "ENGINE"; if (t.IsArray) return "array"; if (x is string || Immut(t)) return null;
+        if (t.Namespace?.StartsWith("System.Collections") == true) return "collection"; if (t.Assembly != typeof(GameState).Assembly) return t.IsValueType ? null : "foreign " + t.Name;
+        return !t.IsValueType && F(t).Any(f => !f.IsInitOnly) ? "settable" : null;
+    }
+    static readonly HashSet<object> DoneEvents = new(ReferenceEqualityComparer.Instance);
+    /// every object reachable from a field, by reference; note: (object, how reached)
+    static void Walk(object? x, string path, HashSet<object> seen, Action<object, string, string> hit, bool events)
+    {
+        var todo = new Stack<(object, string)>(); if (x != null) todo.Push((x, path));
+        while (todo.Count > 0)
+        {
+            var (o, at) = todo.Pop(); var t = o.GetType(); if (t.IsPrimitive || t.IsEnum || o is string || o is Type) continue;
+            if (!t.IsValueType && !seen.Add(o)) continue;
+            if (CanChange(o, t) is { } how) hit(o, how, at + ":" + t.Name);
+            if (o is GameEngine or Delegate or CardDatabase or CardDefinition or JsonElement) continue;
+            if (o is GameEvent) { if (!events || !DoneEvents.Add(o)) continue; }
+            if (o is IEnumerable list && (Immut(t) || t.IsArray || t.Namespace?.StartsWith("System.Collections") == true))
+            {
+                if (t.IsGenericType && t.GetGenericTypeDefinition() == typeof(ImmutableArray<>) && (bool)t.GetProperty("IsDefault")!.GetValue(o)!) continue;
+                foreach (var y in list) if (y != null) todo.Push((y, at + "[]")); continue;
+            }
+            foreach (var f in F(t)) if (!f.FieldType.IsPrimitive && !f.FieldType.IsEnum && f.FieldType != typeof(string) && f.GetValue(o) is { } v) todo.Push((v, t.Name + "." + f.Name.Replace("k__BackingField", "")));
+        }
+    }
+    static readonly SortedDictionary<string, int> Shared = new(StringComparer.Ordinal); static int points; static readonly SortedDictionary<string, int> Kinds = new();
+    static void Compare(GameEngine a, GameEngine b)
+    {
+        points++; if (a.Pending != null) Kinds[a.Pending.Kind] = Kinds.GetValueOrDefault(a.Pending.Kind) + 1;
+        var mine = new HashSet<object>(ReferenceEqualityComparer.Instance); var other = new HashSet<object>(ReferenceEqualityComparer.Instance);
+        foreach (var f in F(typeof(GameEngine))) Walk(f.GetValue(a), f.Name, mine, (_, _, _) => { }, false);
+        foreach (var f in F(typeof(GameEngine))) Walk(f.GetValue(b), f.Name, other, (o, how, at) => { if (mine.Contains(o) || at.StartsWith("_log[]") || o is GameEngine) Shared[how + " " + at] = Shared.GetValueOrDefault(how + " " + at) + 1; }, true);
+    }
+    /// A. what the copy holds that the copied one holds too and that could change in place
+    [MtgTest] public static void Test_ProbeA_WhatTwoCopiesShare()
+    {
+        int g0 = 0; if (Environment.GetEnvironmentVariable("PLANT") is { } plant) GameEngine.TestCopyAblation = Enum.Parse<GameEngine.CopyAblation>(plant);
+        ImagineTests.Positions(Enumerable.Range(600, 16).Select(s => ((ulong)s, s % 4 == 0)).Concat(new (ulong, bool)[] { (26, false), (90, false), (154, false), (54, false), (118, false), (30, false), (94, false) }), 61, (eng, seat, rng) =>
+        {
+            var g = eng.Seat(seat).Imagine(ImagineTests.AnyGuess(eng, rng)).Game!; var e = ImagineTests.Inside(g); var l = new FuzzTests.LoopSeen(); g0++;
+            for (int i = 0; i < 90 && g.Pending != null && !g.IsOver; i++) { if (Kinds.GetValueOrDefault(g.Pending.Kind) < 25) Compare(e, ImagineTests.Inside(g.Copy())); FuzzTests.RandomDecision(e, g.Pending, rng, 0, l); }
+        }, most: 3);
+        // whole games' rarer questions, as the builder's test reaches them
+        var mark = typeof(GameEngine).GetField("_imagined", All)!; var facts = Activator.CreateInstance(mark.FieldType, ImmutableDictionary<int, (int, string)>.Empty);
+        foreach (var (s, cz) in new (ulong, bool)[] { (55, false), (135, false), (387, false), (600, true), (601, true), (26, false), (20, false), (35, false), (452, false), (508, false) })
+        {
+            FuzzTests.OnStep = (_, eng) => { if (eng.Pending == null || eng.State.IsGameOver || Kinds.GetValueOrDefault(eng.Pending.Kind) >= 30) return; GameEngine c; mark.SetValue(eng, facts); try { c = eng.CopyImagined(); } finally { mark.SetValue(eng, null); } Compare(eng, c); };
+            try { FuzzTests.RunOneManaAwareSeed(s, cz: cz ? new FuzzTests.CzReach() : null, players: cz ? 4 : null); } finally { FuzzTests.OnStep = null; }
+        }
+        Console.WriteLine($"  PROBE A: {points} copies from {g0} imagined games and 10 whole ones, {Kinds.Count} kinds: {string.Join(" ", Kinds.Select(k => k.Key + "=" + k.Value))}");
+        foreach (var (k, n) in Shared) Console.WriteLine($"   {n,7}  {k}");
+    }
+
+    static string Digest(ImaginedGame g)
+    {
+        var e = ImagineTests.Inside(g); var log = (List<GameEvent>)typeof(GameEngine).GetField("_log", All)!.GetValue(e)!;
+        var s = GameSerialization.SnapshotToJson(e.State) + GameSerialization.LogToJson(log) + (g.Pending == null ? "-" : GameSerialization.LogToJson(new GameEvent[] { new DecisionLoggedEvent(0, g.Pending, new CancelResponse(0, 0)) })) + string.Concat(Enumerable.Range(0, e.State.Players.Length).Select(p => JsonSerializer.Serialize(g.View(p))));
+        return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(s)))[..16];
+    }
+    sealed class Run { public required ImaginedGame G; public required ImmutableList<(int Seed, int N)> Path; public Random R = null!; public FuzzTests.LoopSeen L = new(); public int Left, Done, Sd; public void Go(int seed, int n) { Sd = seed; Done = 0; R = new Random(seed); L = new(); Left = n; } public bool More() => Left > 0 || Left > -60 && ImagineTests.Inside(G).OpenStaging() == null; }
+    static bool Step(ImaginedGame g, Random r, FuzzTests.LoopSeen l) { if (g.Pending == null || g.IsOver) return false; FuzzTests.RandomDecision(ImagineTests.Inside(g), g.Pending, r, 0, l); return true; }
+    /// B. a tree of copies, copies of copies too, all played in turns, one answer here and one there, refused answers between; each leaf against a game imagined afresh and never copied
+    [MtgTest] public static void Test_ProbeB_TreeInTurns()
+    {
+        if (Environment.GetEnvironmentVariable("PLANT") is { } plant) GameEngine.TestCopyAblation = Enum.Parse<GameEngine.CopyAblation>(plant); // the probe must see a planted fault
+        int trees = 0, leaves = 0, bad = 0, refused = 0, midcast = 0; var stage = new SortedDictionary<string, int>(); var tested = new SortedDictionary<string, int>();
+        ImagineTests.Positions(Enumerable.Range(700, 14).Select(s => ((ulong)s, s % 3 == 0)).Concat(new (ulong, bool)[] { (26, false), (154, false), (218, false), (118, false) }), 71, (eng, seat, rng) =>
+        {
+            var guess = ImagineTests.AnyGuess(eng, rng); var realBefore = GameSerialization.SnapshotToJson(eng.State); int realLog = eng.Log.Count; trees++;
+            ImaginedGame Fresh() => eng.Seat(seat).Imagine(guess).Game!;
+            var root = new Run { G = Fresh(), Path = ImmutableList<(int, int)>.Empty }; root.Go(rng.Next(), 1 + rng.Next(25)); var live = new List<Run> { root }; var done = new List<Run>();
+            while (live.Count > 0)
+            {
+                var r = live[rng.Next(live.Count)];
+                if (rng.Next(12) == 0 && r.G.Pending is { } q) { var was = Digest(r.G); if (r.G.Submit(new CancelResponse(q.RequestId + 7, q.PlayerIndex)).Ok) throw new Exception("taken"); refused++; if (was != Digest(r.G)) { bad++; Console.WriteLine("   refused answer moved it"); } }
+                if (r.More() && Step(r.G, r.R, r.L)) { r.Left--; r.Done++; continue; }
+                r.Path = r.Path.Add((r.Sd, r.Done)); live.Remove(r); // its stretch is over, in the middle of something where it can be: copies go on from here, and this one too
+                if (r.Path.Count >= 4 || r.G.IsOver || r.G.Pending == null || live.Count + done.Count > 10) { done.Add(r); continue; }
+                var e = ImagineTests.Inside(r.G); if (e.OpenStaging() is { } st) { stage[st] = stage.GetValueOrDefault(st) + 1; if (st == "_cast") midcast++; } tested[r.G.Pending.Kind] = tested.GetValueOrDefault(r.G.Pending.Kind) + 1;
+                for (int k = rng.Next(1, 3); k >= 0; k--) { var c = new Run { G = k == 0 ? r.G : r.G.Copy(), Path = r.Path }; c.Go(rng.Next(), 1 + rng.Next(30)); live.Add(c); }
+            }
+            foreach (var r in done)
+            {
+                leaves++; var t = Fresh(); foreach (var (seed, n) in r.Path) { var (rr, l) = (new Random(seed), new FuzzTests.LoopSeen()); for (int i = 0; i < n && Step(t, rr, l); i++) { } }
+                if (Digest(t) != Digest(r.G)) { bad++; Console.WriteLine($"   DIFFERS at {r.G.Pending?.Kind}, path {r.Path.Count}"); }
+            }
+            if (realBefore != GameSerialization.SnapshotToJson(eng.State) || realLog != eng.Log.Count) { bad++; Console.WriteLine("   the real game moved"); }
+        }, most: 5);
+        Console.WriteLine($"  PROBE B: {trees} trees, {leaves} leaves, {refused} refused answers, {bad} BAD; copied at {string.Join(" ", tested.Select(k => k.Key + "=" + k.Value))}; open {string.Join(" ", stage.Select(k => k.Key + "=" + k.Value))}");
+    }
+}
