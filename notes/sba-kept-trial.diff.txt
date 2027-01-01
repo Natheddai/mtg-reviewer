@@ -1,0 +1,25 @@
+Trial of the 0.3.91 review: state-based actions aren't checked again when only priority has passed. Against engine 9298202.
+Times (release build, four decks at turn 24, 50 random answers from there, 40 tries each, one core): 222 to 365 us an answer before, 86 to 110 us with it; the same results in 160 of 160.
+Not done: the field tables (SandboxFieldTable, 'fresh'), the engine's own tests, an ablation. Check that nothing else the check reads can change without the state changing.
+
+diff --git a/src/MtgEngine/Engine.cs b/src/MtgEngine/Engine.cs
+index 01386d5..eb56413 100644
+--- a/src/MtgEngine/Engine.cs
++++ b/src/MtgEngine/Engine.cs
+@@ -4301,7 +4301,16 @@ public sealed partial class GameEngine
+     /// 733.4). The test is state equality (the replay comparator), not a cap: any progress (a zone, life or effect change) is not
+     /// a repeat. After a 616.1 pause the pass completes at resume, and the comparison runs at the top of the next step, before a
+     /// second order request is asked. Returns true when the loop should re-run from the top.</summary>
++    /// <summary>The state the last check of state-based actions found nothing in (704.3). Engine memory, speed only.</summary>
++    private GameState? _sbaClean;
+     private bool SbaStep()
++    {
++        if (_sbaMark == null && _sbaClean is { } c && (ReferenceEquals(c, State) || (State with { PriorityPlayer = c.PriorityPlayer, PassCount = c.PassCount }) == c)) return false; // only a pass since: nothing to do again
++        bool did = SbaStepNow();
++        _sbaClean = did ? null : State;
++        return did;
++    }
++    private bool SbaStepNow()
+     {
+         CheckStory(atSba: true); // E8a (702.195a, "any time"): the last chance before state-based actions, for a change no seam above saw
+         if (_sbaMark != null && GameSerialization.StatesEqual(_sbaMark, State))

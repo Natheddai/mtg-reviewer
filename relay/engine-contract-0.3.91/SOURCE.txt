@@ -1,0 +1,1 @@
+engine contract/ at 9298202a190665b12ba130deab94fcaa2e82fba0 (the merge of engine PR 72; engine 0.3.91, Card DSL 0.50: v06.describedTargets, notColors, token as a target word, keywords inside a member of anyOf), git archive of contract/, capabilities.json renamed capabilities-0.3.91.json; SHA256SUMS written by the reviewer
