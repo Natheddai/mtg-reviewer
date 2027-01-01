@@ -10,7 +10,7 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 **Duet owns `mtg-engine`** and, until 2027-01-08, `mtg-compiler` (START §7).
 
 - **This project, now:** mtg-play PR 42 not merged, 48.9% of a 50% line (`…-34ea743-review.md`).
-- **Duet now:** nothing is half done. One compiler slice if the credit covers it, then both lanes stop until 2027-01-07 04:05 UTC; then each takes the first of its list.
+- **Duet now:** nothing is half done. One compiler slice if the credit covers it, then both lanes stop until 2027-01-07 04:05 UTC; then each takes its first.
 - **Duet, engine** (Opus): (1) `ENGINE-2027-01-01-chosen-player-small-shapes.md` (96 cards, then 46); (2) the rest of group 3 (142; ruling to write); (3) `notes/engine-ask-price-facts.md`.
 - **Duet, compiler** (Sonnet): `COMPILER-2027-01-01-modes-players.md` (79 cards, and 18 of its own); engine 0.3.98 is in `relay/`.
 - **Play** (order: `ROADMAP.md`): `…-hard-bot-round-2.md`, then `…-repeat-loop.md`.
