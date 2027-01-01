@@ -1,0 +1,177 @@
+import sys,json,re,subprocess,shutil
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+R=Path('/home/user/mtg-compiler'); sys.path[:0]=[str(R/'tools'),str(R)]
+import play_cards as pc
+from mtg_compiler.version import ENGINE_VERSION
+pc.PLAYER=Path('/tmp/probe/card-play'); d=json.load(open('/tmp/new.json')); ID=lambda n:d[n]['card']['id']
+base=[c for c in pc.scenario(['Roast'],R/f'capabilities-{ENGINE_VERSION}.json')['cards'] if c['name']!='Roast']
+Y={'controller':'you','of':'player'}; H={}
+def h(i,t,sub=(),pt=None,cost='{0}',**k):
+    H[i]={'id':i,'oracleId':'h-'+i,'name':i,'types':t,**({'subtypes':list(sub)} if sub else {}),**({'manaCost':cost} if 'Land' not in t else {}),**({'power':pt[0],'toughness':pt[1]} if pt else {}),**k}
+def font(i,cs): h(i,['Land'],abilities=[{'kind':'activated','costs':[{'cost':'tap'}],'effects':[{'node':'addMana','color':c,'amount':20,'target':Y} for c in cs]}])
+gain={'targets':'none','effects':[{'node':'gainLife','amount':1,'target':Y}]}
+h('zbear',['Creature'],['Bear'],(2,2)); h('zbig',['Creature'],['Bear'],(4,9)); h('zart',['Artifact']); h('zench',['Enchantment']); h('zsorc',['Sorcery'],spell=gain); h('zarcane',['Instant'],['Arcane'],spell=gain)
+for s in 'Knight Spirit Pirate Ally Human Cat Merfolk Wall'.split(): h('z'+s.lower(),['Creature'],[s],(2,2))
+h('zgate',['Land'],['Gate']); h('zland',['Land']); h('zeq',['Artifact'],['Equipment'],abilities=[{'kind':'keyword','keyword':'equip','costs':[{'cost':'mana','amount':'{0}'}]}])
+h('zaura',['Enchantment'],['Aura'],abilities=[{'kind':'keyword','keyword':'enchant','selector':{'of':'permanent','types':['Creature']}}])
+T=lambda t:{'targets':'target'+t if isinstance(t,str) else 'x','effects':[]}
+h('zkill',['Instant'],spell={'targets':'targetPermanent','effects':[{'node':'destroy','target':{'of':'permanent','mode':'target'}}]}) 
+h('zping',['Instant'],spell={'targets':'targetCreature','effects':[{'node':'damage','amount':1,'target':{'of':'permanent','mode':'target','types':['Creature']}}]})
+h('ztap',['Artifact'],abilities=[{'kind':'activated','costs':[{'cost':'mana','amount':'{0}'}],'effects':[{'node':'tap','target':{'mode':'target','of':'permanent'}}]}])
+S={}
+def turn(): return [['to',1,'Main1'],['to',0,'Main1']]
+def run(n,hand,steps,opp=(),tag=''):
+    c=d[n]['card']; al=''.join(re.findall(r'\{[^}]*\}',json.dumps(c))); cs=[x for x in 'WUBRG' if re.search(r'[{/]'+x+r'[/}]',al)][:2]; f='f_'+(''.join(cs).lower() or 'c'); font(f,cs or ['C'])
+    me=ID(n); ab=['ability',0,f,0]
+    st=[]
+    for s in steps:
+        if s=='FONT': st.append(['play',0,f])
+        elif s=='MANA': st.append(ab)
+        elif s=='ME': st+=[ab,['cast',0,me],['resolve']]
+        elif isinstance(s,str) and s[0]=='+': st+=[['cast',0,s[1:]],['resolve']]
+        elif isinstance(s,str) and s[0]=='-': st+=[['cast',1,s[1:]],['resolve']]
+        elif isinstance(s,str) and s[0]=='L': st+=[['play',int(s[1]),s[2:]]]
+        elif isinstance(s,int): st.append(['fired',me,s])
+        elif s=='TURN': st+=turn()
+        elif s=='OPP': st.append(['to',1,'Main1'])
+        elif s=='BACK': st.append(['to',0,'Main1'])
+        else: st.append(json.loads(json.dumps(s).replace('"ME"',json.dumps(me))))
+    S.setdefault(n,[]).append({'name':f'{n} {tag}','seats':[{'hand':[f]+[me if x=='ME' else x for x in hand]},{'hand':list(opp)}],'steps':st})
+P=lambda p,**k:['check',{'perm':p,**k}]
+def tapme(x='ME'): return [['ability',0,'ztap',0,[{'card':x}]],['resolve'],P(x,tapped=True)]
+trig=lambda n:[ (a.get('ability') or a) for a in d[n]['card'].get('abilities',[]) if (a.get('ability') or a)['kind']=='triggered']
+for n in json.load(open('/tmp/todo.json')):
+    for t in trig(n)[:1] if n not in('Gateway Sneak',) else trig(n):
+        on=t['trigger']['on']; src=t['trigger'].get('source',{}); e=t['effects'][0]; tg=e.get('target',{}); own=tg=={'self':True}; kw=e.get('keyword'); opt=[['answer',{'use':True}]] if e.get('optional') else []
+        aim=lambda c:[['answer',{'targets':[{'card':c}]}]]
+        fx=lambda c:([P(c,keyword=kw)] if kw and kw!='cant_be_blocked' else [])
+        if n in('Iconic Shield','Ultima Weapon','Krond the Dawn-Clad','Seeker of the Way','Flame Blitz','Lumengrid Drake','Runaway Boulder','Setessan Starbreaker','Anchovy & Banana Pizza','Cast Out'): continue
+        if on=='attacks' and src=={'self':True}:
+            b='zknight' if 'Knight' in json.dumps(tg) else 'zbear'; fly='"notKeywords"' in json.dumps(tg)
+            if e['node']=='untap':
+                st=['FONT','ME','+ztap','+'+b,'TURN',*tapme(b),0,*aim(b),['mark'],['attack',0,['ME'],1],['to',0,'Main2'],1,P(b,tapped=False),['did']]; run(n,['ME','ztap',b],st,tag='attacks, untaps')
+            else:
+                st=['FONT','ME','+'+b,'TURN',0,*aim(b),['mark'],['attack',0,['ME',b],1],['resolve'],1,*fx(b),['did']]; run(n,['ME',b],st,tag='attacks with another')
+                if tg.get('other') or fly and 'flying' in d[n]['card'].get('keywords',[]): run(n,['ME',b],['FONT','ME','+'+b,'TURN',['attack',0,['ME'],1],['to',0,'Main2'],*([P(b,noKeyword=kw)] if kw!='cant_be_blocked' else []),['check',{'seat':0,'stack':0}]],tag='attacks alone: nothing to aim at')
+        elif on in('entersBattlefield','castSpell') and src!={'self':True}:
+            q=json.dumps(src); mine=src.get('controller')=='you'
+            if on=='entersBattlefield':
+                hit='zland' if '"Land"' in q else 'zgate' if 'Gate' in q else 'zench' if 'Enchantment' in q else 'zart' if 'Artifact' in q else next(('z'+s.lower() for s in 'Knight Ally Human Spirit Cat'.split() if s in q),'zbear')
+                miss='zart' if hit in('zland','zbear') else 'zbear' if 'power' not in q else 'zbig'
+                if 'power' in q: miss='zbig'
+            else:
+                hit='zarcane' if 'Arcane' in q else 'zpirate' if 'Pirate' in q else 'zart' if '"Artifact"' in q else 'zsorc'; miss='zbear' if hit!='zart' else 'zsorc'
+                if n in('Leonin Battlemage','Ogre Recluse'): miss=None
+            selfhit=any(x in d[n]['card'].get('subtypes',[])+d[n]['card']['types'] for x in src.get('subtypes',[])+src.get('types',[])+src.get('anyTypes',[])) and not src.get('other') and on=='entersBattlefield'
+            k=1 if selfhit else 0
+            play=lambda s,x:(['L%d%s'%(s,x)] if x in('zland','zgate') else [('+' if s==0 else '-')+x])
+            foe=['OPP','-zbear' if on!='never' else ''] 
+            opphit=play(1,hit if hit!='zbear' else 'zmerfolk')
+            okopp=0 if mine else 1
+            base_=1 if (not mine and on=='entersBattlefield') else 0   # zbear of the opponent entering counts for 'whenever a creature enters'
+            tgtart=e['node']=='destroy'; aimat='zart' if tgtart else 'zbig'
+            needt=own and e['node']=='untap'; zt=1 if needt and ('notTypes' in q or '"Artifact"' in q) else 0; hand=['ME']+(['ztap'] if needt else [])+([miss] if miss else [])+[hit]
+            need_opp=['zbig']+(['zart'] if tgtart else [])+([hit] if hit!='zbear' else ['zmerfolk'])
+            # opponent first
+            st=['FONT','OPP','-zbig']+(['-zart'] if tgtart else [])+['BACK']
+            a0=([*aim(aimat),*opt] if not own and 'target' in e and tg.get('mode')=='target' else [])
+            st+=(a0 if k else [])+['ME']+(['+ztap'] if needt else []); k+=zt; st+=[k]
+            st+=(['+'+miss,k] if miss else [])
+            pre=[]
+            if own and e['node']=='untap': pre=tapme()
+            if not own and k==0: pre=a0
+            extra=[]
+            if k and tgtart: pre=[['answer',{'targets':[{'card':'zart'}]}],['answer',{'use':False}]] if False else []
+            if on=='castSpell' and not own: pre=[['answer',{'targets':[{'card':'zbig'}]}],*opt]
+            if own and opt: pre+=opt
+            if n=='Ogre Recluse': pre=[]
+            if n=='Leonin Battlemage': pass
+            if hit in('zland','zgate') : st+=['TURN']; 
+            st+=pre+[['mark']]+play(0,hit)+[['resolve'],k+1,['did']]
+            if own and e['node']=='untap': st+=[P('ME',tapped=False)]
+            if own and kw and kw!='cant_be_blocked': st+=[P('ME',keyword=kw)]
+            if e['node']=='tap' and not own: st+=[P('zbig',tapped=True)]
+            if n=='Ogre Recluse': st=['FONT','ME',0,['mark'],'+zsorc',1,P('ME',tapped=True),'OPP','-zbear',2,['did']]; hand=['ME','zsorc']; need_opp=['zbear']
+            elif mine: st+=['OPP']+opphit+[k+1]
+            else: st+=['OPP','-zbear',k+2]; need_opp+=['zbear']
+            if n=='Leonin Battlemage': st=['FONT','ME','+ztap',1,*tapme(),*opt,['mark'],'+zbear',2,P('ME',tapped=False),['did']]; hand=['ME','ztap','zbear']; need_opp=[]; 
+            if 'Aura Shards'==n: st=['FONT','OPP','-zbig','-zart','BACK','ME',0,'+zsorc',0,*aim('zart'),*opt,['mark'],'+zbear',1,['check',{'seat':1,'graveyard':['zart',1]}],['did']]; hand=['ME','zsorc','zbear']
+            need_opp=sorted(set(need_opp)) if n!='x' else need_opp
+            run(n,hand,st,need_opp,tag='trigger '+on+' '+hit)
+        elif on=='dies':
+            tx=json.dumps(tg); a='zland' if 'Land' in tx else 'zwall' if 'Wall' in tx else 'zart'
+            if 'Creature' in tx and 'notTypes' not in tx: a='zbear'
+            if n=='Fleshmad Steed': run(n,['ME','zart','zkill','zbear'],['FONT','ME','+zbear','+zart',0,['mark'],['cast',0,'zkill',[{'card':'zbear'}]],['resolve'],1,P('ME',tapped=True),['did']],tag='another creature dies'); continue
+            if n=='Summoning Station': run(n,['ME','zart','zkill','ztap'],['FONT','ME','+zart','+ztap',*tapme(),0,*opt,['mark'],['cast',0,'zkill',[{'card':'zart'}]],['resolve'],1,P('ME',tapped=False),['did']],tag='an artifact dies'); continue
+            if n=='Chime of Night': run(n,['ME','zbear','zkill'],['FONT','OPP','-zbig','BACK','+zbear','MANA',['cast',0,'ME',[{'card':'zbear'}]],['resolve'],0,*aim('zbig'),['mark'],['cast',0,'zkill',[{'card':'ME'}]],['resolve'],1,['check',{'seat':1,'graveyard':['zbig',1]}],['did']],['zbig'],tag='dies'); continue
+            opp=[a]; first=['OPP']+(['L1zland'] if a=='zland' else ['-'+a])+['BACK']; zone='exile' if e['node']=='moveZone' else 'graveyard'
+            pre=aim('zart')+[] if n=='Ashen Rider' else []
+            if n=='Ashen Rider': first=['OPP','-zart','-zbear','BACK']; opp=['zart','zbear']; a2='zbear'
+            else: a2=a
+            k=1 if n=='Ashen Rider' else 0
+            run(n,['ME','zkill'],['FONT',*first,*pre,'ME',k,*aim(a2),*opt,['mark'],['cast',0,'zkill',[{'card':'ME'}]],['resolve'],k+1,['check',{'seat':1,zone:[a2,1]}],['did']],opp,tag='dies')
+        elif on=='isDealtDamage':
+            tap=e['node']=='untap'
+            run(n,['ME','zping','ztap','zart'],['FONT','ME','+ztap','+zart',*(tapme('zart') if tap else []),0,*aim('zart'),*opt,['mark'],['cast',0,'zping',[{'card':'ME'}]],['resolve'],1,P('zart',tapped=False) if tap else ['check',{'seat':0,'graveyard':['zart',1]}],['did']],tag='is dealt damage')
+        elif on=='dealsDamage':
+            if e['node']=='draw': run(n,['ME','zbear'],['FONT','ME','+zbear','TURN',0,*opt,['mark'],['attack',0,['zbear' if n!='Gateway Sneak' else 'ME'],1],['to',0,'Main2'],1,['did']],tag='combat damage to a player, draws')
+            else: run(n,['ME','ztap','zbear'],['FONT','ME','+ztap','+zbear','TURN',*tapme('zbear'),0,*aim('zbear'),*opt,['mark'],['attack',0,['ME'],1],['to',0,'Main2'],1,P('zbear',tapped=False),['did']],tag='combat damage to a player')
+        elif on=='gainsLife': run(n,['ME','zsorc'],['FONT','ME',0,P('ME',noKeyword=kw),['mark'],'+zsorc',1,P('ME',keyword=kw),['did']],tag='gain life')
+        elif on=='endStep': 
+            a='zmerfolk' if 'Merfolk' in json.dumps(tg) else 'zart'
+            run(n,['ME','ztap',a],['FONT','ME','+ztap','+'+a,*tapme(a),0,*aim(a),['mark'],['to',1,'Upkeep'],1,P(a,tapped=False),['did'],['to',0,'Upkeep'],1],tag='your end step only')
+        elif on=='beginningOfCombat': run(n,['ME','zbear'],['FONT','ME','+zbear',0,*aim('zbear'),['mark'],['attack',0,[],1],1,P('zbear',power=4,toughness=2),['did']] if False else ['FONT','ME','+zbear',0,*aim('zbear'),['mark'],['to',0,'Main2'],1,P('zbear',power=4,toughness=2),['did'],['to',1,'Main2'],1],tag='your combat only')
+        elif on=='becomesTapped': run(n,['ME','ztap'],['FONT','ME','+ztap',0,['mark'],*tapme(),['resolve'],1,['did'],['check',{'seat':0,'life':41}]],tag='becomes tapped')
+        elif on=='blocks' : run(n,['ME'],['FONT','ME','OPP','-zbig',['to',0,'Main1'],0,['to',1,'Main1'],['mark'],['attack',1,['zbig'],0],['block',0,'ME','zbig'],['resolve'],1,P('zbig',damage=1),['did']],['zbig'],tag='blocks')
+        elif on=='becomesBlocked': run(n,['ME'],['FONT','ME','OPP','-zwall','BACK',0,['mark'],['attack',0,['ME'],1],['block',1,'zwall','ME'],['resolve'],1,P('ME',tapped=False),['did']],['zwall'],tag='becomes blocked')
+        else: print('no recipe',n,on)
+run('Merfolk Skyscout',['ME','ztap','zart'],['FONT','ME','+ztap','+zart','OPP','-zbig','BACK',*tapme('zart'),'OPP',0,['answer',{'targets':[{'card':'zart'}]}],['attack',1,['zbig'],0],['block',0,'ME','zbig'],['resolve'],1,P('zart',tapped=False)],['zbig'],tag='blocks')
+run('Krond the Dawn-Clad',['ME','zaura'],['FONT','OPP','-zart','BACK','ME','TURN',['attack',0,['ME'],1],['to',0,'Main2'],0,'TURN',['cast',0,'zaura',[{'card':'ME'}]],['resolve'],['answer',{'targets':[{'card':'zart'}]}],['attack',0,['ME'],1],['to',0,'Main2'],1,['check',{'seat':1,'exile':['zart',1]}]],['zart'],tag='enchanted only')
+run('Seeker of the Way',['ME','zsorc','zbear'],['FONT','ME','+zbear',0,'+zsorc',2,P('ME',power=3,toughness=3,keyword='lifelink')],tag='both triggers')
+run('Flame Blitz',['ME'],['FONT','OPP',['cast',1,'walker'],['resolve'],'BACK','ME',0,['to',1,'Upkeep'],1,['check',{'seat':1,'graveyard':['walker',1]}]],['walker'],tag='end step')
+run('Lumengrid Drake',['ME','zart','ztap','zeq'],['FONT','OPP','-zbear','BACK','+zart','+ztap','+zeq',['answer',{'targets':[{'card':'zbear'}]}],'ME',1,['check',{'seat':1,'inHand':['zbear',1]}]],['zbear'],tag='three artifacts')
+run('Lumengrid Drake',['ME','zart','ztap'],['FONT','OPP','-zbear','BACK','+zart','+ztap','ME',0,['check',{'seat':1,'battlefield':['zbear',1]}]],['zbear'],tag='two artifacts: nothing')
+run('Runaway Boulder',['ME'],['FONT','OPP','-zbig','BACK',['answer',{'targets':[{'card':'zbig'}]}],'ME',1,P('zbig',damage=6)],['zbig'],tag='enters')
+run('Setessan Starbreaker',['ME','zbear'],['FONT','+zbear','OPP',['cast',1,'zaura',[{'card':'zbear'}]],['resolve'],'BACK',['answer',{'targets':[{'card':'zaura'}]}],['answer',{'use':True}],'ME',1,['check',{'seat':1,'graveyard':['zaura',1]}]],['zaura'],tag='enters')
+run('Anchovy & Banana Pizza',['ME'],['FONT','OPP','-zbig','BACK',['answer',{'targets':[{'card':'zbig'}]}],'ME',1,['check',{'seat':1,'graveyard':['zbig',1]}]],['zbig'],tag='enters')
+run('Cast Out',['ME','zkill'],['FONT','OPP','-zart','BACK','ME',1,['check',{'seat':1,'exile':['zart',1]}],['cast',0,'zkill',[{'card':'ME'}]],['resolve'],['check',{'seat':1,'battlefield':['zart',1]}]],['zart'],tag='enters, leaves')
+run('Iconic Shield',['ME','zbear','zknight'],['FONT','ME','+zbear','+zknight','TURN','MANA',['ability',0,'ME',0,[{'card':'zbear'}]],['resolve'],P('zbear',power=3,toughness=4),['answer',{'targets':[{'card':'zknight'}]}],['attack',0,['zbear','zknight'],1],['resolve'],P('zknight',keyword='indestructible')],tag='equipped attacks')
+run('Ultima Weapon',['ME','zbear'],['FONT','OPP','-zart','-zbig','BACK','ME','+zbear','TURN','MANA',['ability',0,'ME',0,[{'card':'zbear'}]],['resolve'],P('zbear',power=9),0,['attack',0,['zbear'],1],['resolve'],1,['check',{'seat':1,'graveyard':['zbig',1]}]],['zbig','zart'],tag='equipped attacks')
+run('Manriki-Gusari',['ME','zbear'],['FONT','OPP','-zeq','BACK','ME','+zbear','TURN','MANA',['ability',0,'ME',0,[{'card':'zbear'}]],['resolve'],['ability',0,'zbear',0,[{'card':'zeq'}]],['resolve'],['check',{'seat':1,'graveyard':['zeq',1]}]],['zeq'],tag='equipped taps')
+run('Footfall Crater',['ME','zland','zbear'],['FONT','MANA',['cast',0,'ME',[{'card':'f_r'}]],['resolve'],'+zbear','TURN',['offered',0,'f_r',0,True],['ability',0,'f_r',1,[{'card':'zbear'}]],['resolve'],P('zbear',keyword='trample'),P('zbear',keyword='haste')],tag='enchanted land')
+run('Haazda Exonerator',['ME','zbear'],['FONT','+zbear','ME',"OPP",['cast',1,'zaura',[{'card':'zbear'}]],['resolve'],'BACK',['ability',0,'ME',0,[{'card':'zaura'}]],['resolve'],['check',{'seat':1,'graveyard':['zaura',1]}]],['zaura'],tag='uses')
+run('Vanquish',['ME','zbear'],['FONT','OPP','-zwall','BACK','+zbear','TURN',['attack',0,['zbear'],1],['block',1,'zwall','zbear'],'MANA',['cast',0,'ME',[{'card':'zwall'}]],['resolve'],['check',{'seat':1,'graveyard':['zwall',1]}]],['zwall'],tag='blocking')
+run('Vedalken Certarch',['ME','zart','zeq','ztap'],['FONT','ME','+zart','+ztap','TURN',['offered',0,'ME',0,False],'+zeq',['offered',0,'ME',0,True],['ability',0,'ME',0,[{'card':'zart'}]],['resolve'],P('zart',tapped=True)],tag='three artifacts only')
+for n in('Blizzard Elemental','Glimmerbell','Horseshoe Crab','Simic Ragworm','Soliton','Vigilant Drake'): run(n,['ME','ztap'],['FONT','ME','+ztap','TURN',*tapme(),'MANA',['ability',0,'ME',0],['resolve'],P('ME',tapped=False)],tag='untaps itself')
+run('Neurok Stealthsuit',['ME','zbear'],['FONT','ME','+zbear','TURN','MANA',['ability',0,'ME',0,[{'card':'zbear'}]],['resolve'],P('zbear',keyword='shroud')],tag='attaches')
+run('Chromatic Sphere',['ME'],['FONT','ME','TURN','MANA',['ability',0,'ME',0],['check',{'seat':0,'graveyard':['chromatic_sphere',1]}]],tag='mana')
+run('Ettercap // Web Shot',['ME','zbear'],['FONT','ME','+zbear'],tag='cast')
+run('Ashen Rider',['ME','zkill'],['FONT','OPP','-zart','-zbear','BACK',['answer',{'targets':[{'card':'zart'}]}],'ME',1,['check',{'seat':1,'exile':['zart',1]}],['answer',{'targets':[{'card':'zbear'}]}],['cast',0,'zkill',[{'card':'ME'}]],['resolve'],2,['check',{'seat':1,'exile':['zbear',1]}]],['zart','zbear'],tag='enters and dies')
+run('Qasali Pridemage',['ME','zbear'],['FONT','ME','+zbear','TURN',0,['attack',0,['zbear'],1],['resolve'],1,P('zbear',power=3,toughness=3)],tag='one attacks alone')
+run('Qasali Pridemage',['ME','zbear'],['FONT','OPP','-zart','BACK','ME','+zbear','TURN',['attack',0,['zbear','ME'],1],['to',0,'Main2'],0,'MANA',['ability',0,'ME',0,[{'card':'zart'}]],['resolve'],['check',{'seat':1,'graveyard':['zart',1]}],['check',{'seat':0,'graveyard':['ME',1]}]],['zart'],tag='two attack; sacrifice')
+h('zgideon',['Planeswalker'],['Gideon'],loyalty=4)
+run('Companion of the Trials',['ME','ztap','zbear','zgideon'],['FONT','ME','+ztap','+zbear','TURN',['ability',0,'ztap',0,[{'card':'zbear'}]],['resolve'],'MANA',['offered',0,'ME',0,False],'+zgideon',['offered',0,'ME',0,True],['ability',0,'ME',0,[{'card':'zbear'}]],['resolve'],P('zbear',tapped=False)],tag='needs a Gideon')
+run('Omnispell Adept',['ME','rite'],['FONT','ME','TURN','MANA',['answer',{'free':'rite'}],['ability',0,'ME',0],['resolve'],['check',{'seat':0,'graveyard':['rite',1]}]],tag='free cast')
+run('Romantic Rendezvous',['ME','zbear'],['FONT','MANA',['answer',{'discard':['zbear']}],['cast',0,'ME'],['resolve'],['check',{'seat':0,'graveyard':['ME',1]}],['check',{'seat':0,'handCount':8}]],tag='discards, draws')
+for n in d:
+    c=d[n]['card']; A=[a for a in c.get('abilities',[]) if a['kind']=='activated']
+    if any(a.get('zone')=='hand' and a['effects'][0]['node'] in('draw','search') for a in A): run(n,['ME'],['FONT','MANA',['offered',0,'ME',0,True],['ability',0,'ME',0],['resolve'],['check',{'seat':0,'graveyard':['ME',1]}]],tag='cycling')
+for L in S.values():
+    for x in L:
+        st=x['steps']; i=0
+        while i<len(st):
+            if st[i][0]=='cast' and len(st[i])>3 and st[i][2] in('zkill','zping'):
+                j=i
+                while j and st[j-1][0] in('answer','mark'): j-=1
+                st[j:i+1]=[st[i]]+st[j:i]
+            i+=1
+if __name__=='__main__':
+    allc=base+list(H.values())+[o['card'] for o in d.values()]; names=sorted(S); out=Path('/tmp/probe/run'); shutil.rmtree(out,ignore_errors=True); out.mkdir(); dll=pc.build(out/'b',Path('/home/user/mtg-compiler/tools/engine-checkcard/MtgEngine.dll'))
+    def go(k):
+        p=out/f's{k}.json'; p.write_text(json.dumps({'schemaVersion':'0.50','cards':allc,'scripts':[s for n in names[k::4] for s in S[n]]})); r=subprocess.run(['dotnet',str(dll),str(p)],capture_output=True,text=True,timeout=500); return r.stdout+r.stderr[:500]
+    with ThreadPoolExecutor(4) as ex: t=''.join(ex.map(go,range(4)))
+    ls=t.splitlines(); print('games',sum(map(len,S.values())),'cards',len(S),'pass',sum(l.startswith('PASS') for l in ls),'fail',sum(l.startswith('FAIL') for l in ls)); (out/'log.txt').write_text(t)
+    for l in ls:
+        if not l.startswith(('PASS','DID')): print(l[:260])
+    todo=set(json.load(open('/tmp/todo.json'))); print('no game',sorted(todo-set(S)))

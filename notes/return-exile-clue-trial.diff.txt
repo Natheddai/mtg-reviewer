@@ -1,0 +1,83 @@
+diff --git a/mtg_compiler/joined_parts.py b/mtg_compiler/joined_parts.py
+index 02cc236..0e701fb 100644
+--- a/mtg_compiler/joined_parts.py
++++ b/mtg_compiler/joined_parts.py
+@@ -154,7 +154,7 @@ class _Reader:
+     def _subject(self, text: str, ctx: dict, prev: list[dict]) -> dict | None:
+         """The object an effect acts on: the source, the trigger's object, the one target before, or a phrase."""
+         low = text.strip().lower()
+-        if _SELF.fullmatch(text.strip()):
++        if _SELF.fullmatch(text.strip()) or _SELF.fullmatch(text.strip()[:1].lower() + text.strip()[1:]):
+             return None if ctx["place"] == "spell" else {"self": True}
+         if low in ("it", "that creature", "that permanent"):
+             before = _target_of(prev)
+@@ -210,6 +210,9 @@ class _Reader:
+ 
+     def _own(self, text: str, ctx: dict, prev: list[dict]) -> list[dict] | None:
+         """The effect families this module joins with any described object or player."""
++        m = re.fullmatch(r"enchanted creature gets (?P<p>[+-]\d+)/(?P<t>[+-]\d+) until end of turn", text, re.I)
++        if m and ctx["place"] == "activated":
++            return [{"node": "pump", "power": int(m["p"]), "toughness": int(m["t"]), "target": {"of": "permanent", "relation": "host"}, **_EOT}]
+         m = re.fullmatch(rf"(?P<np>.+?) gets? (?P<p>[+-]\d+)/(?P<t>[+-]\d+)(?: and gains? (?P<k>{_KWS}))? until end of turn", text)
+         if m:
+             target = self._subject(m["np"], ctx, prev)
+@@ -268,6 +271,25 @@ class _Reader:
+             if node == "destroy" and target.get("mode") == "each":
+                 node = "destroyAll"
+             return [{"node": node, "target": target}]
++        tok = {"clue": [[{"cost": "mana", "amount": "{2}"}, {"cost": "sacrifice", "selector": {"self": True}}], [{"node": "draw", "count": 1, "target": {"controller": "you", "of": "player"}}]],
++               "food": [[{"cost": "mana", "amount": "{2}"}, {"cost": "tap"}, {"cost": "sacrifice", "selector": {"self": True}}], [{"node": "gainLife", "amount": 3, "target": {"controller": "you", "of": "player"}}]]}
++        m = re.fullmatch(r"investigate|create (?P<n>a|two|three) (?P<w>food|clue) tokens?", text, re.I)
++        if m:
++            w = (m["w"] or "clue").lower(); n = _number(m["n"]) if m["n"] else 1
++            return [{"node": "createToken", "name": w.capitalize(), "types": ["Artifact"], "subtypes": [w.capitalize()], "target": {"controller": "you", "of": "player"},
++                     **({"count": n} if n > 1 else {}), "abilities": [{"kind": "activated", "costs": tok[w][0], "effects": tok[w][1]}]}]
++        m = re.fullmatch(r"add (?P<m>(?:\{[WUBRGC]\})+)", text, re.I)
++        if m and ctx["place"] == "activated":
++            cs = re.findall(r"[WUBRGC]", m["m"])
++            return [{"node": "addMana", "color": c, **({"amount": cs.count(c)} if cs.count(c) > 1 else {}), "target": {"controller": "you", "of": "player"}} for c in dict.fromkeys(cs)]
++        if re.fullmatch(r"add one mana of any color", text, re.I) and ctx["place"] == "activated":
++            return [{"node": "addMana", "color": "W", "orColors": ["U", "B", "R", "G"], "target": {"controller": "you", "of": "player"}}]
++        m = re.fullmatch(r"(?:return (?P<np>.+) to (?:its|their) owner's hand|exile (?P<ex>.+?)(?P<un> until " + _SELF.pattern + r" leaves the battlefield)?)", text, re.I)
++        if m and not re.search(r"graveyard|\bcards?\b", text):
++            target = self._subject(m["np"] or m["ex"], ctx, prev)
++            if target and (target.get("mode") == "target" or target == {"self": True} and m["np"]):
++                return [{"node": "moveZone", "destination": "hand" if m["np"] else "exile", "target": target,
++                         **({"until": "sourceLeaves"} if m["un"] else {})}]
+         m = re.fullmatch(r"return (?P<np>target .+) from your graveyard to (?P<to>your hand|the battlefield)", text, re.I)
+         if m and not _target_of(prev):
+             target = object_phrases.graveyard_card(m["np"], self.man)
+@@ -492,7 +514,7 @@ def read(text: str, dsl: str, inner) -> tuple[list[dict], dict | None] | None:
+     unread = []
+     for i, got in enumerate(alone):
+         if got is None:
+-            ability = reader.line(lines[i])
++            ability = {"kind": "keyword", "keyword": "livingWeapon"} if lines[i].rstrip('.') == 'Living weapon' else reader.line(lines[i])
+             if ability is not None:
+                 joined[i] = ability
+             elif re.match(r"(?:When|Whenever|At)\b", lines[i]) or ":" in lines[i] or " — " in lines[i]:
+diff --git a/mtg_compiler/object_phrases.py b/mtg_compiler/object_phrases.py
+index b2fdf02..baa2674 100644
+--- a/mtg_compiler/object_phrases.py
++++ b/mtg_compiler/object_phrases.py
+@@ -121,7 +121,7 @@ def describe(t: str, sel: dict, man: dict, group: str | None = None) -> dict | N
+         if not words or (plural and _singular(words[-1], subtypes) == words[-1] and len(items) == 1):
+             return None                                           # "all creature": not the plural the phrase needs
+         if group in (None, "each") and words[-1].lower() not in (*TYPES, "permanent", "card", "token") \
+-                and words[-1].lower() not in known and not (item is not items[-1] and words[-1].lower()[3:] in (*TYPES, *COLORS)):
++                and words[-1].lower() not in known and not (item is not items[-1] and words[-1].lower() in COLORS) and not (item is not items[-1] and words[-1].lower()[3:] in (*TYPES, *COLORS)):
+             return None
+         for i, word in enumerate(words):
+             low = _singular(word, subtypes) if plural and i == len(words) - 1 else word
+@@ -188,6 +188,11 @@ def _merge(sel: dict, read: list[dict]) -> dict | None:
+     if all(set(r) == {"notTypes"} or not r for r in read) and heads - {None}:
+         return {**sel, "notTypes": [x for r in read for x in r.get("notTypes", [])]}       # "noncreature, nonland card"
+     *front, last = read
++    if all(set(r) == {"colors"} and len(r["colors"]) == 1 for r in front) and len(last.get("colors", [])) == 1:
++        rest = {f: v for f, v in last.items() if f != "colors"}
++        return {**sel, **rest, "anyOf": [{"colors": r["colors"]} for r in read]}
++    if all(set(r) == {"types", "notTypes"} for r in read):
++        return {**sel, "anyOf": read}
+     if all(set(r) == {"types"} and len(r["types"]) == 1 for r in read):
+         return {**sel, "anyTypes": [r["types"][0] for r in read]}
+     if all(set(r) == {"subtypes"} and len(r["subtypes"]) == 1 for r in front) and len(last.get("subtypes", [])) == 1 \

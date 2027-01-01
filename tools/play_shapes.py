@@ -60,6 +60,7 @@ def result(e, key, o, hit):
     return show and ["check", {"perm": key, **show}]
 
 def probe(name, place, e, t):
+    e_ = e
     n = len(shapes); hid = f"shape_{n}"; e = copy.deepcopy(e)
     for k in ("optional", "ifYouDid"): e.pop(k, None)
     for k in ("amount", "count"):
@@ -71,7 +72,7 @@ def probe(name, place, e, t):
         helper(key, types=["Creature"], subtypes=[s], power=1, toughness=1)
     if place == "activated": helper(hid, types=["Artifact"], abilities=[{"kind": place, "costs": [{"cost": "tap"}], "effects": [e]}])
     elif place == "triggered": helper(hid, types=["Creature"], power=1, toughness=7, abilities=[{"kind": place, "trigger": {"on": "entersBattlefield", "source": {"self": True}}, "effects": [e]}])
-    else: helper(hid, types=["Instant"], spell={"targets": "none" if t["mode"] == "each" else CARDS[name]["spell"]["targets"], "effects": [e]})
+    else: helper(hid, types=["Instant"], spell={"targets": "none" if t["mode"] == "each" else next(s["targets"] for s in (CARDS[name].get("spell"), (CARDS[name].get("adventure") or {}).get("spell")) if s and e_ in s["effects"]), "effects": [e]})
     def script(label, aim, seen):
         mine = [k for k in dict.fromkeys(seen + ["bear"]) if board[k]["ctl"] == "you"]; w3 = "shape_mv3" in mine; steps = [["play", 0, "font_r"]] if w3 else []
         for k in mine: steps += ([["ability", 0, "font_r", 0]] if k == "shape_mv3" else []) + [["cast", 0, k], ["resolve"]]

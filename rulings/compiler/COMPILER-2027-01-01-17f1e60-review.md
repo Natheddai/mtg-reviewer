@@ -28,7 +28,7 @@ Access Tunnel; Arms Dealer; Artificer's Assistant; Atog; Blood Rites; Bloodthorn
 `COMPILER-2027-01-01-engine-0.3.91.md`. Tried here in a scratch copy: the pin alone loses nothing and brings 41 cards, the new target table 420 more: about 6,200.
 
 ## Cost
-Build about $21 (the coordinator's estimate from token counts: the session restarted and its own counter shows $11.81), this review about $9 (an estimate). What drove the build: its context grew to about 638,000 tokens, far past the 150,000 at which a builder hands over, and every step read it again. The next ruling has a fixed stopping point after each of its three pushes.
+Build $11.81, this review $7.72 (corrected 2027-01-01: the counter did cover the whole build; the first record said about $21 and $9). What drove the build: its context grew to about 638,000 tokens, far past the 150,000 at which a builder hands over, and every step read it again. The next ruling has a fixed stopping point after each of its three pushes.
 
 ## Magic scenarios to check
 - You return Ball Lightning to the battlefield in an opponent's turn: it is sacrificed at that turn's end step.
