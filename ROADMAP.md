@@ -24,7 +24,7 @@ Numbers never flip is done (engine 0.3.86). Then these, one slice each, before "
 | 4 | Repeat a loop N times | Duet then Play, Opus for the engine, walkthrough | opponents can still interrupt and shorten it (CR 733.2) |
 
 ## New game screen (user, 2026-12-31)
-Spec and pictures: mtg-play `docs/SCREEN.md`. Play order (user, 2026-12-31): screen A; the fixes slice (`rulings/play/PLAY-2026-12-31-fixes-engine-and-replay.md`, after Duet's player-facing facts merge); screen B; screen C (after Duet's screen facts); huge numbers 3; card art; huge numbers 4; last, the release (`rulings/play/PLAY-2026-12-31-friends-release.md`). Huge numbers 2 and the screen facts run at Duet meanwhile. Bugs the user reports still come first. One Play slice at a time; never two engine slices.
+Spec and pictures: mtg-play `docs/SCREEN.md`. Play order (user, 2026-12-31): screen A; the fixes slice (`rulings/play/PLAY-2026-12-31-fixes-engine-and-replay.md`, after Duet's player-facing facts merge); screen B; screen C (after Duet's screen facts); huge numbers 3; card art; huge numbers 4; last, the release (`rulings/play/PLAY-2026-12-31-friends-release.md`). Huge numbers 2 and the screen facts run at Duet meanwhile. Bugs the user reports still come first. Where the Hard bot goes: its section below. One Play slice at a time; never two engine slices.
 
 | # | Slice | Who | Owns |
 |---:|---|---|---|
@@ -36,9 +36,38 @@ Spec and pictures: mtg-play `docs/SCREEN.md`. Play order (user, 2026-12-31): scr
 
 Owned once elsewhere: what players chose (the engine facts slice and the fixes slice give the log and card text; C only adds the panel); token speed (huge numbers 2; B only draws the pile and sends the attack); "Resolve all" and its "always for this card" box (huge numbers 3).
 
+## Hard bot and Deck Lab bot (user, 2027-01-01; beside milestone 5)
+The friends' version does **not** wait for this.
+
+| Bot | What it is |
+|---|---|
+| **Normal** | today's bot (bot-v1 1.11.0, `default@1.11.0`), **frozen** as the baseline: its decisions don't change. A re-pin may only teach it to answer a new kind of question, as plainly as possible, with a new version number. Its faults are fixed in Hard, not here |
+| **Hard** | clearly stronger, for players: looks ahead (what opponents can do on their next turn), chooses all its attackers together, holds back when an attack gains nothing |
+| **Deck Lab** | Hard with much more thinking; plays every seat in Deck Lab games |
+
+**Done when**
+- One Hard bot against three Normal wins **at least 50%** of 1,000 seeded four-deck games (an even share is 25%), each deck in the Hard seat 250 times (`--rotate-agents`). The seeds are ones never used while building it, named in its ruling beforehand.
+- Hard answers quickly enough that the user doesn't notice waiting. Proposed measure: typically under 1 second, never over 3, on the user's PC.
+- One Deck Lab bot against three Hard wins more than an even share by more than luck (low end of the 95% range above 25%), each deck equally.
+- **The user's case** (0.14.0, seed 119499951, turn 18): Dain attacked the user's untapped 1/3 with a 2/2 for no gain and left itself open to an 8/7 and a 6/5. Hard, in Dain's place, keeps the 2/2 home. A seed alone doesn't replay a human game (O-14): use the user's bug report if there is one, else build the position by hand.
+
+**Hard limits**
+- No bot sees hidden cards. It may only guess from public information; it isn't given opponents' deck lists.
+- Nothing per card or per deck in Hard or Deck Lab. Normal keeps the card table it has.
+- The same seed gives the same game: thinking is limited by a number of tries, never by a clock, and the number of processor cores doesn't change a move.
+
+**Order**
+| Step | What | Who |
+|---:|---|---|
+| 1 | A bot can try moves and play ahead on a copy of the game, hidden cards replaced by guesses (`rulings/engine/ENGINE-2027-01-01-play-ahead.md`) | Duet, Opus: after repeating loops (done) and **before more new mechanics** |
+| 2 | Hard, with the Normal/Hard choice on the start screen | Play, after card art, behind whatever the friends' version still needs; if step 1 isn't in a relayed engine by then, Play goes on with other work |
+| 3 | Deck Lab bot | Play, after Hard; used by "Later" 2 |
+
+The 1,000-game runs take many hours: once per bot version, in parts, not on every change.
+
 ## Later (not planned; the user's order of 2026-12-25)
-1. **More cards**: **started 2026-12-31 at Duet, beside milestone 5** (user). Split of big files and a card-schema review for duplicates come first (user, 2026-12-23; the review takes the schema version gaps, mutation coverage and engine D93's whole-shape patterns). Then mechanic buckets first (the ~60 blocks of `notes/universal-build-order.md`): the 11 precons in `data/decks-precon/` no longer go ahead of them (user, 2026-12-31). Then everything else, banding (702.22) included. Engine follow-ups held for after milestone 3: modal triggered abilities (603.3c, about 230 cards) and X on a permanent used by its own entry (107.3m, 142 cards; the better one first), in `rulings/engine/archive/ENGINE-2026-12-24-{modes-cast-choices,x-costs}.md`. Compiler long-tail order: mechanic buckets first, no precon priority (user, 2026-12-31). No compiler slice in this project until Jan 8 (2027).
-2. **Deck Lab:** thousands of opening hands and solo games for a deck (colours by turn 3, how fast it wins unopposed).
+1. **More cards**: **started 2026-12-31 at Duet, beside milestone 5** (user). The Hard bot's engine piece goes ahead of further new mechanics (user, 2027-01-01). Split of big files and a card-schema review for duplicates come first (user, 2026-12-23; the review takes the schema version gaps, mutation coverage and engine D93's whole-shape patterns). Then mechanic buckets first (the ~60 blocks of `notes/universal-build-order.md`): the 11 precons in `data/decks-precon/` no longer go ahead of them (user, 2026-12-31). Then everything else, banding (702.22) included. Engine follow-ups held for after milestone 3: modal triggered abilities (603.3c, about 230 cards) and X on a permanent used by its own entry (107.3m, 142 cards; the better one first), in `rulings/engine/archive/ENGINE-2026-12-24-{modes-cast-choices,x-costs}.md`. Compiler long-tail order: mechanic buckets first, no precon priority (user, 2026-12-31). No compiler slice in this project until Jan 8 (2027).
+2. **Deck Lab:** thousands of opening hands and solo games for a deck (colours by turn 3, how fast it wins unopposed). Games between bots are played by the Deck Lab bot (above).
 3. **Deck building:** upgrade or build from a commander to a chosen strength, using Deck Lab. Deck data: win rate with a confidence range, per-card numbers, a one-card A/B swap, from one command.
 4. **Bot personalities and a precon gauntlet.**
 5. **Online play with friends.** Goal: the user and up to three friends in one game over the internet; the user hosts, friends join in a browser with nothing to install, bots fill seats. Hard limits: nobody sees another's hidden cards; strangers can't join; no public server to run or pay for. Until then, build nothing in `mtg-play` that makes a second human seat harder.
