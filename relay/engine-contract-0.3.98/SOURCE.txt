@@ -1,0 +1,1 @@
+engine contract/ at 888db540696603cf54d4d7562bd650e00aa5be61 (the merge of engine PR 79; engine 0.3.98, Card DSL 0.53: v06.modes.effectsSince and effectsKinds; v06.composedEffects has search, and since and slotsSince), git archive of contract/, capabilities.json renamed capabilities-0.3.98.json; SHA256SUMS written by the reviewer
