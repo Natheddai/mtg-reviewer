@@ -1,0 +1,40 @@
+diff --git a/src/MtgEngine/Engine.cs b/src/MtgEngine/Engine.cs
+index ff48251..6da50ab 100644
+--- a/src/MtgEngine/Engine.cs
++++ b/src/MtgEngine/Engine.cs
+@@ -1,3 +1,4 @@
++using System.Diagnostics;
+ using System;
+ using System.Collections.Generic;
+ using System.Linq;
+@@ -4438,7 +4439,7 @@ public sealed partial class GameEngine
+         // that dies in this batch reaches the graveyard now and ceases in the repeated check (704.3), after its dies/leaves
+         // triggers triggered on the move (111.7's note).
+         var ceased = (TestSbaAblation & SbaAblation.NoTokenCease) != 0 ? new List<GameObject>()
+-            : s0.Objects.Values.Where(o => o.IsToken && o.Zone != Zone.Battlefield).OrderBy(o => o.Id).ToList();
++            : MadeSinceClean(s0, static o => o.IsToken && o.Zone != Zone.Battlefield).Where(o => o.IsToken && o.Zone != Zone.Battlefield).OrderBy(o => o.Id).ToList();
+         if (losers.Count == 0 && moveRule.Count == 0 && unattach.Count == 0 && ceased.Count == 0 && toCommand.Count == 0) return false;
+         var moves = s0.Battlefield.Where(moveRule.ContainsKey).Select(id => (id, moveRule[id]))
+             .Concat(toCommand.Select(id => (id, "704.6d: commander to the command zone"))).ToImmutableArray();
+@@ -4464,12 +4465,20 @@ public sealed partial class GameEngine
+     /// <summary>CZ (704.6d): the commanders a check offers: in a graveyard or exile, owner still in the game, not declined since
+     /// they got there (the flag; "put there since the last check" = "not yet offered at a check", walkthrough §3.1). Owners in
+     /// APNAP order (101.4), then object id.</summary>
++    private IEnumerable<GameObject> MadeSinceClean(GameState s0, Func<GameObject, bool> looked)
++    {
++        int from = _sbaClean is { } clean && TestSbaAblation == 0 ? clean.NextObjectId : 0;
++        Debug.Assert(s0.Objects.Values.Where(looked).All(o => o.Id >= from), "an object from before the last clean check needs a look");
++        if (s0.NextObjectId - from >= s0.Objects.Count) return s0.Objects.Values;
++        var made = new List<GameObject>(); for (int id = from; id < s0.NextObjectId; id++) if (s0.Objects.TryGetValue(id, out var o)) made.Add(o);
++        return made;
++    }
+     private List<GameObject> CommanderReturnOffers(GameState s0)
+     {
+         if (!s0.CommandZoneMode) return new List<GameObject>();
+         bool ignoreFlag = (TestCzAblation & CzAblation.NoDeclineFlag) != 0;
+         int n = s0.Players.Length;
+-        return s0.Objects.Values
++        return MadeSinceClean(s0, static o => o.CommanderKey != null && o.Zone is (Zone.Graveyard or Zone.Exile) && !o.CommanderReturnDeclined)
+             .Where(o => o.CommanderKey != null && o.Zone is (Zone.Graveyard or Zone.Exile) && s0.Players[o.OwnerIndex].IsAlive
+                         && (ignoreFlag || !o.CommanderReturnDeclined))
+             .Where(o => o.Zone != Zone.Graveyard || s0.Players[o.OwnerIndex].Graveyard.Contains(o.Id))

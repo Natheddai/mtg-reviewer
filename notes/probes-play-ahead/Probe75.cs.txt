@@ -1,0 +1,82 @@
+using System; using System.Collections.Concurrent; using System.Collections.Generic; using System.Linq; using System.Reflection; using System.Threading; using MtgEngine;
+namespace MtgEngine.Tests;
+/// Review of engine PR 75 (0.3.94): copies on many threads, without step or pause, handed from thread to thread, while the real game and its preview go on.
+public static class Probe75Tests
+{
+    const BindingFlags All = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+    sealed record Job(ImaginedGame From, int Base, int Seed, int Depth);                 // a stretch of random answers from a copy of this game
+    static string End(ImaginedGame g, int from) => ImagineThreadTests.Digest(g, from);
+    static ImaginedGame Go(ImaginedGame from, int seed, int n) { var g = from.Copy(); var (r, l) = (new Random(seed), new FuzzTests.LoopSeen()); for (int i = 0; i < n && g.Pending != null && !g.IsOver; i++) FuzzTests.RandomDecision(ImagineTests.Inside(g), g.Pending, r, 0, l); return g; }
+    /// C. Each thread takes any work there is: copy the root, play, put the result back for others to copy, three deep; views asked all along. The ends against the same paths on one thread.
+    [MtgTest] public static void Test_ProbeC_HandedFromThreadToThread()
+    {
+        var roots = new List<ImaginedGame>(); int reals = 0;
+        ImagineTests.Positions(Enumerable.Range(900, 14).Select(s => ((ulong)s, s % 2 == 0)).Concat(new (ulong, bool)[] { (26, false), (90, false), (154, false), (54, false), (118, false), (30, false), (94, false) }), 53, (eng, seat, rng) =>
+        { reals++; var g = eng.Seat(seat).Imagine(ImagineTests.AnyGuess(eng, rng)).Game!; roots.Add(Go(g, rng.Next(), rng.Next(14))); }, most: 3);
+        int bad = 0, ends = 0, open = roots.Count(r => ImagineTests.Inside(r).OpenStaging() != null);
+        foreach (int threads in new[] { 4, 13 })
+        foreach (int? few in new int?[] { null, 2 })
+        {
+            TokenGroups.TestFewest = few; EffectHooks.AnewAfter(0); // nothing kept
+            var got = new ConcurrentDictionary<(int, int, int, int), string>(); var errors = new ConcurrentBag<string>(); var work = new ConcurrentBag<(ImaginedGame G, int R, int A, int B, int C, int D)>(); int left = 0;
+            for (int r = 0; r < roots.Count; r++) for (int a = 0; a < 4; a++) { work.Add((roots[r], r, a, -1, -1, 1)); left++; }
+            var ts = Enumerable.Range(0, threads).Select(_ => new Thread(() =>
+            {
+                while (Volatile.Read(ref left) > 0)
+                {
+                    if (!work.TryTake(out var w)) { Thread.Yield(); continue; }
+                    try
+                    {
+                        int k = w.D == 1 ? w.A : w.D == 2 ? w.B : w.C; var g = Go(w.G, w.R * 1000 + w.D * 100 + k, 9 + (k * 7 + w.R) % 17); got[(w.R, w.A, w.B, w.C)] = End(g, ImagineThreadTests.LogOf(roots[w.R]).Count);
+                        if (w.D < 3) for (int n = 0; n < 2; n++) { Interlocked.Increment(ref left); work.Add((g, w.R, w.A, w.D == 1 ? n : w.B, w.D == 2 ? n : -1, w.D + 1)); }
+                    }
+                    catch (Exception x) { errors.Add(x.GetType().Name + " " + x.Message + "\n" + x.StackTrace?.Split('\n').FirstOrDefault()); }
+                    Interlocked.Decrement(ref left);
+                }
+            }, 16 << 20)).ToList(); ts.ForEach(t => t.Start()); ts.ForEach(t => t.Join());
+            foreach (var (key, d) in got)
+            {
+                var (r, a, b, c) = key; ends++; ImaginedGame g = Go(roots[r], r * 1000 + 100 + a, 9 + (a * 7 + r) % 17); if (b >= 0) g = Go(g, r * 1000 + 200 + b, 9 + (b * 7 + r) % 17); if (c >= 0) g = Go(g, r * 1000 + 300 + c, 9 + (c * 7 + r) % 17);
+                if (End(g, ImagineThreadTests.LogOf(roots[r]).Count) != d) { bad++; if (bad < 5) Console.WriteLine($"   DIFFERS {key} {g.Pending?.Kind}"); }
+            }
+            bad += errors.Count; foreach (var e in errors.Take(3)) Console.WriteLine("   " + e);
+        }
+        TokenGroups.TestFewest = null; Console.WriteLine($"  PROBE C: {roots.Count} games from {reals} positions ({open} in the middle of something), {ends} ends on 4 and 13 threads, {bad} BAD");
+        if (bad > 0) throw new Exception("bad");
+    }
+    /// D. The real game goes on, with its views, offers and imagining, while three threads play copies of games imagined from it. Its log against the same game alone; the copies against one thread.
+    [MtgTest] public static void Test_ProbeD_TheRealGameGoesOnMeanwhile()
+    {
+        int bad = 0, games = 0, tries = 0, imagined = 0;
+        foreach (var (seed, cz) in Enumerable.Range(930, 8).Select(s => ((ulong)s, s % 2 == 0)).Concat(new (ulong, bool)[] { (26, false), (54, false), (30, false), (90, false) }))
+        {
+            string Play(bool busy)
+            {
+                var pool = new ConcurrentQueue<(ImaginedGame G, int Seed)>(); var done = new ConcurrentBag<(ImaginedGame G, int Seed, string D)>(); bool stop = false; int n = 0; GameEngine? last = null; var errs = new ConcurrentBag<string>();
+                var ts = !busy ? new() : Enumerable.Range(0, 3).Select(_ => new Thread(() => { while (!Volatile.Read(ref stop) || !pool.IsEmpty) { if (!pool.TryDequeue(out var w)) { Thread.Yield(); continue; } try { done.Add((w.G, w.Seed, End(Go(w.G, w.Seed, 30), 0))); } catch (Exception x) { errs.Add(x.GetType().Name + " " + x.Message); } } }, 16 << 20)).ToList(); ts.ForEach(t => t.Start());
+                FuzzTests.OnStep = (_, eng) => { last = eng; n++; if (!busy || eng.State.IsGameOver || eng.OpenStaging() != null || eng.Pending is not PriorityActionRequest || n % 11 != 0) return; var r = new Random(n); for (int p = 0; p < eng.State.Players.Length; p++) eng.ViewFor(p); if (pool.Count > 12) return; var g = eng.Seat(eng.Pending.PlayerIndex).Imagine(ImagineTests.AnyGuess(eng, r)).Game!; imagined++; for (int k = 0; k < 3; k++) pool.Enqueue((g, n * 10 + k)); };
+                try { FuzzTests.RunOneManaAwareSeed(seed, cz: cz ? new FuzzTests.CzReach() : null, players: cz ? 4 : null); } finally { FuzzTests.OnStep = null; Volatile.Write(ref stop, true); ts.ForEach(t => t.Join()); }
+                foreach (var (g, s, d) in done) { tries++; if (End(Go(g, s, 30), 0) != d) { bad++; Console.WriteLine($"   copy DIFFERS seed {seed}"); } }
+                bad += errs.Count; foreach (var e in errs.Take(2)) Console.WriteLine("   " + e);
+                var log = (List<GameEvent>)typeof(GameEngine).GetField("_log", All)!.GetValue(last!)!; return GameSerialization.LogToJson(log);
+            }
+            games++; if (Play(false) != Play(true)) { bad++; Console.WriteLine($"   the real game moved, seed {seed}"); }
+        }
+        Console.WriteLine($"  PROBE D: {games} real games, {imagined} imagined meanwhile, {tries} tries on three other threads, {bad} BAD"); if (bad > 0) throw new Exception("bad");
+    }
+    /// E. The sharpest clash there is: with nothing kept, all threads ask the same position the same things at the same moment (every view, and one pass), again and again.
+    [MtgTest] public static void Test_ProbeE_AllAskOnePositionAtOnce()
+    {
+        var roots = new List<ImaginedGame>();
+        ImagineTests.Positions(Enumerable.Range(960, 24).Select(s => ((ulong)s, s % 2 == 0)).Concat(new (ulong, bool)[] { (26, false), (54, false) }), 53, (eng, seat, rng) => { var g = eng.Seat(seat).Imagine(ImagineTests.AnyGuess(eng, rng)).Game!; if (!eng.State.ContinuousEffects.IsEmpty && eng.State.Battlefield.Length > 9) roots.Add(g); }, most: 4);
+        string Ask(ImaginedGame r) { var g = r.Copy(); var sb = new System.Text.StringBuilder(); for (int p = 0; p < ImagineTests.Inside(g).State.Players.Length; p++) sb.Append(System.Text.Json.JsonSerializer.Serialize(g.View(p))); if (g.Pending is PriorityActionRequest q) g.Submit(new PriorityActionResponse(q.RequestId, q.PlayerIndex, PriorityActionType.Pass)); return sb.Append(End(g, ImagineThreadTests.LogOf(r).Count)).ToString(); }
+        int bad = 0, rounds = 0; const int T = 4, N = 1500;
+        foreach (int? few in new int?[] { null, 2 })
+        {
+            TokenGroups.TestFewest = few; var want = roots.Select(Ask).ToList(); int at = -1; using var b = new Barrier(T, _ => { EffectHooks.AnewAfter(0); TokenGroups.TestFewest = few; at++; }); var errs = new ConcurrentBag<string>();
+            var ts = Enumerable.Range(0, T).Select(_ => new Thread(() => { for (int i = 0; i < N; i++) { b.SignalAndWait(); int k = i % roots.Count; try { if (Ask(roots[k]) != want[k]) errs.Add("another answer"); } catch (Exception x) { errs.Add(x.GetType().Name + " " + x.Message); } } }, 16 << 20)).ToList(); ts.ForEach(t => t.Start()); ts.ForEach(t => t.Join());
+            bad += errs.Count; rounds += N; foreach (var e in errs.Distinct().Take(3)) Console.WriteLine("   " + e);
+        }
+        TokenGroups.TestFewest = null; Console.WriteLine($"  PROBE E: {roots.Count} positions with effects, {rounds} rounds of {T} threads at once, {bad} BAD"); if (bad > 0) throw new Exception("bad");
+    }
+}
