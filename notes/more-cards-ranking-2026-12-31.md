@@ -18,8 +18,8 @@ One limit, already known and not these cards' fault: engine O-84 (R-13), a force
 ## Order (cards each group finishes; upper bounds, see the tool's notes)
 | # | Group | Finishes | Needs |
 |---:|---|---:|---|
-| 1 | Known triggers, costs and effects joined freely | about 510 | compiler only: `COMPILER-2026-12-31-combine-known-parts.md` |
-| 2 | Auras (140), cycling and landcycling (118), "your Slivers have ..." (59), prowess (36), exalted (24), simple modal spells (9) | about 380 | compiler only: `COMPILER-2026-12-31-auras-cycling-groups.md` |
+| 1 | Known triggers, costs and effects joined freely | done: 484 | `COMPILER-2026-12-31-combine-known-parts.md` |
+| 2 | Auras (140), cycling and landcycling (118), "your Slivers have ..." (59), prowess (36), exalted (24), simple modal spells (9) | done: 473 | `COMPILER-2026-12-31-auras-cycling-groups.md` |
 | 3 | Any described target ("nonblack creature", "creature with flying", "nonland permanent") and every common effect in every place (untap, tap, bounce, discard, proliferate in spells, triggers and abilities) | about 980 | engine, then a compiler slice |
 | 4 | Two or three effects in one ability; tokens with two types, tapped, or attached to; modal triggered abilities (held follow-up) | about 370 more | engine, then compiler |
 | 5 | Discard by other players | up to 350 | engine, then compiler |
@@ -37,6 +37,18 @@ One limit, already known and not these cards' fault: engine O-84 (R-13), a force
 | 6 | | 246 + 136 |
 
 So each engine slice pays at the next re-pin, before any compiler work. Examples and shapes: the compiler's `reports/2026-12-31-c9517b6.md`.
+
+**Counts after group 2** (compiler PR 41, engine 0.3.90, `tools/bucket_rank.py`, which now also reads the costs and triggers the engine has):
+- **Compiler only, next:** 158 cards by costs and triggers, 27 by keyword lines with protection: `COMPILER-2027-01-01-costs-and-triggers.md`.
+- **Waiting on the engine alone after that:** 696 (542 today, 154 more once those costs and triggers are read). Groups 3 and 4 hold nearly all of them.
+- **Needs both, upper bounds:** discard by others 377, mill 266, infect and -1/-1 counters 221. The order of groups 5 to 8 stays.
+
+**For the engine lane, small and found in these two slices:**
+1. **Repair, one line, Infernal Scarring and every later card like it:** a single permanent that leaves is asked for its own "dies" abilities after it left, so one that an Aura gave is lost (603.10a). Cause and tried repair: `rulings/compiler/COMPILER-2027-01-01-e03ab32-review.md`.
+2. **"Sacrifice another creature" as a cost:** the cost's selector takes no `other`. 178 cards have it, 14 of them wait on nothing else.
+3. **"Exile this card from your graveyard" as a cost:** 84 cards, most with an effect from groups 3 and 4.
+4. **A colour in "whenever a player casts a red spell"** (31 cards).
+5. The checker: 16 cards stop because it looks for a hand or graveyard ability of a noncreature permanent after casting it (the compiler's `reports/2027-01-01-7231faa.md`).
 
 **Repair ruled into the loop slice (`ENGINE-2026-12-31-repeat-a-loop.md`), one argument, 23 cards:** an activated ability that targets by power, toughness or mana value is never offered (`QualityMatches` in `Engine.cs` needs `full: true`; cause and proof: `rulings/compiler/COMPILER-2026-12-31-3a82d78-review.md`). With it, the checker should use a creature's and a land's own activated abilities, as it does for artifacts: that gap hid the fault.
 
