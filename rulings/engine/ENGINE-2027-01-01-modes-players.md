@@ -23,6 +23,7 @@ Six of the 76 wait on something else (three battles, `{S}`, a graveyard card, Cy
 1. **A mode takes what a spell takes**: one described target (D127), a described group, proliferate (D133) and a list of two or three effects (D132). `IsDescribed` and `IsComposed` in `DslV06.cs` stop at `_asMode`; let a mode ask them last, after the shapes it has (I13). The manifest says it once (I12).
 2. 46 are "choose one" of two, 11 of three, 7 "choose one or both". Spells only; modal triggers are group 4's.
 3. **Small:** `createToken` in a list takes the token's `abilities` (Clue and Food as the compiler writes them): Root Out, Foul Play, Food Coma, Fell the Pheasant, Callous Inspector, Humble the Brute.
+4. **Five small shapes, 46 cards:** `notes/engine-ask-small-shapes.md` (added by compiler PR 46's review). After the modes, before the chosen player; take those that are a row in a table, leave the others.
 
 **The rules, and the traps**
 - **700.2a:** a mode whose target isn't there can't be chosen; with no mode left the spell can't be cast.
@@ -38,7 +39,7 @@ Six of the 76 wait on something else (three battles, `{S}`, a graveyard card, Cy
 - A player who has left or can't be targeted any more: nothing happens (608.2b).
 
 ## Format number
-Card format 0.52 is new with 0.3.97. If the compiler hasn't pinned 0.3.97, this slice adds to 0.52; if it has, it cuts **v0.53**. Check just before pushing: `ENGINE_VERSION` in the compiler's `mtg_compiler/version.py`. **A new schema file needs its own number in its `schemaVersion` pattern** (missed in 0.3.97): before pushing, run `tools/schema-conformance/validate.py` as the `surface` job of `ci.yml` does.
+The compiler has pinned 0.3.97 (PR 46), so 0.52 is frozen and this slice cuts **v0.53**. **A new schema file needs its own number in its `schemaVersion` pattern** (missed in 0.3.97): before pushing, run `tools/schema-conformance/validate.py` as the `surface` job of `ci.yml` does.
 
 ## Where to stop
 Done: open the pull request and stop. **At 150,000 tokens of context beyond the starting load:** finish the test you are on, write `HANDOFF.md` (what is left), push, open the pull request, stop. Modes can be merged alone. Version lists, schema and log readers change **before** the whole suite and the 1,000 games, which run **once**, at the end.
