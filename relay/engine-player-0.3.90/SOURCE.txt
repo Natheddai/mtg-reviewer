@@ -1,0 +1,1 @@
+engine dist/engine-player-0.3.90/ at 1bd2ae088631ecb817101ed21091fb97a2a80ab5 (engine 0.3.90, Card DSL 0.49, PlayerApi 1.39.0; new since 0.3.89: repeat something N times, with one new request to answer, LoopAnswerRequest (PLAYER_API.md 4zh); abilities that target by power, toughness or mana value), copied byte-for-byte; reviewer checked SHA256SUMS (every file)

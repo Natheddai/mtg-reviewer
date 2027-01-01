@@ -1,0 +1,359 @@
+name	place	effect	target
+Accursed Horde	activated	grantKeyword	target:permanent::state+subtypes
+Acid Web Spider	triggered	destroy	target:permanent::subtypes
+Acidic Slime	triggered	destroy	target:permanent:Artifact/Enchantment/Land:anyTypes
+Aerial Guide	triggered	grantKeyword	target:permanent:Creature:other+state
+Aether Adept	triggered	moveZone	target:permanent:Creature
+Aether Spellbomb	activated	moveZone	target:permanent:Creature
+Aetherjacket	activated	destroy	target:permanent:Artifact:other
+Air Marshal	activated	grantKeyword	target:permanent::subtypes
+Air Servant	activated	tap	target:permanent:Creature:anyKeywords
+Ali Baba	activated	tap	target:permanent::subtypes
+Aliban's Tower	spell	pump	target:permanent:Creature:state
+Altar's Light	spell	moveZone	target:permanent:Artifact/Enchantment:anyTypes
+Anchovy & Banana Pizza	triggered	destroy	target:permanent:Creature
+Angelic Page	activated	pump	target:permanent:anyOf
+Angelic Shield	activated	moveZone	target:permanent:Creature
+Angler Drake	triggered	moveZone	target:permanent:Creature
+Anointer of Champions	activated	pump	target:permanent:Creature:state
+Ant-Man, Scott Lang	activated	addCounters	self
+Appa, Aang's Companion	triggered	grantKeyword	target:permanent:Creature:notKeywords+other+state
+Arbor Elf	activated	untap	target:permanent::subtypes
+Archon of Justice	triggered	moveZone	target:permanent:
+Ark of Blight	activated	destroy	target:permanent:Land
+Arrows of Justice	spell	damage	target:permanent:anyOf
+Ashen Rider	triggered	moveZone	target:permanent:
+Asphyxiate	spell	destroy	target:permanent:Creature:state
+Assassinate	spell	destroy	target:permanent:Creature:state
+Aura Shards	triggered	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Auriok Transfixer	activated	tap	target:permanent:Artifact
+Bala Ged Scorpion	triggered	destroy	target:permanent:Creature:stats
+Bamboo Grove Archer	activated	destroy	target:permanent:Creature:anyKeywords
+Barbarian Riftcutter	activated	destroy	target:permanent:Land
+Beacon Hawk	activated	pump	self
+Beacon Hawk	triggered	untap	target:permanent:Creature
+Bedevil	spell	destroy	target:permanent:Artifact/Creature/Planeswalker:anyTypes
+Belligerent Whiptail	triggered	grantKeyword	self
+Blisterspit Gremlin	triggered	untap	self
+Blizzard Elemental	activated	untap	self
+Blossom Dryad	activated	untap	target:permanent:Land
+Bramblecrush	spell	destroy	target:permanent::notTypes
+Breaching Hippocamp	triggered	untap	target:permanent:Creature:ctl:other
+Brimstone Trebuchet	triggered	untap	self
+Broken Wings	spell	destroy	target:permanent:Artifact/Enchantment/Creature:anyKeywords+anyTypes
+Burst of Energy	spell	untap	target:permanent:
+Cacophodon	triggered	untap	target:permanent:
+Capashen Unicorn	activated	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Carnivorous Moss-Beast	activated	addCounters	self
+Cat-Owl	triggered	untap	target:permanent:Artifact/Creature:anyTypes
+Cathar Commando	activated	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Cathar's Companion	triggered	grantKeyword	self
+Caustic Caterpillar	activated	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Cephalid Retainer	activated	tap	target:permanent:Creature:notKeywords
+Chandler	activated	destroy	target:permanent:Artifact/Creature
+Chronomaton	activated	addCounters	self
+Civic Gardener	triggered	untap	target:permanent:Creature/Land:anyTypes
+Clammy Prowler	triggered	grantKeyword	target:permanent:Creature:other+state
+Clear a Path	spell	destroy	target:permanent:Creature:anyKeywords
+Collar the Culprit	spell	destroy	target:permanent:Creature:stats
+Companion of the Trials	activated	untap	target:permanent:Creature
+Conclave Naturalists	triggered	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Corridor Monitor	triggered	untap	target:permanent:Artifact/Creature:ctl:anyTypes
+Cosmium Blast	spell	damage	target:permanent:anyOf
+Craterize	spell	destroy	target:permanent:Land
+Creeping Mold	spell	destroy	target:permanent:Artifact/Enchantment/Land:anyTypes
+Crossroads Consecrator	activated	pump	target:permanent::state+subtypes
+Crush	spell	destroy	target:permanent:Artifact:notTypes
+DOT-7 Repair Squad	activated	untap	target:permanent:Creature
+Daraja Griffin	activated	destroy	target:permanent:Creature:colors
+Daring Demolition	spell	destroy	target:permanent:anyOf
+Daring Mechanic	activated	addCounters	target:permanent::anySubtypes
+Dark Betrayal	spell	destroy	target:permanent:Creature:colors
+Dauntless Aven	triggered	untap	target:permanent:Creature:ctl
+Death Stroke	spell	destroy	target:permanent:Creature:state
+Defeat	spell	destroy	target:permanent:Creature:stats
+Defenestrate	spell	destroy	target:permanent:Creature:notKeywords
+Demolish	spell	destroy	target:permanent:Artifact/Land:anyTypes
+Desecration Plague	spell	destroy	target:permanent:Enchantment/Land:anyTypes
+Destructor Dragon	triggered	destroy	target:permanent::notTypes
+Disenchant	spell	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Dispeller's Capsule	activated	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Divine Arrow	spell	damage	target:permanent:anyOf
+Divine Verdict	spell	destroy	target:permanent:anyOf
+Dogged Hunter	activated	destroy	target:permanent:Creature:token
+Dragon's Presence	spell	damage	target:permanent:anyOf
+Dreadbore	spell	destroy	target:permanent:Creature/Planeswalker:anyTypes
+Dreadwurm	triggered	grantKeyword	self
+Dromoka Dunecaster	activated	tap	target:permanent:Creature:notKeywords
+Duskborne Skymarcher	activated	pump	target:permanent::state+subtypes
+Dwarven Demolition Team	activated	destroy	target:permanent::subtypes
+Earth Kingdom Protectors	activated	grantKeyword	target:permanent::ctl:other+subtypes
+Eastern Paladin	activated	destroy	target:permanent:Creature:colors
+Eliminate	spell	destroy	target:permanent:Creature/Planeswalker:anyTypes+stats
+Elite Javelineer	triggered	damage	target:permanent:Creature:state
+Elven Fortress	activated	pump	target:permanent:Creature:state
+Energizer	activated	addCounters	self
+Erase	spell	moveZone	target:permanent:Enchantment
+Ethersworn Adjudicator	activated	destroy	target:permanent:Creature/Enchantment:anyTypes
+Ethersworn Adjudicator	activated	untap	self
+Exorcist	activated	destroy	target:permanent:Creature:colors
+Fade into Antiquity	spell	moveZone	target:permanent:Artifact/Enchantment:anyTypes
+Fate Forgotten	spell	moveZone	target:permanent:Artifact/Enchantment:anyTypes
+Favored of Iroas	triggered	grantKeyword	self
+Filigree Sages	activated	untap	target:permanent:Artifact
+Finishing Blow	spell	destroy	target:permanent:Creature/Planeswalker:anyTypes
+Fire Snake	triggered	destroy	target:permanent:Land
+Fledgling Griffin	triggered	grantKeyword	self
+Fleshmad Steed	triggered	tap	self
+Fleshpulper Giant	triggered	destroy	target:permanent:Creature:stats
+Flood	activated	tap	target:permanent:Creature:notKeywords
+Fracture	spell	destroy	target:permanent:Artifact/Enchantment/Planeswalker:anyTypes
+Fragmentize	spell	destroy	target:permanent:Artifact/Enchantment:anyTypes+stats
+Fyndhorn Brownie	activated	untap	target:permanent:Creature
+Galvanic Key	activated	untap	target:permanent:Artifact
+Gelectrode	triggered	untap	self
+Geyser Glider	triggered	grantKeyword	self
+Gideon's Reproach	spell	damage	target:permanent:anyOf
+Glass Casket	triggered	moveZone	target:permanent:Creature:ctl:stats
+Glimmerbell	activated	untap	self
+Go for the Throat	spell	destroy	target:permanent:Creature:notTypes
+Goblin Digging Team	activated	destroy	target:permanent::subtypes
+Goblin Gardener	triggered	destroy	target:permanent:Land
+Goblin Masons	triggered	destroy	target:permanent::subtypes
+Goblin Settler	triggered	destroy	target:permanent:Land
+Greenside Watcher	activated	untap	target:permanent::subtypes
+Guardian of the Halls	activated	addCounters	self
+Haazda Exonerator	activated	destroy	target:permanent::subtypes
+Hamato Ninpō	spell	damage	target:permanent:anyOf
+Herald of the Sun	activated	addCounters	target:permanent:Creature:anyKeywords+other
+Hero's Demise	spell	destroy	target:permanent:Creature:supertypes
+Hero's Downfall	spell	destroy	target:permanent:Creature/Planeswalker:anyTypes
+High Priest of Penance	triggered	destroy	target:permanent::notTypes
+High-Flying Ace	activated	grantKeyword	target:permanent:Creature:notKeywords
+Homarid Shaman	activated	tap	target:permanent:Creature:colors
+Hoof Skulkin	activated	pump	target:permanent:Creature:colors
+Horseshoe Crab	activated	untap	self
+Human Frailty	spell	destroy	target:permanent:Creature:subtypes
+Hungry Megasloth	activated	addCounters	self
+Hyrax Tower Scout	triggered	untap	target:permanent:Creature
+Ice Storm	spell	destroy	target:permanent:Land
+Icy Manipulator	activated	tap	target:permanent:Artifact/Creature/Land:anyTypes
+Immolating Glare	spell	destroy	target:permanent:Creature:state
+Impeccable Timing	spell	damage	target:permanent:anyOf
+Indrik Stomphowler	triggered	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Infantry Veteran	activated	pump	target:permanent:Creature:state
+Initiate's Companion	triggered	untap	target:permanent:Creature/Land:anyTypes
+Innocence Kami	activated	tap	target:permanent:Creature
+Innocence Kami	triggered	untap	self
+Inspired Insurgent	activated	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Intrepid Tenderfoot	activated	addCounters	self
+Ironwright's Cleansing	spell	moveZone	target:permanent:Artifact/Enchantment:anyTypes
+Jandor's Saddlebags	activated	untap	target:permanent:Creature
+Jawbone Skulkin	activated	grantKeyword	target:permanent:Creature:colors
+Jenara, Asura of War	activated	addCounters	self
+Joven	activated	destroy	target:permanent:Artifact:notTypes
+Jungle Delver	activated	addCounters	self
+Juniper Order Druid	activated	untap	target:permanent:Land
+Kalastria Nightwatch	triggered	grantKeyword	self
+Kami of Tattered Shoji	triggered	grantKeyword	self
+Kelpie Guide	activated	tap	target:permanent:
+Kelpie Guide	activated	untap	target:permanent::ctl:other
+Kelsinko Ranger	activated	grantKeyword	target:permanent:Creature:colors
+Kill Shot	spell	destroy	target:permanent:Creature:state
+King Suleiman	activated	destroy	target:permanent::anySubtypes
+Kiora's Follower	activated	untap	target:permanent::other
+Kithkin Daggerdare	activated	pump	target:permanent:Creature:state
+Kithkin Shielddare	activated	pump	target:permanent:Creature:state
+Kitsune Diviner	activated	tap	target:permanent::subtypes
+Kraul Whipcracker	triggered	destroy	target:permanent::ctl:token
+Krond the Dawn-Clad	triggered	moveZone	target:permanent:
+Lava Flow	spell	destroy	target:permanent:Creature/Land:anyTypes
+Leaf Arrow	spell	damage	target:permanent:Creature:anyKeywords
+Legion's Judgment	spell	destroy	target:permanent:Creature:stats
+Lens Flare	spell	damage	target:permanent:anyOf
+Ley Druid	activated	untap	target:permanent:Land
+Lightning-Rig Crew	triggered	untap	self
+Lumengrid Drake	triggered	moveZone	target:permanent:Creature
+Make Your Move	spell	destroy	target:permanent:Artifact/Enchantment/Creature:anyTypes+stats
+Malamet Brawler	triggered	grantKeyword	target:permanent:Creature:state
+Man-o'-War	triggered	moveZone	target:permanent:Creature
+Manifold Key	activated	grantKeyword	target:permanent:Creature
+Manifold Key	activated	untap	target:permanent:Artifact:other
+Marketwatch Phantom	triggered	grantKeyword	self
+Marshdrinker Giant	triggered	destroy	target:permanent::ctl:anySubtypes
+Merfolk Skyscout	triggered	untap	target:permanent:
+Meteor Golem	triggered	destroy	target:permanent::ctl:notTypes
+Midnight Guard	triggered	untap	self
+Mine Bearer	activated	destroy	target:permanent:Creature:state
+Mirran Spy	triggered	untap	target:permanent:Creature
+Mist Raven	triggered	moveZone	target:permanent:Creature
+Momo, Rambunctious Rascal	triggered	damage	target:permanent:Creature:ctl:state
+Mortify	spell	destroy	target:permanent:Creature/Enchantment:anyTypes
+Natural State	spell	destroy	target:permanent:Artifact/Enchantment:anyTypes+stats
+Naturalize	spell	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Nature's Chant	spell	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Neck Snap	spell	destroy	target:permanent:anyOf
+Nectar Faerie	activated	grantKeyword	target:permanent::anySubtypes
+Neurok Replica	activated	moveZone	target:permanent:Creature
+Nezumi Shadow-Watcher	activated	destroy	target:permanent::subtypes
+Nightscape Master	activated	moveZone	target:permanent:Creature
+Nirkana Assassin	triggered	grantKeyword	self
+Nivix Barrier	triggered	pump	target:permanent:Creature:state
+Nori, Teller of Tales	triggered	grantKeyword	target:permanent:Creature:state
+Northern Paladin	activated	destroy	target:permanent::colors
+Noxious Dragon	triggered	destroy	target:permanent:Creature:stats
+Ogre Arsonist	triggered	destroy	target:permanent:Land
+Ogre Errant	triggered	grantKeyword	target:permanent::other+state+subtypes
+Ogre Gatecrasher	triggered	destroy	target:permanent:Creature:anyKeywords
+Olivia's Bloodsworn	activated	grantKeyword	target:permanent::subtypes
+One-Clown Band	activated	pump	target:permanent::subtypes
+Pacification Array	activated	tap	target:permanent:Artifact/Creature:anyTypes
+Pegasus Courser	triggered	grantKeyword	target:permanent:Creature:other+state
+Phase Dolphin	triggered	grantKeyword	target:permanent:Creature:other+state
+Phyrexian Pegasus	triggered	grantKeyword	target:permanent:Creature:notKeywords+other+state
+Pierce the Sky	spell	damage	target:permanent:Creature:anyKeywords
+Plummet	spell	destroy	target:permanent:Creature:anyKeywords
+Polluted Dead	triggered	destroy	target:permanent:Land
+Portable Hole	triggered	moveZone	target:permanent::ctl:notTypes+stats
+Predator, Flagship	activated	destroy	target:permanent:Creature:anyKeywords
+Predator, Flagship	activated	grantKeyword	target:permanent:Creature
+Protective Response	spell	destroy	target:permanent:anyOf
+Puncturing Light	spell	destroy	target:permanent:anyOf
+Qasali Slingers	triggered	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Rabid Rats	activated	pump	target:permanent:Creature:state
+Rain of Tears	spell	destroy	target:permanent:Land
+Rambunctious Mutt	triggered	destroy	target:permanent:Artifact/Enchantment:ctl:anyTypes
+Rats of Rath	activated	destroy	target:permanent:Artifact/Creature/Land:ctl:anyTypes
+Ravaging Horde	triggered	destroy	target:permanent:Land
+Ravenous Chupacabra	triggered	destroy	target:permanent:Creature:ctl
+Ray of Distortion	spell	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Reave Soul	spell	destroy	target:permanent:Creature:stats
+Rebuke	spell	destroy	target:permanent:Creature:state
+Reclaiming Vines	spell	destroy	target:permanent:Artifact/Enchantment/Land:anyTypes
+Reclamation Sage	triggered	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Relic Barrier	activated	tap	target:permanent:Artifact
+Reliquary Monk	triggered	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Rend Spirit	spell	destroy	target:permanent::subtypes
+Return to the Earth	spell	destroy	target:permanent:Artifact/Enchantment/Creature:anyKeywords+anyTypes
+Revoke Existence	spell	moveZone	target:permanent:Artifact/Enchantment:anyTypes
+Righteous Blow	spell	damage	target:permanent:anyOf
+Righteousness	spell	pump	target:permanent:Creature:state
+Roast	spell	damage	target:permanent:Creature:notKeywords
+Roc Charger	triggered	grantKeyword	target:permanent:Creature:notKeywords+state
+Royal Assassin	activated	destroy	target:permanent:Creature:state
+Rubblebelt Maaka	activated	pump	target:permanent:Creature:state
+Ruins Recluse	activated	addCounters	self
+Rustspore Ram	triggered	destroy	target:permanent::subtypes
+Rustvine Cultivator	activated	addCounters	self
+Rustvine Cultivator	activated	untap	target:permanent:Land
+Samut, Voice of Dissent	activated	untap	target:permanent:Creature:other
+Sandblast	spell	damage	target:permanent:anyOf
+Scab-Clan Charger	activated	pump	target:permanent:Creature:state
+Scepter of Dominance	activated	tap	target:permanent:
+Scorchwalker	activated	pump	target:permanent:Creature:state
+Scour from Existence	spell	moveZone	target:permanent:
+Scrap Compactor	activated	destroy	target:permanent:anyOf
+Seal of Cleansing	activated	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Seal of Primordium	activated	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Seal of Removal	activated	moveZone	target:permanent:Creature
+Seam Rip	triggered	moveZone	target:permanent::ctl:notTypes+stats
+Sear	spell	damage	target:permanent:Creature/Planeswalker:anyTypes
+Searing Light	spell	destroy	target:permanent:anyOf
+Seeker of Skybreak	activated	untap	target:permanent:Creature
+Separatist Voidmage	triggered	moveZone	target:permanent:Creature
+Serra Advocate	activated	pump	target:permanent:anyOf
+Setessan Starbreaker	triggered	destroy	target:permanent::subtypes
+Shattered Acolyte	activated	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Shattering Blow	spell	moveZone	target:permanent:Artifact
+Shell Skulkin	activated	grantKeyword	target:permanent:Creature:colors
+Shredding Winds	spell	damage	target:permanent:Creature:anyKeywords
+Shuttle Crew	triggered	damage	target:permanent:Creature:ctl:state
+Silkenfist Fighter	triggered	untap	self
+Silkenfist Order	triggered	untap	self
+Silverchase Fox	activated	moveZone	target:permanent:Enchantment
+Simic Ragworm	activated	untap	self
+Sinkhole	spell	destroy	target:permanent:Land
+Skinbrand Goblin	activated	pump	target:permanent:Creature:state
+Skorpekh Destroyer	triggered	grantKeyword	self
+Skyshooter	activated	destroy	target:permanent:anyOf
+Skyshroud Archer	activated	pump	target:permanent:Creature:anyKeywords
+Slash of Talons	spell	damage	target:permanent:anyOf
+Slaughterhorn	activated	pump	target:permanent:Creature:state
+Slayer of the Wicked	triggered	destroy	target:permanent::anySubtypes
+Sledding Otter-Penguin	activated	addCounters	self
+Smite the Monstrous	spell	destroy	target:permanent:Creature:stats
+Snapping Creeper	triggered	grantKeyword	self
+Soliton	activated	untap	self
+Souldrinker	activated	addCounters	self
+Southern Paladin	activated	destroy	target:permanent::colors
+Sparring Mummy	triggered	untap	target:permanent:Creature
+Spin Out	spell	destroy	target:permanent:anyOf
+Spinal Villain	activated	destroy	target:permanent:Creature:colors
+Squall Drifter	activated	tap	target:permanent:Creature
+Staff of Domination	activated	tap	target:permanent:Creature
+Staff of Domination	activated	untap	self
+Staff of Domination	activated	untap	target:permanent:Creature
+Stalking Assassin	activated	destroy	target:permanent:Creature:state
+Stalking Assassin	activated	tap	target:permanent:Creature
+Stand Up for Yourself	spell	destroy	target:permanent:Creature:stats
+Steelfin Whale	triggered	untap	self
+Stingerfling Spider	triggered	destroy	target:permanent:Creature:anyKeywords
+Stone Rain	spell	destroy	target:permanent:Land
+Stone-Seeder Hierophant	activated	untap	target:permanent:Land
+Stone-Seeder Hierophant	triggered	untap	self
+Stonehorn Chanter	activated	grantKeyword	self
+Storm Front	activated	tap	target:permanent:Creature:anyKeywords
+Strangle	spell	damage	target:permanent:Creature/Planeswalker:anyTypes
+Sudden Strike	spell	destroy	target:permanent:anyOf
+Sunder from Within	spell	destroy	target:permanent:Artifact/Land:anyTypes
+Sundering Vitae	spell	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Sungold Barrage	spell	destroy	target:permanent:Creature:stats
+Sunmane Pegasus	activated	grantKeyword	self
+Sureshot Sower	activated	destroy	target:permanent:Creature:anyKeywords
+Suspension Field	triggered	moveZone	target:permanent:Creature:stats
+Swift Response	spell	destroy	target:permanent:Creature:state
+Sword Dancer	activated	pump	target:permanent:Creature:state
+Sylvok Replica	activated	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Take Vengeance	spell	destroy	target:permanent:Creature:state
+Tal Shiar Analyst	triggered	untap	self
+Tenth District Veteran	triggered	untap	target:permanent:Creature:ctl:other
+Terashi's Verdict	spell	destroy	target:permanent:Creature:state+stats
+The Wasp, Janet Van Dyne	triggered	damage	target:permanent:Creature:ctl:state
+Thermo-Alchemist	triggered	untap	self
+Thistledown Players	triggered	untap	target:permanent::notTypes
+Thrashing Brontodon	activated	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Thundering Rebuke	spell	damage	target:permanent:Creature/Planeswalker:anyTypes
+Toadstool Admirer	activated	addCounters	self
+Touchstone	activated	tap	target:permanent:Artifact:ctl
+Triton Waverider	triggered	grantKeyword	self
+Trusted Pegasus	triggered	grantKeyword	target:permanent:Creature:notKeywords+state
+Ultima Weapon	triggered	destroy	target:permanent:Creature:ctl
+Unbender Tine	activated	untap	target:permanent::other
+Undergrowth Leopard	activated	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Unholy Officiant	activated	addCounters	self
+Unraveling Mummy	activated	grantKeyword	target:permanent::state+subtypes
+Unruly Catapult	triggered	untap	self
+Vanquish	spell	destroy	target:permanent:Creature:state
+Vanquish the Weak	spell	destroy	target:permanent:Creature:stats
+Vedalken Certarch	activated	tap	target:permanent:Artifact/Creature/Land:anyTypes
+Vengeance	spell	destroy	target:permanent:Creature:state
+Verdant Automaton	activated	addCounters	self
+Veteran Cathar	activated	grantKeyword	target:permanent::subtypes
+Vigilant Drake	activated	untap	self
+Viridian Scout	activated	damage	target:permanent:Creature:anyKeywords
+Viridian Zealot	activated	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Voidwielder	triggered	moveZone	target:permanent:Creature
+Volcanic Upheaval	spell	destroy	target:permanent:Land
+Voltaic Construct	activated	untap	target:permanent:Artifact/Creature
+Voltaic Key	activated	untap	target:permanent:Artifact
+Voltaic Servant	triggered	untap	target:permanent:Artifact
+Voracious Varmint	activated	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Voyaging Satyr	activated	untap	target:permanent:Land
+Wanderer's Intervention	spell	damage	target:permanent:anyOf
+Weldfast Wingsmith	triggered	grantKeyword	self
+Western Paladin	activated	destroy	target:permanent:Creature:colors
+Westfold Rider	activated	destroy	target:permanent:Artifact/Enchantment:anyTypes
+Wing Snare	spell	destroy	target:permanent:Creature:anyKeywords
+Winter's Grasp	spell	destroy	target:permanent:Land
+Wrecking Ball	spell	destroy	target:permanent:Creature/Land:anyTypes
+Zhur-Taa Swine	activated	pump	target:permanent:Creature:state

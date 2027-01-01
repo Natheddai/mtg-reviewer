@@ -1,0 +1,20 @@
+--- a/src/MtgEngine/EngineAffordable.cs
++++ b/src/MtgEngine/EngineAffordable.cs
+@@ -246,11 +246,13 @@
+         if (pool.HasTagged) pool = pool.Flatten(p => !p.Restricted);
+         if (!Feasible(pool, cost, sources, life)) return null;
+         sources = ManaBeforeTaps(sources, s => Feasible(pool, cost, s, life));
+-        var keep = sources.ToList();
+-        for (int i = sources.Count - 1; i >= 0; i--)
++        // The same as leaving out one source at a time, from the last back to the first: more sources never pay less, so the next one that must stay is found by halving.
++        var keep = new List<PlanSource>(); int open = sources.Count;
++        while (!Feasible(pool, cost, keep, life))
+         {
+-            var without = keep.Where(s => s.ObjectId != sources[i].ObjectId).ToList();
+-            if (Feasible(pool, cost, without, life)) keep = without;
++            int no = 0, yes = open; // the first `yes` sources, with those kept, pay; the first `no` don't
++            while (yes - no > 1) { int mid = (no + yes) / 2; if (Feasible(pool, cost, sources.Take(mid).Concat(keep).ToList(), life)) yes = mid; else no = mid; }
++            keep.Insert(0, sources[yes - 1]); open = yes - 1;
+         }
+         var steps = ImmutableArray.CreateBuilder<ManaStep>(); var taps = ImmutableArray.CreateBuilder<ConvokeOption>();
+         var p = pool;
