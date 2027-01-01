@@ -9,11 +9,11 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 ## Next <!-- budget 1200 -->
 **Duet owns `mtg-engine`** and, until 2027-01-08, `mtg-compiler` (START §7).
 
-- **This project, now:** start `…-hard-bot.md`.
+- **This project, now:** Hard bot round 2 (`…-hard-bot-round-2.md`), mtg-play PR 42, not merged: 48.9% against a 50% line (`…-34ea743-review.md`). Then `…-repeat-loop.md`.
 - **Both Duet lanes stand still, nothing is open** (2027-01-01). Duet starts the next engine slice only if the week's credit covers build and review; otherwise with the new credit on 2027-01-06.
 - **Duet, engine** (Opus), first: (1) `ENGINE-2027-01-01-modes-players.md` ("choose one" 76 cards, five small shapes 46, a chosen player 98); (2) the rest of group 3 (142; ruling to write); (3) `notes/engine-ask-price-facts.md`.
 - **Duet, compiler** (Sonnet), after (1) is in `relay/`: `COMPILER-2027-01-01-modes-players.md` (up to 220 cards, and 18 of its own).
-- **Play** (order: `ROADMAP.md`): `…-hard-bot.md`.
+- **Play** (order: `ROADMAP.md`): `…-hard-bot-round-2.md`, then `…-repeat-loop.md`.
 
 Milestone 4's cost goal stays open until three slices per builder (engine, compiler, play) have merged after the housework (engine 6, compiler 3, play 0); then compare with `notes/slice-costs.md`.
 **Never touch git history** until the user has made a fresh zip backup and said go. It is the last cleanup step; goal and conditions: `ROADMAP.md`, milestone 4.
