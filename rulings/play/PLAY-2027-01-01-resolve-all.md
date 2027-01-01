@@ -15,6 +15,8 @@ The player folder of `rulings/engine/ENGINE-2027-01-01-stack-preview.md` is in `
 4. **Always** skips the pop-up for that card for the rest of this game, with the same stops. It can be turned off from the stack line.
 5. **Ordering** (603.3b): your identical triggers are one line in the order question ("N × Name"), moved as a block; it is still asked.
 
+6. **Stack height:** while a card is pointed at, the stack list can be as low as 90px (card art). The run line and its "always" switch stay usable there, at Large text too.
+
 ## Done when
 - A test of the stops: a response, a new different trigger, a choice, a number; only Pass is ever sent; replay matches.
 - A check with 1,000 identical triggers: the pop-up shows at once, "Resolve all" is two clicks at most, and the report gives how long they take with four seats (over a minute is a finding, with where the time goes).

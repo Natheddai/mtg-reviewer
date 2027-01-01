@@ -21,3 +21,10 @@ With a picture, a card whose spell has no legal target is labelled "✕ not a ta
 
 ## Not blocking, for the next Play slice
 - Nothing was downloaded from Scryfall on Windows. The user's first try is that test.
+
+## Re-review of the fix: approved and merged
+Head `88c0632` · merged as `825fcad` (PR 40) · Reviewer: Sonnet · only the diff from `63bbbc2` was read.
+- **Blocker fixed.** With the real Scryfall pictures, at a turn-30 board, up to 22 cards pointed at in each of 1920x1080, 1920x950, 1536x730 and 1366x660, normal and Large: no picture cut, artist line in view. Drawn 373px high at full size, 290px at 1536x730, 220px at 1366x660.
+- The labels now read "✕ no target now" and "✕ can't pick". No test asserts the wording.
+- CI at `88c0632`: 30 check-runs green, 2 skipped, 0 new warnings.
+- Not blocking: while a card is pointed at, the stack list and log are shorter (as low as 90px and 110px); both scroll. The "Resolve all" stack line must stay readable in that height.
