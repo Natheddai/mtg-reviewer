@@ -9,10 +9,10 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 ## Next <!-- budget 1200 -->
 **Duet owns `mtg-engine`** and, until 2027-01-08, `mtg-compiler` (START §7).
 
-- **This project, now:** card art (to build; ruling ready).
+- **This project, now:** card art PR 40, one fix round (`…-63bbbc2-review.md`).
 - **Duet, engine** (Opus): (1) `ENGINE-2027-01-01-effect-lists.md` (two or three effects in one ability, up to 349 cards; DSL 0.51); (2) the rest of group 3 (~380 cards; ruling to write); (3) `notes/engine-ask-price-facts.md`.
 - **Duet, compiler** (Sonnet): `COMPILER-2027-01-01-effect-lists.md` (about 293 cards, and 23 the compiler can do alone): **waits** for the engine version of (1), merged and in `relay/`; then a re-pin per engine card slice.
-- **This project's Play** (order: `ROADMAP.md`): `…-card-art.md`; then `…-resolve-all.md` (needs the stack preview). A build per slice.
+- **This project's Play** (order: `ROADMAP.md`): `…-card-art.md`; then `…-resolve-all.md` (ready). A build per slice.
 
 Milestone 4's cost goal stays open until three slices per builder (engine, compiler, play) have merged after the housework (engine 6, compiler 3, play 0); then compare with `notes/slice-costs.md`.
 **Never touch git history** until the user has made a fresh zip backup and said go. It is the last cleanup step; goal and conditions: `ROADMAP.md`, milestone 4.
