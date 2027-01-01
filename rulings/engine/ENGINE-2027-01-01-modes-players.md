@@ -1,6 +1,7 @@
 # Engine ruling: each mode of a "choose one" spell, then effects on a chosen player
 
 Date: 2027-01-01 · **Built, reviewed and merged by Duet, Opus** (DSL schema). One build session ($10 to $15), one review. No walkthrough: modes and discards exist, no new decision type. If one is needed, stop and report.
+**Closed by PR 79 (0.3.98):** points 1 to 3 are merged. Point 4 and the last part are now `ENGINE-2027-01-01-chosen-player-small-shapes.md`.
 Advances: ROADMAP "Later" 1; the rest of group 3 of `notes/more-cards-ranking-2026-12-31.md`.
 
 **In plain terms:** a card like "Choose one: destroy target artifact; or 3 damage to target creature" is refused today, though each half works as a card of its own. After this, each half may be any effect the engine has. Then "target player draws two cards" and "target opponent discards a card" work in every kind of ability. Up to 76 cards, then 98. What could go wrong: a wrong choice is offered, or the second half is lost when the first one's target is gone. Nothing is needed from you.
