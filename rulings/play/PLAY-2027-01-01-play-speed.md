@@ -32,6 +32,9 @@ The card picker and creature type picker slices are merged. Branch from `origin/
 4. In `tools/verify/browser.mjs`, the "moves away from the pointer" fault also prints the covering card and both boxes.
 5. The choice is kept where "Large text" is kept. Answer buttons are off while moves are still being shown.
 
+## Carried from the PR 37 review
+Paying for a commander or an exiled card still says "for it" and shows no printed cost. Fix it: name the card and its price.
+
 ## Done when
 A test that one seed and one set of answers give a byte-identical record at every speed; tests that passes add no move,
 identical triggers or tokens add one, and no hidden card appears in a queued move; `tools/verify/screen.mjs` passes
