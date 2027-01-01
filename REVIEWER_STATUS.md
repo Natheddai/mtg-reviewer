@@ -9,10 +9,10 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 ## Next <!-- budget 1200 -->
 **Duet owns `mtg-engine`** and, until 2027-01-08, `mtg-compiler` (START §7).
 
-- **This project, now:** screen C (A, fixes and B are merged).
-- **Duet, engine** (Opus): (1) `ENGINE-2027-01-01-play-ahead.md` (before new mechanics, user; a started slice finishes); (2) `…-one-effect-any-permanent.md`, then the rest of group 3.
+- **This project, now:** card picker, then creature type picker with small fixes (both being built).
+- **Duet, engine** (Opus): (1) `ENGINE-2027-01-01-play-ahead.md` (before new mechanics, user; a started slice finishes); (2) `…-stack-preview.md` (for "Resolve all"); (3) `…-one-effect-any-permanent.md`, then the rest of group 3.
 - **Duet, compiler** (Sonnet), `COMPILER-2026-12-31-`: `auras-cycling-groups.md` (being built); the re-pin to 0.3.90, in `relay/`, brings the 21 cards back.
-- **This project's Play** (order: `ROADMAP.md`): `PLAY-2027-01-01-screen-c-lands-and-mana.md` (can start; re-pins to `relay/engine-player-0.3.89/` first). Friends get one version, at the end; the user gets a build per slice (user, 2026-12-31).
+- **This project's Play** (order: `ROADMAP.md`): the two pickers (the user's messages are their rulings); `…-play-speed.md`; `…-resolve-all.md`. A build per slice.
 
 Milestone 4's cost goal stays open until three slices per builder (engine, compiler, play) have merged after the housework (engine 6, compiler 2, play 0); then compare with `notes/slice-costs.md`.
 **Never touch git history** until the user has made a fresh zip backup and said go. It is the last cleanup step; goal and conditions: `ROADMAP.md`, milestone 4.
@@ -25,7 +25,7 @@ Open rulings: those in "Next". Housework reviews: `rulings/engine/archive/ENGINE
 |---|---|---|
 | Engine | `1bd2ae0` (PR 71) | 0.3.90, DSL v0.49 (frozen: the compiler has it; next is v0.50), PlayerApi 1.39.0: a new request, `LoopAnswerRequest` (bots accept). Review: `ENGINE-2027-01-01-2badec1-review.md` |
 | Compiler | `1912ce1` (PR 40) | engine 0.3.86, DSL 0.49. Review: `COMPILER-2026-12-31-3a82d78-review.md` |
-| Play | `a2d00ab` (PR 35, screen B, head `2cf5b57`; review: `PLAY-2027-01-01-2cf5b57-review.md`) | 0.14.0, engine 0.3.88, decks `af253b9` (303/305); bot 961/1000 (seeds 16000-16999, bot before 1.10.0; next run 18000); O-33 |
+| Play | `34954ed` (PR 36, screen C, head `7ce0ef3`; review: `PLAY-2027-01-01-7ce0ef3-review.md`) | 0.15.0, engine 0.3.89, decks `af253b9` (303/305); bot 961/1000 (seeds 16000-16999, bot before 1.10.0; next run 18000); O-33 |
 
 Engine carried: O-40, O-21, L2 (only Crucible's stored mana left), O-53 (D84), O-56, O-81 to O-86, **O-88** (lifelink's life isn't seen by effects that replace life gain: support no such card, like Boon Reflection, before it is fixed), O-89 (loops: D126). Asks: a search event; ordering cards that reach a graveyard at once (404.3); `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (28 cards). Play work to do before certain cards: `notes/play-goad.md` (Glóin), `play-hidden-cards.md` (the Bridge), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md`.
 
