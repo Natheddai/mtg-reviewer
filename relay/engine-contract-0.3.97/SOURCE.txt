@@ -1,0 +1,1 @@
+engine contract/ at a67b6dcd2f4b81f5ec13d11c9f5eb7e9f18aaa5a (the merge of engine PR 78; engine 0.3.97, Card DSL 0.52: v06.describedGroups; notOnGroup gone from v06.composedEffects), git archive of contract/, capabilities.json renamed capabilities-0.3.97.json; SHA256SUMS written by the reviewer

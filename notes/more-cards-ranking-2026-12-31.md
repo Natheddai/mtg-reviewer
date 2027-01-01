@@ -72,6 +72,8 @@ So each engine slice pays at the next re-pin, before any compiler work. Examples
 
 **After engine 0.3.96** (583 cards of compiler PR 43 still wait on the engine, each tried on its loader; `notes/group-3-rest-cards-2027-01-01.tsv`): groups 177, with proliferate and scry 230; then modes 56; a chosen or each player 132; graveyard cards 68; colour in a cast trigger, mana in lists, counterspell abilities 35; the rest 62.
 
+**After engine 0.3.97** (421 cards the compiler at `1a6a057` reads still wait on the engine, each tried on its loader; `notes/group-3-after-groups-cards-2027-01-01.tsv`): "choose one" and small ones 76; a chosen player or you 98; a graveyard card 70; each player 36; colour in a cast trigger, mana, counterspell abilities 36; the rest 105.
+
 **Counts after the effect lists** (compiler PR 45, 6754 cards, `tools/bucket_rank.py` on 0.3.96):
 - **Compiler only: no group of 100.** The tool shows 56, most of them the false hits named above. "Look at the top N cards ... reveal a card ... the rest on the bottom in a random order": 18 tried with a known description, about 12 more in a spell or behind a cost.
 - **Waiting on the engine alone: 667**, 229 of them in engine PR 78 (groups, proliferate, scry), then modes 56, players 132, graveyard cards 68, small ones 35.
