@@ -4,13 +4,13 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 
 **For (user, 2026-11-28):** play Commander against AI bots, and have a bot play the user's decks against bots to build data for deck changes.
 **Goal (user, 2026-11-27): one Commander rules engine that plays any card, nothing hard-coded.** Decks only order the work. Work order: `notes/universal-build-order.md`. Special cases to generalise when next touched: `eachCreatureOpponentsControl`, `targetArtifactOrCreatureYouControl`, `targetArtifactOrCreature`, `firstMainPhase`.
-**Current milestone:** 5, ready for friends, may start while 4, housework, stays open (user, 2026-12-28; `ROADMAP.md`). **Bugs the user or friends report come before everything.**
+**Current milestone:** 5, ready for friends, may start while 4, housework, stays open (user, 2026-12-28; `ROADMAP.md`). **Bugs the user or friends report come before everything.** Beside it: the Hard bot (`ROADMAP.md`).
 
 ## Next <!-- budget 1200 -->
 **Duet owns `mtg-engine`** and, until 2027-01-08, `mtg-compiler` (START §7).
 
-- **This project, now:** next is screen C; screen A, the fixes slice and screen B are merged.
-- **Duet, engine** (Opus): (1) `ENGINE-2027-01-01-one-effect-any-permanent.md` (can start; up to 347 cards); (2) the rest of group 3 (about 320), ruled by (1)'s review.
+- **This project, now:** screen C (A, fixes and B are merged).
+- **Duet, engine** (Opus): (1) `ENGINE-2027-01-01-play-ahead.md` (before new mechanics, user; a started slice finishes); (2) `…-one-effect-any-permanent.md`, then the rest of group 3.
 - **Duet, compiler** (Sonnet), `COMPILER-2026-12-31-`: `auras-cycling-groups.md` (being built); the re-pin to 0.3.90, in `relay/`, brings the 21 cards back.
 - **This project's Play** (order: `ROADMAP.md`): `PLAY-2027-01-01-screen-c-lands-and-mana.md` (can start; re-pins to `relay/engine-player-0.3.89/` first). Friends get one version, at the end; the user gets a build per slice (user, 2026-12-31).
 
