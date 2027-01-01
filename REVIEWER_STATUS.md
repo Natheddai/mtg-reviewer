@@ -9,10 +9,10 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 ## Next <!-- budget 1200 -->
 **Duet owns `mtg-engine`** and, until 2027-01-08, `mtg-compiler` (START §7).
 
-- **This project, now:** card picker, then creature type picker with small fixes (both being built).
-- **Duet, engine** (Opus): (1) `ENGINE-2027-01-01-play-ahead.md` (before new mechanics, user; a started slice finishes); (2) `…-stack-preview.md` (for "Resolve all"); (3) `…-one-effect-any-permanent.md`, then the rest of group 3.
+- **This project, now:** card picker (being built).
+- **Duet, engine** (Opus): (1) `ENGINE-2027-01-01-play-ahead.md` (before new mechanics, user); (2) `…-stack-preview.md` (for "Resolve all"); (3) `…-one-effect-any-permanent.md`, then the rest of group 3; (4) `notes/engine-ask-price-facts.md`.
 - **Duet, compiler** (Sonnet), `COMPILER-2026-12-31-`: `auras-cycling-groups.md` (being built); the re-pin to 0.3.90, in `relay/`, brings the 21 cards back.
-- **This project's Play** (order: `ROADMAP.md`): the two pickers (the user's messages are their rulings); `…-play-speed.md`; `…-resolve-all.md`. A build per slice.
+- **This project's Play** (order: `ROADMAP.md`): the card picker (the user's message is its ruling); `…-play-speed.md`; `…-resolve-all.md`. A build per slice; carry in the fix from PR 37's review.
 
 Milestone 4's cost goal stays open until three slices per builder (engine, compiler, play) have merged after the housework (engine 6, compiler 2, play 0); then compare with `notes/slice-costs.md`.
 **Never touch git history** until the user has made a fresh zip backup and said go. It is the last cleanup step; goal and conditions: `ROADMAP.md`, milestone 4.
