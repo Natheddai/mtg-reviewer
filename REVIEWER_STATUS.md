@@ -11,7 +11,7 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 
 - **This project, now:** play speed (to build).
 - **Duet, engine** (Opus): (1) `ENGINE-2027-01-01-play-ahead.md` and its walkthrough (ready; before new mechanics, user); (2) `…-stack-preview.md` (for "Resolve all"); (3) the rest of group 3 (ruling to write); (4) `notes/engine-ask-price-facts.md`.
-- **Duet, compiler** (Sonnet): `COMPILER-2027-01-01-costs-and-triggers.md` (now: re-pin to 0.3.90, 21 cards back, about 185 new); then a re-pin per engine card slice.
+- **Duet, compiler** (Sonnet): `COMPILER-2027-01-01-engine-0.3.91.md` (next: re-pin to 0.3.91, about 460 new, three misread ones mended first); then a re-pin per engine card slice.
 - **This project's Play** (order: `ROADMAP.md`): `…-play-speed.md` (with the fixes carried from the PR 37 and 38 reviews); `…-resolve-all.md`. A build per slice.
 
 Milestone 4's cost goal stays open until three slices per builder (engine, compiler, play) have merged after the housework (engine 6, compiler 3, play 0); then compare with `notes/slice-costs.md`.
@@ -24,7 +24,7 @@ Open rulings: those in "Next". Housework reviews: `rulings/engine/archive/ENGINE
 | Repo | Head on main | Pins and numbers |
 |---|---|---|
 | Engine | `9298202` (PR 72) | 0.3.91, DSL v0.50 (open until the compiler takes it), PlayerApi 1.40.0; since 1.39.0 a new request, `LoopAnswerRequest` (bots accept). Review, with three cards the compiler must mend: `ENGINE-2027-01-01-8293f6c-review.md` |
-| Compiler | `0115f82` (PR 41) | engine 0.3.86, DSL 0.49. Review: `COMPILER-2027-01-01-e03ab32-review.md` |
+| Compiler | `c5679be` (PR 42) | engine 0.3.90, DSL 0.49. Review: `COMPILER-2027-01-01-17f1e60-review.md` |
 | Play | `7d93a42` (PR 38, card picker, head `b5cd43d`; review: `PLAY-2027-01-01-18d19d0-review.md`) | 0.17.0, engine 0.3.89, decks `af253b9` (303/305); bot 961/1000 (seeds 16000-16999, bot before 1.10.0; next run 18000); O-33 |
 
 Engine carried: O-40, O-21, L2 (only Crucible's stored mana left), O-53 (D84), O-56, O-81 to O-86, **O-88** (lifelink's life isn't seen by effects that replace life gain: support no such card, like Boon Reflection, before it is fixed), O-89 (loops: D126), O-90 (described targets: D127). Asks: where a look's other cards go (PR 38); a search event; ordering cards that reach a graveyard at once (404.3); `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (28 cards). Play work to do before certain cards: `notes/play-goad.md` (Glóin), `play-hidden-cards.md` (the Bridge), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md`.
@@ -37,4 +37,4 @@ Engine carried: O-40, O-21, L2 (only Crucible's stored mana left), O-53 (D84), O
 - CR readings: engine `docs/cr/INTERPRETATIONS.md`.
 
 ## Coverage <!-- budget 300 -->
-Compiler `0115f82`: **Dain 77/79, Frodo 76/76, Slow Samurai 73/73, Vrondiss 77/77** (303/305). Corpus 5485/32502, precon 195/652, own 278/280. The two not supported (Mountain Stronghold, Cathedral of Serra) play as basic lands.
+Compiler `c5679be`: **Dain 77/79, Frodo 76/76, Slow Samurai 73/73, Vrondiss 77/77** (303/305). Corpus 5738/32502, precon 198/652, own 278/280. The two not supported (Mountain Stronghold, Cathedral of Serra) play as basic lands.

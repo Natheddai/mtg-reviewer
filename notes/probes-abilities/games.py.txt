@@ -1,0 +1,155 @@
+import sys; sys.argv=['x','quiet']
+import io,contextlib
+with contextlib.redirect_stdout(io.StringIO()): exec(open('/tmp/probe/probe.py').read())
+from mtg_compiler.version import ENGINE_VERSION
+pc.PLAYER=Path('/tmp/probe/card-play')
+H={}
+def helper(i,**k): H[i]={'id':i,'oracleId':'helper-'+i,'name':i,**k}
+Y={'controller':'you','of':'player'}
+helper('font_five',types=['Land'],abilities=[{'kind':'activated','costs':[{'cost':'tap'}],'effects':[{'node':'addMana','color':c,'amount':9,'target':Y} for c in 'WURG']}])
+helper('font_b',types=['Land'],abilities=[{'kind':'activated','costs':[{'cost':'tap'}],'effects':[{'node':'addMana','color':c,'amount':9,'target':Y} for c in 'BGRU']}])
+helper('font_wb',types=['Land'],abilities=[{'kind':'activated','costs':[{'cost':'tap'}],'effects':[{'node':'addMana','color':c,'amount':9,'target':Y} for c in 'BGWU']}])
+doc=pc.scenario(['Nantuko Husk'],R/f'capabilities-{ENGINE_VERSION}.json'); cards=[c for c in doc['cards'] if c['name']!='Nantuko Husk']
+ids={c['id'] for c in cards}
+LANDS={'Desert','Swamp','Forest'}; ARTI={'Food','Treasure','Clue'}; ENCH={'Room'}
+def sub(x):
+    i='f_'+x.lower()
+    if x in LANDS: helper(i,types=['Land'],subtypes=[x])
+    elif x in ARTI: helper(i,types=['Artifact'],subtypes=[x],manaCost='{0}')
+    elif x in ENCH: helper(i,types=['Enchantment'],subtypes=[x],manaCost='{0}')
+    else: helper(i,types=['Creature'],subtypes=[x],manaCost='{0}',power=1,toughness=1)
+    return i
+def fodder(c):
+    s=c['selector']; t=s.get('types',[]); n=c.get('count',1)
+    if s.get('subtypes'): return [sub(s['subtypes'][0])]*n
+    return {('Creature',):['bear'],('Artifact',):['cart'],('Land',):['wastes'],('Enchantment',):['charm_a'],('Artifact','Creature'):['wagon'],():['bear']}[tuple(t)]*n
+def island(x): return x=='wastes' or H.get(x,{}).get('types')==['Land']
+def aim(a,card):
+    for e in a['effects'] if 'effects' in a else []:
+        t=e.get('target')
+        if isinstance(t,dict) and t.get('mode')=='target':
+            if t['of'] in('player','any'): return [{'player':1}],None
+            if t['of']=='card': k={('Creature',):'dwarf',('Artifact',):'relic_a',('Enchantment',):'charm_b',('Artifact','Creature'):'null_chief'}[tuple(t['types'])]; return [{'grave':k}],k
+            ty=t.get('types',[]); st=t.get('stats',[])
+            if ty==['Enchantment']: return [{'card':'charm_b'}],'O'
+            if ty==['Artifact']: return [{'card':'relic_b'}],'O'
+            if t.get('subtypes'): k=sub(t['subtypes'][0]); return [{'card':k}],'M:'+k
+            if st:
+                x=st[0]; big=x['op']=='>='
+                k='ogre' if big and x['stat']!='manaValue' else 'elf'
+                if x['stat']=='manaValue': helper('mv3',types=['Creature'],subtypes=['Elk'],manaCost='{3}',power=2,toughness=2); return [{'card':'mv3'}],'P:mv3'
+                return [{'card':k}],'M:'+k
+            if t.get('controller')=='you': return [{'card':'elf'}],'M:elf'
+            return [{'card':'ox'}],None
+    return [],None
+scripts={};neg=0
+for n,o in d.items():
+    c=o['card']; cid=c['id']; L=c.get('abilities',[]); L=[a for a in L]
+    aura='Aura' in c.get('subtypes',[])
+    plain=lambda a: a['kind']=='activated' and a['costs']==[{'cost':'tap'}] and all(e['node']=='addMana' for e in a.get('effects',[]))
+    k_=-1
+    for i,a0 in enumerate(L):
+        if plain(a0): continue
+        k_+=a0['kind']=='activated'
+        a=a0; bearer=cid; idx=k_
+        if a0['kind']=='static' and a0.get('static')=='grantAbility': a=a0['ability']; idx=None
+        if a['kind']=='activated':
+            if not any(x['cost'] in('sacrifice','discard','exile') for x in a['costs']) and n not in open('/tmp/new.txt').read(): continue
+            if a['costs']==[{'cost':'discard','selector':{'self':True}}] or any(x.get('selector')=={'self':True} and x['cost']=='discard' for x in a['costs']): continue
+            if any(x['cost']=='removeCounters' for x in a['costs']): continue
+            aims,ex=aim(a,c)
+            pay=[x for x in a['costs'] if x['cost']=='sacrifice' and x['selector']!={'self':True}]
+            dis=sum(x.get('count',1) for x in a['costs'] if x['cost']=='discard')
+            f=fodder(pay[0]) if pay else []
+            lands=[x for x in f if island(x)]; free=[x for x in f if not island(x)]
+            host=None
+            if aura or 'Equipment' in c.get('subtypes',[]):
+                en=next((x for x in L if x.get('keyword')=='enchant'),{}).get('selector',{}).get('types',['Creature'])
+                host='wastes' if en==['Land'] else 'gull'
+                if idx is None: bearer=host; idx=0
+            elif idx is None: continue
+            mine=list(free); steps=[['play',0,'font_five']]
+            for x in free: steps+=[['cast',0,x],['resolve']]
+            if ex and ex[:2]=='M:' : mine.append(ex[2:]); steps+=[['cast',0,ex[2:]],['resolve']]
+            if ex in('dwarf','relic_a','charm_b','null_chief'): mine+=[ex,'raze']; steps+=[['cast',0,ex],['resolve'],['cast',0,'raze',[{'card':ex}]],['resolve']]
+            opp=['ox']+({'charm_b':['charm_b'],'relic_b':['relic_b']}.get(aims[0].get('card'),[]) if ex=='O' else [])
+            if host=='gull': mine.append('gull'); steps+=[['cast',0,'gull'],['resolve']]
+            own=c['types']==['Land']
+            steps+=[['to',1,'Main1']]+[y for x in opp for y in(['cast',1,x],['resolve'])]+[['to',0,'Main1']]
+            if own: steps+=[['play',0,cid]]
+            else:
+                if host=='wastes': steps+=[['play',0,'wastes']]
+                steps+=[['ability',0,'font_five',0]]
+                if ex=='P:mv3': mine.append('mv3'); steps+=[['cast',0,'mv3'],['resolve']]
+                steps+=[['cast',0,cid]+([[{'card':host}]] if aura else []),['resolve']]
+            for x in lands:
+                steps+=[['to',1,'Main1'],['to',0,'Main1'],['play',0,x]]
+            steps+=[['to',1,'Main1'],['to',0,'Main1'],['ability',0,'font_five',0],['offered',0,bearer,idx,True]]
+            paid=sorted(f+['wastes']*0)
+            if f: steps+=[['answer',{'cost':paid}]]
+            if dis: steps+=[['answer',{'cost':['wastes']*dis}]] if not f else []
+            steps+=[['mark'],['ability',0,bearer,idx]+([aims] if aims else []),['resolve'],['did']]
+            hand=['font_five']+mine+[cid]+[x for x in lands if x!='wastes']
+            if any(x not in H and x not in ids and x!=cid for x in hand+opp): print('??',n,hand,opp)
+            scripts.setdefault(n,[]).append({'name':f'{n} #{i} USE','seats':[{'hand':hand},{'hand':opp}],'steps':steps})
+            # without the thing to sacrifice: not offered (font_five is a land, so land costs are tested by the builder)
+            if f and not ('Creature' in pay[0]['selector'].get('types',[]) and 'Creature' in c['types'] and len(pay[0]['selector']['types'])==1) and pay[0]['selector'].get('types')!=['Land'] \
+               and not set(pay[0]['selector'].get('types',[]))<=set(c['types']) and not (pay[0]['selector'].get('subtypes') and pay[0]['selector']['subtypes'][0] in c.get('subtypes',[])) and not any(x in json.dumps(c) for x in ('createToken',)) and host is None and pay[0]['selector'].keys()!={'of','controller'}:
+                st=[['play',0,'font_five']]
+                if ex and ex[:2]=='M:' and ex[2:] not in f: 
+                    st+=[['cast',0,ex[2:]],['resolve']]
+                if ex and ex[:2]=='M:' and pay[0]['selector'].get('types')==['Creature']: continue
+                if ex in('dwarf','relic_a','charm_b','null_chief'): st+=[['cast',0,ex],['resolve'],['cast',0,'raze',[{'card':ex}]],['resolve']]
+                st+=[['to',1,'Main1']]+[y for x in opp for y in(['cast',1,x],['resolve'])]+[['to',0,'Main1']]
+                st+=[['play',0,cid]] if own else [['ability',0,'font_five',0],['cast',0,cid],['resolve']]
+                st+=[['to',1,'Main1'],['to',0,'Main1'],['ability',0,'font_five',0],['offered',0,cid,idx,False]]
+                h2=['font_five',cid]+([ex[2:]] if ex and ex[:2]=='M:' else [ex,'raze'] if ex in('dwarf','relic_a','charm_b','null_chief') else [])
+                scripts[n].append({'name':f'{n} #{i} NOT','seats':[{'hand':h2},{'hand':opp}],'steps':st}); neg+=1
+        elif a['kind']=='triggered' and a0 is a:
+            on=a['trigger']['on']; src=a['trigger']['source']
+            if sum(1 for x in L if x['kind']=='triggered')>1 and on!='castSpell': pass
+            base=[['play',0,'font_five'],['cast',0,'rhino'],['resolve'],['cast',0,'wagon'],['resolve'],['ability',0,'font_five',0],['cast',0,cid],['resolve']]; hand=['font_five','rhino','wagon',cid]
+            others=[x for x in L if x['kind']=='triggered' and x is not a]
+            if others and n!='Treacherous Blessing' : continue
+            if on=='beginningOfCombat':
+                ex=[]
+                for e in a['effects']:
+                    for s_ in (e.get('target') or {}).get('subtypes',[]) if isinstance(e.get('target'),dict) else []: ex=[sub(s_)]
+                base+=[y for x in ex for y in(['cast',0,x],['resolve'])]
+                st=base+[['fired',cid,0],['mark'],['to',0,'Main2'],['fired',cid,1],['did'],['to',1,'Main2'],['fired',cid,1],['to',0,'Main2'],['fired',cid,2]]; hand+=ex; opp=[]
+            elif on=='endStep': st=base+[['to',0,'Main2'],['fired',cid,0],['mark'],['to',1,'Upkeep'],['fired',cid,1],['did']]; opp=[]
+            elif on=='castSpell':
+                w=src.get('controller'); h=src.get('historic'); k=0; st=[x for x in base]
+                if n=='Treacherous Blessing': st+=[['mark']]; k0=1
+                else: k0=0
+                hand=[cid,'font_five','rhino','wagon','relic_a','chant']; opp=['relic_b','ox']
+                def add(seat,x,hist):
+                    global k
+                    k+=(w in(None,('you','opponent')[seat])) and (hist or not h)
+                    return [['cast',seat,x],['resolve'],['fired',cid,k0+k]]
+                st+=[['mark']]+add(0,'relic_a',True)+add(0,'chant',False)+[['to',1,'Main1']]+add(1,'relic_b',True)+add(1,'ox',False)+[['did']]
+            elif on=='dealsDamage': st=base+[['to',1,'Main1'],['to',0,'Main1'],['mark'],['attack',0,[cid],1],['to',0,'Main2'],['fired',cid,1],['did']]; opp=[]
+            elif on=='entersBattlefield': st=base+[['fired',cid,1]]; opp=[]
+            else: print('skip',n,on); continue
+            scripts.setdefault(n,[]).append({'name':f'{n} #{i} TRIG','seats':[{'hand':hand},{'hand':opp}],'steps':st})
+for n in scripts:
+    al=''.join(re.findall(r'\{[^}]*\}',json.dumps(d[n]['card']))); cs=[c for c in 'WUBRG' if re.search(r'[{/]'+c+r'[/}]',al)]
+    gem=cs[2] if len(cs)>2 else None; cs=cs[:2]
+    cs=(cs+[c for c in 'RG' if c not in cs])[:2]; f='font_'+''.join(cs).lower()+'2'
+    helper(f,types=['Land'],abilities=[{'kind':'activated','costs':[{'cost':'tap'}],'effects':[{'node':'addMana','color':c,'amount':20,'target':Y} for c in cs]}])
+    scripts[n]=json.loads(json.dumps(scripts[n]).replace('font_five',f))
+    if gem:
+        helper('gem_'+gem.lower(),types=['Artifact'],manaCost='{0}',abilities=[{'kind':'activated','costs':[{'cost':'tap'}],'effects':[{'node':'addMana','color':gem,'amount':20,'target':Y}]}]); g='gem_'+gem.lower()
+        for x in scripts[n]:
+            x['seats'][0]['hand'].append(g); x['steps']=[y for st in x['steps'] for y in ([st,['cast',0,g],['resolve']] if st==['play',0,f] else [st,['ability',0,g,0]] if st==['ability',0,f,0] else [st])]
+allc=cards+list(H.values())+[o['card'] for o in d.values()]
+names=sorted(scripts); out=Path('/tmp/probe/run'); shutil.rmtree(out,ignore_errors=True); out.mkdir()
+dll=pc.build(out/'b',R/'tools/engine-checkcard/MtgEngine.dll') if False else pc.build(out/'b')
+def run(k):
+    p=out/f's{k}.json'; p.write_text(json.dumps({'schemaVersion':'0.49','cards':allc,'scripts':[s for n in names[k::4] for s in scripts[n]]}))
+    return subprocess.run(['dotnet',str(dll),str(p)],capture_output=True,text=True,timeout=500).stdout
+with ThreadPoolExecutor(4) as ex: t=''.join(ex.map(run,range(4)))
+(out/'log.txt').write_text(t); ls=t.splitlines()
+print('scripts',sum(map(len,scripts.values())),'cards',len(scripts),'pass',sum(l.startswith('PASS') for l in ls),'fail',sum(l.startswith('FAIL') for l in ls),'neg',neg)
+for l in ls:
+    if not l.startswith(('PASS','DID')): print(l[:330])

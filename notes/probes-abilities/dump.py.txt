@@ -1,0 +1,10 @@
+import sys,json
+R=sys.argv[1]; sys.path[:0]=[R+'/tools',R]
+import corpus_line as cl
+ctx=cl.load_context(); pool={cl.nfc(c['name']):c for c in cl.universe_of(cl.read_oracle(cl.ORACLE_FILE))}
+out={}
+for n in open('/tmp/new.txt').read().split('\n'):
+    r=cl.judge_card(n,pool[n],ctx['oracle'],ctx['schema'],cl.ORACLE_STAMP,False,ctx['manifest'])
+    c=pool[n]; out[n]={'card':r['card'],'text':c.get('oracle_text') or ' // '.join(f.get('oracle_text','') for f in c.get('card_faces',[])),
+      'cost':c.get('mana_cost'),'type':c.get('type_line'),'pt':[c.get('power'),c.get('toughness')],'colors':c.get('colors'),'ci':c.get('color_identity')}
+json.dump(out,open('/tmp/new.json','w'))

@@ -1,0 +1,26 @@
+import sys,json,csv,collections,re
+from concurrent.futures import ThreadPoolExecutor,ProcessPoolExecutor
+sys.path[:0]=['/tmp/pin/tools','/tmp/pin']
+import corpus_line as cl, deck_report as dr
+rows={r['name']:r for r in csv.DictReader(open('/tmp/pin-status.tsv',encoding='utf8',newline=''),delimiter='\t',quoting=csv.QUOTE_NONE)}
+want=[n for n,r in rows.items() if r['status']=='compiler-unsupported']
+ctx=cl.load_context(); pool={cl.nfc(c['name']):c for c in cl.universe_of(cl.read_oracle(cl.ORACLE_FILE))}
+recs={}
+for n in want:
+    r=cl.judge_card(n,pool[n],ctx['oracle'],ctx['schema'],cl.ORACLE_STAMP,False,ctx['manifest'])
+    if r.get('card'): recs[n]={'card':r['card'],'compilerVerdict':'supported','why':r.get('compilerReason')}
+cl.check_all(recs,4)
+ok=sorted(n for n in recs if recs[n].get('fullySupported'))
+exp={l.split('\t')[0] for l in open('/home/user/mtg-reviewer/notes/one-effect-any-permanent-cards-2027-01-01.tsv').read().split('\n')[1:] if l}
+print('unsupported by compiler',len(want),'with data',len(recs),'pass the raw checker',len(ok),'of the named list',len(exp&set(ok)))
+print('beyond list',[n for n in ok if n not in exp][:60])
+print('named, not passing',[(n,rows[n]['status'],recs.get(n,{}).get('checkerVerdict')) for n in exp if n not in ok][:12])
+print(collections.Counter(re.sub(r'[\'"].*?[\'"]','*',str(recs[n]['why']))[:80] for n in ok).most_common(15))
+json.dump({n:recs[n]['card'] for n in ok},open('/tmp/pot.json','w'))
+# who waits on a keyword line with landwalk only
+K=collections.Counter(); L=[]
+for n,r in rows.items():
+    if r['status']=='residue':
+        b=[x.strip() for x in r['blockers'].split('|')] if r['blockers'] else []
+        if b and all(re.search(r'walk',x) for x in b): L.append((n,r['blockers'][:60]))
+print('landwalk only',len(L),L[:8])

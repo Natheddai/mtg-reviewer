@@ -1,0 +1,82 @@
+import json,re,sys,subprocess,shutil,tempfile,collections
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+R=Path('/home/user/mtg-compiler'); sys.path[:0]=[str(R/'tools'),str(R)]
+import play_cards as pc
+d=json.load(open('/tmp/new.json'))
+NUM={'a':1,'an':1,'two':2,'three':3}
+TYPES={'creature','artifact','land','enchantment','permanent'}
+# ---- my own reading of the printed cost
+def cost(p):
+    if re.fullmatch(r'(\{[^}]+\})+',p): return {'cost':'tap'} if p=='{T}' else {'cost':'mana','amount':p}
+    m=re.fullmatch(r'Pay (\d+) life',p)
+    if m: return {'cost':'payLife','amount':int(m[1])}
+    if p=='Discard a card': return {'cost':'discard','count':1}
+    if p=='Discard this card': return {'cost':'discard','selector':{'self':True}}
+    if p=='Discard two cards': return {'cost':'discard','count':2}
+    if re.fullmatch(r'Exile this \w+',p): return {'cost':'exile','selector':{'self':True}}
+    if re.fullmatch(r'Sacrifice this \w+',p): return {'cost':'sacrifice','selector':{'self':True}}
+    m=re.fullmatch(r'Remove (\w+) (\S+) counters? from this \w+',p)
+    if m: return {'cost':'removeCounters','kind':{'+1/+1':'p1p1'}.get(m[2],m[2]),'count':NUM[m[1]]}
+    m=re.fullmatch(r'Sacrifice (a|an|two|three) (.+)',p)
+    if m:
+        ws=m[2].split(); s={'of':'permanent','controller':'you'}; n=NUM[m[1]]
+        for w in ws:
+            w1=w[:-1] if n>1 else w
+            if w1=='permanent': continue
+            if w1 in TYPES: s.setdefault('types',[]).append(w1.capitalize())
+            elif w1[0].isupper(): s['subtypes']=[w1]
+            else: return None
+        return {'cost':'sacrifice','selector':s,**({'count':n} if n>1 else {})}
+def trig(h):
+    me={'self':True}; you={'controller':'you','of':'any'}; sp=lambda **k:{'of':'spell',**k}
+    T={'At the beginning of combat on your turn':('beginningOfCombat',you),'At the beginning of the end step':('endStep',{'of':'any'}),
+     'At the beginning of each end step':('endStep',{'of':'any'}),'At the beginning of your upkeep':('upkeep',you),'At the beginning of your first main phase':('firstMainPhase',you),
+     'Whenever you cast a historic spell':('castSpell',sp(controller='you',historic=True)),'Whenever you cast a spell':('castSpell',sp(controller='you')),
+     'Whenever a player casts a spell':('castSpell',sp()),'Whenever an opponent casts a spell':('castSpell',sp(controller='opponent')),
+     'Whenever another Human creature dies':('dies',{'of':'permanent','types':['Creature'],'subtypes':['Human'],'other':True})}
+    if h in T: return {'on':T[h][0],'source':T[h][1]}
+    if re.fullmatch(r'When this \w+ enters',h): return {'on':'entersBattlefield','source':me}
+    m=re.fullmatch(r'Whenever (?:this creature|NAME) deals damage to (an opponent|a player)',h)
+    if m: return {'on':'dealsDamage','source':me,'recipient':{'of':'player',**({'controller':'opponent'} if m[1]=='an opponent' else {})}}
+def acts(x):
+    if isinstance(x,dict):
+        if x.get('kind') in('activated','triggered'): yield x; return
+        for v in x.values(): yield from acts(v)
+    elif isinstance(x,list):
+        for v in x: yield from acts(v)
+bad=[];counts=collections.Counter();odd=[];eff=collections.OrderedDict(); jobs=[]
+COL={'white':'W','blue':'U','black':'B','red':'R','green':'G'}
+for n,o in d.items():
+    c=o['card']; short=n.split(',')[0]
+    text=re.sub(r' ?\([^)]*\)','',o['text']).replace(n,'NAME').replace(short,'NAME')
+    printed=[]
+    prot=[COL[m] for l in text.split('\n') for m in re.findall(r'(?:protection from|and from) (white|blue|black|red|green)',l) if '"' not in l]
+    have=[a['from']['colors'][0] for a in c.get('abilities',[]) if a.get('keyword')=='protection' and a['kind']=='keyword' and a['from'].get('colors')]
+    if sorted(prot)!=sorted(have): bad.append((n,'protection',prot,have))
+    if prot: counts['protection']+=1
+    for l in text.split('\n'):
+        g=re.search(r'has (?:.*and )?"(.+)"',l); l=g[1] if g else l
+        l=re.sub(r"^[A-Z][\w' ]+ — ",'',l)
+        m=re.match(r'([^":]+): (.+)',l)
+        if m: printed.append(('a',[cost(p) for p in m[1].split(', ')],m[1],m[2])); continue
+        m=re.match(r'((?:When|Whenever|At) [^,]+), (.+)',l)
+        if m: printed.append(('t',trig(m[1]),m[1],m[2]))
+    mine=[a for a in acts(c.get('abilities',[]))]
+    if len(mine)!=len(printed): odd.append((n,len(mine),[p[2] for p in printed])); 
+    for a,p in zip(mine,printed):
+        if p[0]=='a':
+            if None in p[1] or a['kind']!='activated' or a['costs']!=p[1]: bad.append((n,p[2],a.get('costs')))
+            else: counts['cost line']+=1
+        else:
+            if p[1] is None: odd.append((n,p[2],json.dumps(a.get('trigger'))))
+            elif a.get('trigger')!=p[1]: bad.append((n,p[2],a.get('trigger')))
+            else: counts['trigger']+=1
+        eff.setdefault(p[3].replace('NAME','this creature'),(n,a))
+json.dump({k:v for k,v in eff.items()},open('eff.json','w'))
+print(counts); print('BAD'); [print(' ',b) for b in bad]; print('ODD'); [print(' ',b) for b in odd]; print(len(eff))
+def s(x): return re.sub(r'target:\{controller:you,of:player\},?','YOU ',json.dumps(x,separators=(',',':')).replace('"','')).replace('duration:untilEndOfTurn','EOT').replace('{of:permanent,mode:target,types:[Creature]}','tCreature').replace('{mode:target,of:permanent,types:[Creature]}','tCreature').replace('{of:permanent,types:[Creature],mode:target}','tCreature')
+if len(sys.argv)<2:
+    fifty=set(open('/tmp/r50.txt').read().split('\n'))
+    for k,(n,a) in eff.items():
+        if n not in fifty: print(f"{n}: {k} => {s(a['effects'])}{' '+s({x:y for x,y in a.items() if x not in('kind','costs','trigger','effects')}) if set(a)-{'kind','costs','trigger','effects'} else ''}")
