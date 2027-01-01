@@ -3,7 +3,7 @@
 Date: 2026-12-31 · **Builder model: Sonnet. Reviewer model: Sonnet.** One slice, one session. After `COMPILER-2026-12-31-combine-known-parts.md`.
 Advances: ROADMAP "Later" 1, group 2 of `notes/more-cards-ranking-2026-12-31.md`. No walkthrough. `CHECKLIST.md` applies.
 
-**In plain terms:** five common kinds of card the engine already plays and the compiler doesn't read. About 380 cards, 5,200 or more in all. What could go wrong: an Aura that gives its bonus to the wrong creature, or a "Slivers" bonus that reaches too few or too many players. Nothing is needed from you.
+**In plain terms:** five common kinds of card the engine already plays and the compiler doesn't read. About 380 cards, 5,300 or more in all. What could go wrong: an Aura that gives its bonus to the wrong creature, or a "Slivers" bonus that reaches too few or too many players. Nothing is needed from you.
 
 **Hard limits (user, 2026-12-31):** no supported card is lost, games get no slower, bugs the user reports come first. A wrong card is worse than a missing one (C4).
 
@@ -19,6 +19,12 @@ Advances: ROADMAP "Later" 1, group 2 of `notes/more-cards-ranking-2026-12-31.md`
 
 Expected names: `notes/more-cards-candidates-2026-12-31.tsv`, slices `auras-cycling-groups` and `both`. A guide, not a target.
 
+## Since the slice before (its review: `COMPILER-2026-12-31-3a82d78-review.md`)
+- `joined_parts.py` reads a card line by line with the older readers. Put the new readers among those, and a card with an Aura or cycling line and a joined line is read too.
+- Modes don't reach the joined reader (`choices.read_text` gets `_parse_text`). Let them, if no supported card changes.
+- Text check, two blind spots to close, a test each: "can't block / attack / be blocked this turn" written without an end, and a discard-this-card cost without `zone: hand` (cycling needs it).
+- The engine's checker never uses a creature's or a land's own activated ability. Play one card for each target description that is new in an activated ability.
+
 ## Known engine refusals: report with counts, don't work around
 "Creatures your opponents control get -1/-0" (the checker's helper isn't reached), a group described by keyword, colour or "attacking", an Aura that taps or takes control of its host, "doesn't untap".
 
@@ -27,7 +33,7 @@ Prowess, exalted and cycling are written out because no supported card yet asks 
 ## Checked by
 - **Tests:** each form with unequal numbers, and each refusal in the table.
 - **Play scripts,** at least one per kind, each able to fail: an Aura on an opponent's creature and one that leaves with its host; cycling and landcycling from hand, not from the battlefield; a group bonus with an opponent's creature of that type in play, once with "you control" and once with "all"; prowess with a creature spell and a noncreature one; exalted with one attacker and with two.
-- **The reviewer** reads 50 random new cards against their printed text, as in the slice before. With those, the user's 100 are done; the record names all 100 and what was found.
+- **The reviewer** runs `tools/play_shapes.py` and reads 50 random new cards against their printed text, as in the slice before. With those, the user's 100 are done; the record names all 100 and what was found.
 
 ## Done when
 Supported cards are at least 5,000 (say why if not), none is lost or changed, the scripts pass, and CI is green.

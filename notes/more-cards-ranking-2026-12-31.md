@@ -27,6 +27,19 @@ One limit, already known and not these cards' fault: engine O-84 (R-13), a force
 | 7 | -1/-1 counters, infect, wither, toxic | up to 205 | engine, Opus |
 | 8 | Regenerate 180, kicker 160, morph and megamorph 115, crew 60, flashback on more spells 50 | as listed | engine; each its own slice |
 
+**Counts after group 1** (compiler PR 40, `tools/bucket_rank.py` again; the order stays):
+
+| # | Read by the compiler already, waiting on the engine alone | Needs both, upper bound |
+|---:|---|---:|
+| 3 | 549: a described target or group 370, one plain effect in a new place 168, "player or planeswalker" 11 | 354 |
+| 4 | 320: two or three effects in one ability | 152 |
+| 5 | | 350 |
+| 6 | | 246 + 136 |
+
+So each engine slice pays at the next re-pin, before any compiler work. Examples and shapes: the compiler's `reports/2026-12-31-c9517b6.md`.
+
+**First in the next engine slice, one argument, 23 cards:** an activated ability that targets by power, toughness or mana value is never offered (`QualityMatches` in `Engine.cs` needs `full: true`; cause and proof: `rulings/compiler/COMPILER-2026-12-31-3a82d78-review.md`). With it, the checker should use a creature's and a land's own activated abilities, as it does for artifacts: that gap hid the fault.
+
 - **Held follow-ups.** Modal triggered abilities finish 15 cards alone and 33 after group 3, because most of their modes need group 3 first: take them inside group 4. X on a permanent used by its own entry is on about 100 cards but finishes about 15: after group 4, unless a card asks for it.
 - **Multi-face cards** (split 123, modal double-faced 98, flip 19): only about 26 have two faces we can read today. Later, when the faces are.
 - After group 1, each engine widening finishes cards with little new compiler work, because the joining is already general.
