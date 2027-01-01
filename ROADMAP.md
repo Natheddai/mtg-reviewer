@@ -20,11 +20,11 @@ Numbers never flip is done (engine 0.3.86). Then these, one slice each, before "
 |---:|---|---|---|
 | 1 | Short numbers on screen | Play, Sonnet; **built in screen A** | large numbers shortened, exact on hover |
 | 2 | Identical tokens as one group inside the engine | Duet, Opus, walkthrough (`rulings/engine/ENGINE-2026-12-31-identical-tokens.md`) | 1,000 tokens with no noticeable waiting; a token that differs leaves the group |
-| 3 | Identical triggers grouped, "Resolve all" (first re-pin to slice 2) | Play, Sonnet; an engine slice before it only if the view lacks a fact | stops when someone responds or a choice comes up (603.3b order still asked); pop-up as in the screen spec, its end result from an engine preview |
+| 3 | Identical triggers grouped, "Resolve all" (first re-pin to slice 2) | Play, Sonnet; an engine slice before it only if the view lacks a fact | stops when someone responds or a choice comes up (603.3b order still asked); pop-up as in the screen spec, its end result from an engine preview (`rulings/engine/ENGINE-2027-01-01-stack-preview.md`) |
 | 4 | Repeat a loop N times | Duet then Play, Opus for the engine, walkthrough | opponents can still interrupt and shorten it (CR 733.2) |
 
 ## New game screen (user, 2026-12-31)
-Spec and pictures: mtg-play `docs/SCREEN.md`. Play order (user, 2026-12-31): screen A; the fixes slice (`rulings/play/PLAY-2026-12-31-fixes-engine-and-replay.md`, after Duet's player-facing facts merge); screen B; screen C (after Duet's screen facts); huge numbers 3; card art; Hard (its section below); huge numbers 4; last, the release (`rulings/play/PLAY-2026-12-31-friends-release.md`). Huge numbers 2 and the screen facts run at Duet meanwhile. Bugs the user reports still come first. One Play slice at a time; never two engine slices.
+Spec and pictures: mtg-play `docs/SCREEN.md`. Play order (user, 2027-01-01): screen A; the fixes slice (`rulings/play/PLAY-2026-12-31-fixes-engine-and-replay.md`); screen B; screen C; the card picker and the creature type picker; play speed; huge numbers 3 (after Duet's stack preview); card art; Hard (its section below); huge numbers 4; last, the release (`rulings/play/PLAY-2026-12-31-friends-release.md`). Duet's engine slices run beside these. Bugs the user reports still come first. One Play slice at a time where they touch the same files; never two engine slices.
 
 | # | Slice | Who | Owns |
 |---:|---|---|---|
@@ -32,7 +32,14 @@ Spec and pictures: mtg-play `docs/SCREEN.md`. Play order (user, 2026-12-31): scr
 | B | `rulings/play/PLAY-2026-12-31-screen-b-crowds.md` | Play, Sonnet | token piles, attacking by number, hand sorting, Skip until my turn |
 | E | `rulings/engine/ENGINE-2026-12-31-screen-facts.md` | Duet, Sonnet; Opus if a walkthrough area is touched | for every player, public facts only: what mana each permanent can make; floating mana; how much mana a player could still make, by colour; whether a spell or ability on the stack would affect all of a player's creatures or permanents |
 | C | `rulings/play/PLAY-2027-01-01-screen-c-lands-and-mana.md` | Play, Sonnet | land piles by mana made, tapped-land piles, mana rocks and Treasures beside lands, the mana displays, the "In effect now" panel, exact stopping for board-wide effects |
+| Cards | The user's message of 2027-01-01 is the ruling (below) | Play, Sonnet | choosing from revealed, searched or graveyard cards: real cards, the rule in plain words, a slot per kind, no pick dropped unseen |
+| Pick | The user's message of 2027-01-01 is the ruling (below) | Play, Sonnet | choosing a creature type: likely types as large buttons with counts, type-to-search, "Show all types"; the same search for other long lists; with it, small screen fixes |
+| Speed | `rulings/play/PLAY-2027-01-01-play-speed.md` | Play, Sonnet | Instant, Fast, Normal, Slow, Step and Pause; each bot move shown |
 | Art | Card art download (after A) | Play, Sonnet | the P7 exception: button, confirmation, download from Scryfall, art on cards |
+
+Card picker, done when: a test for Green Sun's Twilight takes a creature and a land together onto the battlefield, and no pick is ever dropped without the screen showing it. The log says which cards went where (user, 2027-01-01).
+
+Type picker, done when: with each of the four decks, the deck's most common creature type is one of the first buttons, and any other type takes a few letters and Enter. Every type stays legal, nothing is picked for the user, nothing hidden is used or shown (user, 2027-01-01).
 
 Owned once elsewhere: what players chose (the engine facts slice and the fixes slice give the log and card text; C only adds the panel); token speed (huge numbers 2; B only draws the pile and sends the attack); "Resolve all" and its "always for this card" box (huge numbers 3).
 
