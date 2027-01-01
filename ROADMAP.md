@@ -24,7 +24,7 @@ Numbers never flip is done (engine 0.3.86). Then these, one slice each, before "
 | 4 | Repeat a loop N times | Duet then Play, Opus for the engine, walkthrough | opponents can still interrupt and shorten it (CR 733.2) |
 
 ## New game screen (user, 2026-12-31)
-Spec and pictures: mtg-play `docs/SCREEN.md`. Play order (user, 2026-12-31): screen A; the fixes slice (`rulings/play/PLAY-2026-12-31-fixes-engine-and-replay.md`, after Duet's player-facing facts merge); screen B; screen C (after Duet's screen facts); huge numbers 3; card art; huge numbers 4; last, the release (`rulings/play/PLAY-2026-12-31-friends-release.md`). Huge numbers 2 and the screen facts run at Duet meanwhile. Bugs the user reports still come first. Where the Hard bot goes: its section below. One Play slice at a time; never two engine slices.
+Spec and pictures: mtg-play `docs/SCREEN.md`. Play order (user, 2026-12-31): screen A; the fixes slice (`rulings/play/PLAY-2026-12-31-fixes-engine-and-replay.md`, after Duet's player-facing facts merge); screen B; screen C (after Duet's screen facts); huge numbers 3; card art; Hard (its section below); huge numbers 4; last, the release (`rulings/play/PLAY-2026-12-31-friends-release.md`). Huge numbers 2 and the screen facts run at Duet meanwhile. Bugs the user reports still come first. One Play slice at a time; never two engine slices.
 
 | # | Slice | Who | Owns |
 |---:|---|---|---|
@@ -37,7 +37,7 @@ Spec and pictures: mtg-play `docs/SCREEN.md`. Play order (user, 2026-12-31): scr
 Owned once elsewhere: what players chose (the engine facts slice and the fixes slice give the log and card text; C only adds the panel); token speed (huge numbers 2; B only draws the pile and sends the attack); "Resolve all" and its "always for this card" box (huge numbers 3).
 
 ## Hard bot and Deck Lab bot (user, 2027-01-01; beside milestone 5)
-The friends' version does **not** wait for this.
+Hard is built straight after card art, ahead of the friends' release (user, 2027-01-01: don't worry about the friends' version).
 
 | Bot | What it is |
 |---|---|
@@ -60,7 +60,7 @@ The friends' version does **not** wait for this.
 | Step | What | Who |
 |---:|---|---|
 | 1 | A bot can try moves and play ahead on a copy of the game, hidden cards replaced by guesses (`rulings/engine/ENGINE-2027-01-01-play-ahead.md`) | Duet, Opus: after repeating loops (done) and **before more new mechanics** |
-| 2 | Hard, with the Normal/Hard choice on the start screen. Its ruling says what cards the guesses are drawn from, never the game's own deck files | Play, after card art, behind whatever the friends' version still needs; if step 1 isn't in a relayed engine by then, Play goes on with other work |
+| 2 | Hard, with the Normal/Hard choice on the start screen. Its ruling says what cards the guesses are drawn from, never the game's own deck files | Play, straight after card art; if step 1 isn't in a relayed engine by then, Play goes on with other work |
 | 3 | Deck Lab bot | Play, after Hard; used by "Later" 2 |
 
 The 1,000-game runs take many hours: once per bot version, in parts, not on every change.
