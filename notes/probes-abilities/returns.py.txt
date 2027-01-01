@@ -1,0 +1,249 @@
+import sys,json,re,subprocess,shutil
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+R=Path('/home/user/mtg-compiler'); sys.path[:0]=[str(R/'tools'),str(R)]
+import play_cards as pc
+from mtg_compiler.version import ENGINE_VERSION
+pc.PLAYER=Path('/tmp/probe/card-play'); d=json.load(open('/tmp/new.json')); ID=lambda n:d[n]['card']['id']
+base=[c for c in pc.scenario(['Roast'],R/f'capabilities-{ENGINE_VERSION}.json')['cards'] if c['name']!='Roast']
+Y={'controller':'you','of':'player'}; H={}
+def h(i,t,sub=(),pt=None,cost='{0}',**k):
+    H[i]={'id':i,'oracleId':'h-'+i,'name':i,'types':t,**({'subtypes':list(sub)} if sub else {}),**({'manaCost':cost} if 'Land' not in t else {}),**({'power':pt[0],'toughness':pt[1]} if pt else {}),**k}
+def font(i,cs): h(i,['Land'],abilities=[{'kind':'activated','costs':[{'cost':'tap'}],'effects':[{'node':'addMana','color':c,'amount':20,'target':Y} for c in cs]}])
+gain={'targets':'none','effects':[{'node':'gainLife','amount':1,'target':Y}]}
+h('zbear',['Creature'],['Bear'],(2,2)); h('zbig',['Creature'],['Bear'],(4,9)); h('zart',['Artifact']); h('zench',['Enchantment']); h('zsorc',['Sorcery'],spell=gain); h('zarcane',['Instant'],['Arcane'],spell=gain)
+for s in 'Knight Spirit Pirate Ally Human Cat Merfolk Wall'.split(): h('z'+s.lower(),['Creature'],[s],(2,2))
+h('zgate',['Land'],['Gate']); h('zland',['Land']); h('zeq',['Artifact'],['Equipment'],abilities=[{'kind':'keyword','keyword':'equip','costs':[{'cost':'mana','amount':'{0}'}]}])
+h('zaura',['Enchantment'],['Aura'],abilities=[{'kind':'keyword','keyword':'enchant','selector':{'of':'permanent','types':['Creature']}}])
+T=lambda t:{'targets':'target'+t if isinstance(t,str) else 'x','effects':[]}
+h('zkill',['Instant'],spell={'targets':'targetPermanent','effects':[{'node':'destroy','target':{'of':'permanent','mode':'target'}}]}) 
+h('zping',['Instant'],spell={'targets':'targetCreature','effects':[{'node':'damage','amount':1,'target':{'of':'permanent','mode':'target','types':['Creature']}}]})
+h('ztap',['Artifact'],abilities=[{'kind':'activated','costs':[{'cost':'mana','amount':'{0}'}],'effects':[{'node':'tap','target':{'mode':'target','of':'permanent'}}]}])
+S={}
+def turn(): return [['to',1,'Main1'],['to',0,'Main1']]
+def run(n,hand,steps,opp=(),tag=''):
+    c=d[n]['card']; al=''.join(re.findall(r'\{[^}]*\}',json.dumps(c))); cs=[x for x in 'WUBRG' if re.search(r'[{/]'+x+r'[/}]',al)][:2]; f='f_'+(''.join(cs).lower() or 'c'); font(f,cs or ['C'])
+    me=ID(n); ab=['ability',0,f,0]
+    st=[]
+    for s in steps:
+        if s=='FONT': st.append(['play',0,f])
+        elif s=='MANA': st.append(ab)
+        elif s=='ME': st+=[ab,['cast',0,me],['resolve']]
+        elif isinstance(s,str) and s[0]=='+': st+=([ab] if H.get(s[1:],{}).get('manaCost','{0}')!='{0}' else [])+[['cast',0,s[1:]],['resolve']]
+        elif isinstance(s,str) and s[0]=='-':
+            co=H.get(s[1:],{}).get('manaCost','{0}'); w='zcash_'+(co[1] if co[1] in 'WUBRG' else 'C')
+            if co!='{0}' and w not in H: font(w,[w[-1]])
+            if co!='{0}' and w not in opp: opp=list(opp)+[w]; st+=[['play',1,w]]
+            if co!='{0}': st+=[['ability',1,w,0]]
+            st+=[['cast',1,s[1:]],['resolve']]
+        elif isinstance(s,str) and s[0]=='L': st+=[['play',int(s[1]),me if s[2:]=='ME' else s[2:]]]
+        elif isinstance(s,int): st.append(['fired',me,s])
+        elif s=='TURN': st+=turn()
+        elif s=='TOKEN': st.append('TOKEN')
+        elif s=='OPP': st.append(['to',1,'Main1'])
+        elif s=='BACK': st.append(['to',0,'Main1'])
+        else: st.append(json.loads(json.dumps(s).replace('"ME"',json.dumps(me))))
+    S.setdefault(n,[]).append({'name':f'{n} {tag}','seats':[{'hand':[f]+[me if x=='ME' else x for x in hand]},{'hand':list(opp)}],'steps':st})
+P=lambda p,**k:['check',{'perm':p,**k}]
+def tapme(x='ME'): return [['ability',0,'ztap',0,[{'card':x}]],['resolve'],P(x,tapped=True)]
+
+# PR 44: returns, exile, Clue, Food, mana, the host's bonus: every new card with such an ability, its own cost, trigger and effect.
+CARDS0=list(base)
+h('ztapped',['Creature'],['Bear'],(2,2),entersTapped=True); h('zkavu',['Creature'],['Kavu'],(2,2)); h('zsliver',['Creature'],['Sliver'],(2,2)); h('zzombie',['Creature'],['Zombie'],(2,2)); h('zwizard',['Creature'],['Wizard'],(2,2))
+h('zblack',['Creature'],['Bear'],(2,2),cost='{B}'); h('zred',['Creature'],['Bear'],(2,2),cost='{R}'); h('zwhite',['Creature'],['Bear'],(2,2),cost='{W}'); h('zpw',['Planeswalker'],['Gideon'],loyalty=4)
+h('zforest',['Land'],['Forest']); h('zisland',['Land'],['Island']); h('zdear',['Creature'],['Bear'],(2,2),cost='{4}'); h('zmv3',['Creature'],['Bear'],(2,2),cost='{3}')
+LET={'C':'Colorless','W':'White','U':'Blue','B':'Black','R':'Red','G':'Green'}
+def seat(s,**k): return ['check',{'seat':s,**k}]
+def tok(n,name,c): return ['tokens',name,c]
+def perm_for(t):
+    """A permanent that fits the description, one that does not, both by the printed words of my own table."""
+    j=json.dumps(t)
+    if t.get('anyOf'):
+        if 'attacking' in j: return 'ATT','zbear'
+        if 'Vehicle' in j or 'Spacecraft' in j: return 'zbear','zart'
+        return ('zart','zbear') if 'notTypes' in j or 'Artifact' in j else ('zbear','zart')
+    for s,g in (('Kavu','zkavu'),('Sliver','zsliver'),('Zombie','zzombie'),('Wizard','zwizard'),('Spirit','zspirit'),('Ally','zally')):
+        if s in j and 'ubtypes' in j: return g,'zbear'
+    if 'colors' in t: return {'B':'zblack','R':'zred','W':'zwhite'}[t['colors'][0]],'zbear'
+    for s in t.get('stats',[]):
+        if s['stat']=='power': return ('zbig','zbear') if s['op']=='>=' else ('zbear','zbig')
+        if s['stat']=='toughness': return 'zbig','zbear'
+        return ('zdear' if s['op']=='>=' else 'zmv3'),('zbear' if s['op']=='>=' else 'zdear')
+    if t.get('state')==['tapped']: return 'ztapped','zbear'
+    if t.get('state')==['attacking']: return 'ATT','zbear'
+    if t.get('notTypes')==['Land']: return 'zart','zland'
+    ty=t.get('anyTypes') or t.get('types') or []
+    if not ty: return 'zland',None
+    good={'Creature':'zbear','Artifact':'zart','Enchantment':'zench','Land':'zland','Planeswalker':'zpw'}
+    return good[ty[-1]],next((v for k,v in good.items() if k not in ty),None)
+fodder={'Food':'zfood','Land':'zland',None:'zbear'}
+h('zfood',['Artifact'],['Food'])
+def pay(a):
+    """(cards in hand first, steps to set up, the answer to the cost)"""
+    for c in a['costs']:
+        s=c.get('selector') or {}
+        if c['cost']=='discard' and not s: return ['zspirit'],[],[['answer',{'cost':['zspirit']}]]
+        if c['cost']=='sacrifice' and s!={'self':True}:
+            f=fodder[(s.get('subtypes') or s.get('types') or [None])[0]]; k=c.get('count',1)
+            return [f]*k,[('L0' if f=='zland' else '+')+f]*k,[['answer',{'cost':[f]*k}]]
+    return [],[],[]
+put=lambda s,x:[('L%d'%s if x in('zland','zforest','zisland') else '+-'[s])+x]
+NOT=lambda card,aim:['targetable',0,card,{'card':aim},False]
+only=set(sys.argv[1:])
+for n in d:
+    if only and n not in only: continue
+    c=d[n]['card']; A=c.get('abilities',[]); land=c['types']==['Land']; aura='Aura' in c.get('subtypes',[])
+    me=['L0ME'] if land else ['ME']; host=None
+    enters=[a for a in A if a['kind']=='triggered' and a['trigger']['on']=='entersBattlefield' and a['trigger']['source']=={'self':True}]
+    cast=['MANA',['cast',0,'ME',[{'card':'zmerfolk'}]],['resolve']] if aura else None
+    i=-1
+    for a in A:
+        act=a['kind']=='activated'; i+=act
+        if land and act and a['costs']==[{'cost':'tap'}] and a['effects'][0]['node']=='addMana' and not a['effects'][0].get('orColors') and i==0: i=-1; continue      # a land's plain mana ability has its own list
+        if not act or a.get('zone')=='hand': continue
+        e=a['effects'][0]; t=e.get('target'); node=e['node']
+        if node=='addMana' and e.get('amount',1)==1: continue
+        hand,setup,ans=pay(a); fy=[]; opp=[]; aims=[]; after=[]; before=[]
+        if node=='moveZone' and t=={'self':True}: after=[seat(0,inHand=['ME',1]),seat(0,battlefield=['ME',0]),seat(0,graveyard=['ME',0])]
+        elif node=='addMana':
+            if 'createToken' in json.dumps(e): continue
+            sym=e['color']; pool=e['amount']
+            st=['FONT',*setup,*me,'TURN']; cc=[x['amount'] for x in a['costs'] if x['cost']=='mana']
+            if cc: st+=['MANA']
+            left={}
+            if cc:      # the font gives 20 of each of its colours; what the cost takes is removed below by counting only the made colour when it differs
+                made={'made':[LET[sym],pool]}
+            run(n,['ME']+hand,st+[['manaBefore']]+ans+[['ability',0,'ME',i],['manaMade',LET[sym],pool,cc[0] if cc else '']],tag='mana'); continue
+        elif node=='createToken': after=[['tokens',e['name'],1]]
+        elif node=='grantKeyword': before=[P('ME',noKeyword=e['keyword'])]; after=[P('ME',keyword=e['keyword']),'OPP',P('ME',noKeyword=e['keyword'])]
+        elif node=='pump' and t=={'self':True}: p0,t0=c['power'],c['toughness']; after=[P('ME',power=p0+e['power'],toughness=t0+e['toughness']),'OPP',P('ME',power=p0,toughness=t0)]
+        elif node=='pump':
+            m=[x for x in A if x.get('static')=='modifyPT']; bp,bt=(m[0]['power'],m[0]['toughness']) if m else (0,0); gone=a['costs'][0]['cost']=='sacrifice'
+            q=(0,0) if gone else (bp,bt)
+            run(n,['ME','zmerfolk'],['FONT','+zmerfolk',*cast,P('zmerfolk',power=2+bp,toughness=2+bt),['ability',0,'ME',i],['resolve'],P('zmerfolk',power=2+q[0]+e['power'],toughness=2+q[1]+e['toughness']),'OPP',P('zmerfolk',power=2+q[0],toughness=2+q[1])],tag='host'); continue
+        elif node in('moveZone','destroy') and t.get('of')=='permanent':
+            good,bad=perm_for(t); mine=t.get('controller')=='you'; s=0 if mine else 1
+            if good=='ATT':
+                run(n,['ME'],['FONT','ME','OPP','-zbear',*['BACK','OPP'],['attack',1,['zbear'],0],'MANA',['ability',0,'ME',i,[{'card':'zbear'}]],['resolve'],seat(1,battlefield=['zbear',0],exile=['zbear',1])],['zbear'],tag='use, attacker'); continue
+            hand+=[good] if mine else []; opp=[] if mine else [good]; aims=[[{'card':good}]]
+            fy=put(0,good) if mine else ['OPP',*put(1,good),'BACK']
+            zone={'hand':'inHand','exile':'exile'}.get(e.get('destination'),'graveyard'); after=[seat(s,battlefield=[good,0],**{zone:[good,1]})]
+        elif node=='moveZone': hand+=['zkill','zmerfolk']; fy=['+zmerfolk','MANA',['cast',0,'zkill',[{'card':'zmerfolk'}]],['resolve'],seat(0,graveyard=['zmerfolk',1])]; aims=[[{'grave':'zmerfolk'}]]; after=[seat(0,inHand=['zmerfolk',1],graveyard=['zmerfolk',0])]
+        elif node=='loseLife': aims=[[{'player':1}]]; after=[seat(1,life=40-e['amount'])]
+        elif node=='addCounters': hand+=['zmerfolk']; fy=['+zmerfolk']; aims=[[{'card':'zmerfolk'}]]; after=[P('zmerfolk',counters=1)]
+        elif node=='draw': before=[['handIs']]; after=[['drew',e['count']-sum(x.get('count',1) for x in a['costs'] if x['cost']=='discard')]]
+        elif node=='untap': hand+=['ztap']; fy=['+ztap']; before=tapme(); after=[P('ME',tapped=False)]
+        else: print('no recipe',n,node); continue
+        drop=[]
+        if 'L0zland' in setup or land or 'L0zland' in fy: fy=['TURN']+fy+(['TURN'] if land and 'L0zland' in fy+setup else [])
+        st=['FONT',*fy]+(['TURN'] if land else [])+me+(['TURN']+setup if setup else [])+['TURN','MANA',*before,*ans,['ability',0,'ME',i,*aims],['resolve'],*after]
+        run(n,['ME']+hand,st,opp,tag=f'use {i} {node}')
+    for a in A:
+        g=a.get('ability') if a.get('static')=='grantAbility' else None
+        b=g or a
+        if b['kind']!='triggered': continue
+        on=[b['trigger']['on'],*b['trigger'].get('orOn',[])]; src=b['trigger'].get('source'); e=b['effects'][0]; t=e.get('target'); made=next((x for x in b['effects'] if x['node']=='createToken' and x['name'] in('Clue','Food')),None)
+        cnt=made.get('count',1) if made else 0; T_=lambda k:[['tokens',made['name'],k]] if made else []
+        for w in on:
+            if w=='entersBattlefield' and src=={'self':True}:
+                if made:
+                    if n=='Gingerbread Cabin': run(n,['ME']+['zforest']*3,['FONT','TURN','L0zforest','TURN','L0zforest','TURN','L0zforest','TURN','L0ME',['resolve'],*T_(1)],tag='untapped'); run(n,['ME'],['FONT','TURN','L0ME',['resolve'],P('ME',tapped=True),*T_(0)],tag='tapped: no Food'); continue
+                    pre=['L0zland'] if n=='Weirding Wood' else []
+                    run(n,['ME'],['FONT']+(['MANA',['cast',0,'ME',[{'card':'FONTID'}]],['resolve']] if n=='Weirding Wood' else me)+[['resolve'],*T_(cnt),'TOKEN',*T_(cnt-1)],tag='enters'); continue
+                if e['node']=='moveZone':
+                    good,bad=perm_for(t); mine=t.get('controller')=='you'; s=0 if mine else 1; zone={'hand':'inHand','exile':'exile'}[e['destination']]; opt=[['answer',{'use':True}]] if e.get('optional') else []
+                    pre=['OPP',*put(1,good),'BACK'] if not mine else put(0,good); isl=['L0zisland','TURN','L0zisland','TURN'] if n.startswith('Selkie') else []; isl=['TURN']+isl if isl else []
+                    st=['FONT',*isl,*pre]+(['+zmerfolk'] if aura else [])+[*([] if aura or e.get('until') else [['answer',{'targets':[{'card':good}]}]]),*opt,*(cast or ['ME']),seat(s,battlefield=[good,0],**{zone:[good,1]})]
+                    if e.get('until'): st+=['MANA',['cast',0,'zkill',[{'card':'ME'}]],['resolve'],seat(s,battlefield=[good,1],exile=[good,0])]
+                    hd=['ME','zkill']+([good] if mine else [])+(['zmerfolk'] if aura else [])+(['zisland']*2 if isl else []); run(n,hd,st,[] if mine else [good],tag='enters, returns or exiles')
+                    other=bad if not mine else None
+                    if other and other!=good:
+                        pre=['OPP',*put(1,bad),'BACK']
+                        run(n,hd,['FONT',*isl,*pre]+(['+zmerfolk'] if aura else [])+[*(cast or ['ME']),seat(1,battlefield=[bad,1])],[bad],tag='enters, one that does not fit stays')
+                    if t.get('controller')=='opponent':
+                        run(n,hd+[good],['FONT',*(put(0,good) if good!='zland' else [])]+(['+zmerfolk'] if aura else [])+[*(cast or ['ME']),seat(0,battlefield=[good,1])],tag='enters, your own stays')
+                    continue
+                if e['node']=='gainLife': run(n,['ME','zforest','zforest'],['FONT','TURN','L0zforest','TURN','L0zforest','TURN',['answer',{'use':True}],'ME',seat(0,life=43)],tag='two Forests'); run(n,['ME','zforest'],['FONT','TURN','L0zforest','TURN','ME',seat(0,life=40)],tag='one Forest'); continue
+            who='zmerfolk' if g else 'ME'; base=['FONT','+zmerfolk',*cast] if g else ['FONT','ME']; hd=['ME','zkill']+(['zmerfolk'] if g else []); k=1 if 'entersBattlefield' in on else 0
+            if w in('dies','leavesBattlefield'):
+                x=[seat(0,life=42)] if e['node']=='gainLife' else T_(k+1) if made else [['drew',1]]
+                run(n,hd,base+T_(k)+['MANA',['handIs'],['cast',0,'zkill',[{'card':who}]],['resolve']]+x,tag=w)
+            elif w=='attacks' and src=={'self':True}: 
+                run(n,hd,base+['TURN',*T_(0),['attack',0,[who],1],['resolve'],*T_(1)],tag='attacks')
+                if b['trigger'].get('alone'): run(n,hd+['zbear'],base+['+zbear','TURN',['attack',0,[who,'zbear'],1],['to',0,'Main2'],*T_(0)],tag='not alone')
+            elif w=='attacks' and made: run(n,['ME','zbear'],['FONT','ME','+zbear','TURN',['attack',0,['zbear'],1],['resolve'],*T_(1)],tag='one attacks alone'); run(n,['ME','zbear'],['FONT','ME','+zbear','TURN',['attack',0,['zbear','ME'],1],['to',0,'Main2'],*T_(0)],tag='two attack')
+            elif w=='attacks': run(n,['ME','zbear'],['FONT','ME','+zbear','TURN',['attack',0,['zbear'],1],['resolve'],P('zbear',power=3,toughness=3)],tag='exalted')
+            elif w=='blocks': run(n,['ME'],['FONT','ME','OPP','-zbig','BACK','OPP',['attack',1,['zbig'],0],['block',0,'ME','zbig'],['resolve'],*T_(1)],['zbig'],tag='blocks')
+            elif w=='dealsDamage': run(n,hd,base+['TURN',*T_(0),['attack',0,[who],1],['to',0,'Main2'],*(T_(1) if made else [1])],tag='combat damage')
+            elif w=='castSpell' and made:
+                mine=src['controller']=='you'; hit='zsorc' if mine else 'zbear'; miss='zbear' if mine else 'zart'; s=0 if mine else 1
+                st=['FONT','ME',*T_(0)]+(['OPP'] if s else [])+['+-'[s]+miss,*T_(0),'+-'[s]+hit,*T_(1)]+(['OPP'] if not s else ['BACK'])+['+-'[1-s]+hit,*T_(1)]
+                run(n,['ME']+([hit,miss] if mine else [hit]),st,[hit,miss] if s else [hit],tag='spells')
+            elif w=='castSpell': run(n,['ME','zsorc'],['FONT','OPP','L1zland','BACK','ME',['answer',{'targets':[{'card':'zland'}]}],'+zsorc',seat(1,battlefield=['zland',0],inHand=['zland',1])],['zland'],tag='you cast')
+            elif w=='gainsLife': run(n,['ME','zsorc'],['FONT','ME','+zsorc',P('ME',counters=1)],tag='gain life')
+            elif w=='leavesGraveyard': print('read only',n)
+            else: print('no recipe',n,w)
+    for side in (c,c.get('adventure') or {}):
+        sp=side.get('spell')
+        if not sp: continue
+        es=sp['effects']; t=next((x['target'] for x in es if isinstance(x.get('target'),dict) and x['target'].get('mode')=='target'),None); made=next((x for x in es if x['node']=='createToken' and x['name'] in('Clue','Food')),None)
+        if side is not c: continue
+        if t and es[0]['node']=='moveZone':
+            good,bad=perm_for(t); mine=t.get('controller')=='you'; s=0 if mine else 1; zone={'hand':'inHand','exile':'exile'}[es[0]['destination']]
+            if good=='ATT': run(n,['ME','zart'],['FONT','OPP','-zbear','BACK','OPP',['attack',1,['zbear'],0],'MANA',['cast',0,'ME',[{'card':'zbear'}]],['resolve'],seat(1,battlefield=['zbear',0],exile=['zbear',1])],['zbear'],tag='attacker'); continue
+            pre=['OPP',*put(1,good),*([x for x in put(1,bad)] if bad and not (good=='zland' and bad=='zland') else []),'BACK'] if s else ['TURN',*put(0,good)] if good=='zland' else put(0,good)
+            run(n,['ME']+([good] if mine else []),['FONT',*pre,'MANA',*([['targetable',0,'ME',{'card':bad},False]] if s and bad else []),['cast',0,'ME',[{'card':good}]],['resolve'],seat(s,battlefield=[good,0],**{zone:[good,1]})],[] if mine else [good]+([bad] if bad else []),tag='spell')
+        elif n=="Wolf's Quarry": pass
+        elif t:
+            pw=sum(x.get('power',0) for x in es if x['node']=='pump'); tt=sum(x.get('toughness',0) for x in es if x['node']=='pump'); kws=[k for x in es for k in x.get('keywords',[x.get('keyword')]) if k]
+            dead=es[0]['node']=='destroy'
+            run(n,['ME','zbig'],['FONT','+zbig','MANA',['cast',0,'ME',[{'card':'zbig'}]],['resolve'],*([seat(0,graveyard=['zbig',1])] if dead else [P('zbig',power=4+pw,toughness=9+tt),*[P('zbig',keyword=k) for k in kws]]),['tokens',made['name'],1]],tag='spell')
+            run(n,['ME','zbig','zkill'],['FONT','+zbig','MANA',['cast',0,'ME',[{'card':'zbig'}]],['cast',0,'zkill',[{'card':'zbig'}]],['resolve'],['tokens',made['name'],0]],tag='target gone: no token')
+        elif made: run(n,['ME','zbear'],['FONT','+zbear','MANA',['cast',0,'ME'],['resolve'],['tokens',made['name'],1],'TOKEN',['tokens',made['name'],0]],tag='spell')
+run("Wolf's Quarry",['ME','zkill'],['FONT','MANA',['cast',0,'ME'],['resolve'],['tokens','Boar',3],['tokens','Food',0],['cast',0,'zkill',[{'card':ID("Wolf's Quarry")+'::token::0'}]],['resolve'],['tokens','Boar',2],['tokens','Food',1]],tag='a Boar dies') if "Wolf's Quarry" in d else None
+if __name__=='__main__':
+    cs=Path('/tmp/probe/card-play/Player.cs'); x=cs.read_text()
+    if '"tokens"' not in x:
+        x=x.replace('            case "mark":','''            case "tokens": { int c_=engine.ViewFor(0).Battlefield.Count(p => p.Subtypes.Contains(s[1].GetString()!) && p.DefinitionId.Contains("token") && p.Controller == 0); Same(c_, s[2], s[1]+" tokens"); break; }
+            case "handIs": Mark2 = engine.ViewFor(0).Seats[0].LibrarySize; break;
+            case "drew": Same(Mark2 - engine.ViewFor(0).Seats[0].LibrarySize, s[1], "cards drawn"); break;
+            case "useToken": { var t_=engine.ViewFor(0).Battlefield.First(p => p.DefinitionId.Contains("token") && (p.Subtypes.Contains("Clue")||p.Subtypes.Contains("Food"))); int l_=engine.ViewFor(0).Seats[0].Life, k_=engine.ViewFor(0).Seats[0].LibrarySize; var nm=t_.Subtypes.Contains("Clue")?"Clue":"Food"; Act(0, PriorityActionType.ActivateAbility, t_.DefinitionId, 0); Settle(); Resolve(); var me_=engine.ViewFor(0).Seats[0]; Expect(nm=="Clue" ? me_.LibrarySize==k_-1 && me_.Life==l_ : me_.Life==l_+3 && me_.LibrarySize==k_, nm+" gives the wrong thing"); break; }
+            case "manaBefore": Before = Pool_(); break;
+            case "manaMade": { var now=Pool_(); int got=now.Values.Sum()-Before.Values.Sum(), paid=0; foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(s[3].GetString()!, @"\\{(\\w+)\\}")) paid += int.TryParse(m.Groups[1].Value, out var z) ? z : 1; Same(got + paid, s[2], "mana made"); Expect(now.Where(k => k.Key.ToString()!=s[1].GetString()).All(k => k.Value<=Before[k.Key]), "another colour was made"); Expect(now.First(k => k.Key.ToString()==s[1].GetString()).Value + paid > Before.First(k => k.Key.ToString()==s[1].GetString()).Value, "no "+s[1]); break; }
+            case "mark":''').replace('    private int Mark;','''    private int Mark, Mark2; private Dictionary<ManaColor,int> Before = new();
+    private Dictionary<ManaColor,int> Pool_() { var pool = engine.ViewFor(0).Self.ManaPool; return Enum.GetValues<ManaColor>().ToDictionary(c => c, c => pool.ForColor(c) + (pool.Tagged.IsDefault ? 0 : pool.Tagged.Where(x => x.Color == c).Sum(x => x.Count))); }'''); cs.write_text(x)
+    for L in S.values():
+        for x in L:
+            f=x['seats'][0]['hand'][0]; st=[]
+            for q in x['steps']:
+                if q=='TOKEN' or q==['cast',1,'OKEN']: st+=[['ability',0,f,0],['useToken']]
+                else: st.append(json.loads(json.dumps(q).replace('FONTID',f)))
+            al=''.join(re.findall(r'\{[^}]*\}',json.dumps(d[next(k for k in S if x in S[k])]['card']))); third=[q for q in 'WUBRG' if re.search(r'[{/]'+q+r'[/}]',al)][2:3]
+            if third:
+                gem='zgem_'+third[0]
+                if gem not in H: h(gem,['Artifact'],abilities=[{'kind':'activated','costs':[{'cost':'tap'}],'effects':[{'node':'addMana','color':third[0],'amount':20,'target':Y}]}])
+                x['seats'][0]['hand'].append(gem); st=[z for q in st for z in ([q,['cast',0,gem],['resolve']] if q==['play',0,f] else [q,['ability',0,gem,0]] if q==['ability',0,f,0] else [q])]
+            # the font may be used once a turn: later uses in the same turn are dropped
+            out=[]; used=cash=False
+            for q in st:
+                if q[0]=='to': used=False
+                if q[0]=='ability' and q[2].startswith('zcash'):
+                    if cash: continue
+                    cash=True
+                if q[0]=='to': cash=False
+                if q[:2]==['ability',0] and q[2] in(f,) :
+                    if used: continue
+                    used=True
+                if q[0]=='ability' and q[2].startswith('zgem'):
+                    if ('g' in str(used)): continue
+                    used='g'
+                out.append(q)
+            x['steps']=out
+    allc=CARDS0+list(H.values())+[o['card'] for o in d.values()]; names=sorted(S); out=Path('/tmp/probe/run'); shutil.rmtree(out,ignore_errors=True); out.mkdir(); dll=pc.build(out/'b',Path('/home/user/mtg-compiler/tools/engine-checkcard/MtgEngine.dll'))
+    def go(k):
+        p=out/f's{k}.json'; p.write_text(json.dumps({'schemaVersion':'0.50','cards':allc,'scripts':[s for n in names[k::4] for s in S[n]]})); r=subprocess.run(['dotnet',str(dll),str(p)],capture_output=True,text=True,timeout=500); return r.stdout+r.stderr[:1500]
+    with ThreadPoolExecutor(4) as ex: t=''.join(ex.map(go,range(4)))
+    ls=t.splitlines(); print('games',sum(map(len,S.values())),'cards',len(S),'pass',sum(l.startswith('PASS') for l in ls),'fail',sum(l.startswith('FAIL') for l in ls)); (out/'log.txt').write_text(t)
+    for l in ls:
+        if not l.startswith(('PASS','DID')): print(l[:230])
+    print('no game',sorted(set(d)-set(S)))

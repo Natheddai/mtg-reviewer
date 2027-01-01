@@ -6,7 +6,7 @@ Advances: ROADMAP "Huge numbers" 3.
 **In plain terms:** when the same trigger is waiting many times, the screen shows it once with a count and what happens, and you can resolve them all with one click. Cost: one build and one review. What could go wrong: it stops too often or too seldom. Nothing is needed from you until the link arrives.
 
 ## Start when
-The player folder of `rulings/engine/ENGINE-2027-01-01-stack-preview.md` is in `relay/`, and play speed is merged. Re-pin to it first; decks unchanged. Ask the coordinator for newer bug reports first.
+The player folder of `rulings/engine/ENGINE-2027-01-01-stack-preview.md` is in `relay/`, and play speed is merged. Re-pin to it first (`relay/engine-player-0.3.95/` or newer); decks unchanged. The re-pin brings one new question, `LoopAnswerRequest` (PLAYER_API.md 4zh): the page must ask it in plain words, and every bot must answer it as plainly as possible with a new version number (ROADMAP: Normal stays otherwise frozen). Card art must be merged. Ask the coordinator for newer bug reports first.
 
 ## Build (mtg-play `docs/SCREEN.md`, "Controls"; picture 2)
 1. **Stack list:** a run (the preview's `Run`) is one line, "Name ×N, whose triggers".
