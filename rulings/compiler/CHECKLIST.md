@@ -12,6 +12,8 @@
 - Every "can't" or "not yet" has a control in the same script where it does happen, on a turn and with the means where it could.
 - The relayed `MtgEngine.dll`, public members only; same result every run; no network. An engine fault goes in the report and the card counts as unsupported.
 
+- The checker passes creatures and lands without using their own activated abilities. Script one card per target description that is new in an activated ability; the reviewer runs `tools/play_shapes.py` over all new cards.
+
 ## Finishing
 - Out of room: finish the script for the cards you have rather than adding cards without it.
 - Report also has: deck lines before and after, cards lost, engine faults, skips.
