@@ -251,4 +251,19 @@ public static class Probe77Tests
             Console.WriteLine($"; the 2/2 has power {EffectHooks.FullPower(eng.State.Objects[m], eng.State, eng.Cards)}, flying {EffectHooks.HasKeyword(eng.State.Objects[m], "flying", eng.State, eng.Cards)}");
         }
     }
+
+    /// J. Which places take a rule word ("can't block") on a group by an older rule, alone and in a list.
+    [MtgTest] public static void Test_Probe77J_OlderRules()
+    {
+        string E(string t, string k) => "{\"node\":\"grantKeyword\",\"target\":" + t + "," + k + ",\"duration\":\"untilEndOfTurn\"}"; string draw = "{\"node\":\"draw\",\"target\":" + You + ",\"count\":1}";
+        var groups = new[] { "\"controller\":\"opponent\",", "\"controller\":\"you\",", "" }.Select(c => (c, "{\"of\":\"permanent\",\"mode\":\"each\"," + c + "\"types\":[\"Creature\"]}")).ToArray();
+        foreach (string place in new[] { "spell", "activated", "triggered" }) foreach (var (c, g) in groups) foreach (string w in new[] { "cant_block", "cant_attack", "cant_be_blocked" }) foreach (var (n, k) in new[] { ("one word", "\"keyword\":\"" + w + "\""), ("two words", "\"keywords\":[\"trample\",\"" + w + "\"]") })
+        {
+            string e = E(g, k); var said = new List<string>(); foreach (var (l, x) in new[] { ("alone", e), ("+draw", e + "," + draw), ("draw+", draw + "," + e), ("pump+", "{\"node\":\"pump\",\"target\":" + g + ",\"power\":1,\"toughness\":1,\"duration\":\"untilEndOfTurn\"}," + e) }) { var d = One(Card(place, x, "none", null), "0.51"); if (d?.Supported == true) said.Add(l); }
+            if (said.Count > 0) Console.WriteLine($"   {place} [{c}] {w} {n}: {string.Join(" ", said)}");
+        }
+    }
+
+    [MtgTest] public static void Test_Probe77K_Throws()
+    { foreach (var c in Read("p77_other")) foreach (string v in new[] { "0.50", "0.49" }) try { DslLoader.LoadFromJson("{\"schemaVersion\":\"" + v + "\",\"cards\":[" + c + "]}"); } catch (Exception x) { Console.WriteLine($"   {v} {(string?)JsonNode.Parse(c)!["name"]}: {x.GetType().Name} {x.StackTrace!.Split('\n')[0].Trim()}"); } }
 }
