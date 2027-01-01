@@ -72,6 +72,11 @@ So each engine slice pays at the next re-pin, before any compiler work. Examples
 
 **After engine 0.3.96** (583 cards of compiler PR 43 still wait on the engine, each tried on its loader; `notes/group-3-rest-cards-2027-01-01.tsv`): groups 177, with proliferate and scry 230; then modes 56; a chosen or each player 132; graveyard cards 68; colour in a cast trigger, mana in lists, counterspell abilities 35; the rest 62.
 
+**Counts after the effect lists** (compiler PR 45, 6754 cards, `tools/bucket_rank.py` on 0.3.96):
+- **Compiler only: no group of 100.** The tool shows 56, most of them the false hits named above. "Look at the top N cards ... reveal a card ... the rest on the bottom in a random order": 18 tried with a known description, about 12 more in a spell or behind a cost.
+- **Waiting on the engine alone: 667**, 229 of them in engine PR 78 (groups, proliferate, scry), then modes 56, players 132, graveyard cards 68, small ones 35.
+- **Needs both, upper bounds:** discard by others 380, mill 268 and surveil 138, infect and -1/-1 counters 225, regenerate 219, kicker 159, morph 121, crew 76. "Look at the top cards, then put them back in any order" 14, "one into your hand, the rest into your graveyard" 16.
+
 **Repair ruled into the loop slice (`ENGINE-2026-12-31-repeat-a-loop.md`), one argument, 23 cards:** an activated ability that targets by power, toughness or mana value is never offered (`QualityMatches` in `Engine.cs` needs `full: true`; cause and proof: `rulings/compiler/COMPILER-2026-12-31-3a82d78-review.md`). With it, the checker should use a creature's and a land's own activated abilities, as it does for artifacts: that gap hid the fault.
 
 **Group 3, first part merged (0.3.91, engine PR 72):** 346 of the 347 load; 343 are read right, and Broken Wings, Return to the Earth and Make Your Move need the compiler's mend in `rulings/engine/ENGINE-2027-01-01-8293f6c-review.md`. With the next part: `stats` inside a member of a described target, the supertype Snow, "up to one".

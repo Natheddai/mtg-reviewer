@@ -1,0 +1,1 @@
+compiler output/v06/card-status.tsv and card-status.header.md at 5c1f6a4 (mtg-compiler PR 45, two or three effects in one ability; engine pin 0.3.96): 32502 rows, corpus 6754 fully supported. Newer than compiler-card-status-1a6a057.

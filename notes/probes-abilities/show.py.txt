@@ -1,0 +1,15 @@
+import json,re,sys
+d=json.load(open('/tmp/new.json')); p=json.load(open('/tmp/pick.json'))
+def s(x):
+    t=json.dumps(x,separators=(',',':'),ensure_ascii=False).replace('"','')
+    for a,b in (('{controller:you,of:player}','YOU'),('{of:player,controller:you}','YOU'),('{of:permanent,mode:target,types:[Creature]}','tCREATURE'),('{mode:target,of:permanent,types:[Creature]}','tCREATURE'),('{of:permanent,types:[Creature],mode:target}','tCREATURE'),('{of:permanent,ref:triggerObject}','TRIGOBJ'),('{self:true}','SELF'),('duration:untilEndOfTurn','EOT'),('{mode:each,of:player,controller:opponent}','EACHOPP'),('{of:player,mode:each,controller:opponent}','EACHOPP'),('kind:',''),('node:',''),('of:permanent','perm'),('target:','→'),('effects:','E:'),('entersBattlefield','ETB')): t=t.replace(a,b)
+    return t
+SK={'id','oracleId','name','types','subtypes','supertypes','manaCost','power','toughness','dslVersion','schemaVersion','colors','colorIdentity','oracleText','text','layout','set','scryfallId','engineVersion','dsl'}
+def show(n):
+    o=d[n]; c=o['card']; t=re.sub(r' ?\([^)]*\)','',o['text']).replace('\n',' / ')
+    rest={k:v for k,v in c.items() if k not in SK}
+    head=f"{'/'.join(c.get('supertypes',[])+c['types']+c.get('subtypes',[]))} {c.get('manaCost','')} {c.get('power','')}/{c.get('toughness','')}" 
+    print(f"## {n} [{o['cost']} {o['type']} {o['pt'][0]}/{o['pt'][1]}]\n  T {t}\n  D {s(rest)}")
+if __name__=='__main__':
+    names=p[sys.argv[1]] if sys.argv[1] in p else sys.argv[2:]
+    for n in names: show(n)
