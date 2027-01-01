@@ -11,7 +11,7 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 
 - **This project, now:** next is screen B; screen A and the fixes slice are merged.
 - **Duet, engine** (Opus): (1) `ENGINE-2026-12-31-screen-facts.md` (can start) + O-87 (`…-instead-chains.md`); (2) engine half of "repeat a loop N times" (733.2); (3) group 3 of the card ranking.
-- **Duet, compiler** (Sonnet), `COMPILER-2026-12-31-`: (1) PR 40: fix round (`…-3a82d78-review.md`), then merge; (2) `auras-cycling-groups.md`. Order: `notes/more-cards-ranking…`.
+- **Duet, compiler** (Sonnet), `COMPILER-2026-12-31-`: (1) PR 40: fix round (`…-3a82d78-review.md`), then merge; (2) `auras-cycling-groups.md`.
 - **This project's Play** (order: `ROADMAP.md`): `PLAY-2026-12-31-screen-b-crowds.md` (can start; re-pins to `relay/engine-player-0.3.88/` first). Friends get one version, at the end; the user gets a build per slice (user, 2026-12-31).
 
 Milestone 4's cost goal stays open until three slices per builder (engine, compiler, play) have merged after the housework (engine 4, compiler 1, play 0); then compare with `notes/slice-costs.md`.
