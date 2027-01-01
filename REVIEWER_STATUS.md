@@ -25,7 +25,7 @@ Open rulings: those in "Next". Housework reviews: `rulings/engine/archive/ENGINE
 |---|---|---|
 | Engine | `1bd2ae0` (PR 71) | 0.3.90, DSL v0.49 (frozen: the compiler has it; next is v0.50), PlayerApi 1.39.0: a new request, `LoopAnswerRequest` (bots accept). Review: `ENGINE-2027-01-01-2badec1-review.md` |
 | Compiler | `1912ce1` (PR 40) | engine 0.3.86, DSL 0.49. Review: `COMPILER-2026-12-31-3a82d78-review.md` |
-| Play | `34954ed` (PR 36, screen C, head `7ce0ef3`; review: `PLAY-2027-01-01-7ce0ef3-review.md`) | 0.15.0, engine 0.3.89, decks `af253b9` (303/305); bot 961/1000 (seeds 16000-16999, bot before 1.10.0; next run 18000); O-33 |
+| Play | `3cddbf6` (PR 37, type picker and land colours, head `4309d04`; review: `PLAY-2027-01-01-e8ed827-review.md`) | 0.16.0, engine 0.3.89, decks `af253b9` (303/305); bot 961/1000 (seeds 16000-16999, bot before 1.10.0; next run 18000); O-33 |
 
 Engine carried: O-40, O-21, L2 (only Crucible's stored mana left), O-53 (D84), O-56, O-81 to O-86, **O-88** (lifelink's life isn't seen by effects that replace life gain: support no such card, like Boon Reflection, before it is fixed), O-89 (loops: D126). Asks: a search event; ordering cards that reach a graveyard at once (404.3); `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (28 cards). Play work to do before certain cards: `notes/play-goad.md` (Glóin), `play-hidden-cards.md` (the Bridge), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md`.
 
