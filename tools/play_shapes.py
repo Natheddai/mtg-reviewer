@@ -28,15 +28,15 @@ CARDS = {n: cl.judge_card(n, pool[n], ctx["oracle"], ctx["schema"], cl.ORACLE_ST
 WORDS = {w: json.loads(x) for group in ctx["manifest"]["v06"]["selector"]["shorthands"].values() if isinstance(group, dict)
          for w, x in group.items() if isinstance(x, str) and x.startswith("{")}
 
-def body(ctl, p, t, sub, types=("Creature",), sup=(), kw=(), mv=0):
-    return dict(ctl=ctl, p=p, t=t, sub=[sub], types=list(types), sup=list(sup), kw=list(kw), mv=mv)
+def body(ctl, p, t, sub, types=("Creature",), sup=(), kw=(), mv=0, col=()):
+    return dict(ctl=ctl, p=p, t=t, sub=[sub], types=list(types), sup=list(sup), kw=list(kw), mv=mv, col=list(col))
 BOARD = {"bear": body("you", 2, 2, "Bear"), "ogre": body("you", 5, 5, "Ogre"), "gull": body("you", 2, 2, "Bird", kw=["flying"]),
          "null_chief": body("you", 2, 2, "Golem", ("Artifact", "Creature"), ("Legendary",)), "shape_mv3": body("you", 1, 1, "Dwarf", mv=3),
          "ox": body("opponent", 3, 3, "Beast")}
 MORE = {"shape_gem": body("you", 0, 0, "Equipment", ("Artifact",)), "shape_rite": body("you", 0, 0, "Saga", ("Enchantment",)),
         "shape_field": body("you", 0, 0, "Gate", ("Land",))}          # for effects that move any permanent
 def fits(s, o):
-    have = {"types": o["types"], "subtypes": o["sub"], "supertypes": o["sup"], "keywords": o["kw"]}
+    have = {"types": o["types"], "subtypes": o["sub"], "supertypes": o["sup"], "keywords": o["kw"], "colors": o.get("col", [])}
     if s.get("controller", o["ctl"]) != o["ctl"] or "anyOf" in s and not any(fits(x, o) for x in s["anyOf"]): return False
     for k, v in have.items():
         cap = k[0].upper() + k[1:]
@@ -50,13 +50,13 @@ helpers, scripts, shapes, skipped = {}, {}, collections.defaultdict(list), colle
 def helper(id_, **dsl): helpers[id_] = {"dsl": {"id": id_, "oracleId": "helper-" + id_, "name": id_, "manaCost": "{0}", **dsl}}
 helper("shape_mv3", types=["Creature"], subtypes=["Dwarf"], manaCost="{3}", power=1, toughness=1)
 helper("shape_gem", types=["Artifact"]); helper("shape_rite", types=["Enchantment"]); helper("shape_field", types=["Land"], subtypes=["Gate"])
-KNOWN = {"of", "mode", "controller", "other", "types", "notTypes", "anyTypes", "subtypes", "notSubtypes", "anySubtypes", "supertypes", "anyKeywords", "notKeywords", "stats", "anyOf"}
+KNOWN = {"of", "mode", "controller", "other", "types", "notTypes", "anyTypes", "subtypes", "notSubtypes", "anySubtypes", "supertypes", "anyKeywords", "notKeywords", "stats", "anyOf", "colors", "notColors"}
 def result(e, key, o, hit):
     """What the board shows for one creature after the effect, or None when it shows nothing."""
     node = e["node"]
     if node == "moveZone":                                   # to its owner's hand, or to exile
         return ["check", {"seat": 0 if o["ctl"] == "you" else 1, {"hand": "inHand"}.get(e["destination"], e["destination"]): [key, 1 if hit else 0], "battlefield": [key, 0 if hit else 1]}]
-    if node == "destroy" or node == "damage" and hit and e["amount"] >= o["t"]:
+    if node in ("destroy", "destroyAll") or node == "damage" and hit and e["amount"] >= o["t"]:
         return ["check", {"seat": 0 if o["ctl"] == "you" else 1, "graveyard": [key, 1 if hit else 0]}]
     word = e.get("keyword") or (e.get("keywords") or [""])[0]
     show = {"pump": {"power": o["p"] + (e.get("power", 0) if hit else 0)}, "addCounters": {"counters": e.get("count", 1) if hit else 0},
@@ -75,6 +75,9 @@ def probe(name, place, e, t):
     for s in t.get("subtypes", []) + t.get("anySubtypes", []):
         key = "shape_" + re.sub(r"\W", "", s).lower(); board[key] = body("you", 1, 1, s)
         helper(key, types=["Creature"], subtypes=[s], power=1, toughness=1)
+    for s in t.get("colors", []) + t.get("notColors", []):
+        key = "shape_color_" + s.lower(); board[key] = body("you", 1, 1, "Scout", col=[s])
+        helper(key, types=["Creature"], subtypes=["Scout"], colors=[s], power=1, toughness=1)
     if place == "activated": helper(hid, types=["Artifact"], abilities=[{"kind": place, "costs": [{"cost": "tap"}], "effects": [e]}])
     elif place == "triggered": helper(hid, types=["Creature"], power=1, toughness=7, abilities=[{"kind": place, "trigger": {"on": "entersBattlefield", "source": {"self": True}}, "effects": [e]}])
     else: helper(hid, types=["Instant"], spell={"targets": "none" if t["mode"] == "each" else next(s["targets"] for s in (CARDS[name].get("spell"), (CARDS[name].get("adventure") or {}).get("spell")) if s and e_ in s["effects"]), "effects": [e]})
@@ -89,7 +92,8 @@ def probe(name, place, e, t):
         return {"name": label, "seats": [{"hand": (["font_r"] if w3 else []) + mine + [hid]}, {"hand": ["ox"]}], "steps": steps}
     what = f"{name}: {place} {e['node']} {json.dumps(t)}"
     if t["mode"] == "each":
-        scripts[what] = [script("WORKS", None, [k for k in board if k != "shape_mv3"])]; return
+        seen = [k for k in board if k != "shape_mv3"]       # a hand holds seven: with many subtypes, two games
+        scripts[what] = [script("WORKS", None, seen)] if len(seen) < 9 else [script("WORKS", None, seen[:5]), script("WORKS", None, seen[5:])]; return
     good, bad = [k for k in board if fits(t, board[k])], [k for k in board if not fits(t, board[k])]
     scripts[what] = [script("WORKS", k, [k]) for k in good[:seen_of]] + [script("REFUSED", k, [k]) for k in bad[:seen_of]]
 
@@ -99,7 +103,7 @@ for name, c in CARDS.items():
         for e in effects if place in ("activated", "triggered", "spell") else []:
             t = e.get("target"); t = WORDS.get(t, t) if isinstance(t, str) else t
             if not isinstance(t, dict) or t.get("of") != "permanent" or t.get("mode") not in ("target", "each"): continue
-            if any(set(x) - KNOWN for x in (t, *t.get("anyOf", []))) or e["node"] not in ("pump", "grantKeyword", "damage", "addCounters", "tap", "destroy", "moveZone"): skipped[f"{place} {e['node']} {sorted(t)}"] += 1; continue
+            if any(set(x) - KNOWN for x in (t, *t.get("anyOf", []))) or e["node"] not in ("pump", "grantKeyword", "damage", "addCounters", "tap", "destroy", "destroyAll", "moveZone"): skipped[f"{place} {e['node']} {sorted(t)}"] += 1; continue
             key = place, e["node"], json.dumps({k: [x["stat"] + x["op"] for x in v] if k == "stats" else 1 if "ubtypes" in k else v for k, v in t.items()}, sort_keys=True)
             shapes[key].append(name)
             if len(shapes[key]) == 1: probe(name, place, e, t)
