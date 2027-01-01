@@ -1,0 +1,134 @@
+// Scratch code of the 0.3.91 review, never in the engine. gen.py makes the card files from a run of mtg-compiler tools/compare_cards.py --save; this file goes in src/MtgEngine.Tests with a line in Program.cs
+// (args[0] == "probe72": Run(cards, jobs, out, boards a card, part, parts)); judge.py reads the offers against the printed text, written apart from the engine's selectors.
+using System; using System.Collections.Generic; using System.Collections.Immutable; using System.IO; using System.Linq; using System.Text.Json; using MtgEngine;
+namespace MtgEngine.Tests;
+internal static class Probe72
+{
+    const string Swat = "deflecting_swat";
+    static object Facts(GameEngine e) { var v = e.ViewFor(0); return v.Battlefield.Select(p => new { id = p.ObjectId, def = p.DefinitionId, c = p.Controller, tap = p.Tapped, tok = p.IsToken, ty = p.Types, st = p.Subtypes, col = p.Colors, pw = p.Power, th = p.Toughness, kw = p.Keywords, atk = p.AttackingPlayer, blk = p.BlockingAttackers.Length, cnt = p.PlusOneCounters, dmg = p.Damage, loy = p.Loyalty }).ToList(); }
+    static void Pass(GameEngine e) { if (e.Pending is PriorityActionRequest p) WardTests.Ok(e.SubmitDecision(new PriorityActionResponse(p.RequestId, p.PlayerIndex, PriorityActionType.Pass))); else TestHelpers.AutoHandleNonPriority(e); }
+    public static int Run(string cards, string jobs, string outp, int reps, int part, int parts)
+    {
+        var db = DslLoader.LoadFromJson(File.ReadAllText(cards));
+        using var jd = JsonDocument.Parse(File.ReadAllText(jobs));
+        var pool = jd.RootElement.GetProperty("pool").EnumerateArray().Select(x => x.GetString()!).Where(x => db.TryGet(x, out _)).ToList();
+        var defs = pool.Select(x => db.Get(x)).ToList();
+        using var w = new StreamWriter(outp);
+        int n = 0;
+        foreach (var l in jd.RootElement.GetProperty("listed").EnumerateArray())
+        {
+            if (n++ % parts != part) continue;
+            string id = l.GetProperty("id").GetString()!;
+            var words = l.GetProperty("words").EnumerateArray().Select(x => x.GetString()!).ToHashSet();
+            if (!db.TryGet(id, out var d) || d == null) { w.WriteLine(JsonSerializer.Serialize(new { id, err = "not loaded" })); continue; }
+            var near = defs.Where(x => x.Subtypes != null && x.Subtypes.Any(words.Contains)).ToList();
+            for (int r = 0; r < reps; r++) try { One(db, d, defs, near, r, w); } catch (Exception x) { w.WriteLine(JsonSerializer.Serialize(new { id, r, err = x.GetType().Name + ": " + x.Message.Split('\n')[0] + " @" + (x.StackTrace ?? "").Split('\n').FirstOrDefault(s => s.Contains("Probe72") || s.Contains("DescribedBoard"))?.Trim() })); }
+        }
+        return 0;
+    }
+    static void One(CardDatabase db, CardDefinition d, List<CardDefinition> pool, List<CardDefinition> near, int r, StreamWriter w)
+    {
+        var rng = new Random(d.Id.Aggregate(17, (a, c) => a * 31 + c) ^ r * 7919);
+        string place = d.IsSpell ? "spell" : d.Activated?.Count > 0 ? "activated" : "triggered";
+        int combat = d.Types!.Contains("Sorcery") ? 0 : rng.Next(3); // 0 none, 1 attackers, 2 blockers too
+        int active = combat == 0 ? 0 : rng.Next(3) == 0 ? 1 : 0;
+        var creatures = pool.Where(x => x.Types!.Contains("Creature") && x.Toughness > 0).ToList();
+        var qual = place == "activated" ? d.Activated!.Where(a => a.Effects.Count == 1 && a.Primary.TargetsRequired > 0 && a.Primary.TargetType is "permanent" or "creature").ToList() : new();
+        if (qual.Count == 0 && place == "activated") qual = d.Activated!.Where(a => a.Effects.Count == 1 && a.Primary.Word == "self").ToList();
+        var ab = place == "activated" ? qual.Count > 0 ? qual[rng.Next(qual.Count)] : d.Activated![0] : null; bool hand = ab?.Zone == "hand";
+        var perms = new List<(int P, string Id)>();
+        for (int i = 0; i < 9; i++) perms.Add((rng.Next(3), creatures[rng.Next(creatures.Count)].Id));
+        for (int i = 0; i < 7; i++) perms.Add((rng.Next(3), pool[rng.Next(pool.Count)].Id));
+        for (int i = 0; i < 4 && near.Count > 0; i++) perms.Add((rng.Next(3), near[rng.Next(near.Count)].Id));
+        var with = new CardDatabase(db.All.Prepend(CheckModes.FuzzPlateau).GroupBy(x => x.Id, StringComparer.OrdinalIgnoreCase).Select(g => g.Last()));
+        if (place == "activated" && !hand) perms.Add((0, d.Id));
+        var toks = perms.Where(p => p.Id != d.Id).Where(_ => rng.Next(7) == 0).ToList(); foreach (var t in toks) perms.Remove(t);
+        var eng = WardTests.BoardOn(with, (ulong)(1000 + r), new[] { 2, 1, 1 }, perms.ToArray(), place == "activated" && !hand ? new[] { Swat } : new[] { d.Id, Swat });
+        foreach (var t in toks) eng.TestFact(new TokenCreatedEvent(0, new GameObject(eng.State.NextObjectId, t.Id, t.P, t.P, Zone.Battlefield, false, 0, 0, eng.State.TurnNumber) { IsToken = true }, "setup", null));
+        ActivatedAbilityTests.NextMain(eng, 0); ActivatedAbilityTests.NextMain(eng, active);
+        int me = -1; if (place == "activated" && !hand) me = eng.State.Battlefield.First(x => eng.State.Objects[x].DefinitionId == d.Id);
+        if (combat > 0)
+        {
+            var dar = TestHelpers.PassToDeclare(eng, active);
+            var atk = dar.LegalAttackers.Where(a => a.CreatureId != me && a.CanAttackPlayerIndices.Length > 0 && rng.Next(3) > 0).Select(a => new AttackAssignment(a.CreatureId, a.CanAttackPlayerIndices[rng.Next(a.CanAttackPlayerIndices.Length)])).ToImmutableArray();
+            var ok = eng.SubmitDecision(new DeclareAttackersResponse(dar.RequestId, active, atk)); if (!ok.Ok) { combat = 0; WardTests.Ok(eng.SubmitDecision(new DeclareAttackersResponse(dar.RequestId, active, dar.Suggested ?? ImmutableArray<AttackAssignment>.Empty))); }
+            if (combat == 2 && atk.Length > 0) for (int g = 0; g < 60; g++)
+            {
+                if (eng.Pending is DeclareBlockersRequest b)
+                {
+                    var bl = b.LegalBlockers.Where(_ => rng.Next(2) == 0).Select(x => new BlockAssignment(x.CreatureId, x.CanBlockAttackerIds[rng.Next(x.CanBlockAttackerIds.Length)])).ToImmutableArray();
+                    if (!eng.SubmitDecision(new DeclareBlockersResponse(b.RequestId, b.PlayerIndex, bl)).Ok) WardTests.Ok(eng.SubmitDecision(new DeclareBlockersResponse(b.RequestId, b.PlayerIndex, b.Suggested ?? ImmutableArray<BlockAssignment>.Empty)));
+                }
+                else if (eng.State.Step == TurnStep.DeclareBlockers && eng.Pending is PriorityActionRequest) break; else Pass(eng);
+            }
+        }
+        foreach (int x in eng.State.Battlefield.ToList()) if (x != me && rng.Next(4) == 0) eng.TestFact(new ObjectTappedEvent(0, x, !eng.State.Objects[x].Tapped));
+        foreach (var col in new[] { ManaColor.White, ManaColor.Blue, ManaColor.Black, ManaColor.Red, ManaColor.Green, ManaColor.Colorless }) eng.TestFact(new ManaAddedEvent(0, 0, col, 9));
+        WardTests.PassTo(eng, 0);
+        if (place == "activated" && !hand)
+        {
+            var k = ab!.Costs; if (k.RemoveP1P1 > 0) eng.TestSetCounters(me, k.RemoveP1P1); if (k.RemoveNamed is { } rn) eng.TestSetCounters(me, rn.Count, rn.Name);
+            if (k.Untap) eng.TestFact(new ObjectTappedEvent(0, me, true));
+        }
+        else me = place == "spell" || hand ? WardTests.Put(eng, 0, d.Id, Zone.Hand) : eng.State.Objects.Values.First(o => o.OwnerIndex == 0 && o.DefinitionId == d.Id && o.Zone is Zone.Library or Zone.Hand).Id;
+        int index = ab?.Index ?? 0;
+        int log0 = eng.Log.Count;
+        int stack0 = eng.State.Stack.Length;
+        var options = DescribedBoard.Start(eng, place, me, index, out string? no);
+        var facts = Facts(eng);
+        if (place == "triggered") me = eng.State.Battlefield.Where(x => eng.State.Objects[x].DefinitionId == d.Id).DefaultIfEmpty(-1).Max();
+        int target = -1; string how = "asked";
+        if (options is { } o && o.Length > 0) { target = o[rng.Next(o.Length)].Id; if (o.Length > 0 && o.First(x => x.Id == target).Type == TargetType.Permanent) DescribedBoard.Choose(eng, target); }
+        else if (eng.State.Stack.Length > stack0 && eng.State.Stack.Last().Targets is { IsDefaultOrEmpty: false } ts) { target = ts[0].Id; how = "forced"; }
+        else how = no != null ? "refused: " + no : eng.State.Stack.Length > stack0 ? "no target" : "nothing on the stack";
+        if (no != null || eng.State.Stack.Length <= stack0 && eng.Pending is PriorityActionRequest) { w.WriteLine(JsonSerializer.Serialize(new { id = d.Id, r, index, place, combat, me, facts, options = options?.Select(x => x.Id), how })); return; }
+        DescribedBoard.Pay(eng);
+        if (r % 4 == 3 && target >= 0 && eng.State.Stack.Length > stack0)
+        {
+            int it = eng.State.Stack.Last().StackId; foreach (var col in new[] { ManaColor.Red, ManaColor.Colorless }) eng.TestFact(new ManaAddedEvent(0, 0, col, 9));
+            int sw = WardTests.Put(eng, 0, Swat, Zone.Hand); WardTests.PassTo(eng, 0); var pr = (PriorityActionRequest)eng.Pending!;
+            var facts3 = Facts(eng); WardTests.Ok(eng.SubmitDecision(new PriorityActionResponse(pr.RequestId, 0, PriorityActionType.CastSpell, sw)));
+            object? got = null; string seen = "";
+            for (int g = 0; g < 30 && got == null && eng.State.Stack.Any(x => x.StackId == it); g++)
+            {
+                seen += eng.Pending!.GetType().Name + " ";
+                if (eng.Pending is TargetSelectionRequest tr) WardTests.Ok(eng.SubmitDecision(new TargetSelectionResponse(tr.RequestId, 0, ImmutableArray.Create(new Target(TargetType.StackItem, it)))));
+                else if (eng.Pending is ChooseCopyTargetsRequest cc) { got = cc.Options.Select(x => x.Id).ToList(); var legal = cc.Options.ToList(); var wrong = eng.State.Battlefield.FirstOrDefault(x => legal.All(o => o.Id != x), -1); bool refused = wrong < 0 || !eng.SubmitDecision(new ChooseCopyTargetsResponse(cc.RequestId, 0, ImmutableArray.Create(new Target(TargetType.Permanent, wrong)))).Ok; w.WriteLine(JsonSerializer.Serialize(new { id = d.Id, r, index, place, me, facts = facts3, options = got, how = "swat", target, current = target, refused })); return; }
+                else if (eng.Pending is PriorityActionRequest) Pass(eng); else DescribedBoard.Pay(eng);
+            }
+            w.WriteLine(JsonSerializer.Serialize(new { id = d.Id, r, err = "swat not asked", facts, me, target, index, place })); return;
+        }
+        // something may change before it resolves
+        string change = "none";
+        if (target >= 0 && eng.State.Objects.TryGetValue(target, out var to) && to.Zone == Zone.Battlefield)
+            switch (rng.Next(8))
+            {
+                case 0: eng.TestFact(new ObjectTappedEvent(0, target, !to.Tapped)); change = "tapped"; break;
+                case 1: Eff("modifyPT", 3, 3); change = "+3/+3"; break;
+                case 2: if (to.Damage == 0) Eff("modifyPT", -2, 0); change = "-2/-0"; break;
+                case 3: Eff("removeKeyword", 0, 0, "flying"); change = "-flying"; break;
+                case 4: Eff("grantKeyword", 0, 0, "flying"); change = "+flying"; break;
+                case 5: Eff("grantKeyword", 0, 0, "shroud"); change = "+shroud"; break;
+                case 6: if (eng.State.Combat != null) eng.TestFact(new RemovedFromCombatEvent(0, target, "probe")); change = "out of combat"; break;
+                default: break;
+            }
+        void Eff(string op, int p, int t, string? kw = null) => eng.TestCreateEffect((n, seq) => new ContinuousEffectEntry(n, target, eng.State.Objects[target].DefinitionId, op, p, t, "", "indefinite", null, false, seq, Keyword: kw, Origin: "resolution", AffectedIds: ImmutableArray.Create(target), CreatedTurn: eng.State.TurnNumber));
+        if (eng.State.Stack.IsEmpty) { w.WriteLine(JsonSerializer.Serialize(new { id = d.Id, r, index, place, combat, me, facts, options = options?.Select(x => x.Id), how = "stack empty after paying" })); return; }
+        int sid = eng.State.Stack.Last().StackId; var facts2 = Facts(eng); int log1 = eng.Log.Count;
+        for (int g = 0; g < 40 && eng.State.Stack.Any(x => x.StackId == sid); g++)
+            if (eng.Pending is OptionalEffectRequest q) WardTests.Ok(eng.SubmitDecision(new OptionalEffectResponse(q.RequestId, q.PlayerIndex, true))); else Pass(eng);
+        var ev = eng.Log.Skip(log1).ToList(); int endAt = ev.FindIndex(x => x is SpellResolvedEvent s && s.StackId == sid);
+        var evs = ev.Take(endAt < 0 ? ev.Count : endAt + 1).Select(x => x switch
+        {
+            ObjectTappedEvent t => new { k = t.Tapped ? "tap" : "untap", o = t.ObjectId, x = "" },
+            ObjectMovedZoneEvent m => new { k = "move", o = m.OldObjectId, x = m.NewObject.Zone.ToString() },
+            CounterChangedEvent c => new { k = "counter", o = c.ObjectId, x = "" },
+            DamageDealtEvent c => new { k = "damage", o = c.RecipientObjectId ?? -1, x = c.Amount.ToString() },
+            ContinuousCreatedEvent c => new { k = "effect", o = c.Effect.AffectedIds is { IsDefaultOrEmpty: false } a ? a[0] : c.Effect.SourceObjectId, x = c.Effect.Node + " " + c.Effect.Power + "/" + c.Effect.Toughness + " " + c.Effect.Keyword },
+            SpellResolvedEvent s => new { k = "end", o = s.StackId, x = s.Outcome.ToString() },
+            _ => null }).Where(x => x != null).ToList();
+        FuzzTests.ValidateState(eng);
+        bool replay = r % 8 != 0 || GameSerialization.StatesEqual(eng.State, GameEngine.RebuildFromLog(eng.Log.ToList()));
+        w.WriteLine(JsonSerializer.Serialize(new { id = d.Id, r, index, place, combat, active, me, facts, options = options?.Select(x => x.Id), how, target, change, facts2, evs, replay }));
+    }
+}

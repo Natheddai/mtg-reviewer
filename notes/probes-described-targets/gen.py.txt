@@ -1,0 +1,28 @@
+import json,re,random
+L=json.load(open('/tmp/listed.json')); sup=json.load(open('/tmp/supported.json'))
+def quiet(c): return all(a['kind'] in('keyword','static') for a in c.get('abilities',[])) and not set(c['types'])&{'Instant','Sorcery'} and 'Aura' not in c.get('subtypes',[])
+pool=[r['card'] for r in sup if 'types' in r['card'] and quiet(r['card']) and 'protection' not in json.dumps(r['card']) ]
+prot=[r['card'] for r in sup if 'types' in r['card'] and quiet(r['card']) and 'protection' in json.dumps(r['card']) and 'Creature' in r['card']['types']][:20]
+lands=[r['card'] for r in sup if 'types' in r['card'] and 'Land' in r['card']['types'] and not any(a['kind'] in('triggered',) for a in r['card'].get('abilities',[]))]
+walk=[r['card'] for r in sup if 'types' in r['card'] and 'Planeswalker' in r['card']['types']][:8]
+random.seed(7); random.shuffle(lands)
+pool=pool+prot+lands[:60]+walk
+ids=set(); P=[]
+for c in pool:
+    if c['id'] not in ids: ids.add(c['id']); P.append(c)
+cards=[]
+for r in L:
+    c=json.loads(json.dumps(r['card'])); c['id']='L_'+c['id']; rew=False
+    for a in c.get('abilities',[]):
+        if a['kind']=='triggered' and a['trigger'] != {"on":"entersBattlefield","source":{"self":True}}:
+            a['trigger']={"on":"entersBattlefield","source":{"self":True}}; rew=True
+            for k in ('condition','interveningIf','if'): a.pop(k,None)
+    r['rew']=rew; cards.append(c)
+words={}
+for c,r in zip(cards,L):
+    t=r['card']['text']; w=[x for x in re.findall(r'[A-Z][a-z]+',t)]
+    words[c['id']]=w
+P2=P+[next(r['card'] for r in sup if r['name']=='Deflecting Swat')]
+json.dump({"schemaVersion":"0.50","cards":cards+P2},open('/tmp/probe-cards.json','w'))
+json.dump({"listed":[{"id":c['id'],"words":words[c['id']]} for c in cards],"pool":[c['id'] for c in P]},open('/tmp/probe-jobs.json','w'))
+print(len(cards),len(P),sum(r['rew'] for r in L))

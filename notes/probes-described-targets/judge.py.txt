@@ -1,0 +1,130 @@
+import json,re,collections,glob,sys
+cards={c['id']:c for c in json.load(open('/tmp/probe-cards.json'))['cards']}
+TYPES={'creature':'Creature','artifact':'Artifact','land':'Land','enchantment':'Enchantment','planeswalker':'Planeswalker'}
+COL={'white':'W','blue':'U','black':'B','red':'R','green':'G'}
+def mv(c):
+    n=0
+    for s in re.findall(r'\{([^}]*)\}',c.get('manaCost','') or ''): n+=int(s) if s.isdigit() else 0 if s in 'XYZ' else 2 if s[0]=='2' and '/' in s else 1
+    return n
+def suffixes(p):
+    T=[]
+    while True:
+        for rx,f in ((r' you control$',lambda m:lambda q:q['c']==0),(r" (?:an opponent controls|you don't control)$",lambda m:lambda q:q['c']!=0),
+            (r' with (power|toughness) (\d+) or (less|greater)$',lambda m:lambda q,a=m.groups():'Creature' in q['ty'] and ((q['pw'] if a[0]=='power' else q['th'])<=int(a[1]) if a[2]=='less' else (q['pw'] if a[0]=='power' else q['th'])>=int(a[1]))),
+            (r' with mana value (\d+) or (less|greater)$',lambda m:lambda q,a=m.groups():(mv(cards[q['def']])<=int(a[0]) if a[1]=='less' else mv(cards[q['def']])>=int(a[0]))),
+            (r' without (flying)$',lambda m:lambda q,k=m.group(1):k not in q['kw'])):
+            m=re.search(rx,p)
+            if m: T.append(f(m)); p=p[:m.start()]; break
+        else: return p,T
+def member(p):
+    T=[]; m=re.search(r' with (flying|defender)$',p)
+    if m: k=m.group(1); T.append(lambda q:k in q['kw']); p=p[:m.start()]
+    ws=p.split()
+    for w in ws:
+        if w in TYPES: T.append(lambda q,t=TYPES[w]:t in q['ty'])
+        elif w=='permanent': pass
+        elif w=='token': T.append(lambda q:q['tok'])
+        elif w in COL: T.append(lambda q,c=COL[w]:c in q['col'])
+        elif w=='legendary': T.append(lambda q:'Legendary' in cards[q['def']].get('supertypes',[]))
+        elif w in('tapped','untapped'): T.append(lambda q,b=w=='tapped':q['tap']==b)
+        elif w=='attacking': T.append(lambda q:q['atk'] is not None)
+        elif w=='blocking': T.append(lambda q:q['blk']>0)
+        elif w.startswith('non') and w[3:] in TYPES: T.append(lambda q,t=TYPES[w[3:]]:t not in q['ty'])
+        elif w[0].isupper(): T.append(lambda q,s=w:s in q['st'] or 'changeling' in q['kw'] and s not in('Equipment','Aura','Vehicle','Gate','Forest','Island','Swamp'))
+        else: raise ValueError(w+' in '+p)
+    return T
+def parse(p):
+    if re.search(r', or creature with power',p):
+        a,b=p.split(', or '); fa,fb=parse(a.replace(', ',' or ')),parse(b); return lambda q:fa(q) or fb(q)
+    orig=p; p,T=suffixes(p)
+    if p.startswith('attacking or blocking '): T.append(lambda q:q['atk'] is not None or q['blk']>0); p=p[len('attacking or blocking '):]
+    parts=[x for x in re.split(r', or |, | or ',p) if x]
+    lead=''; 
+    ms=[member(x) for x in parts]
+    return lambda q:all(t(q) for t in T) and any(all(t(q) for t in m) for m in ms)
+def phrase(c):
+    t=re.sub(r'\([^)]*\)','',c['text']); out=[]
+    for m in re.finditer(r'([Aa]nother |other )?[Tt]arget (.*?)(?=\.| gets? | gains? | until | to its | to their | unless | if |,? and | can\'t | deals | equal |, where |, then |"|$)',t,re.M):
+        if re.search(r'(becomes the |be the )$',t[:m.start()]): continue
+        if m.group(2).startswith(('spell','of ','opponent','player')): continue
+        out.append((bool(m.group(1)),m.group(2)))
+    return out
+SPEC={}
+if __name__=='__main__':
+    R=[json.loads(l) for f in glob.glob(sys.argv[1]) for l in open(f) if l.endswith("\n")]
+    st=collections.Counter(); bad=[]; cov=collections.defaultdict(collections.Counter); eff=collections.Counter(); skipped=set(); errs=collections.Counter()
+    for r in R:
+        c=cards[r['id']]
+        if 'err' in r: errs[re.sub(r'\d+','#',r['err'])[:140]]+=1; continue
+        ph=phrase(c); selfish=len(ph)==0
+        if r['how']=='stack empty after paying': st['empty']+=1; continue
+        src=r['me']; sc=set(s for s in COL.values() if s in (c.get('manaCost') or ''))
+        if selfish:
+            if r.get('options') is not None: bad.append((c['name'],r['r'],'asked though no target in text'))
+            st['self']+=1
+            if 'evs' in r and not any(e['k']!='end' and e['o']==src for e in r['evs']): errs['self, nothing seen: '+c['name']]+=1
+            continue
+        if len(ph)>1: skipped.add((c['name'],tuple(ph)))
+        k=0
+        if 'spell' not in c and len(ph)>1 and r['place']=='activated':
+            acts=[a for a in c['abilities'] if a['kind']=='activated']
+            k=sum(1 for a in acts[:r['index']] if any(isinstance(x.get('target'),dict) and x['target'].get('mode')=='target' for x in a['effects'])); k=min(k,len(ph)-1)
+        other,p=ph[k]
+        try: fits=parse(p)
+        except ValueError as e: skipped.add((c['name'],str(e))); continue
+        def legal(q,now=True):
+            if 'shroud' in q['kw'] or ('hexproof' in q['kw'] and q['c']!=0): return False
+            for k in q['kw']:
+                if k.startswith('protection'):
+                    if k.split(':')[-1] in sc: return False
+                    for n,x in COL.items():
+                        if n in k and x in sc: return False
+                    if re.search(r'protection from ([WUBRG,]+)',k) and set(re.search(r'protection from ([WUBRG,]+)',k).group(1))&sc: return False
+            return fits(q) and not(other and q['id']==src)
+        want={q['id'] for q in r['facts'] if legal(q)}
+        if r['how'].startswith('refused'):
+            if 'no legal target' in r['how'] or 'none exist' in r['how']:
+                st['refused none']+=1
+                if want: bad.append((c['name'],r['r'],'refused but fits',p,sorted(want)))
+            else: st['refused other']+=1; errs[re.sub(r'\d+','#',r['how'].replace(c['name'],'~'))[:110]]+=1
+            continue
+        if r['how']=='nothing on the stack':
+            st['trigger none']+=1
+            if want: bad.append((c['name'],r['r'],'dropped but fits',p,r.get('options')))
+            continue
+        got=set(r['options']) if r.get('options') is not None else {r['target']}
+        st['offer']+=1; cov[c['name']]['offer']+=1
+        if r['how']=='swat':
+            st['swat']+=1
+            if got|{r['target']}!=want|{r['target']}: bad.append((c['name'],r['r'],'swat differs',p,'extra',sorted(got-want),'missing',sorted(want-got),r['target']))
+            if not r['refused']: bad.append((c['name'],r['r'],'swat took a wrong target'))
+            continue
+        if got!=want: bad.append((c['name'],r['r'],'offer differs',p,'extra',sorted(got-want),'missing',sorted(want-got),[(q['def'],q['ty'],q['kw'],q['col']) for q in r['facts'] if q['id'] in want^got][:2])); continue
+        st['not offered']+=len(r['facts'])-len(want); st['offered']+=len(want)
+        if 'evs' not in r: continue
+        q=[x for x in r['facts2'] if x['id']==r['target']]
+        still=bool(q) and legal(q[0])
+        end=[e for e in r['evs'] if e['k']=='end']; hit=[e for e in r['evs'] if e['k']!='end' and e['o']==r['target']]
+        oth=[e for e in r['evs'] if e['k']!='end' and e['o'] not in(r['target'],-1,src)]
+        st['resolved still' if still else 'resolved gone']+=1; cov[c['name']]['still' if still else 'gone']+=1
+        if not still and hit: bad.append((c['name'],r['r'],'acted on what no longer fits',p,r['change'],hit))
+        if still:
+            node=[a['node'] for a in ([x for ab in ([c['spell']] if 'spell' in c else c['abilities']) for x in ab.get('effects',[]) if isinstance(x.get('target'),dict) or isinstance(x.get('target'),str)])]
+            eff[(c['name'],)]+=0
+            if not hit:
+                t=q[0]; why=[]
+                if 'tap' in node and t['tap']: why='tapped already'
+                elif 'untap' in node and not t['tap']: why='untapped already'
+                elif 'destroy' in node and 'indestructible' in t['kw']: why='indestructible'
+                elif 'damage' in node: why='damage?'
+                if why: st['no event: '+why]+=1
+                else: bad.append((c['name'],r['r'],'nothing happened',node,r['change'],r['evs'],[t['kw'],t['tok']]))
+            else: st['acted']+=1
+        if oth: st['others touched']+=1; errs['others: '+(c['name'] if {e['x'] for e in oth}!={'Graveyard'} or 'spell' not in c else '~spell to graveyard')+' '+str(sorted({(e['k'],e['x']) for e in oth}))[:120]]+=1
+        if not r['replay']: bad.append((c['name'],r['r'],'replay differs'))
+    print(dict(st)); print('bad',len(bad)); 
+    k=collections.Counter((b[0],b[2]) for b in bad); print(k.most_common(60))
+    for b in bad[:25]: print(str(b)[:420])
+    print('skipped',len(skipped),sorted(skipped)[:30]); print('errs'); [print(' ',n,e) for e,n in errs.most_common(25)]
+    allc={cards[r['id']]['name'] for r in R}; tgt={n for n in allc if phrase(next(c for c in cards.values() if c['name']==n and c['id'].startswith('L_')))}
+    print('cards',len(allc),'with target',len(tgt),'offered',len([n for n in tgt if cov[n]['offer']]),'still',len([n for n in tgt if cov[n]['still']]),'gone',len([n for n in tgt if cov[n]['gone']])); print('never offered',sorted(n for n in tgt if not cov[n]['offer']))

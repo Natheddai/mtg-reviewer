@@ -52,6 +52,8 @@ So each engine slice pays at the next re-pin, before any compiler work. Examples
 
 **Repair ruled into the loop slice (`ENGINE-2026-12-31-repeat-a-loop.md`), one argument, 23 cards:** an activated ability that targets by power, toughness or mana value is never offered (`QualityMatches` in `Engine.cs` needs `full: true`; cause and proof: `rulings/compiler/COMPILER-2026-12-31-3a82d78-review.md`). With it, the checker should use a creature's and a land's own activated abilities, as it does for artifacts: that gap hid the fault.
 
+**Group 3, first part merged (0.3.91, engine PR 72):** 346 of the 347 load; 343 are read right, and Broken Wings, Return to the Earth and Make Your Move need the compiler's mend in `rulings/engine/ENGINE-2027-01-01-8293f6c-review.md`. With the next part: `stats` inside a member of a described target, the supertype Snow, "up to one".
+
 **Group 3, split (2027-01-01, engine 0.3.90, cards the compiler reads already, upper bounds):** one effect on one described permanent or on itself 347, ruled in `ENGINE-2027-01-01-one-effect-any-permanent.md`; then groups, players, graveyard cards and the rest about 320. Cards with two or three effects in one ability (group 4): 366.
 
 - **Held follow-ups.** Modal triggered abilities finish 15 cards alone and 33 after group 3, because most of their modes need group 3 first: take them inside group 4. X on a permanent used by its own entry is on about 100 cards but finishes about 15: after group 4, unless a card asks for it.
