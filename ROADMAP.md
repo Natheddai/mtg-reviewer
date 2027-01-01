@@ -60,7 +60,7 @@ The friends' version does **not** wait for this.
 | Step | What | Who |
 |---:|---|---|
 | 1 | A bot can try moves and play ahead on a copy of the game, hidden cards replaced by guesses (`rulings/engine/ENGINE-2027-01-01-play-ahead.md`) | Duet, Opus: after repeating loops (done) and **before more new mechanics** |
-| 2 | Hard, with the Normal/Hard choice on the start screen | Play, after card art, behind whatever the friends' version still needs; if step 1 isn't in a relayed engine by then, Play goes on with other work |
+| 2 | Hard, with the Normal/Hard choice on the start screen. Its ruling says what cards the guesses are drawn from, never the game's own deck files | Play, after card art, behind whatever the friends' version still needs; if step 1 isn't in a relayed engine by then, Play goes on with other work |
 | 3 | Deck Lab bot | Play, after Hard; used by "Later" 2 |
 
 The 1,000-game runs take many hours: once per bot version, in parts, not on every change.
