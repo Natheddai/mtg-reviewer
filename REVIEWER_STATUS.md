@@ -10,7 +10,7 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 **Duet owns `mtg-engine`** and, until 2027-01-08, `mtg-compiler` (START §7).
 
 - **This project, now:** card art (to build; ruling ready).
-- **Duet, engine** (Opus): (1) `ENGINE-2027-01-01-stack-preview.md` (for "Resolve all"; opens with the bots' speed repair); (2) the rest of group 3 (~320 cards; ruling to write); (3) `notes/engine-ask-price-facts.md`. Then group 4, two or three effects in one ability (most cards, ~390).
+- **Duet, engine** (Opus): (1) `ENGINE-2027-01-01-effect-lists.md` (two or three effects in one ability, up to 349 cards; DSL 0.51); (2) the rest of group 3 (~380 cards; ruling to write); (3) `notes/engine-ask-price-facts.md`.
 - **Duet, compiler** (Sonnet): `COMPILER-2027-01-01-return-exile-clue.md` (to build: 188 more, pin 0.3.94); then a re-pin per engine card slice.
 - **This project's Play** (order: `ROADMAP.md`): `…-card-art.md`; then `…-resolve-all.md` (needs the stack preview). A build per slice.
 
@@ -23,11 +23,11 @@ Open rulings: those in "Next". Housework reviews: `rulings/engine/archive/ENGINE
 
 | Repo | Head on main | Pins and numbers |
 |---|---|---|
-| Engine | `845601d` (PR 75) | 0.3.94, DSL v0.50 (frozen: the compiler has it), PlayerApi 1.43.0; since 1.39.0 a new request, `LoopAnswerRequest` (bots accept). Infernal Scarring is mended (0.3.92). Review: `ENGINE-2027-01-01-967f0ee-review.md` |
+| Engine | `bf3f8ba` (PR 76) | 0.3.95, DSL v0.50 (frozen: the compiler has it), PlayerApi 1.44.0 (`PreviewStack`, for "Resolve all"); since 1.39.0 a new request, `LoopAnswerRequest` (bots accept). Infernal Scarring is mended (0.3.92). Review: `ENGINE-2027-01-01-53f195c-review.md` |
 | Compiler | `b953fa1` (PR 43) | engine 0.3.91, DSL 0.50. Review: `COMPILER-2027-01-01-07271f5-review.md` |
 | Play | `060a767` (PR 39, play speed, head `5d627e3`; review: `PLAY-2027-01-01-5d627e3-review.md`) | 0.18.0, engine 0.3.89, decks `af253b9` (303/305); bot 961/1000 (seeds 16000-16999, bot before 1.10.0; next run 18000); O-33 |
 
-Engine carried: O-40, O-21, L2 (only Crucible's stored mana left), O-53 (D84), O-56, O-81 to O-86, **O-88** (lifelink's life isn't seen by effects that replace life gain: support no such card, like Boon Reflection, before it is fixed), O-89 (loops: D126), O-90 (described targets: D127), O-91 (play-ahead: D128 to D130). Asks: where a look's other cards go (PR 38); whether a stack item resolved, fizzled or was countered (PR 39); a search event; ordering cards that reach a graveyard at once (404.3); `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (28 cards). Play work to do before certain cards: `notes/play-goad.md` (Glóin), `play-hidden-cards.md` (the Bridge), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md`.
+Engine carried: O-40, O-21, L2 (only Crucible's stored mana left), O-53 (D84), O-56, O-81 to O-86, **O-88** (lifelink's life isn't seen by effects that replace life gain: support no such card, like Boon Reflection, before it is fixed), O-89 (loops: D126), O-90 (described targets: D127), O-91 (play-ahead: D128 to D130), O-92 (stack preview: D131). Asks: where a look's other cards go (PR 38); whether a stack item resolved, fizzled or was countered (PR 39); a search event; ordering cards that reach a graveyard at once (404.3); `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (28 cards). Play work to do before certain cards: `notes/play-goad.md` (Glóin), `play-hidden-cards.md` (the Bridge), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md`.
 
 ## Open reviewer items <!-- budget 800 -->
 - R-5: engine checks compiler verdicts: four decks done, the rest (precons, corpus) later.

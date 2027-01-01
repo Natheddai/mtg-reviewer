@@ -1,6 +1,6 @@
 # Engine ruling: two or three effects in one ability
 
-Date: 2027-01-01 · **Built, reviewed and merged by Duet, Opus** (DSL schema, v0.51). One build session of about $10 to $15, one review session. No walkthrough: no new decision type, no change to replacement, layers, copy, casting or pause/resume. If one is needed, stop and report.
+Date: 2027-01-01 · **Built, reviewed and merged by Duet, Opus** (DSL schema, v0.51). One build session ($10 to $15), one review. No walkthrough: no new decision type, no change to replacement, layers, copy, casting or pause/resume. If one is needed, stop and report.
 Advances: ROADMAP "Later" 1; group 4 of `notes/more-cards-ranking-2026-12-31.md`, before the rest of group 3: more cards for less.
 
 **In plain terms:** the engine plays "destroy target artifact" and it plays "you gain 3 life", but it takes both in one ability only where someone listed the pair. After this, effects that work alone also work together: "Destroy target artifact. You gain 3 life", "Target creature gets +2/+2 and gains flying", "Each opponent loses 1 life and you gain 1 life". Up to 296 cards the compiler reads already, 349 with the last part. What could go wrong: the second half happens when the target is gone, or is asked of another permanent. Nothing is needed from you.
@@ -22,13 +22,13 @@ Cards: `notes/effect-list-cards-2027-01-01.tsv` (`part`: list 247, draw then dis
 - **704.3:** state-based actions wait for the whole ability. A creature with lethal damage is still there for the second effect; a player at 0 who then gains life in the same ability doesn't lose.
 - **608.2h:** what an effect asks about a permanent that the effect before it destroyed is its last-known information.
 - **605.1a:** "{2}, {T}, Sacrifice: Add {U}{B}. Draw a card" moves a card from a library, so it isn't a mana ability: it uses the stack and isn't offered during a payment (`EffectMovesLibraryCard`).
-- "You may" before the list, `ifYouDid` and `unless` stay where they are taken today, not wider.
+- "You may", `ifYouDid` and `unless`: where they are taken today, no wider.
 
 ## First commit
 From `ENGINE-2027-01-01-53f195c-review.md`: `PLAYER_API.md` §4zj says that a permanent which turns over, or becomes a copy, isn't told. One line.
 
 ## Last part, only if it is reached before 100,000 tokens
-**Modes:** the same rule inside each mode of a modal spell, and the described targets of D127 there (53 cards, like Abrade). Each mode has its own target (700.2, 601.2c). Otherwise it opens the next slice.
+**Modes:** the same rule inside each mode of a modal spell, and the described targets of D127 there (53 cards). Each mode has its own target (700.2, 601.2c). Else the next slice.
 
 ## Where to stop
 - **Done:** open the pull request and stop.
