@@ -1,0 +1,126 @@
+using System; using System.Collections.Generic; using System.Collections.Immutable; using System.Linq; using System.Reflection; using System.Text.Json; using MtgEngine;
+namespace MtgEngine.Tests;
+public static class ProbeTests
+{
+    static JsonElement Last; static readonly SortedSet<string> Shown = new();
+    const BindingFlags All = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+    static List<GameEvent> LogOf(GameEngine e) => (List<GameEvent>)typeof(GameEngine).GetField("_log", All)!.GetValue(e)!;
+    static string J(DecisionRequest q) => GameSerialization.LogToJson(new GameEvent[] { new DecisionLoggedEvent(0, q, new CancelResponse(0, 0)) });
+    static readonly Guess Blank = new(new CardDatabase(Array.Empty<CardDefinition>()), 9, default);
+    static void Strings(JsonElement e, string at, Action<string, string> s, Action<string, long> n)
+    {
+        switch (e.ValueKind)
+        {
+            case JsonValueKind.Object: Last = e; foreach (var p in e.EnumerateObject()) { s(at + ".key", p.Name); Strings(p.Value, p.Name, s, n); } break;
+            case JsonValueKind.Array: foreach (var x in e.EnumerateArray()) Strings(x, at, s, n); break;
+            case JsonValueKind.String: s(at, e.GetString()!); break;
+            case JsonValueKind.Number: if (e.TryGetInt64(out long v)) n(at, v); break;
+        }
+    }
+    static void Scan(string json, Action<string, string> s, Action<string, long> n) { using var d = JsonDocument.Parse(json); Strings(d.RootElement, "", s, n); }
+    static readonly string[] IdNames = { "ObjectId", "OldObjectId", "SourceObjectId", "CardObjectId", "Hand", "Library", "Graveyard", "Exile", "Battlefield", "ExiledIds", "Id", "Options", "Cards", "Candidates", "AffectedIds", "CardIds", "ObjectIds" };
+    static void Names(int from, int count, bool cz)
+    {
+        var bad = new SortedDictionary<string, int>(); var ids = new SortedDictionary<string, int>(); int points = 0, secrets = 0;
+        for (int g = from; g < from + count; g++)
+        {
+            Dictionary<int, HashSet<string>> ever = new(); int k = 0; var rng = new Random(g);
+            FuzzTests.OnStep = (_, eng) =>
+            {
+                foreach (var p in eng.State.Players) { if (!ever.TryGetValue(p.Index, out var h)) ever[p.Index] = h = new(StringComparer.OrdinalIgnoreCase); h.UnionWith(eng.KnownDefinitionsNow(p.Index)); }
+                if (eng.Pending is not (PriorityActionRequest or DeclareAttackersRequest or DeclareBlockersRequest) || eng.State.IsGameOver || ++k % 29 != 0 || k < 20) return;
+                int seat = eng.Pending.PlayerIndex; var hold = FuzzTests.OnStep; FuzzTests.OnStep = null;
+                try
+                {
+                    var r = eng.Seat(seat).Imagine(Blank); if (r.Game == null) return; points++; var im = ImagineTests.Inside(r.Game);
+                    var ok = new HashSet<string>(ever[seat], StringComparer.OrdinalIgnoreCase); var todo = new Stack<string>(ok);
+                    while (todo.Count > 0) if (eng.Cards.TryGet(todo.Pop(), out var d) && d != null) foreach (var x in GameEngine.NamedBy(d)) if (ok.Add(x)) todo.Push(x);
+                    var hidden = eng.State.Objects.Values.Where(o => o.Zone is Zone.Library or Zone.Hand or Zone.Exile && !eng.VisibleTo(seat, o.Id) && !(o.Zone == Zone.Exile && eng.VisibleTo(seat, o.Id))).ToList();
+                    var secret = hidden.Select(o => o.DefinitionId).Where(x => !ok.Contains(x)).ToHashSet(StringComparer.OrdinalIgnoreCase); secrets += secret.Count;
+                    var display = secret.Select(x => eng.Cards.Get(x).Name).ToHashSet();
+                    void B(string w) => bad[w] = bad.GetValueOrDefault(w) + 1;
+                    foreach (var d in im.Cards.All) if (d.Id != GameEngine.HiddenDefinitionId && !ok.Contains(d.Id)) B((secret.Contains(d.Id) ? "SECRET " : "unknown ") + "definition");
+                    void S(string where, string json, bool idsToo, HashSet<int> hid) => Scan(json, (at, v) => { if (secret.Contains(v) || display.Contains(v)) B($"{where} {at}"); }, (at, v) => { if (idsToo && IdNames.Contains(at) && v < int.MaxValue && hid.Contains((int)v) && Shown.Add(where + " " + at + " " + Last.GetRawText()[..Math.Min(90, Last.GetRawText().Length)])) ids[$"{where} {at}"] = ids.GetValueOrDefault($"{where} {at}") + 1; });
+                    var hid = hidden.Select(o => o.Id).ToHashSet();
+                    S("state", GameSerialization.SnapshotToJson(im.State), true, hid);
+                    foreach (var e in LogOf(im)) S("log " + e.GetType().Name, GameSerialization.LogToJson(new[] { e }), true, hid);
+                    var loop = new FuzzTests.LoopSeen();
+                    for (int i = 0; i < 25 && r.Game.Pending != null && !r.Game.IsOver; i++)
+                    {
+                        S("question " + r.Game.Pending.Kind, J(r.Game.Pending), true, hid);
+                        if (i % 5 == 0) for (int p = 0; p < im.State.Players.Length; p++) S("view", JsonSerializer.Serialize(r.Game.View(p)), true, hid);
+                        FuzzTests.RandomDecision(im, r.Game.Pending, rng, 0, loop);
+                    }
+                }
+                finally { FuzzTests.OnStep = hold; }
+            };
+            try { FuzzTests.RunOneManaAwareSeed((ulong)g, cz: cz ? new FuzzTests.CzReach() : null, players: cz ? 4 : null); } finally { FuzzTests.OnStep = null; }
+        }
+        Console.WriteLine($"  PROBE names cz={cz} from={from}: points={points} secrets={secrets}\n   names: {string.Join("; ", bad.Select(x => $"{x.Key}={x.Value}"))}\n   ids: {string.Join("; ", ids.Select(x => $"{x.Key}={x.Value}"))} {string.Join(" # ", Shown.Take(12))}");
+    }
+    [MtgTest] public static void Test_ProbeA_Names() => Names(200, 14, false);
+    [MtgTest] public static void Test_ProbeB_NamesCommander() => Names(200, 4, true);
+    [MtgTest] public static void Test_ProbeC_NamesShapes() => Names(1018, 14, false);
+
+    /// any definition at all as a guess, tokens and unsupported ones too
+    [MtgTest] public static void Test_ProbeD_OddGuesses()
+    {
+        int n = 0, refused = 0; var threw = new SortedDictionary<string, int>();
+        ImagineTests.Positions(Enumerable.Range(300, 24).Select(s => ((ulong)s, s % 6 == 0)), 53, (eng, seat, rng) =>
+        {
+            var all = eng.Cards.All.Select(d => d.Id).OrderBy(x => x, StringComparer.Ordinal).ToList(); n++;
+            var r = eng.Seat(seat).Imagine(ImagineTests.AnyGuess(eng, rng, null, all)); if (r.Game == null) { refused++; return; }
+            var im = ImagineTests.Inside(r.Game); var loop = new FuzzTests.LoopSeen();
+            try { for (int i = 0; i < 200 && r.Game.Pending != null && !r.Game.IsOver; i++) { FuzzTests.RandomDecision(im, r.Game.Pending, rng, 0, loop); if (i % 20 == 0) r.Game.View(seat); } }
+            catch (Exception x) { var m = (x.Message + " @ " + x.StackTrace?.Split('\n').FirstOrDefault(l => l.Contains("MtgEngine.") && !l.Contains("Tests"))?.Trim()); m = m[..Math.Min(260, m.Length)]; threw[m] = threw.GetValueOrDefault(m) + 1; }
+        });
+        Console.WriteLine($"  PROBE odd: {n} guesses, {refused} refused; threw: {string.Join(" || ", threw.Select(x => $"{x.Value}x {x.Key}"))}");
+    }
+    /// the real game goes on the same, imagined or not
+    [MtgTest] public static void Test_ProbeE_RealGameGoesOnTheSame()
+    {
+        int games = 0, im = 0, diff = 0;
+        foreach (int g in Enumerable.Range(400, 12).Concat(new[] { 26, 90, 62 }))
+        {
+            string One(bool imagine)
+            {
+                string log = ""; int k = 0; var rng = new Random(1); FuzzTests.OnGameEnd = (_, e) => log = GameSerialization.LogToJson(e.Log.ToList());
+                if (imagine) FuzzTests.OnStep = (_, eng) => { if (++k % 23 != 0 || eng.Pending == null) return; var h = FuzzTests.OnStep; FuzzTests.OnStep = null; try { var r = eng.Seat(eng.Pending.PlayerIndex).Imagine(ImagineTests.AnyGuess(eng, rng)); if (r.Game == null) return; im++; var e = ImagineTests.Inside(r.Game); var l = new FuzzTests.LoopSeen(); for (int i = 0; i < 40 && r.Game.Pending != null && !r.Game.IsOver; i++) FuzzTests.RandomDecision(e, r.Game.Pending, rng, 0, l); } finally { FuzzTests.OnStep = h; } };
+                try { FuzzTests.RunOneManaAwareSeed((ulong)g); } finally { FuzzTests.OnStep = null; FuzzTests.OnGameEnd = null; }
+                return log;
+            }
+            games++; if (One(false) != One(true)) diff++;
+        }
+        Console.WriteLine($"  PROBE same: {games} games, {im} imagined, {diff} differ");
+    }
+
+    /// where Imagine's time goes, mid-game with four decks; and one answer
+    [MtgTest] public static void Test_ProbeF_Cost()
+    {
+        var eng = DeckGameTests.NewGame(3); var rng = new Random(5); var seen = new FuzzTests.LoopSeen(); int st = 0;
+        while (!eng.State.IsGameOver && st++ < 6000 && !(eng.State.TurnNumber >= 24 && eng.Pending is PriorityActionRequest)) FuzzTests.RandomDecision(eng, eng.Pending!, rng, 3, seen);
+        int seat = eng.Pending!.PlayerIndex; var g = ImagineTests.AnyGuess(eng, rng);
+        T C<T>(string n, params object[] a) => (T)typeof(GameEngine).GetMethod(n, All)!.Invoke(eng, a)!;
+        void T1(string n, Action a) { for (int i = 0; i < 50; i++) a(); var w = System.Diagnostics.Stopwatch.StartNew(); for (int i = 0; i < 200; i++) a(); Console.WriteLine($"  PROBE cost {n}: {w.Elapsed.TotalMilliseconds / 200:F3} ms"); }
+        Console.WriteLine($"  PROBE cost: turn {eng.State.TurnNumber}, {eng.State.Battlefield.Length} permanents, log {eng.Log.Count}, pending {eng.Pending.Kind}");
+        T1("Imagine", () => { if (eng.Seat(seat).Imagine(g).Game == null) throw new Exception("refused"); });
+        { var bt = typeof(GameEngine).GetNestedType("ImaginedBuild", All)!; var ctor = bt.GetConstructors(All)[0]; var gs = eng.State.Players.Select(p => g.Seats.First(x => x.Seat == p.Index)).ToArray(); var built = ctor.Invoke(new object[] { eng, seat, gs }); var stm = bt.GetMethod("State", All)!; var nm = ((IEnumerable<string>)bt.GetMethod("Named", All)!.Invoke(built, null)!).ToList(); var known = C<object>("KnownToSeat", seat); var dm = typeof(GameEngine).GetMethod("DefinitionsFor", All)!; var da = new object?[] { nm, known, g.Definitions, null }; dm.Invoke(eng, da); T1("definitions of the guess", () => dm.Invoke(eng, da)); T1("the state", () => stm.Invoke(built, new object?[] { 5UL, da[3] })); T1("build ctor", () => ctor.Invoke(new object[] { eng, seat, gs })); var im0 = ImagineTests.Inside(eng.Seat(seat).Imagine(g).Game!); var ep = typeof(GameEngine).GetMethod("EmitPriorityRequest", All)!; var sf = typeof(GameEngine).GetProperty("State")!; T1("the question on a new state", () => { sf.SetValue(im0, im0.State with { Seed = im0.State.Seed + 1 }); ep.Invoke(im0, ep.GetParameters().Select(_ => Type.Missing).ToArray()); }); }
+        T1("KnownToSeat", () => C<object>("KnownToSeat", seat)); T1("PublicLog", () => C<object>("PublicLog", seat)); T1("KnownDefinitionsNow", () => eng.KnownDefinitionsNow(seat));
+        var b = eng.Seat(seat).Imagine(g).Game!; var im = ImagineTests.Inside(b); T1("new database of its cards", () => new CardDatabase(im.Cards.All)); T1("fork", () => eng.TestFork());
+        long ans = 0; var sw = new System.Diagnostics.Stopwatch(); for (int t = 0; t < 60; t++) { var x = eng.Seat(seat).Imagine(g).Game!; var e = ImagineTests.Inside(x); var l = new FuzzTests.LoopSeen(); sw.Start(); for (int i = 0; i < 50 && x.Pending != null && !x.IsOver; i++) { FuzzTests.RandomDecision(e, x.Pending, rng, 0, l); ans++; } sw.Stop(); }
+        Console.WriteLine($"  PROBE cost an answer, random player's work included: {sw.Elapsed.TotalMilliseconds / ans:F3} ms of {ans}");
+    }
+
+    /// the same position, guess and answers give the same imagined game, in this process and in another
+    [MtgTest] public static void Test_ProbeG_Same()
+    {
+        var sb = new System.Text.StringBuilder(); int n = 0;
+        static string H(string x) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(x)))[..10];
+        ImagineTests.Positions(Enumerable.Range(30, 10).Select(s => ((ulong)s, s % 5 == 0)), 97, (eng, seat, rng) =>
+        {
+            var guess = ImagineTests.AnyGuess(eng, rng); int play = rng.Next(); string First() { var g = eng.Seat(seat).Imagine(guess).Game!; var e = ImagineTests.Inside(g); var r = new Random(play); var l = new FuzzTests.LoopSeen(); for (int i = 0; i < 400 && g.Pending != null && !g.IsOver; i++) FuzzTests.RandomDecision(e, g.Pending, r, 0, l); return H(GameSerialization.LogToJson(LogOf(e))); }
+            var a = First(); n++; sb.Append($"{H(GameSerialization.LogToJson(eng.Log.ToList()))}:{a}{(a == First() ? "" : "!TWICE")} ");
+        });
+        Console.WriteLine($"  PROBE same again: {n} {H(sb.ToString())} {(sb.ToString().Contains('!') ? "DIFFERS IN ONE PROCESS" : "")}"); if (Environment.GetEnvironmentVariable("OUTF") is { } f) System.IO.File.WriteAllText(f, sb.ToString().Replace(' ', '\n'));
+    }
+}

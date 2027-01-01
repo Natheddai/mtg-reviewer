@@ -1,0 +1,1 @@
+engine dist/engine-checkcard-0.3.92/ at a8ceb86edda2cd7e6d4c65641a0545f1bc4ec74f (the merge of engine PR 73; engine 0.3.92, Card DSL 0.50; built per BUILD.txt; the same outcome as 0.3.91 for all 5,485 supported cards), copied byte-for-byte; reviewer checked SHA256SUMS (every file)

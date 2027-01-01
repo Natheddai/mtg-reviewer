@@ -1,0 +1,1 @@
+engine contract/ at a8ceb86edda2cd7e6d4c65641a0545f1bc4ec74f (the merge of engine PR 73; engine 0.3.92, Card DSL 0.50: no schema change; Infernal Scarring mended, the Broken Wings example corrected), git archive of contract/, capabilities.json renamed capabilities-0.3.92.json; SHA256SUMS written by the reviewer

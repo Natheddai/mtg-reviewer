@@ -44,7 +44,7 @@ So each engine slice pays at the next re-pin, before any compiler work. Examples
 - **Needs both, upper bounds:** discard by others 377, mill 266, infect and -1/-1 counters 221. The order of groups 5 to 8 stays.
 
 **For the engine lane, small and found in these two slices:**
-1. **Repair, one line, Infernal Scarring and every later card like it:** a single permanent that leaves is asked for its own "dies" abilities after it left, so one that an Aura gave is lost (603.10a). Cause and tried repair: `rulings/compiler/COMPILER-2027-01-01-e03ab32-review.md`.
+1. **Done in 0.3.92.** Repair, one line, Infernal Scarring and every later card like it: a single permanent that leaves is asked for its own "dies" abilities after it left, so one that an Aura gave is lost (603.10a). Cause and tried repair: `rulings/compiler/COMPILER-2027-01-01-e03ab32-review.md`.
 2. **"Sacrifice another creature" as a cost:** the cost's selector takes no `other`. 178 cards have it, 14 of them wait on nothing else.
 3. **"Exile this card from your graveyard" as a cost:** 84 cards, most with an effect from groups 3 and 4.
 4. **A colour in "whenever a player casts a red spell"** (31 cards).
