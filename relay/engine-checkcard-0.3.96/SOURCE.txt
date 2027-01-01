@@ -1,0 +1,1 @@
+engine dist/engine-checkcard-0.3.96/ at e62c7b73583be29404f1994bc7710dd08d4d96d4 (the merge of engine PR 77; engine 0.3.96, Card DSL 0.51; built per BUILD.txt; new: two or three effects in one ability, the supertype Snow), copied byte-for-byte; reviewer checked SHA256SUMS (every file)

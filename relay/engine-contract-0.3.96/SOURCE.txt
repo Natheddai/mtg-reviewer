@@ -1,0 +1,1 @@
+engine contract/ at e62c7b73583be29404f1994bc7710dd08d4d96d4 (the merge of engine PR 77; engine 0.3.96, Card DSL 0.51: v06.composedEffects with notOnGroup, v06.cardSupertypesSince), git archive of contract/, capabilities.json renamed capabilities-0.3.96.json; SHA256SUMS written by the reviewer
