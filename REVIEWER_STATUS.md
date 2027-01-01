@@ -10,12 +10,12 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 **Duet owns `mtg-engine`** and, until 2027-01-08, `mtg-compiler` (START §7).
 
 - **This project, now:** mtg-play PR 42 not merged, 48.9% of a 50% line (`…-34ea743-review.md`).
-- **Duet now:** nothing is half done. **Both lanes stopped until the new credit, 2027-01-07 04:05 UTC.** The engine goes first.
+- **Duet:** nothing half done. **Both lanes stopped until the new credit, 2027-01-07 04:05 UTC.** The engine goes first.
 - **Duet, engine** (Opus): (1) `ENGINE-2027-01-01-chosen-player-small-shapes.md` (96 cards, then about 60); (2) the rest of group 3 (142; ruling to write); (3) `notes/engine-ask-price-facts.md`.
-- **Duet, compiler** (Sonnet): `COMPILER-2027-01-01-chosen-player.md`, once (1) is in `relay/`.
+- **Duet, compiler** (Opus; Duet runs nothing else): `COMPILER-2027-01-01-chosen-player.md`, once (1) is in `relay/`.
 - **Play** (order: `ROADMAP.md`): `…-hard-bot-round-2.md`, then `…-repeat-loop.md`.
 
-Milestone 4's cost goal stays open until three slices per builder (engine, compiler, play) have merged after the housework (engine 6, compiler 3, play 0); then compare with `notes/slice-costs.md`.
+Milestone 4 cost goal: waits for **Play's next three merged slices** (PR 42, `…-repeat-loop.md`, one more), with dollar costs (from the sessions, read before merging) in their rows. Play 0 of 3; engine, compiler done.
 **Never touch git history** until the user has made a fresh zip backup and said go. It is the last cleanup step; goal and conditions: `ROADMAP.md`, milestone 4.
 **Never run both systems on one repo at once** (START §7).
 
