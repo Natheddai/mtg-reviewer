@@ -1,0 +1,1 @@
+compiler output/v06/card-status.tsv and card-status.header.md at 687b78c (mtg-compiler PR 47, "choose one" spells and known parts; engine pin 0.3.98): 32502 rows, corpus 7103 fully supported. Newer than compiler-card-status-660c218.
