@@ -93,7 +93,7 @@ So each engine slice pays at the next re-pin, before any compiler work. Examples
 
 How far to trust it: groups 1 and 2 were tested, not only counted. Joined by the crude reader, 421 of 429 different abilities in group 1 and 171 of 178 in group 2 passed the engine's own checker (0.3.86). Read by hand: 22 random cards from group 1, 1 wrong ("Boast" adds a rule the crude reader dropped); 12 such cards are marked `trap` in `notes/more-cards-candidates-2026-12-31.tsv`. Groups 3 to 8 are counts only.
 
-## Is 5,000 reachable by Jan 6, 9 PM Mountain?
+## Is 5,000 reachable by Jan 6?
 **Yes, with the compiler alone:** 473 more cards are needed. Groups 1 and 2 hold about 880; allowing for cards the text check or a script turns away, expect 5,200 to 5,350 after both. The engine lane adds to that only if group 3 is merged in time. Cost at $26 to $35 a slice: groundwork, two card slices and the check of 100 cards about $120; the rest is for the engine queue and group 3.
 
 ## Engine lane, after the current queue
