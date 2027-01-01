@@ -24,7 +24,7 @@ Numbers never flip is done (engine 0.3.86). Then these, one slice each, before "
 | 4 | Repeat a loop N times | Duet then Play, Opus for the engine, walkthrough | opponents can still interrupt and shorten it (CR 733.2) |
 
 ## New game screen (user, 2026-12-31)
-Spec and pictures: mtg-play `docs/SCREEN.md`. Play order (user, 2027-01-01): screen A; the fixes slice (`rulings/play/PLAY-2026-12-31-fixes-engine-and-replay.md`); screen B; screen C; the card picker and the creature type picker; play speed; huge numbers 3 (after Duet's stack preview); card art; Hard (its section below); huge numbers 4; last, the release (`rulings/play/PLAY-2026-12-31-friends-release.md`). Duet's engine slices run beside these. Bugs the user reports still come first. One Play slice at a time where they touch the same files; never two engine slices.
+Spec and pictures: mtg-play `docs/SCREEN.md`. Play order (user, 2027-01-01): screen A; the fixes slice (`rulings/play/PLAY-2026-12-31-fixes-engine-and-replay.md`); screen B; screen C; the card picker and the creature type picker; play speed; card art; huge numbers 3 (once Duet's stack preview is relayed; card art was not kept waiting for it); Hard (its section below); huge numbers 4; last, the release (`rulings/play/PLAY-2026-12-31-friends-release.md`). Duet's engine slices run beside these. Bugs the user reports still come first. One Play slice at a time where they touch the same files; never two engine slices.
 
 | # | Slice | Who | Owns |
 |---:|---|---|---|
