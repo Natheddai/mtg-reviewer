@@ -1,7 +1,7 @@
 # Compiler ruling: return and exile what a card describes, Clue and Food, and mana in new places
 
 Date: 2027-01-01 · **Builder model: Sonnet. Reviewer model: Sonnet.** One slice, build and review together under $25.
-Advances: ROADMAP "Later" 1. No walkthrough. `CHECKLIST.md` applies. Starts after PR 43 is merged (`COMPILER-2027-01-01-07271f5-review.md`).
+Advances: ROADMAP "Later" 1. No walkthrough. `CHECKLIST.md` applies. Starts from `b953fa1` (PR 43 merged; review: `COMPILER-2027-01-01-07271f5-review.md`).
 
 **In plain terms:** the engine already plays "Return target nonland permanent to its owner's hand", "Exile target creature or enchantment" and "Investigate", but the compiler can't read them yet. Reading them brings 188 cards, like Boomerang, Utter End, Despark, Thraben Inspector and Thran Dynamo, and Infernal Scarring comes back: about 6,400 in all. What could go wrong: a phrase read too wide. Nothing is needed from you.
 
@@ -13,7 +13,8 @@ Advances: ROADMAP "Later" 1. No walkthrough. `CHECKLIST.md` applies. Starts afte
 - No command prints more than 60 lines or 200 characters a line. Never search the engine's source.
 
 ## 1. First commit: the pin
-Contract and checker of **0.3.93** from `relay/` (no new shapes, schema as it is). O-40 and its refusal (`finished_card.granted_farewell`) go: Infernal Scarring is back, proved by a script with one "destroy target creature". Nothing else changes status.
+Contract and checker of **0.3.94** from `relay/`, or the newest that has both there when you start (to 0.3.94: no new shapes, schema as it is). O-40 and its refusal (`finished_card.granted_farewell`) go: Infernal Scarring is back, proved by a script with one "destroy target creature". Nothing else changes status.
+`batch3` and `batch5` import each other, so `pytest tests/test_batch3.py` alone fails: break the circle by moving the shared words to a module both read, no reading changed.
 Two tests for `oracle_described.py`: an older rule that takes the shape still takes it, and a state the table doesn't name is refused.
 
 ## 2. Second commit: the phrases

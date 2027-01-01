@@ -1,10 +1,14 @@
 # Compiler review: engine 0.3.91, one effect on any permanent a card describes (PR 43)
 
-Verdict: **the cards are right; not merged yet.** GitHub's tests fail on the head: three tests and one file still hold the old engine's answers. Reviewed at `07271f5`. Ruling: `COMPILER-2027-01-01-engine-0.3.91.md`.
+Verdict: **approve**, after one repair of tests. Reviewed at `07271f5`, repaired at `753efb9`, merged as `b953fa1`. Ruling: `COMPILER-2027-01-01-engine-0.3.91.md`.
 
-**In plain terms:** 473 more cards, **6211** in all, none lost, and every one I read or played does what is printed. What is left is a short repair of tests, then this merges. Nothing is needed from you.
+**In plain terms:** 473 more cards, **6211** in all, none lost, and every one I read or played does what is printed. GitHub's tests first failed on three old answers; that is repaired and merged. Nothing is needed from you.
 
-## To fix, one short round on the same branch (`claude/project-thread-ktpg0h`)
+## The repair (`753efb9`), checked
+All four points below are done as asked. Changed: two tests, one line of the paste file, the report and the hand-off; compiler, tools and `card-status.tsv` are the same byte for byte. Each of the two tests has a witness that was refused before and one that still is. CI on the new head is green: both Python versions, lint, `corpus-line`, no new warnings.
+Found by its builder: `tests/test_batch3.py` can't run as the only file, because `batch3` and `batch5` import each other. Taken into the next ruling.
+
+## What was to fix, one short round on the same branch
 CI, both Python versions: 3 failed, 3634 passed. No card changes: `card-status.tsv` must stay byte for byte as it is.
 1. `tests/test_oracle_ae.py::test_a_target_named_field_is_still_checked`. Its witness, "{T}: 1 damage to target artifact", is taken at 0.50 (D127), and the engine's checker passes it. Keep the test's point: the same witness refused at stamp 0.49 and taken at 0.50, and one that is still refused at 0.50, for example the same target with `"supertypes": ["Snow"]` (tried).
 2. `tests/test_oracle_e1.py::test_token_is_a_triggerSource_and_effectCount_field`. The manifest's list for `token` now ends with `target`. Add it. The comment "never a target field" is out of date: a described target takes `token` from 0.50 (Dogged Hunter); the spell in that test, without a `mode`, stays refused.
@@ -32,6 +36,9 @@ Airship Crash; Anointer of Champions; Ark of Blight; Asphyxiate; Aura Shards; Bl
 
 ## The next slice
 `COMPILER-2027-01-01-return-exile-clue.md`: 188 more cards, tried here, with the engine as it is.
+
+## Cost
+about $26: build $9.56, repair $3.17, review about $13 (an estimate: $10 up to the repair). Driver of the repair: no full test run before the push
 
 ## Magic scenarios to check
 - Royal Assassin aims at a tapped creature, and it is untapped in answer: nothing happens.
