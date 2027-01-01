@@ -1,0 +1,25 @@
+name	group	unread line	note
+Broodwarden	group bonus	Eldrazi Spawn creatures you control get +2/+1.	
+Extra Arms	one effect	Whenever enchanted creature attacks, it deals 2 damage to any target.	"it" deals the damage: "source":{"of":"permanent","ref":"triggerObject"}
+Ferocity	one effect	Whenever enchanted creature blocks or becomes blocked, you may put a +1/+1 counter on it.	"it" is the creature: target {"of":"permanent","ref":"triggerObject"}
+Monstrous Carabid	cycling with a hybrid cost	Cycling {B/R}.	
+Urgent Exorcism	one effect	Destroy target Spirit or enchantment.	"anyOf":[{"subtypes":["Spirit"]},{"types":["Enchantment"]}]
+Deadshot Minotaur	cycling with a hybrid cost	When this creature enters, it deals 3 damage to target creature with flying.	
+Ulrich's Kindred	one effect	{3}{G}: Target attacking Wolf or Werewolf gains indestructible until end of turn.	"anySubtypes":["Wolf","Werewolf"]
+Towering Viewpoint	a name before the ability	Leap of Faith — {3}: Target creature gains flying until end of turn.	
+Cloak and Dagger	Equipment attaches itself	Whenever a Rogue creature enters, you may attach this Equipment to it.	
+Hawkeye's Bow	one effect	Whenever equipped creature becomes tapped, it deals 1 damage to each opponent.	as Extra Arms (not tried with the source)
+Guy in the Chair	a name before the ability	Web Support — {2}{G}, {T}: Put a +1/+1 counter on target Spider.	
+Inquisitor Greyfax	a name before the ability	Unquestionable Wisdom — Other creatures you control get +1/+0 and have vigilance.	
+Inquisitor Greyfax	a name before the ability	Hunt for Heresy — {1}, {T}: Tap target creature an opponent controls.	
+Su-Chi	mana from a trigger	When this creature dies, add {C}{C}{C}{C}.	
+Bloodcrusher of Khorne	a name before the ability	Devastating Charge — Other creatures you control have trample.	
+Diviner's Wand	Equipment attaches itself	Whenever a Wizard creature enters, you may attach this Equipment to it.	
+Overseer of the Damned	a nontoken creature of an opponent dies	When this creature enters, you may destroy target creature.	
+Priest of Gix	mana from a trigger	When this creature enters, add {B}{B}{B}.	
+Thornbite Staff	Equipment attaches itself	Whenever a Shaman creature enters, you may attach this Equipment to it.	
+Obsidian Battle-Axe	Equipment attaches itself	Whenever a Warrior creature enters, you may attach this Equipment to it.	
+Cryptothrall	a name before the ability	Protector — Other artifact creatures you control have hexproof.	
+Priest of Urabrask	mana from a trigger	When this creature enters, add {R}{R}{R}.	
+Hawkeye, Trick Shot	one effect	Whenever ~ or another Hero you control enters, it deals damage equal to the number of Heroes you control to any target.	as Extra Arms: the Hero that entered deals it (not tried with the source)
+Cathodion	mana from a trigger	When this creature dies, add {C}{C}{C}.	

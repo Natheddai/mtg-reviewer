@@ -65,6 +65,11 @@ So each engine slice pays at the next re-pin, before any compiler work. Examples
 - **One effect of another shape: 382.** A group ("each attacking creature", "destroy all white creatures") 138, a card in a graveyard 51, discard 44, a player (life, draw, damage) 41, mana 17, proliferate 16, scry 11, the rest smaller or mixed.
 - After both, lists that also need one of these shapes: about 110 more, and 32 modal spells.
 
+**Counts after return, exile, Clue and Food** (compiler PR 44, 6400 cards, `tools/bucket_rank.py` on 0.3.95):
+- **Compiler only: 23 cards** (`notes/known-parts-left-2027-01-01.tsv`), too few for a slice of their own, so they go with the next re-pin. The tool showed 64. By hand: 15 have a keyword before the ability (Boast, Exhaust, Power-up), 10 two colours read as both, 16 were read wrong by the tool or refused once read right.
+- **Waiting on the engine alone:** the 349 of the effect lists, then the rest of group 3 (about 380).
+- **Small asks, new, each tried on the 0.3.94 checker:** an Aura's or Equipment's trigger that destroys its host ("When enchanted creature is dealt damage, destroy it") 5; "enters tapped unless you control a planeswalker" 10 lands (the `unless` takes no such type); `stats` inside a member of `anyOf` (Exorcise, Make Your Move); `anySubtypes` in a static's `affected` (Timber Protector); `not` in `activateIf` (Security Detail); damage to the trigger's object (Powerstone Minefield); `anyOf` in a trigger's source (Canoptek Spyder).
+
 **Repair ruled into the loop slice (`ENGINE-2026-12-31-repeat-a-loop.md`), one argument, 23 cards:** an activated ability that targets by power, toughness or mana value is never offered (`QualityMatches` in `Engine.cs` needs `full: true`; cause and proof: `rulings/compiler/COMPILER-2026-12-31-3a82d78-review.md`). With it, the checker should use a creature's and a land's own activated abilities, as it does for artifacts: that gap hid the fault.
 
 **Group 3, first part merged (0.3.91, engine PR 72):** 346 of the 347 load; 343 are read right, and Broken Wings, Return to the Earth and Make Your Move need the compiler's mend in `rulings/engine/ENGINE-2027-01-01-8293f6c-review.md`. With the next part: `stats` inside a member of a described target, the supertype Snow, "up to one".

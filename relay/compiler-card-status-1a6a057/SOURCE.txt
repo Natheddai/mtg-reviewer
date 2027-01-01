@@ -1,0 +1,1 @@
+compiler output/v06/card-status.tsv and card-status.header.md at 1a6a057 (mtg-compiler PR 44, return, exile, Clue, Food and mana; engine pin 0.3.94): 32502 rows, corpus 6400 fully supported. Newer than compiler-card-status-b953fa1.
