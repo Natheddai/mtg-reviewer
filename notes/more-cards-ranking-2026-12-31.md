@@ -60,6 +60,11 @@ So each engine slice pays at the next re-pin, before any compiler work. Examples
 - **Needs both, upper bounds:** discard by others 378, mill 266 and surveil 127, infect and -1/-1 counters 223, regenerate 216, kicker 159, morph 120, crew 71.
 - **Small asks, new:** a colour inside a member of a described target ("target white or black creature", "black or red permanent") about 15 cards; three or more `addMana` in one ability (Crystal Quarry, the Attendants) about 10; living weapon 11, its expansion is in the manifest but refused; the checker stops at an Aura that returns itself to hand, 12.
 
+**Groups 3 and 4 counted card by card** (2027-01-01, the 892 cards of compiler PR 43 that wait on the engine alone, each judged by the 0.3.95 manifest; `notes/probes-stack-preview/effects-alone.py.txt`):
+- **Two or three effects: 395.** 247 of them join effects that each work alone already; with draw then discard (34), modes (53) and the supertype Snow (15) that is the next slice, `rulings/engine/ENGINE-2027-01-01-effect-lists.md`, 349 cards (`notes/effect-list-cards-2027-01-01.tsv`).
+- **One effect of another shape: 382.** A group ("each attacking creature", "destroy all white creatures") 138, a card in a graveyard 51, discard 44, a player (life, draw, damage) 41, mana 17, proliferate 16, scry 11, the rest smaller or mixed.
+- After both, lists that also need one of these shapes: about 110 more, and 32 modal spells.
+
 **Repair ruled into the loop slice (`ENGINE-2026-12-31-repeat-a-loop.md`), one argument, 23 cards:** an activated ability that targets by power, toughness or mana value is never offered (`QualityMatches` in `Engine.cs` needs `full: true`; cause and proof: `rulings/compiler/COMPILER-2026-12-31-3a82d78-review.md`). With it, the checker should use a creature's and a land's own activated abilities, as it does for artifacts: that gap hid the fault.
 
 **Group 3, first part merged (0.3.91, engine PR 72):** 346 of the 347 load; 343 are read right, and Broken Wings, Return to the Earth and Make Your Move need the compiler's mend in `rulings/engine/ENGINE-2027-01-01-8293f6c-review.md`. With the next part: `stats` inside a member of a described target, the supertype Snow, "up to one".

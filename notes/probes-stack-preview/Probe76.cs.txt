@@ -1,0 +1,140 @@
+using System; using System.Collections.Generic; using System.Collections.Immutable; using System.Linq; using System.Reflection; using System.Text.Json; using System.IO; using MtgEngine;
+namespace MtgEngine.Tests;
+/// Review of engine PR 76 (0.3.95): PreviewStack with all supported cards of the compiler's corpus. Env: P76_CARDS (jsonl of cards), P76_FROM, P76_TO (seeds).
+public static class Probe76Tests
+{
+    const BindingFlags All = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static;
+    static CardDatabase? _db; static List<CardDefinition> _real = new();
+    static CardDatabase Db()
+    {
+        if (_db != null) return _db;
+        var all = TestHelpers.Cards().All.ToDictionary(d => d.Id, StringComparer.OrdinalIgnoreCase); var got = new List<CardDefinition>(); int bad = 0;
+        foreach (var chunk in File.ReadLines(Environment.GetEnvironmentVariable("P76_CARDS")!).Chunk(500))
+            foreach (var d in DslLoader.LoadFromJson("{\"schemaVersion\":\"0.50\",\"cards\":[" + string.Join(",", chunk) + "]}").All) { if (!d.Supported) bad++; else got.Add(d); all[d.Id] = d; }
+        _real = got; Console.WriteLine($"  cards: {got.Count} supported, {bad} not"); return _db = new CardDatabase(all.Values);
+    }
+    // every AbilityEffect anywhere below x
+    static IEnumerable<AbilityEffect> Below(object? x, int depth = 0)
+    {
+        if (x == null || x is string || x.GetType().IsPrimitive || x.GetType().IsEnum || depth > 12) yield break;
+        if (x is AbilityEffect a) yield return a;
+        if (x is System.Collections.IEnumerable e) { if (x.GetType().Name.StartsWith("ImmutableArray") && (bool)x.GetType().GetProperty("IsDefault")!.GetValue(x)!) yield break; foreach (var y in e) foreach (var z in Below(y, depth + 1)) yield return z; yield break; }
+        if (x.GetType().Namespace != "MtgEngine") yield break;
+        foreach (var p in x.GetType().GetProperties(BindingFlags.Instance | BindingFlags.Public)) if (p.GetIndexParameters().Length == 0 && p.Name != "EqualityContract")
+        { object? v; try { v = p.GetValue(x); } catch { continue; } foreach (var z in Below(v, depth + 1)) yield return z; }
+    }
+    static bool Hid(AbilityEffect a) => (a.Effect != CardEffect.DrawCards || a.Word == "random") && DslVocabulary.ReadsHiddenOrRandom(a.Effect, a.Word);
+    /// A. Hidden reads nested where ReadsHidden doesn't look: by the property path they sit at.
+    [MtgTest] public static void Test_Probe76A_NestedHidden()
+    {
+        Db(); var by = new SortedDictionary<string, List<string>>();
+        void Walk(object? x, string path, string card, bool seen, int depth)
+        {
+            if (x == null || x is string || x.GetType().IsPrimitive || x.GetType().IsEnum || depth > 12) return;
+            if (x is AbilityEffect a && Hid(a) && !seen) { if (!by.TryGetValue(path + ":" + a.Effect, out var l)) by[path + ":" + a.Effect] = l = new(); l.Add(card); }
+            if (x is System.Collections.IEnumerable e) { if (x.GetType().Name.StartsWith("ImmutableArray") && (bool)x.GetType().GetProperty("IsDefault")!.GetValue(x)!) return; foreach (var y in e) Walk(y, path, card, seen, depth + 1); return; }
+            if (x.GetType().Namespace != "MtgEngine") return;
+            foreach (var p in x.GetType().GetProperties(BindingFlags.Instance | BindingFlags.Public)) if (p.GetIndexParameters().Length == 0 && p.Name != "EqualityContract")
+            { object? v; try { v = p.GetValue(x); } catch { continue; } Walk(v, path + "." + p.Name, card, false, depth + 1); }
+        }
+        foreach (var d in _real) Walk(d, "", d.Name, false, 0);
+        foreach (var (k, l) in by) Console.WriteLine($"   {k}: {l.Distinct().Count()} ({string.Join(", ", l.Distinct().Take(3))})");
+    }
+    static readonly MethodInfo SameM = typeof(StackPreviewTests).GetMethod("Same", All)!;
+    static T Get<T>(object o, string f) => (T)o.GetType().GetField(f, All)!.GetValue(o)!;
+    static GameState Others(GameState s, int seat, Random r)
+    {
+        var objs = s.Objects.ToBuilder();
+        foreach (var p in s.Players) foreach (int id in p.Library.Concat(p.Index == seat ? ImmutableArray<int>.Empty : p.Hand)) if (s.Objects[id].CommanderKey == null) objs[id] = s.Objects[id] with { DefinitionId = _real[r.Next(_real.Count)].Id };
+        return s with { Objects = objs.ToImmutable() };
+    }
+    static int asked = 0, complete = 0, deep = 0, spells = 0, flagged = 0, hid = 0; static readonly List<string> bad = new(); static readonly HashSet<string> used = new(), deepCards = new(); static readonly SortedDictionary<string, int> why = new();
+    static void Look(GameEngine eng, int seed, int k, Random rng)
+    {
+        int n = eng.State.Players.Length; var top = eng.State.Stack[^1]; var db = Db();
+                    for (int seat = 0; seat < n; seat++) try
+                    {
+                        if (!eng.State.Players[seat].IsAlive) continue;
+                        var (s, c, pend, h) = (eng.State, eng.Log.Count, eng.Pending, GameSerialization.StateHash(eng.State));
+                        var sb = (GameEngine)typeof(GameEngine).GetMethod("SandboxFor", All)!.Invoke(eng, new object[] { seat })!; var r = (StackPreview)typeof(GameEngine).GetMethod("RunStack", All)!.Invoke(sb, new object[] { 1000 })!; asked++;
+                        var flags = Get<List<PreviewFlag>>(typeof(GameEngine).GetField("_preview", All)!.GetValue(sb)!, "Flags");
+                        string said = JsonSerializer.Serialize(r), where = $"seed {seed} step {k} seat {seat} top {top.Kind} {db.Get(top.DefinitionId).Name}";
+                        if (!ReferenceEquals(s, eng.State) || c != eng.Log.Count || !ReferenceEquals(pend, eng.Pending) || h != GameSerialization.StateHash(eng.State)) bad.Add(where + ": MOVED");
+                        foreach (string x in r.Reasons) { string y = System.Text.RegularExpressions.Regex.Replace(x, @"\d+", "#"); why[y] = why.GetValueOrDefault(y) + 1; }
+                        if (k % 2 == 0) { hid++; string o = JsonSerializer.Serialize(eng.TestFork(Others(eng.State, seat, rng)).Seat(seat).PreviewStack(1000)); if (o != said) bad.Add($"{where}: LEAK\n      {said}\n      {o}"); }
+                        if (!r.Complete) continue; complete++; if (r.Run > 1) { deep++; deepCards.Add(top.DefinitionId); } if (top.Kind == StackItemKind.Spell) spells++; used.Add(top.DefinitionId);
+                        if (flags.Count > 0) { flagged++; bad.Add(where + ": COMPLETE BUT LEFT OUT " + string.Join("; ", flags.Select(f => f.What))); }
+                        try { SameM.Invoke(null, new object[] { eng, r, where }); } catch (TargetInvocationException x) { bad.Add("WRONG " + x.InnerException!.Message); }
+                    }
+                    catch (Exception x) { var i = x is TargetInvocationException t ? t.InnerException! : x; bad.Add($"seed {seed} step {k} {db.Get(top.DefinitionId).Name}: THREW {i.GetType().Name} {i.Message} {i.StackTrace?.Split('\n').FirstOrDefault()}"); }
+    }
+    static void Tell(string head)
+    {
+        Console.WriteLine($"  {head}: {asked} previews, {complete} complete ({deep} of several, of {deepCards.Count} cards; {spells} spells) of {used.Count} cards, {hid} with other hidden cards, {flagged} flagged, {bad.Count} BAD");
+        foreach (var g in bad.GroupBy(b => System.Text.RegularExpressions.Regex.Replace(b.Split('\n')[0], @"\d+", "#")).Take(25)) Console.WriteLine($"   x{g.Count()} {g.First()}");
+        foreach (var (w, c) in why.OrderByDescending(x => x.Value).Take(25)) Console.WriteLine($"     {c} {w}");
+    }
+    /// C. Every card with a triggered ability, two at a time with two of the other seat's: creatures enter together, attack-free; then die together; spells and drains as they come. Every stack on the way is previewed, and played down by passing.
+    [MtgTest] public static void Test_Probe76C_ManyAtOnce()
+    {
+        var db = Db(); int part = int.Parse(Environment.GetEnvironmentVariable("P76_PART") ?? "0"), of = int.Parse(Environment.GetEnvironmentVariable("P76_OF") ?? "1"), secs = int.Parse(Environment.GetEnvironmentVariable("P76_SECS") ?? "50");
+        var cards = _real.Where(d => d.Triggers is { Count: > 0 } && !d.IsLand && d.Types!.Any(t => t is "Creature" or "Artifact" or "Enchantment") && d.Subtypes?.Contains("Aura") != true).ToList();
+        var clock = System.Diagnostics.Stopwatch.StartNew(); int boards = 0, crash = 0, most = 0;
+        var order = new Random(76); var mix = cards.OrderBy(_ => order.Next()).ToList();
+        for (int c = part; c * 3 + 2 < mix.Count && clock.Elapsed.TotalSeconds < secs; c += of)
+        {
+            var rng = new Random(c); var three = mix.Skip(c * 3).Take(3).Select(d => d.Id).ToArray();
+            var decks = Enumerable.Range(0, 3).Select(p => TestHelpers.Deck(("forest", 10), ("plains", 10), ("grizzly", 14), (three[0], 3), (three[1], 3), (three[2], 3))).ToList();
+            try
+            {
+                var eng = TestHelpers.NewGame(decks, (ulong)c, db); TestHelpers.KeepAllMulligans(eng); TestHelpers.GoToMain1(eng); boards++; var seen = new FuzzTests.LoopSeen();
+                int[] Of(int p, string id, int m) => eng.State.Players[p].Library.Concat(eng.State.Players[p].Hand).Where(i => eng.State.Objects[i].DefinitionId == id).Take(m).ToArray();
+                void Down()
+                {
+                    for (int k = 0; k < 120 && !eng.State.IsGameOver && eng.Pending != null && eng.Log.Count < 5000; k++)
+                    {
+                        if (eng.Pending is PriorityActionRequest)
+                        {
+                            if (eng.State.Stack.IsEmpty) return;
+                            most = Math.Max(most, eng.State.Stack.Length); if (eng.OpenStaging() == null && eng.State.PassCount == 0) Look(eng, c, k, rng); TestHelpers.Pass(eng);
+                        }
+                        else FuzzTests.RandomDecision(eng, eng.Pending, rng, (ulong)c, seen);
+                    }
+                }
+                void Put(int[] ids) { if (ids.Length == 0 || eng.State.IsGameOver || eng.Pending is not PriorityActionRequest || !eng.State.Stack.IsEmpty) return; eng.TestMoveTogetherTo(Zone.Battlefield, ids); Down(); }
+                void Gone(int p) { if (eng.State.IsGameOver || eng.Pending is not PriorityActionRequest || !eng.State.Stack.IsEmpty) return; var ids = eng.State.Battlefield.Where(i => eng.State.Objects[i] is { } o && o.OwnerIndex == p && o.DefinitionId == "grizzly").Take(3).ToArray(); if (ids.Length > 0) { eng.TestMoveTogetherTo(Zone.Graveyard, ids); Down(); } }
+                Put(Of(0, "forest", 3).Concat(Of(0, "plains", 3)).Concat(Of(1, "forest", 3)).ToArray()); foreach (string id in three) { Put(Of(0, id, 2)); } Put(Of(1, three[c % 3], 1));
+                Put(Of(0, "grizzly", 3)); Put(Of(1, "grizzly", 3)); foreach (int p in new[] { 0, 1, 2 }) if (!eng.State.IsGameOver) eng.TestSetLife(p, 1 + rng.Next(4)); Gone(1); Gone(0); Put(Of(0, "grizzly", 4)); Gone(0); Put(Of(0, three[0], 1).Concat(Of(0, three[1], 1)).ToArray());
+            }
+            catch (Exception x) { crash++; if (crash < 6) Console.WriteLine($"   stopped {c} {string.Join(",", three)}: {x.Message.Split('\n')[0]}"); }
+        }
+        Tell($"PROBE C part {part}/{of}: {boards} boards, {crash} stopped, most on the stack {most}");
+    }
+    /// B. Games of two to four seats with any of the corpus cards, much mana from the start; every seat previews at every question with something on the stack.
+    [MtgTest] public static void Test_Probe76B_CorpusGames()
+    {
+        if (Environment.GetEnvironmentVariable("P76_ABL") is { } ab) GameEngine.TestPreviewAblation = Enum.Parse<GameEngine.PreviewAblation>(ab);
+        var db = Db(); int from = int.Parse(Environment.GetEnvironmentVariable("P76_FROM") ?? "0"), to = int.Parse(Environment.GetEnvironmentVariable("P76_TO") ?? "20"), secs = int.Parse(Environment.GetEnvironmentVariable("P76_SECS") ?? "50");
+        int games = 0, crash = 0; var clock = System.Diagnostics.Stopwatch.StartNew();
+        string[] basics = { "plains", "island", "swamp", "mountain", "forest" }; var rec = typeof(FuzzTests).GetMethod("RandomDecision", All)!; var cols = new[] { ManaColor.White, ManaColor.Blue, ManaColor.Black, ManaColor.Red, ManaColor.Green };
+        for (int seed = from; seed < to && clock.Elapsed.TotalSeconds < secs; seed++)
+        {
+            var rng = new Random(seed); int n = 2 + rng.Next(3); var decks = new List<List<string>>();
+            for (int p = 0; p < n; p++) { var d = new List<string>(); foreach (string b in basics) for (int i = 0; i < 6; i++) d.Add(b); for (int i = 0; i < 40; i++) d.Add(_real[rng.Next(_real.Count)].Id); decks.Add(d); }
+            GameEngine eng; try { eng = TestHelpers.NewGame(decks, (ulong)seed, db); TestHelpers.KeepAllMulligans(eng); TestHelpers.GoToMain1(eng);
+                for (int p = 0; p < n; p++) eng.TestMoveTogetherTo(Zone.Battlefield, basics.SelectMany(b => eng.State.Players[p].Library.Where(i => eng.State.Objects[i].DefinitionId == b).Take(2)).ToArray());
+                for (int p = 0; p < n; p++) { eng.TestMoveTogetherTo(Zone.Battlefield, eng.State.Players[p].Library.Where(i => db.Get(eng.State.Objects[i].DefinitionId) is { IsLand: false } d && d.Types!.Any(t => t is "Creature" or "Artifact" or "Enchantment") && d.Subtypes?.Contains("Aura") != true).Take(5).ToArray()); for (int z = 0; z < 60 && eng.Pending is not (null or PriorityActionRequest); z++) FuzzTests.RandomDecision(eng, eng.Pending, rng, (ulong)seed, new FuzzTests.LoopSeen()); } } catch (Exception x) { crash++; if (crash < 4) Console.WriteLine($"   setup {seed}: {x.Message}"); continue; }
+            games++; var seen = new FuzzTests.LoopSeen(); var last = new Dictionary<int, int>();
+            for (int k = 0; k < 900 && !eng.State.IsGameOver && eng.Pending != null && eng.Log.Count < 6000 && clock.Elapsed.TotalSeconds < secs; k++)
+            {
+                if (eng.Pending is PriorityActionRequest && !eng.State.Stack.IsEmpty && eng.OpenStaging() == null && last.GetValueOrDefault(0) != eng.State.Stack[^1].StackId * 1000 + eng.State.Stack.Length)
+                {
+                    last[0] = eng.State.Stack[^1].StackId * 1000 + eng.State.Stack.Length; var top = eng.State.Stack[^1];
+                    Look(eng, seed, k, rng);
+                }
+                try { rec.Invoke(null, new object[] { eng, eng.Pending, rng, (ulong)seed, seen }); } catch (Exception) { crash++; break; }
+            }
+        }
+        Tell($"PROBE B seeds {from}..: {games} games, {crash} stopped");
+    }
+}

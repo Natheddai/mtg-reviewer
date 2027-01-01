@@ -1,0 +1,112 @@
+# Two scripts of the review of engine PR 76. Input: corpus-cards.jsonl of the compiler's tools/corpus_line.py, its refused cards (residue empty) in /tmp/unsup.jsonl; /tmp/comp is a compiler checkout.
+# 1. sort the cards
+import json,collections,re
+M=json.load(open('/home/user/mtg-engine/contract/capabilities.json'))
+U=[json.loads(l) for l in open('/tmp/unsup.jsonl')]
+newc=set(l.split('\t')[0] for l in open('/home/user/mtg-reviewer/notes/return-exile-clue-cards-2027-01-01.tsv'))
+def effs(c):
+    # (place, effects list)
+    out=[]
+    s=c.get('spell') or {}
+    if s.get('effects'): out.append(('spell',s['effects'],s))
+    for m in (s.get('modes') if isinstance(s.get('modes'),list) else []): out.append(('mode',m.get('effects',[]) if isinstance(m,dict) else [],m))
+    for a in c.get('abilities',[]):
+        if a.get('effects') is not None: out.append((a['kind'],a['effects'],a))
+        if a.get('modes'): out.append(('tmode',[],a))
+    return out
+print(collections.Counter(k for r in U for k in r['card'].keys()).most_common(40))
+n=collections.Counter(); multi=[];single=[];
+for r in U:
+    c=r['card']; e=effs(c); mx=max([len(x[1]) for x in e] or [0]); modal=any(p in('mode','tmode') for p,_,_ in e) or 'modes' in json.dumps(c)
+    r['g']='modal' if modal else 'multi' if mx>=2 else 'single' if mx==1 else 'other'
+    n[r['g']]+=1
+print(n)
+def T(t):
+    if t is None: return '-'
+    if isinstance(t,str): return t
+    f=[]
+    if t.get('mode')=='target': f.append('target')
+    f.append(t.get('of','?')+(':'+t['controller'] if t.get('of')=='player' and 'controller' in t else ''))
+    ks=set(t)-{'mode','of','controller'}
+    d='desc' if ks-{'types'} or len(t.get('types',[]))>1 or t.get('types') not in (None,['Creature']) else 'creature' if t.get('types') else ''
+    if t.get('of') in('permanent','card') : f.append(d or 'any')
+    if t.get('zone'): f.append('zone='+str(t['zone']))
+    return ' '.join(f)
+json.dump([dict(name=r['name'],g=r['g'],card=r['card']) for r in U],open('/tmp/u.json','w'))
+c1=collections.Counter(); ex={}
+for r in U:
+    if r['g']=='single':
+        k=[]
+        for p,es,a in effs(r['card']):
+            for e in es: k.append(f"{p}:{e.get('node')}[{T(e.get('target'))}]")
+        k=' + '.join(sorted(set(k))); c1[k]+=1; ex.setdefault(k,[]).append(r['name'])
+print(len(c1)); 
+for k,v in c1.most_common(45): print(v,k,ex[k][:2])
+c2=collections.Counter(); ex={}
+for r in U:
+    if r['g']=='multi':
+        for p,es,a in effs(r['card']):
+            if len(es)>1:
+                k=p+': '+' , '.join(f"{e.get('node')}[{T(e.get('target'))}]" for e in es); c2[k]+=1; ex.setdefault(k,[]).append(r['name'])
+print('MULTI',len(c2))
+for k,v in c2.most_common(45): print(v,k,ex[k][:2])
+print('in compiler slice', sum(r['name'] in newc for r in U))
+
+# 2. judge each effect alone
+import sys,json,copy,collections
+sys.path[:0]=['/tmp/comp','/tmp/comp/tools']
+import corpus_line as cl
+from deck_report import schema_first_verdicts
+M=json.load(open('/home/user/mtg-engine/contract/capabilities.json')); S=json.load(open(f"/tmp/comp/schema/card-dsl.v{M['dsl']}.json")); O=cl.ManifestOracle(M)
+def ok(card):
+    c=copy.deepcopy(card); c['id']='p'
+    try: r=O.check(c,M['dsl'])
+    except Exception as e: return None
+    return bool(getattr(r,'supported',None) if hasattr(r,'supported') else r.ok if hasattr(r,'ok') else r)
+U=json.load(open('/tmp/u.json')); import re
+print(O.check(copy.deepcopy(U[0]['card']),M['dsl']))
+def spellword(e,w):
+    return w
+res=collections.defaultdict(list); fails=collections.Counter(); exf={}
+def key(e,p):
+    t=e.get('target'); t2=dict(t) if isinstance(t,dict) else {}
+    return f"{p}:{e['node']}[{t2.get('mode','')} {t2.get('of','self' if t2.get('self') else t2.get('ref','?'))} {t2.get('controller','') if t2.get('of')=='player' else ''} {t2.get('zone','')}]"
+WORDS=[w for w in (M.get('spellTargets') or [])] if isinstance(M.get('spellTargets'),list) else list(M.get('spellTargets',{}))
+def one(card,path,e,kind):
+    # a card with only this effect
+    base={k:card[k] for k in ('id','oracleId','name','manaCost','colorIdentity','text','types','power','toughness','subtypes','supertypes') if k in card}
+    if kind=='spell':
+        for w in [card['spell'].get('targets')]+['none','']+WORDS:
+            sp={k:v for k,v in card['spell'].items() if k in('additionalCosts',)}
+            sp['effects']=[e]
+            if w: sp['targets']=w
+            if ok({**base,'spell':sp}): return True
+        return False
+    a=copy.deepcopy(path); a['effects']=[e]; return bool(ok({**base,'abilities':[a]}))
+for r in U:
+    if r['g']!='multi': continue
+    c=r['card']; bad=[]; 
+    if 'spell' in c and isinstance(c['spell'],dict) and c['spell'].get('effects'):
+        for e in c['spell']['effects']:
+            e2={k:v for k,v in e.items() if k not in('ifYouDid','ifYouDidNot')}
+            if not one(c,None,e2,'spell'): bad.append(key(e,'spell'))
+    for a in c.get('abilities',[]):
+        for e in a.get('effects') or []:
+            e2={k:v for k,v in e.items() if k not in('ifYouDid','ifYouDidNot')}
+            if not one(c,a,e2,a['kind']): bad.append(key(e,a['kind']))
+    r['bad']=bad
+    res['join only' if not bad else 'also needs']+= [r['name']]
+    for b in set(bad): fails[b]+=1; exf.setdefault(b,[]).append(r['name'])
+for k,v in res.items(): print(k,len(v),v[:12])
+for k,v in fails.most_common(30): print(v,k,exf[k][:3])
+json.dump(U,open('/tmp/u2.json','w'))
+J=[r for r in U if r['g']=='multi' and not r['bad']]
+c=collections.Counter(); ex={}
+for r in J:
+    ps=[]
+    if 'spell' in r['card'] and r['card']['spell'].get('effects') and len(r['card']['spell']['effects'])>1: ps.append(('spell',r['card']['spell']['effects']))
+    for a in r['card'].get('abilities',[]):
+        if len(a.get('effects') or [])>1: ps.append((a['kind'],a['effects']))
+    k=' | '.join(p+': '+','.join(e['node'] for e in es) for p,es in ps); c[k]+=1; ex.setdefault(k,[]).append(r['name'])
+print(len(c)); 
+for k,v in c.most_common(40): print(v,k,ex[k][:3])
