@@ -1,12 +1,12 @@
-# Engine ruling: effects on a chosen player, then five small shapes
+# Engine ruling: effects on a chosen player, then the small shapes
 
 Date: 2027-01-01 · **Built, reviewed and merged by Duet, Opus** (DSL schema). One build session ($10 to $15), one review. No walkthrough: discards and targets exist, no new decision type. If one is needed, stop and report.
 Advances: ROADMAP "Later" 1; the rest of group 3. What `ENGINE-2027-01-01-modes-players.md` left; its modes are merged (0.3.98, PR 79, D134).
 
-**In plain terms:** "target player draws two cards" and "target opponent discards a card" work in every kind of ability, and five small wordings are taken. Up to 96 cards, then 46. What could go wrong: the wrong player chooses, or a card's second half hits someone else. Nothing is needed from you.
+**In plain terms:** "target player draws two cards" and "target opponent discards a card" work in every kind of ability, and some small wordings are taken. Up to 96 cards, then about 60. What could go wrong: the wrong player chooses, or a card's second half hits someone else. Nothing is needed from you.
 
 ## Starts when
-The credit allows it, build and review together (user, 2026-12-31). It doesn't wait for the compiler, and may run beside `COMPILER-2027-01-01-modes-players.md`.
+The credit allows it, build and review together (user, 2026-12-31). It waits for nothing else: the compiler is on 0.3.98.
 
 ## First: a chosen player (96 cards)
 Names: part "2 a chosen player, you" of `notes/group-3-after-modes-cards-2027-01-01.tsv`.
@@ -15,14 +15,16 @@ Names: part "2 a chosen player, you" of `notes/group-3-after-modes-cards-2027-01
 - A list's second effect may be about that same player ("Target player draws two cards and loses 2 life"): one target, chosen once.
 - A player who has left or can't be targeted any more: nothing happens (608.2b).
 
-## Then: five small shapes (46 cards)
-`notes/engine-ask-small-shapes.md`. Take those that are a row in a table, leave the others and say which.
+## Then: the small shapes (46 cards, and 14 or so)
+`notes/engine-ask-small-shapes.md`, 1 to 5 first. Then 6 to 9, new from compiler PR 47: Powerstone Minefield's (up to 9 cards), Canoptek Spyder's, Security Detail's and Gate to Phyrexia's (up to 4). Take those that are a row in a table, leave the others and say which.
+
+**Last, if there is room: 10, the checker's own board** (28 cards, Skemfar Avenger among them). It changes no rule of play. Otherwise it goes to the next slice.
 
 ## Carried from the review of 0.3.98
 If you touch `V06Checker.Older`: no test notices when a mode is judged without v0.52's words (`older._minor`). One case for it.
 
 ## Format number
-Treat v0.53 as frozen (the compiler pins 0.3.98 about now) and cut **v0.54**, with its own number in the schema's `schemaVersion` pattern. Before pushing run `tools/schema-conformance/validate.py` as `ci.yml` does.
+v0.53 is frozen (compiler PR 47 pins it). Cut **v0.54**, with its own number in the schema's `schemaVersion` pattern. Before pushing run `tools/schema-conformance/validate.py` as `ci.yml` does.
 
 ## Where to stop
 Done: open the pull request and stop. **At 150,000 tokens of context beyond the starting load:** finish the test you are on, write `HANDOFF.md` (what is left), push, open the pull request, stop. The players can be merged alone. Version lists, schema and log readers change **before** the whole suite and the 1,000 games, which run **once**, at the end.
