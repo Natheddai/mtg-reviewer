@@ -1,0 +1,1 @@
+engine dist/engine-checkcard-0.3.94/ at 845601d0c60dc236f2768cf34562fced1782a310 (the merge of engine PR 75; engine 0.3.94, Card DSL 0.50; built per BUILD.txt; the card language, loader and checker as in 0.3.92), copied byte-for-byte; reviewer checked SHA256SUMS (every file)
