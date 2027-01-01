@@ -1,0 +1,7 @@
+import sys,re,json,csv,collections
+R=sys.argv[1]; sys.path[:0]=[R+'/tools',R]
+import corpus_line as cl
+ctx=cl.load_context(); pool={cl.nfc(c['name']):c for c in cl.universe_of(cl.read_oracle(cl.ORACLE_FILE))}
+J=lambda n: cl.judge_card(n,pool[n],ctx['oracle'],ctx['schema'],cl.ORACLE_STAMP,False,ctx['manifest'])
+for n in ('Exhilarating Elocution',"In Oketra's Name","Tori D'Avenant, Fury Rider",'Rumbleweed','Eel-Hounds'):
+    r=J(n); print(n,{k:str(v)[:110] for k,v in r.items() if k in('compilerVerdict','residue','compilerReason')}, 'card' if r.get('card') else 'no card')

@@ -1,0 +1,32 @@
+# every supported card: a selector with other:true whose printed "other" may not mean "other than the source"
+import json,re,sys,csv
+from concurrent.futures import ProcessPoolExecutor
+R='/home/user/mtg-compiler'; sys.path[:0]=[R+'/tools',R]
+import corpus_line as cl
+def sup(): 
+    with open(R+'/output/v06/card-status.tsv',encoding='utf8',newline='') as f: return [r['name'] for r in csv.DictReader(f,delimiter='\t',quoting=csv.QUOTE_NONE) if r['pass']=='1']
+ctx=cl.load_context(); pool={cl.nfc(c['name']):c for c in cl.universe_of(cl.read_oracle(cl.ORACLE_FILE))}
+def one(n):
+    c=pool[n]; t=c.get('oracle_text') or ' // '.join(f.get('oracle_text','') for f in c.get('card_faces',[]))
+    if not re.search(r'other',t,re.I): return None
+    card=cl.judge_card(n,c,ctx['oracle'],ctx['schema'],cl.ORACLE_STAMP,False,ctx['manifest'])['card']
+    hits=[]
+    def eff(es,place):
+        prev=[]
+        for e in es:
+            j=json.dumps({k:v for k,v in e.items() if k!='effects'})
+            if '"other": true' in j: hits.append((place,len(prev),bool('"mode": "target"' in json.dumps(prev)),j[:230]))
+            prev.append(e)
+    def go(x):
+        if isinstance(x,dict):
+            if isinstance(x.get('effects'),list): eff(x['effects'],x.get('kind','spell'))
+            for v in x.values(): go(v)
+        elif isinstance(x,list):
+            for v in x: go(v)
+    go(card); return (n,t,hits) if hits else None
+if __name__=='__main__':
+    names=sup()
+    with ProcessPoolExecutor(4) as ex: res=[r for r in ex.map(one,names,chunksize=100) if r]
+    sus=[(n,t,h) for n,t,h in res if any(p=='spell' or i>0 for p,i,_,_ in h)]
+    print(len(names),len(res),'suspects',len(sus)); un=[r['name'] for r in csv.DictReader(open('/tmp/newst.tsv',encoding='utf8',newline=''),delimiter='\t',quoting=csv.QUOTE_NONE) if r['status'] in('compiler-unsupported','checker-fail','checker-unsupported')]; w=[r for r in map(one,un) if r and any(p=='spell' or i>0 for p,i,_,_ in r[2])]; print('WAITING',[(n,re.sub(r' ?\([^)]*\)','',t)[-170:],[x[:3] for x in h]) for n,t,h in w])
+    for n,t,h in sus: print('#',n,'|',re.sub(r' ?\([^)]*\)','',t).replace('\n',' / ')[:420],'\n   ',[x[:3] for x in h])
