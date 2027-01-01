@@ -7,7 +7,7 @@ Advances: ROADMAP "Hard bot and Deck Lab bot", step 1 (user, 2027-01-01). Goes b
 
 ## What it does
 On `PlayerSeat` (PlayerApi 1.40.0), names the builder's:
-- **Imagine(guess)**: a game of its own, or a refusal (I15). The guess holds, per seat, card definitions for its hand, its library in order and any face-down exile; the definitions they are looked up in; and a random seed. A card not named stays the blank placeholder. A wrong count is refused.
+- **Imagine(guess)**: a game of its own, or a refusal (I15). The guess holds, per seat, card definitions for its hand, its library in order and any face-down exile; the definitions they are looked up in; and a random seed. Each list has one entry per card of its zone; an empty entry, or a seat left out, stays the blank placeholder, and an entry for a card the seat already sees changes nothing. A list of the wrong length is refused.
 - The imagined game: the pending request, submit, the view of any seat, card facts, game over and winner, and **copy**. No log and no `GameEngine` comes out of it.
 - **Full rules**, unlike a preview: offers are built, spells and abilities can be used, triggers that draw, search or roll happen. Every request kind that can arise can be answered.
 - Imagine is allowed only when the pending request is **the asking seat's own** priority, declare attackers or declare blockers request, with no staging open. Choices inside a cast or a resolution are tried by playing into them on a copy.
@@ -23,7 +23,7 @@ On `PlayerSeat` (PlayerApi 1.40.0), names the builder's:
 - Same position, guess and answers: same result, on Windows and Linux. No clock (I1).
 - Copies can be played **on several threads at once**, with the same results as on one. Name every static cache.
 - **Target, 4 cores:** 1,000 tries in 1 second, each a copy of a mid-game four-player position played 50 answers on. That is about 80 µs an answer; today an answer costs about 500 µs in random games, so offers and payment plans will need to be cheaper (built only when read, or kept).
-- The first commit adds a command that measures this on fixed seeded positions, with memory used. Report the number reached. If the target is missed, say where the time goes; the review rules a speed slice before Play builds Hard. Never trade a rule for speed.
+- The first commit adds a command that measures this on fixed seeded positions, with memory used. Report the number reached. If the target is missed, say where the time goes; the review rules a speed slice before Play builds Hard. Never trade a rule for speed. If it still misses after that slice, the user is asked before Hard's goal or waiting time changes; neither is lowered quietly.
 
 ## Done when
 - A test plays imagined games to the end from seeded positions: casts, abilities, combat, a search, a random result, a player leaving; no request is unanswerable and nothing throws.
