@@ -25,6 +25,8 @@ Expected names: `notes/more-cards-candidates-2026-12-31.tsv`, slices `auras-cycl
 - Text check, two blind spots to close, a test each: "can't block / attack / be blocked this turn" written without an end, and a discard-this-card cost without `zone: hand` (cycling needs it).
 - The engine's checker never uses a creature's or a land's own activated ability. Play one card for each target description that is new in an activated ability.
 
+- **21 cards come back with the re-pin** to the engine version that holds the repair (first commit of the loop slice; O-38). If its contract and checker are in `relay/` when you start, re-pin first and delete the refusal. Otherwise stay on 0.3.86 and leave the 21 out.
+
 ## Known engine refusals: report with counts, don't work around
 "Creatures your opponents control get -1/-0" (the checker's helper isn't reached), a group described by keyword, colour or "attacking", an Aura that taps or takes control of its host, "doesn't untap".
 

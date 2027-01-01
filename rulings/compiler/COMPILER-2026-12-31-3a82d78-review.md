@@ -1,6 +1,6 @@
 # Compiler review: known triggers, costs and effects joined (0.3.86, PR 40)
 
-Verdict: **not merged yet; one fault to fix.** Head `3a82d78`. Ruling: `COMPILER-2026-12-31-combine-known-parts.md`. The same reviewer checks the fix and merges.
+Verdict: **approve, after one fix round.** Reviewed at `3a82d78`, fixed at `bde4087`, merged as `1912ce1`. Everything down to "The fix" describes `3a82d78`. Ruling: `COMPILER-2026-12-31-combine-known-parts.md`.
 
 **In plain terms:** 484 of the 505 new cards are right. The other 21 look right and are compiled right, but the engine never lets you use them: an activated ability that targets by power, toughness or mana value ("{T}: Target creature with power 2 or less can't be blocked this turn") is never offered in a game. The fix for now is to leave those 21 out; the engine repair is one argument and brings them back. That makes **5012** supported cards, up from 4528.
 
@@ -33,4 +33,12 @@ Amphin Pathmage; Anaba Ancestor; Barbarian Lunatic; Battleflight Eagle; Bloodfir
 3. Three safeguards (an "if" that changes nothing; "it" when the cost names another object; "that creature" for the source) have no test that fails without them. Only Drudge Sentinel depends on them today.
 4. Compiling all cards takes 56 s instead of 20 s. Fine now; the limit to watch is `corpus-line`'s 35 minutes.
 
-Cost so far, estimates: build at least $10.15, review about $8. The row goes into `notes/slice-costs.md` with the merge.
+## The fix (`bde4087`), checked
+- **5012** of 32,502 supported, none lost from `main`; exactly the 21 above left, and no other card came or went. Precon 180/652 (Spearbreaker Behemoth is one of the 21), own 278/280, decks 303/305.
+- Compiled again here: 23 cards differ from `3a82d78`, the 21 and Tawnos's Wand and Whalebone Glider, by their verdict and reason only. No card's data changed, and no card supported on `main` differs.
+- The refusal looks at the finished card, whichever reader made it: its own ability, a granted one, a mode or a second face. Its tests also hold what it must leave alone: a group, a graveyard card, a cost, a spell, a trigger (Subterranean Scout).
+- `tools/play_shapes.py`: all 147 checks over the 73 kinds of target and group right.
+- CI green on the head (tests on 3.10 and 3.13, lint, `corpus-line` in 17 minutes of its 35); no new warnings.
+- The refusal goes, with O-38 in the compiler's `HANDOFF.md`, when the pin has the engine repair.
+
+Cost, estimates: build at least $10.15, review about $10 with the second look, fix $4.04.
