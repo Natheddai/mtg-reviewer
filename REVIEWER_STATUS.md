@@ -9,10 +9,10 @@ Budgets: START §10.3. Older text: `notes/status-archive.md`.
 ## Next <!-- budget 1200 -->
 **Duet owns `mtg-engine`** and, until 2027-01-08, `mtg-compiler` (START §7).
 
-- **This project, now:** card picker (being built).
+- **This project, now:** play speed (to build).
 - **Duet, engine** (Opus): (1) `ENGINE-2027-01-01-play-ahead.md` and its walkthrough (ready; before new mechanics, user); (2) `…-stack-preview.md` (for "Resolve all"); (3) the rest of group 3 (ruling to write); (4) `notes/engine-ask-price-facts.md`.
 - **Duet, compiler** (Sonnet): `COMPILER-2027-01-01-costs-and-triggers.md` (now: re-pin to 0.3.90, 21 cards back, about 185 new); then a re-pin per engine card slice.
-- **This project's Play** (order: `ROADMAP.md`): the card picker (the user's message is its ruling); `…-play-speed.md`; `…-resolve-all.md`. A build per slice; carry in the fix from PR 37's review.
+- **This project's Play** (order: `ROADMAP.md`): `…-play-speed.md` (with the fixes carried from the PR 37 and 38 reviews); `…-resolve-all.md`. A build per slice.
 
 Milestone 4's cost goal stays open until three slices per builder (engine, compiler, play) have merged after the housework (engine 6, compiler 3, play 0); then compare with `notes/slice-costs.md`.
 **Never touch git history** until the user has made a fresh zip backup and said go. It is the last cleanup step; goal and conditions: `ROADMAP.md`, milestone 4.
@@ -25,9 +25,9 @@ Open rulings: those in "Next". Housework reviews: `rulings/engine/archive/ENGINE
 |---|---|---|
 | Engine | `9298202` (PR 72) | 0.3.91, DSL v0.50 (open until the compiler takes it), PlayerApi 1.40.0; since 1.39.0 a new request, `LoopAnswerRequest` (bots accept). Review, with three cards the compiler must mend: `ENGINE-2027-01-01-8293f6c-review.md` |
 | Compiler | `0115f82` (PR 41) | engine 0.3.86, DSL 0.49. Review: `COMPILER-2027-01-01-e03ab32-review.md` |
-| Play | `3cddbf6` (PR 37, type picker and land colours, head `4309d04`; review: `PLAY-2027-01-01-e8ed827-review.md`) | 0.16.0, engine 0.3.89, decks `af253b9` (303/305); bot 961/1000 (seeds 16000-16999, bot before 1.10.0; next run 18000); O-33 |
+| Play | `7d93a42` (PR 38, card picker, head `b5cd43d`; review: `PLAY-2027-01-01-18d19d0-review.md`) | 0.17.0, engine 0.3.89, decks `af253b9` (303/305); bot 961/1000 (seeds 16000-16999, bot before 1.10.0; next run 18000); O-33 |
 
-Engine carried: O-40, O-21, L2 (only Crucible's stored mana left), O-53 (D84), O-56, O-81 to O-86, **O-88** (lifelink's life isn't seen by effects that replace life gain: support no such card, like Boon Reflection, before it is fixed), O-89 (loops: D126), O-90 (described targets: D127). Asks: a search event; ordering cards that reach a graveyard at once (404.3); `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (28 cards). Play work to do before certain cards: `notes/play-goad.md` (Glóin), `play-hidden-cards.md` (the Bridge), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md`.
+Engine carried: O-40, O-21, L2 (only Crucible's stored mana left), O-53 (D84), O-56, O-81 to O-86, **O-88** (lifelink's life isn't seen by effects that replace life gain: support no such card, like Boon Reflection, before it is fixed), O-89 (loops: D126), O-90 (described targets: D127). Asks: where a look's other cards go (PR 38); a search event; ordering cards that reach a graveyard at once (404.3); `notes/engine-asks-batch5.md`, `notes/engine-asks-batch7.md` (28 cards). Play work to do before certain cards: `notes/play-goad.md` (Glóin), `play-hidden-cards.md` (the Bridge), `play-planeswalkers.md`, `play-classes.md`, `play-ordering-names.md`, `play-sneak.md`.
 
 ## Open reviewer items <!-- budget 800 -->
 - R-5: engine checks compiler verdicts: four decks done, the rest (precons, corpus) later.
