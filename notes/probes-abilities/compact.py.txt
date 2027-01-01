@@ -1,0 +1,17 @@
+import json,re,sys,collections
+sys.argv=['x']; exec(open('/tmp/show.py').read().split("if __name__")[0])
+done=set(p['off']+p['r50']); KW='flying|first strike|double strike|deathtouch|haste|hexproof|indestructible|lifelink|menace|reach|trample|vigilance|defender|flash|prowess|ward|shroud|fear|intimidate|first_strike|double_strike'
+nz=lambda t:re.sub(r'\{[WUBRGCX0-9/]+\}','{M}',re.sub(r'\b('+KW+r')\b','KW',re.sub(r'\d+','N',re.sub(r'\b(two|three|four|five)\b','N',t))))
+seen=collections.OrderedDict()
+for n,o in d.items():
+    if n in done: continue
+    c=o['card']; short=n.split(',')[0].split(' // ')[0]
+    t=re.sub(r' ?\([^)]*\)','',o['text']).replace(n,'~').replace(short,'~')
+    ls=[x for x in t.split('\n') if x.strip() and not (len(x)<45 and '.' not in x) and not re.match(r'Equip|Enchant|\{T\}: Add \{.\}\.$|This land enters tapped',x)]
+    a=[x for x in c.get('abilities',[]) if x.get('kind') not in('keyword','ward','replacement') and not(x.get('kind')=='activated' and x['costs']==[{'cost':'tap'}] and x['effects'][0]['node']=='addMana' and len(x['effects'])==1)]
+    extra={k:v for k,v in c.items() if k not in SK and k not in('keywords','abilities')}
+    body=s([a,extra]).replace('triggered,trigger:','TR:').replace('activated,costs:','AC:')
+    key=(nz(' / '.join(ls)),nz(re.sub(r'colors:\[.*?\]|color:.','',body)))
+    seen.setdefault(key,[]).append((n,' / '.join(ls),body))
+print(len(seen))
+for k,v in seen.items(): print(f"# {v[0][0]}{' +'+str(len(v)-1) if len(v)>1 else ''}\n {v[0][1]}\n {v[0][2]}")

@@ -1,0 +1,18 @@
+import re,copy,json
+exec(open('/tmp/two.py').read().split("for n in")[0].replace("sys.argv[1]","'/home/user/mtg-compiler'"))
+T=lambda n: pool[n].get('oracle_text') or ''
+p=re.compile(r"(ook at the top \w+ cards of your library\. You may reveal )(an? [^.]+ card)( from among them and put it into your hand\. Put the rest on the bottom of your library in a random order)")
+import csv
+st=[r['name'] for r in csv.DictReader(open('/tmp/newst.tsv',encoding='utf8',newline=''),delimiter='\t',quoting=csv.QUOTE_NONE) if r['status']=='residue']
+c=collections.defaultdict(list); left=collections.Counter()
+for n in st:
+    if not p.search(T(n)): continue
+    o=copy.deepcopy(pool[n]); o['oracle_text']=p.sub(r'\1a creature card\3',o['oracle_text'])
+    r=cl.judge_card(n,o,ctx['oracle'],ctx['schema'],cl.ORACLE_STAMP,False,ctx['manifest'])
+    f=p.search(T(n))[2]
+    k=r['compilerVerdict'] or 'residue'
+    c[k].append((n,f)); 
+    if k!='supported': left[str(r.get('residue') or r.get('compilerReason'))[:150]]+=1
+for k,v in c.items(): print(k,len(v)); 
+print('\n'.join(f'{n}: {f}' for n,f in c['supported']))
+print(left.most_common(14))
