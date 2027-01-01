@@ -1,0 +1,422 @@
+name	part
+Abrade	1 modes
+Abstract Paintmage	5 colour in a cast trigger, mana, counterspell
+Abyssal Horror	2 a chosen player, you
+Active Volcano	1 modes
+Aether Flash	left: z:damage
+Aid the Fallen	4 graveyard
+Alley Evasion	1 modes
+Anarchist	4 graveyard
+Aragorn, the Uniter	5 colour in a cast trigger, mana, counterspell
+Archon of Falling Stars	4 graveyard
+Archwing Dragon	left: z:moveZone
+Arcum's Astrolabe	left: F:mana symbol {S} not implemented
+Argivian Find	4 graveyard
+Argivian Restoration	4 graveyard
+Armistice	2 a chosen player, you
+Armored Guardian	left: z:choose, z:grantKeyword
+Armus, Skin of Evil	2 a chosen player, you
+Artful Takedown	1 modes
+Artistic Refusal	2 a chosen player, you
+Ashnod's Altar	5 colour in a cast trigger, mana, counterspell
+Aspect of Lamprey	left: F:an Aura needs an enchant ability (303.4a)
+Aspect of Mongoose	left: F:an Aura needs an enchant ability (303.4a)
+Auramancer	4 graveyard
+Auroral Procession	4 graveyard
+Bad Deal	3 each player
+Ballynock Trapper	5 colour in a cast trigger, mana, counterspell
+Bargain	2 a chosen player, you
+Basilica Bell-Haunt	3 each player
+Battle Menu	left: F:unknown field 'name'
+Benevolent Bodyguard	left: z:choose, z:grantKeyword
+Bishop of the Bloodstained	2 a chosen player, you
+Bitterblossom	left: F:type 'Kindred' unknown
+Bleak Coven Vampires	2 a chosen player, you
+Bloodhunter Bat	2 a chosen player, you
+Bloodline Culling	1 modes
+Bloodline Necromancer	4 graveyard
+Bloodrage Brawler	2 a chosen player, you
+Bog Gnarr	5 colour in a cast trigger, mana, counterspell
+Boggart Birth Rite	left: F:type 'Kindred' unknown
+Boros Charm	2 a chosen player, you
+Bound in Silence	left: F:type 'Kindred' unknown
+Bovine Intervention	left: z:createToken
+Brainstorm	left: z:moveZone
+Brainsurge	left: z:moveZone
+Branching Bolt	1 modes
+Breath of Life	4 graveyard
+Briarbridge Tracker	left: F:selector field 'token' not legal at position conditionObject
+Brilliant Halo	left: F:an Aura needs an enchant ability (303.4a)
+Broadside Barrage	2 a chosen player, you
+Buccaneer's Bravado	1 modes
+Burglar Rat	3 each player
+Burning Fields	2 a chosen player, you
+Cackling Fiend	3 each player
+Cadaver Imp	4 graveyard
+Callous Inspector	1 modes
+Caltrops	left: z:damage
+Cartographer	4 graveyard
+Cat Burglar	2 a chosen player, you
+Centaur Peacemaker	3 each player
+Cessation	left: F:an Aura needs an enchant ability (303.4a)
+Chaos Charm	1 modes
+Charnelhoard Wurm	4 graveyard
+Cinder Hellion	2 a chosen player, you
+Clachan Festival	left: F:type 'Kindred' unknown
+Cleansing Nova	1 modes
+Cleansing Ray	1 modes
+Clockwork Fox	3 each player
+Command Decision	1 modes
+Complex Automaton	left: z:moveZone
+Concordant Crossroads	left: F:supertype 'World' unknown
+Consult the Necrosages	2 a chosen player, you
+Corrupt Court Official	2 a chosen player, you
+Crash and Burn	1 modes
+Crumbling Vestige	5 colour in a cast trigger, mana, counterspell
+Crush Contraband	1 modes
+Crushing Canopy	1 modes
+Crushing Vines	1 modes
+Cunning Lethemancer	3 each player
+Cyclopean Snare	1 modes
+Dakmor Ghoul	2 a chosen player, you
+Dal R'El, Augment Orphan	5 colour in a cast trigger, mana, counterspell
+Darigaaz's Charm	4 graveyard
+Daring Apprentice	5 colour in a cast trigger, mana, counterspell
+Daring Archaeologist	4 graveyard
+Dawn to Dusk	4 graveyard
+Deadbridge Shaman	2 a chosen player, you
+Deception	2 a chosen player, you
+Decoy Ploy	4 graveyard
+Deface	1 modes
+Defend the Campus	1 modes
+Delirium Skeins	3 each player
+Dementia Bat	2 a chosen player, you
+Despondency	left: F:an Aura needs an enchant ability (303.4a)
+Destroy Evil	1 modes
+Destructive Tampering	1 modes
+Dimir Guildmage	2 a chosen player, you
+Diregraf Captain	2 a chosen player, you
+Disentomb	4 graveyard
+Drainpipe Vermin	left: P-odd:ifYouDid, z:pay
+Dromar's Charm	1 modes
+Druid of the Spade	left: F:selector field 'token' not legal at position conditionObject
+Durable Handicraft	left: z:addCounters, z:pay
+Dying Wail	left: F:an Aura needs an enchant ability (303.4a)
+Déjà Vu	4 graveyard
+Elderfang Disciple	3 each player
+Elven Cache	4 graveyard
+Elvish Doomsayer	3 each player
+Elvish Promenade	left: F:type 'Kindred' unknown
+Ember Weaver	left: F:elector field 'colors' not legal at position conditionObject
+Emberstrike Duo	5 colour in a cast trigger, mana, counterspell
+Emerge from the Cocoon	4 graveyard
+Emeria, the Sky Ruin	4 graveyard
+Encroaching Dragonstorm	left: z:moveZone
+Endless Cockroaches	left: z:moveZone
+Equilibrium	left: z:moveZone, z:pay
+Ertai, Wizard Adept	5 colour in a cast trigger, mana, counterspell
+Esper Charm	2 a chosen player, you
+Estwald Shieldbasher	left: z:grantKeyword, z:pay
+Eternal Taskmaster	left: z:pay
+Eternal Witness	4 graveyard
+Evolution Charm	4 graveyard
+Exhilarating Elocution	2 a chosen player, you
+Exiled Boggart	2 a chosen player, you
+Fable of Wolf and Owl	5 colour in a cast trigger, mana, counterspell
+Failed Inspection	2 a chosen player, you
+Fall to Earth	3 each player
+Fallen Ideal	left: F:an Aura needs an enchant ability (303.4a)
+False Defeat	4 graveyard
+Feast of Succession	left: z:becomeMonarch
+Fell the Pheasant	1 modes
+Fever Charm	1 modes
+Fiery Intervention	1 modes
+Fiery Mantle	left: F:an Aura needs an enchant ability (303.4a)
+Fill with Fright	2 a chosen player, you
+Flame Jet	2 a chosen player, you
+Flash Flood	1 modes
+Fleeting Effigy	left: z:moveZone
+Flowstone Blade	left: F:an Aura needs an enchant ability (303.4a)
+Flowstone Embrace	left: F:an Aura needs an enchant ability (303.4a)
+Font of Ire	2 a chosen player, you
+Food Coma	1 modes
+Fortuitous Find	4 graveyard
+Foul Play	1 modes
+Friendly Teddy	3 each player
+Frilled Deathspitter	2 a chosen player, you
+Frilled Mystic	5 colour in a cast trigger, mana, counterspell
+Fugitive Listener	3 each player
+Fugue	2 a chosen player, you
+Fulminous Forte	1 modes
+Ghost Lantern	left: F:one of a graveyard card to 'hand' not implemented in a spell
+Gilded Goose	5 colour in a cast trigger, mana, counterspell
+Glade Gnarr	5 colour in a cast trigger, mana, counterspell
+Glissa, the Traitor	4 graveyard
+Glitterfang	left: z:moveZone
+Go Forth	1 modes
+Goblin Battle Jester	5 colour in a cast trigger, mana, counterspell
+Goblin Warrens	left: F:nent you control, and above 1 only as the ability's one cost
+Gravedigger	4 graveyard
+Graveshifter	4 graveyard
+Grim Discovery	4 graveyard
+Grixis Charm	1 modes
+Grove of the Burnwillows	3 each player
+HYDRA Infiltration	2 a chosen player, you
+Harsh Annotation	left: z:createToken
+Haru-Onna	left: z:moveZone
+Healing Hands	2 a chosen player, you
+Hearth Charm	1 modes
+Hecteyes	3 each player
+Herald of Anguish	3 each player
+Heroes' Reunion	2 a chosen player, you
+Hierophant's Chalice	2 a chosen player, you
+Highway Robber	2 a chosen player, you
+Hope Charm	2 a chosen player, you
+Hopeful Vigil	left: z:sacrifice
+Howling Golem	3 each player
+Humble the Brute	1 modes
+Icehide Golem	1 modes
+Immortal Phoenix	left: z:moveZone
+Implement of Combustion	2 a chosen player, you
+Implement of Malice	2 a chosen player, you
+Impossible Choice	left: F:unknown field 'name'
+In Oketra's Name	2 a chosen player, you
+Infectious Host	2 a chosen player, you
+Inferno Jet	2 a chosen player, you
+Insight	5 colour in a cast trigger, mana, counterspell
+Inspiration	2 a chosen player, you
+Invasion of Belenon	1 modes
+Invasion of Dominaria	1 modes
+Invasion of Moag	1 modes
+Iroh's Demonstration	1 modes
+Ironclad Slayer	4 graveyard
+Kaito's Pursuit	2 a chosen player, you
+Keep Out	1 modes
+Keldon Arsonist	left: F:nent you control, and above 1 only as the ability's one cost
+Kemuri-Onna	left: z:moveZone
+Kiri-Onna	left: z:moveZone
+Kiss of Death	2 a chosen player, you
+Krark-Clan Engineers	left: F:nent you control, and above 1 only as the ability's one cost
+Krark-Clan Ironworks	5 colour in a cast trigger, mana, counterspell
+Krark-Clan Stoker	5 colour in a cast trigger, mana, counterspell
+Kykar, Wind's Fury	5 colour in a cast trigger, mana, counterspell
+Late to Dinner	4 graveyard
+Launch	left: F:an Aura needs an enchant ability (303.4a)
+Lava Axe	2 a chosen player, you
+Lava Spike	2 a chosen player, you
+Liliana's Specter	3 each player
+Liliana's Steward	2 a chosen player, you
+Limestone Golem	2 a chosen player, you
+Live or Die	4 graveyard
+Lotus Cobra	5 colour in a cast trigger, mana, counterspell
+Manhole Cover	2 a chosen player, you
+Mark of Fury	left: F:an Aura needs an enchant ability (303.4a)
+Master of the Feast	3 each player
+Merrow Commerce	left: F:type 'Kindred' unknown
+Merrow Levitator	5 colour in a cast trigger, mana, counterspell
+Miasmic Mummy	3 each player
+Midnight Charm	1 modes
+Mikokoro, Center of the Sea	3 each player
+Mind Rot	2 a chosen player, you
+Mindculling	2 a chosen player, you
+Mirozel	left: z:moveZone
+Misery Charm	4 graveyard
+Molten Blast	1 modes
+Molten Rebuke	1 modes
+Moment of Valor	1 modes
+Moriok Scavenger	4 graveyard
+Mortus Strider	left: z:moveZone
+Mother of Runes	left: z:choose, z:grantKeyword
+Mournful Zombie	2 a chosen player, you
+Mudflat Village	4 graveyard
+Murasa Ranger	left: z:addCounters, z:pay
+Mystic Snake	5 colour in a cast trigger, mana, counterspell
+Natural Spring	2 a chosen player, you
+Nature's Spiral	4 graveyard
+Necrogen Spellbomb	2 a chosen player, you
+Necromantic Thirst	left: F:an Aura needs an enchant ability (303.4a)
+Nezumi Bone-Reader	2 a chosen player, you
+Nezumi Informant	3 each player
+Nikko-Onna	left: z:moveZone
+Noxious Toad	3 each player
+Obzedat's Aid	4 graveyard
+Opportunity	2 a chosen player, you
+Order of Midnight	1 modes
+Order of the Golden Cricket	left: z:grantKeyword, z:pay
+Oreplate Pangolin	left: z:addCounters, z:pay
+Origin of Metalbending	1 modes
+Oros, the Avenger	left: G-odd, z:pay
+Orzhov Guildmage	2 a chosen player, you
+Overflowing Insight	2 a chosen player, you
+Overwhelming Surge	1 modes
+Paleoloth	4 graveyard
+Parch	1 modes
+Pawpatch Formation	1 modes
+Petrahydrox	left: z:moveZone
+Pharika's Mender	4 graveyard
+Phyrexian Altar	5 colour in a cast trigger, mana, counterspell
+Phyrexian Tower	5 colour in a cast trigger, mana, counterspell
+Pierce Strider	2 a chosen player, you
+Piranha Marsh	2 a chosen player, you
+Psychic Symbiont	2 a chosen player, you
+Purge the Profane	2 a chosen player, you
+Quarry Beetle	4 graveyard
+Queza, Augur of Agonies	2 a chosen player, you
+Quirion Sentinel	5 colour in a cast trigger, mana, counterspell
+Raise Dead	4 graveyard
+Rancor	left: F:an Aura needs an enchant ability (303.4a)
+Rank Rat	3 each player
+Ravenous Rats	2 a chosen player, you
+Raze the Effigy	1 modes
+Ready to Rumble	1 modes
+Reckless Air Strike	1 modes
+Recollect	4 graveyard
+Reconstruction	4 graveyard
+Recover	4 graveyard
+Refurbish	4 graveyard
+Refute	2 a chosen player, you
+Regrowth	4 graveyard
+Reinforced Ronin	left: z:moveZone
+Remember the Fallen	4 graveyard
+Repel the Vile	1 modes
+Reroute Systems	1 modes
+Resculpt	left: z:createToken
+Restore with Empathy	4 graveyard
+Resurrection	4 graveyard
+Return of the Wildspeaker	1 modes
+Return to Battle	4 graveyard
+Revive the Shire	4 graveyard
+Reviving Melody	4 graveyard
+Reya Dawnbringer	4 graveyard
+Rip Apart	1 modes
+Rise Again	4 graveyard
+Rise to Glory	4 graveyard
+Ritual of Restoration	4 graveyard
+Riverwise Augur	left: z:moveZone
+Rix Maadi, Dungeon Palace	3 each player
+Roiling Dragonstorm	left: z:moveZone
+Root Out	1 modes
+Rosethorn Acolyte	left: F:effect node 'addMana' not legal in a spell
+Rottenheart Ghoul	2 a chosen player, you
+Rotting Regisaur	2 a chosen player, you
+Runed Servitor	3 each player
+Sadistic Hypnotist	2 a chosen player, you
+Safehold Duo	5 colour in a cast trigger, mana, counterspell
+Sage's Knowledge	4 graveyard
+Saltwater Stalwart	2 a chosen player, you
+Sanctum Gargoyle	4 graveyard
+Saprazzan Raider	left: z:moveZone
+Sarkhan's Catharsis	2 a chosen player, you
+Sarkhan's Resolve	1 modes
+School Daze	left: F:unknown field 'name'
+Scour for Scrap	4 graveyard
+Screeching Buzzard	3 each player
+Scrivener	4 graveyard
+Searing Flesh	2 a chosen player, you
+Season of Renewal	4 graveyard
+Seeker's Folly	2 a chosen player, you
+Seismic Spike	5 colour in a cast trigger, mana, counterspell
+Selesnya Charm	1 modes
+Serum Raker	3 each player
+Shaman of the Pack	2 a chosen player, you
+Sharuum the Hegemon	4 graveyard
+Shivan Phoenix	left: z:moveZone
+Shredded Sails	1 modes
+Sibsig Icebreakers	3 each player
+Silent Sentinel	4 graveyard
+Silverquill Charm	1 modes
+Skirk Prospector	5 colour in a cast trigger, mana, counterspell
+Skyline Scout	left: z:grantKeyword, z:pay
+Skymarch Bloodletter	2 a chosen player, you
+Slagstorm	1 modes
+Sluggishness	left: F:an Aura needs an enchant ability (303.4a)
+Smash to Dust	1 modes
+Smoldering Tar	2 a chosen player, you
+Soaring Show-Off	3 each player
+Sol'kanar the Swamp King	5 colour in a cast trigger, mana, counterspell
+Soothing Balm	2 a chosen player, you
+Sorin's Vengeance	2 a chosen player, you
+Spectacular Tactics	1 modes
+Sphinx of Enlightenment	2 a chosen player, you
+Spine of Ish Sah	left: z:moveZone
+Split Up	1 modes
+Sprouting Renewal	1 modes
+Squirrel Sanctuary	left: z:moveZone, z:pay
+Stoic Builder	4 graveyard
+Stolen Grain	2 a chosen player, you
+Stony-Voiced Goblins	3 each player
+Strongarm Thug	4 graveyard
+Sun-Crowned Hunters	2 a chosen player, you
+Super-Skrull	2 a chosen player, you
+Surgespanner	left: z:moveZone, z:pay
+Surgical Precision	1 modes
+Sylvan Bounty	2 a chosen player, you
+Take Down	1 modes
+Tangletrap	1 modes
+Tarfire	left: F:type 'Kindred' unknown
+Taste of Blood	2 a chosen player, you
+Teeming Dragonstorm	left: z:moveZone
+Temple Bell	3 each player
+Test of Conviction	left: F:unknown field 'name'
+The Unspeakable	4 graveyard
+Thirsting Roots	1 modes
+Thistledown Duo	5 colour in a cast trigger, mana, counterspell
+Thorin's Last Stand	1 modes
+Thoughtrender Lamia	3 each player
+Three Tragedies	2 a chosen player, you
+Throne of the High City	left: z:becomeMonarch
+Thunderbolt	2 a chosen player, you
+Tibor and Lumia	5 colour in a cast trigger, mana, counterspell
+Time Wipe	left: z:moveZone
+Timid Drake	left: z:moveZone
+Titania's Chosen	5 colour in a cast trigger, mana, counterspell
+Tonic Peddler	2 a chosen player, you
+Treasure Hunter	4 graveyard
+Treva's Charm	2 a chosen player, you
+Trial of Knowledge	left: z:moveZone
+Trial of Solidarity	left: z:moveZone
+Trial of Strength	left: z:moveZone
+Trial of Zeal	left: z:moveZone
+Turn to Dust	5 colour in a cast trigger, mana, counterspell
+Tyrant's Scorn	1 modes
+Unburden	2 a chosen player, you
+Undying Rage	left: F:an Aura needs an enchant ability (303.4a)
+Unforgiving Aim	1 modes
+Unhinge	2 a chosen player, you
+Unnatural Restoration	4 graveyard
+Unnerve	3 each player
+Utopia Mycon	5 colour in a cast trigger, mana, counterspell
+Valorous Stance	1 modes
+Vampire Sovereign	2 a chosen player, you
+Vampiric Touch	2 a chosen player, you
+Vandalize	1 modes
+Veinwitch Coven	left: z:pay
+Vengeful Bloodwitch	2 a chosen player, you
+Viashino Cutthroat	left: z:moveZone
+Viashino Sandscout	left: z:moveZone
+Viashino Sandsprinter	left: z:moveZone
+Viashino Sandstalker	left: z:moveZone
+Violet Pall	left: F:type 'Kindred' unknown
+Virus Beetle	3 each player
+Vision Skeins	3 each player
+Vodalian Hypnotist	2 a chosen player, you
+Vorosh, the Hunter	left: z:addCounters, z:pay
+Vulshok Replica	2 a chosen player, you
+Waking Nightmare	2 a chosen player, you
+Wall of Distortion	2 a chosen player, you
+Warg Tactics	1 modes
+Warmth	5 colour in a cast trigger, mana, counterspell
+Weatherseed Treefolk	left: z:moveZone
+Whisper, Blood Liturgist	left: F:nent you control, and above 1 only as the ability's one cost
+Wildwood Rebirth	4 graveyard
+Winterflame	1 modes
+Xira Arien	2 a chosen player, you
+You Find the Villains' Lair	left: F:unknown field 'name'
+You Happen On a Glade	left: F:unknown field 'name'
+You Hear Something on Watch	left: F:unknown field 'name'
+You See a Guard Approach	left: F:unknown field 'name'
+You're Ambushed on the Road	left: F:unknown field 'name'
+Yuki-Onna	left: z:moveZone
+Zephyr Spirit	left: z:moveZone
+Zombify	4 graveyard
+Zuko, Avatar Hunter	5 colour in a cast trigger, mana, counterspell
