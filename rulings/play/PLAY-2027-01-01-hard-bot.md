@@ -23,6 +23,8 @@ PR 41 is merged (engine 0.3.95 with `PlayerSeat.Imagine`, PLAYER_API.md 4zi). As
 5. A fixed number of tries per decision, never a clock, written into the record. Whole-number scoring; ties broken by
    the seeded random. Core count or operating system never changes a move.
 6. Nothing per card or per deck.
+7. First, fix a race in `tools/verify` (`…-01684f2-review.md`): an overlay that arrives after `play.mjs` looks (the
+   150 ms auto-pass outlasts the 40 ms settle) is reported as "cannot be clicked". Keep that fault for real covers.
 
 ## Done when
 - One Hard against three `bot-v1`: **at least 50% of 1,000 games**, seeds 100000-100999, `--rotate-agents`, four decks.
